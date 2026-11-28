@@ -4,6 +4,9 @@ One signature, one theme per app. The design language of every Xantoom web proje
 (Vixion, [Vixely](https://vixely.app), Vexode, Vixeeny,
 [xantoom.dev](https://xantoom.dev)): tokens, pure-CSS components, motion and an agent skill.
 
+**[See every component live](https://xantoom-design.xantoom.workers.dev)**, in each app's theme, light and dark, French and
+English, left to right and right to left.
+
 - **Pure CSS**, about 9 KB brotli for every component (or the foundation plus only the families a page uses), in cascade layers that an app's own CSS always overrides.
 - **Native HTML underneath**: `<dialog>`, `popover`, `<details>`, `<select>`, invoker commands. The browser handles
   focus, top layer, Esc and form semantics.
