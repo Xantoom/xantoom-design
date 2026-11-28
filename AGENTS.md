@@ -28,4 +28,6 @@ them too.
   [references/browsers.md](skills/xantoom-design/references/browsers.md) and give it a fallback that leaves the page
   usable.
 - No text in components: every label comes from the app.
+- Rejected designs, never propose them again: an `x-options` / segmented control variant where the chosen option is a
+  raised or floating "pill" bubble (the joined cells with a thin divider and an accent-tinted choice stay).
 - Release: bump `version` in `package.json` and the skill's metadata, update `CHANGELOG.md`, tag `vX.Y.Z`.
