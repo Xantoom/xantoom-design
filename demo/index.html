@@ -11,6 +11,9 @@
 		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
 		<!-- In an app, inline this file's contents: it must run before the first paint. -->
 		<script src="../dist/theme-head.js"></script>
+		<!-- The signature's fonts, self-hosted (Fontsource, OFL): only the subsets a page's text needs are fetched. -->
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/inter/wght.css">
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/jetbrains-mono/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
 		<link rel="stylesheet" href="../dist/components/extras.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
@@ -34,6 +37,7 @@
 				}
 
 				.bar {
+					container-type: inline-size;
 					position: sticky;
 					inset-block-start: 0;
 					z-index: 1;
@@ -41,6 +45,47 @@
 					border-block-end: 1px solid var(--x-line);
 					background-color: color-mix(in oklab, var(--x-bg) 88%, transparent);
 					backdrop-filter: blur(8px);
+				}
+
+				/* The theme and the direction sit in the bar when it has room for them, else behind one button. */
+				.bar-display:popover-open {
+					display: flex;
+					flex-wrap: wrap;
+					align-items: center;
+					gap: var(--x-space-2);
+				}
+
+				@container (width >= 46rem) {
+					.bar-display-button {
+						display: none;
+					}
+
+					.bar-display:not(:popover-open) {
+						display: flex;
+						align-items: center;
+						gap: var(--x-space-2);
+						position: static;
+						inset: auto;
+						margin: 0;
+						padding: 0;
+						border: 0;
+						overflow: visible;
+						box-shadow: none;
+						background: none;
+						inline-size: auto;
+						block-size: auto;
+						opacity: 1;
+						scale: none;
+						translate: none;
+						transition: none;
+					}
+				}
+
+				/* A phone: the tile names the system, the version is in the banner. */
+				@container (width < 30rem) {
+					.bar-name {
+						display: none;
+					}
 				}
 
 				section > h2 {
@@ -72,6 +117,7 @@
 			<symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
 			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
 			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
 			<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
 			<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 			<symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
@@ -89,7 +135,7 @@
 		</svg>
 		<div class="x-banner" data-tone="info" role="status" id="banner">
 			<svg aria-hidden="true"><use href="#i-info"/></svg>
-			<p>Version 0.7.7: Slider, PasswordInput, ColorPicker and a drawn range; every React component is live below.</p>
+			<p>Version 0.7.8: a closed Dialog no longer points at a title it has not rendered; every React component is live below.</p>
 			<button class="x-button" data-size="sm" type="button" command="show-modal" commandfor="palette">Try the palette</button>
 			<button class="x-banner-close" type="button" aria-label="Close" onclick="this.parentElement.remove()"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 		</div>
@@ -98,8 +144,8 @@
 			<div class="x-container x-cluster" data-justify="between">
 				<div class="x-cluster" data-gap="2">
 					<span class="x-tile" aria-hidden="true"></span>
-					<strong translate="no">Xantoom design system</strong>
-					<span class="x-badge" data-tone="accent" id="version">0.7.7</span>
+					<strong class="bar-name" translate="no">Xantoom design system</strong>
+					<span class="x-badge" data-tone="accent" id="version">0.7.8</span>
 				</div>
 				<div class="x-cluster" data-gap="2">
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language: English">
@@ -109,25 +155,31 @@
 						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
 						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
 					</div>
-					<label class="x-visually-hidden" for="theme">Theme</label>
-					<select class="x-select" id="theme" name="theme">
-						<option value="xantoom" selected>xantoom.dev</option>
-						<option value="vixion">Vixion</option>
-						<option value="vixely">Vixely</option>
-						<option value="vexode">Vexode</option>
-						<option value="vixeeny">Vixeeny</option>
-					</select>
 					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
 						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
 						<svg data-v="system" aria-hidden="true"><use href="#i-monitor"/></svg>
 						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
 						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
 					</button>
-					<fieldset class="x-options" id="dir">
-						<legend>Direction</legend>
-						<label><input type="radio" name="dir" value="ltr" checked>LTR</label>
-						<label><input type="radio" name="dir" value="rtl">RTL</label>
-					</fieldset>
+					<!-- Theme and direction: in the bar when it has room, behind one button when it does not. -->
+					<button class="x-button bar-display-button" data-variant="ghost" data-icon type="button" popovertarget="display" aria-label="Theme and direction" data-tip="Theme and direction">
+						<svg aria-hidden="true"><use href="#i-sliders"/></svg>
+					</button>
+					<div class="x-popover bar-display" id="display" popover>
+						<label class="x-visually-hidden" for="theme">Theme</label>
+						<select class="x-select" id="theme" name="theme">
+							<option value="xantoom" selected>xantoom.dev</option>
+							<option value="vixion">Vixion</option>
+							<option value="vixely">Vixely</option>
+							<option value="vexode">Vexode</option>
+							<option value="vixeeny">Vixeeny</option>
+						</select>
+						<fieldset class="x-options" id="dir">
+							<legend>Direction</legend>
+							<label><input type="radio" name="dir" value="ltr" checked>LTR</label>
+							<label><input type="radio" name="dir" value="rtl">RTL</label>
+						</fieldset>
+					</div>
 				</div>
 			</div>
 		</header>
@@ -627,7 +679,7 @@
 
 			<section class="x-stack">
 				<h2>React</h2>
-				<p class="x-muted">Every component of <code>xantoom-design/react</code>, live (bundled by <code>bun run demo</code>).</p>
+				<p class="x-muted">Every component of <code>xantoom-design/react</code>, live.</p>
 				<div id="react"></div>
 			</section>
 
@@ -715,6 +767,16 @@
 					document.getElementById('ui-lang').hidePopover();
 				});
 			showLang(initialLang());
+			// React loads once its section comes near the screen: the top of the page needs none of it.
+			const reactRoot = document.getElementById('react');
+			const loadReact = () => import('./react.js');
+			if ('IntersectionObserver' in window)
+				new IntersectionObserver((entries, observer) => {
+					if (!entries.some((entry) => entry.isIntersecting)) return;
+					observer.disconnect();
+					void loadReact();
+				}, { rootMargin: '100% 0px' }).observe(reactRoot);
+			else void loadReact();
 			const root = document.documentElement;
 			document.getElementById('theme').addEventListener('change', (event) => {
 				root.dataset.xTheme = event.target.value;
@@ -759,6 +821,5 @@
 				toast(t('Changes saved.'), { tone: 'success', timeout: 6000 });
 			});
 		</script>
-		<script type="module" src="react.js"></script>
 	</body>
 </html>

@@ -63,12 +63,11 @@ describe('react menus and dialogs', () => {
 	});
 
 	test('an alert dialog is described by its sentence and passes other attributes through', () => {
-		// Closed dialogs render no content: check the frame only.
-		const out = html(<Dialog open={false} onClose={noop} title="Delete?" variant="alert" description="Gone for good." data-testid="d" />);
+		const out = html(<Dialog open onClose={noop} title="Delete?" variant="alert" description="Gone for good." data-testid="d" />);
 		expect(out).toContain('role="alertdialog"');
 		expect(out).toContain('closedby="closerequest"');
 		expect(out).toContain('data-testid="d"');
-		expect(out).toMatch(/aria-describedby="[^"]+"/);
+		expect(out).toMatch(/aria-describedby="([^"]+)"[\s\S]*<p id="\1">Gone for good\.<\/p>/);
 	});
 });
 

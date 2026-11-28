@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-x-theme="xantoom">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="theme-color" content="#ebebee" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#15161c" media="(prefers-color-scheme: dark)">
+		<meta name="robots" content="noindex">
+		<title>Page not found · Xantoom design system</title>
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
+		<script src="../dist/theme-head.js"></script>
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/inter/wght.css">
+		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/extras.css">
+	</head>
+	<body>
+		<main class="x-status-page" id="main">
+			<span class="x-status-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></span>
+			<p data-code>404</p>
+			<h1>This page does not exist</h1>
+			<p>The link may be old, or the page has moved.</p>
+			<div class="x-cluster"><a class="x-button" data-variant="primary" href="/">Back home</a></div>
+		</main>
+		<script type="module">
+			import { initialLang, setLang } from './i18n.js';
+			setLang(initialLang());
+		</script>
+	</body>
+</html>

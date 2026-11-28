@@ -135,3 +135,14 @@ describe('0.7.6', () => {
 		expect(out).toContain('aria-pressed="false"');
 	});
 });
+
+describe('0.7.8', () => {
+	test('a closed Dialog names no missing title or description', async () => {
+		const { Dialog } = await import('../src/react');
+		const closed = renderToStaticMarkup(<Dialog open={false} onClose={() => {}} title="Rename" description="Why" variant="alert" />);
+		expect(closed).not.toContain('aria-labelledby');
+		expect(closed).not.toContain('aria-describedby');
+		const shown = renderToStaticMarkup(<Dialog open onClose={() => {}} title="Rename" />);
+		expect(shown).toMatch(/aria-labelledby="([^"]+)"[\s\S]*<h1 id="\1"/);
+	});
+});

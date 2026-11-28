@@ -65,8 +65,9 @@ export function Dialog({
 			ref={ref}
 			className={className ? `x-dialog ${className}` : 'x-dialog'}
 			role={alert ? 'alertdialog' : undefined}
-			aria-labelledby={titleId}
-			aria-describedby={description ? descriptionId : rest['aria-describedby']}
+			// Its title and description exist only while it shows: no reference to a missing id while it is closed.
+			aria-labelledby={shown ? titleId : undefined}
+			aria-describedby={shown && description ? descriptionId : rest['aria-describedby']}
 			closedby={rest.closedby ?? (alert ? 'closerequest' : 'any')}
 			data-size={size}
 			data-variant={variant === 'sheet' ? variant : undefined}

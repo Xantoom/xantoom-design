@@ -3,8 +3,8 @@
 	// The public demo: site/, built by `bun run site`. Deployed from CI on every push to main.
 	"name": "xantoom-design",
 	"account_id": "480ab55dd9b66a585ffd0d71676d26d2",
-	"compatibility_date": "2026-11-29",
-	"assets": { "directory": "./site" },
+	"compatibility_date": "2026-11-28",
+	"assets": { "directory": "./site", "not_found_handling": "404-page" },
 	"workers_dev": true,
 	"preview_urls": false,
 }

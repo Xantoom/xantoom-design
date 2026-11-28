@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.8
+
+- React `Dialog`: while closed, it no longer names a title or description (`aria-labelledby`, `aria-describedby`)
+  that it renders only when open.
+
 ## 0.7.7
 
 - `x-password`: the show button keeps its own height, centred in the field, instead of stretching to it.

@@ -7,7 +7,7 @@ const NB = ' ';
 export const fr = {
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.7.7: Slider, PasswordInput, ColorPicker and a drawn range; every React component is live below.': `Version 0.7.7${NB}: Slider, PasswordInput, ColorPicker et un curseur dessiné${NB}; tous les composants React sont en direct plus bas.`,
+	'Version 0.7.8: a closed Dialog no longer points at a title it has not rendered; every React component is live below.': `Version 0.7.8${NB}: un Dialog fermé ne renvoie plus à un titre qu’il n’a pas affiché${NB}; tous les composants React sont en direct plus bas.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',
@@ -18,6 +18,7 @@ export const fr = {
 	'Colour scheme: light': `Couleurs${NB}: clair`,
 	'Colour scheme: dark': `Couleurs${NB}: sombre`,
 	Direction: 'Sens',
+	'Theme and direction': 'Thème et sens',
 	Language: 'Langue',
 	'Language: English': `Langue${NB}: English`,
 	'Language: Français': `Langue${NB}: Français`,
@@ -147,6 +148,7 @@ export const fr = {
 	'Drop files here': 'Déposez des fichiers ici',
 	'or click to choose': 'ou cliquez pour choisir',
 	'MP4, MKV, WebM · 4 GB max.': `MP4, MKV, WebM · 4${NB}Go max.`,
+	'Page not found · Xantoom design system': 'Page introuvable · Design system Xantoom',
 	'This page does not exist': 'Cette page n’existe pas',
 	'The link may be old, or the page has moved.': 'Le lien est peut-être ancien, ou la page a changé d’adresse.',
 	'Back home': 'Retour à l’accueil',
@@ -241,7 +243,7 @@ export const fr = {
 	Eighth: 'Huitième',
 	'x-lazy: 2,000 rows': `x-lazy${NB}: 2 000 lignes`,
 	'Every component of': 'Tous les composants de',
-	', live (bundled by': ', en direct (assemblés par',
+	', live.': ', en direct.',
 	'Scroll reveal': 'Apparition au défilement',
 	'This section rises in as it scrolls into view (not under reduced motion).': 'Cette section apparaît en montant quand elle entre à l’écran (sauf en mouvement réduit).',
 	'Delete this world?': `Supprimer ce monde${NB}?`,
@@ -363,6 +365,7 @@ const ATTRS = ['aria-label', 'placeholder', 'data-tip', 'data-tip-sub', 'data-la
 const SKIP = 'script, style, code, kbd, [translate="no"], #react';
 const texts = new WeakMap();
 const attrs = new WeakMap();
+const titles = new WeakMap();
 
 /** Translates the static page (the React part translates itself). */
 function translatePage() {
@@ -399,6 +402,7 @@ export function setLang(next) {
 		// Private window: the choice lasts for this visit.
 	}
 	translatePage();
+	document.title = t(titles.get(document) ?? (titles.set(document, document.title), document.title));
 	for (const fn of listeners) fn(next);
 }
 

@@ -2,13 +2,15 @@
 // catalogue itself; the bundle imports those same files instead of carrying copies (one toaster, one tooltip).
 import { join } from 'node:path';
 
-/** `dist` is the URL of dist/ as seen from the page. */
-export async function bundleReact(dist: string, production: boolean): Promise<string> {
-	const shared: Record<string, string> = {
-		'./i18n.js': './i18n.js',
-		'xantoom-design/js': `${dist}/xantoom.js`,
-		'xantoom-design/theme.js': `${dist}/theme.js`,
-	};
+/** Where the page serves the files the bundle shares with it. */
+export interface Shared {
+	js: string;
+	theme: string;
+	i18n: string;
+}
+
+export async function bundleReact(shared: Shared, production: boolean): Promise<string> {
+	const urls: Record<string, string> = { 'xantoom-design/js': shared.js, 'xantoom-design/theme.js': shared.theme, './i18n.js': shared.i18n };
 	const out = await Bun.build({
 		entrypoints: [join(import.meta.dir, 'react.tsx')],
 		target: 'browser',
@@ -18,7 +20,7 @@ export async function bundleReact(dist: string, production: boolean): Promise<st
 			{
 				name: 'shared',
 				setup: (build) =>
-					build.onResolve({ filter: /^(\.\/i18n\.js|xantoom-design\/(js|theme\.js))$/ }, ({ path }) => ({ path: shared[path] ?? path, external: true })),
+					build.onResolve({ filter: /^(\.\/i18n\.js|xantoom-design\/(js|theme\.js))$/ }, ({ path }) => ({ path: urls[path] ?? path, external: true })),
 			},
 		],
 	});

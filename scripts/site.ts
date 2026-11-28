@@ -1,24 +1,116 @@
-// `bun run site`: the demo as a static site in site/ (served by Cloudflare Workers, see wrangler.jsonc).
-// The page is demo/index.html with dist/ beside it instead of above it.
+// `bun run site`: the demo as a static site in site/, served by Cloudflare Workers (wrangler.jsonc).
+// Every page gets one stylesheet, its theme script inline and module preloads; every asset a content hash in its
+// name, so _headers can cache it for a year. React is fetched only when its section nears the screen.
 import { mkdirSync, rmSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { basename, dirname, extname, join } from 'node:path';
+import { transform } from 'lightningcss';
 import { bundleReact } from '../demo/bundle.ts';
 
 const ROOT = join(import.meta.dir, '..');
+const DEMO = join(ROOT, 'demo');
 const OUT = join(ROOT, 'site');
-const at = (path: string): string => join(ROOT, path);
 
 rmSync(OUT, { recursive: true, force: true });
-mkdirSync(OUT, { recursive: true });
+mkdirSync(join(OUT, 'assets'), { recursive: true });
 
-const page = await Bun.file(at('demo/index.html')).text();
-const used = new Set([...page.matchAll(/\.\.\/dist\/([\w./-]+\.(?:css|js))/g)].map((m) => m[1] ?? ''));
-for (const file of used) {
-	mkdirSync(dirname(join(OUT, 'dist', file)), { recursive: true });
-	await Bun.write(join(OUT, 'dist', file), Bun.file(at(`dist/${file}`)));
+const hash = (content: string | Uint8Array): string => new Bun.CryptoHasher('sha256').update(content).digest('hex').slice(0, 10);
+
+/** Writes `content` to /assets/<name>-<hash><ext> and returns its URL. */
+async function emit(name: string, content: string | Uint8Array): Promise<string> {
+	const ext = extname(name);
+	const file = `${basename(name, ext)}-${hash(content)}${ext}`;
+	await Bun.write(join(OUT, 'assets', file), content);
+	return `/assets/${file}`;
 }
-await Bun.write(join(OUT, 'index.html'), page.replaceAll('../dist/', './dist/'));
-await Bun.write(join(OUT, 'i18n.js'), Bun.file(at('demo/i18n.js')));
-await Bun.write(join(OUT, 'favicon.svg'), Bun.file(at('demo/favicon.svg')));
-await Bun.write(join(OUT, 'react.js'), await bundleReact('./dist', true));
-console.log(`site/: index.html, react.js, i18n.js, favicon.svg and ${used.size} files of dist/`);
+
+const emitted = new Map<string, Promise<string>>();
+/** One emitted copy per source file. */
+const asset = (path: string, content: () => Promise<string | Uint8Array>, name = basename(path)): Promise<string> => {
+	let url = emitted.get(path);
+	if (!url) emitted.set(path, (url = content().then((c) => emit(name, c))));
+	return url;
+};
+
+/** A stylesheet of the page, its font files emitted and pointed at. */
+async function stylesheet(path: string): Promise<string> {
+	const css = await Bun.file(path).text();
+	const fonts = [...css.matchAll(/url\((\.\/files\/[^)]+\.woff2)\)/g)];
+	let out = css;
+	for (const [match, file] of fonts) {
+		const source = join(dirname(path), file ?? '');
+		out = out.replace(match, `url(${await asset(source, async () => new Uint8Array(await Bun.file(source).arrayBuffer()))})`);
+	}
+	return out;
+}
+
+/** A module, minified, with its own imports already resolved by the caller. */
+const minified = async (path: string): Promise<string> => {
+	const out = await Bun.build({ entrypoints: [path], minify: true, format: 'esm', target: 'browser' });
+	const [js] = out.outputs;
+	if (!out.success || js === undefined) throw new AggregateError(out.logs, `${path} failed`);
+	return js.text();
+};
+
+// The modules a page imports, by the specifier it uses in demo/.
+const modules: Record<string, () => Promise<string>> = {
+	'../dist/xantoom.js': () => asset(join(ROOT, 'dist/xantoom.js'), () => Bun.file(join(ROOT, 'dist/xantoom.js')).text()),
+	'../dist/extras.js': () => asset(join(ROOT, 'dist/extras.js'), () => Bun.file(join(ROOT, 'dist/extras.js')).text()),
+	'../dist/theme.js': () => asset(join(ROOT, 'dist/theme.js'), () => Bun.file(join(ROOT, 'dist/theme.js')).text()),
+	'./i18n.js': () => asset(join(DEMO, 'i18n.js'), () => minified(join(DEMO, 'i18n.js'))),
+	'./react.js': async () => {
+		const shared = { js: await modules['../dist/xantoom.js']!(), theme: await modules['../dist/theme.js']!(), i18n: await modules['./i18n.js']!() };
+		return asset(join(DEMO, 'react.tsx'), () => bundleReact(shared, true), 'react.js');
+	},
+};
+
+async function page(name: string): Promise<void> {
+	let html = await Bun.file(join(DEMO, name)).text();
+
+	// The theme script runs before the first paint: inline, as the design system asks of apps.
+	html = html.replace(/<script src="\.\.\/dist\/theme-head\.js"><\/script>/, `<script>${(await Bun.file(join(ROOT, 'dist/theme-head.js')).text()).trim()}</script>`);
+
+	// One stylesheet for the page, in the order of its links.
+	const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">\n?/g)];
+	const css = (await Promise.all(links.map(([, href]) => stylesheet(join(DEMO, href ?? ''))))).join('\n');
+	const cssUrl = await emit('site.css', css);
+	const font = css.match(/url\((\/assets\/inter-latin-wght-normal-[^)]+)\)/)?.[1];
+	const head = [`<link rel="stylesheet" href="${cssUrl}">`, font ? `<link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin>` : ''];
+	links.forEach(([tag], i) => {
+		html = html.replace(tag, i === 0 ? `${head.join('\n')}\n` : '');
+	});
+
+	// Modules by their hashed URLs; the ones the page imports at once are preloaded.
+	const preload: string[] = [];
+	for (const [specifier, url] of Object.entries(modules)) {
+		const quoted = new RegExp(`'${specifier.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}'`, 'g');
+		if (!quoted.test(html)) continue;
+		const target = await url();
+		html = html.replace(quoted, `'${target}'`);
+		if (specifier !== './react.js') preload.push(`<link rel="modulepreload" href="${target}">`);
+	}
+	html = html.replace('</head>', `${preload.join('\n')}\n</head>`);
+
+	// The page's own styles, minified.
+	html = html.replace(/<style>([\s\S]*?)<\/style>/g, (_, code: string) => `<style>${transform({ filename: 'page.css', code: Buffer.from(code), minify: true }).code.toString()}</style>`);
+
+	// Root-relative links, so the 404 page works at any path; comments and indentation go.
+	html = html.replaceAll('href="favicon.svg', 'href="/favicon.svg');
+	html = html.replace(/<!--[\s\S]*?-->/g, '').replace(/^\s+/gm, '').replace(/\n{2,}/g, '\n');
+	await Bun.write(join(OUT, name), html);
+}
+
+await page('index.html');
+await page('404.html');
+await Bun.write(join(OUT, 'favicon.svg'), Bun.file(join(DEMO, 'favicon.svg')));
+await Bun.write(
+	join(OUT, '_headers'),
+	`/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+`,
+);
+const files = [...new Bun.Glob('**/*').scanSync(OUT)];
+console.log(`site/: ${files.length} files`);

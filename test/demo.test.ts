@@ -44,7 +44,7 @@ describe('demo', () => {
 				element: (e) => { if (!skip) for (const a of ATTRS) { const v = e.getAttribute(a); if (v) found.add(v.replace(/\s+/g, ' ').trim()); } },
 				text: (t) => { const v = t.text.replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); if (!skip && v) found.add(v); },
 			})
-			.transform(new Response(html))
+			.transform(new Response(html + (await read('demo/404.html'))))
 			.text();
 		const missing = [...found].filter((v) => /[a-z]{2}/i.test(v) && !KEEP.test(v) && !(v in fr));
 		expect(missing).toEqual([]);
