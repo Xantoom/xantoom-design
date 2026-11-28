@@ -7,6 +7,8 @@
 		<meta name="theme-color" content="#ebebee" media="(prefers-color-scheme: light)">
 		<meta name="theme-color" content="#15161c" media="(prefers-color-scheme: dark)">
 		<title>Xantoom design system</title>
+		<meta name="description" content="Every component of the Xantoom design system, live: pure CSS, React, every theme, light and dark, French and English, right to left.">
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
 		<!-- In an app, inline this file's contents: it must run before the first paint. -->
 		<script src="../dist/theme-head.js"></script>
 		<link rel="stylesheet" href="../dist/xantoom.css">
@@ -82,6 +84,7 @@
 			<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-de" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></symbol>
+			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
 			<symbol id="flag-it" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></symbol>
 		</svg>
 		<div class="x-banner" data-tone="info" role="status" id="banner">
@@ -99,6 +102,13 @@
 					<span class="x-badge" data-tone="accent" id="version">0.7.7</span>
 				</div>
 				<div class="x-cluster" data-gap="2">
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language: English">
+						<svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>
+					</button>
+					<div class="x-menu" id="ui-lang" popover>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+					</div>
 					<label class="x-visually-hidden" for="theme">Theme</label>
 					<select class="x-select" id="theme" name="theme">
 						<option value="xantoom" selected>xantoom.dev</option>
@@ -686,8 +696,25 @@
 			import { enhance, toast } from '../dist/xantoom.js';
 			import { contents, numbers } from '../dist/extras.js';
 			import { themeCycle } from '../dist/theme.js';
+			import { initialLang, setLang, t } from './i18n.js';
 
 			enhance();
+			// The page's language: French or English, from the stored choice or the browser.
+			const langButton = document.getElementById('ui-lang-button');
+			const names = { en: 'English', fr: 'Français' };
+			const showLang = (lang) => {
+				setLang(lang);
+				langButton.querySelector('use').setAttribute('href', lang === 'fr' ? '#flag-fr' : '#flag-gb');
+				langButton.setAttribute('aria-label', `${t('Language')}${lang === 'fr' ? '\u00a0' : ''}: ${names[lang]}`);
+				for (const item of document.querySelectorAll('#ui-lang [data-lang]')) if (item.dataset.lang === lang) item.setAttribute('aria-current', 'true');
+					else item.removeAttribute('aria-current');
+			};
+			for (const item of document.querySelectorAll('#ui-lang [data-lang]'))
+				item.addEventListener('click', () => {
+					showLang(item.dataset.lang);
+					document.getElementById('ui-lang').hidePopover();
+				});
+			showLang(initialLang());
 			const root = document.documentElement;
 			document.getElementById('theme').addEventListener('change', (event) => {
 				root.dataset.xTheme = event.target.value;
@@ -704,7 +731,7 @@
 			for (const o of document.querySelectorAll('#palette-list [role="option"]'))
 				o.addEventListener('click', () => {
 					document.getElementById('palette').close();
-					toast(`Opened “${o.querySelector('span').textContent}”.`, { timeout: 4000 });
+					toast(t('Opened “{name}”.', { name: o.querySelector('span').firstChild.textContent }), { timeout: 4000 });
 				});
 			// The scrubber: the hovered time.
 			const scrub = document.getElementById('scrub');
@@ -721,15 +748,15 @@
 			});
 			document.getElementById('all').indeterminate = true;
 			document.getElementById('sheet-save').addEventListener('click', () => {
-				toast('Filters saved.', { tone: 'success', timeout: 6000 });
+				toast(t('Filters saved.'), { tone: 'success', timeout: 6000 });
 			});
 			// Plain number fields and the contents list (extras.js: pages without React).
 			numbers();
 			contents();
 			// x-lazy: 2,000 rows, only those near the screen are rendered.
-			document.getElementById('lazy').append(...Array.from({ length: 2000 }, (_, i) => Object.assign(document.createElement('li'), { className: 'x-lazy', textContent: `Row ${i + 1}` })));
+			document.getElementById('lazy').append(...Array.from({ length: 2000 }, (_, i) => Object.assign(document.createElement('li'), { className: 'x-lazy', textContent: String(i + 1) })));
 			document.getElementById('toast-button').addEventListener('click', () => {
-				toast('Changes saved.', { tone: 'success', timeout: 6000 });
+				toast(t('Changes saved.'), { tone: 'success', timeout: 6000 });
 			});
 		</script>
 		<script type="module" src="react.js"></script>

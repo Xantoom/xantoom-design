@@ -21,6 +21,35 @@ describe('demo', () => {
 		expect(html).toContain(`Version ${version}:`);
 	});
 
+	test('links the favicon with its hash', async () => {
+		const hash = new Bun.CryptoHasher('sha256').update(await read('demo/favicon.svg')).digest('hex').slice(0, 8);
+		expect(html).toContain(`favicon.svg?v=${hash}`);
+	});
+
+	test('translates every catalogue placeholder it uses', async () => {
+		const { fr } = (await import('../demo/i18n.js')) as { fr: Record<string, string> };
+		for (const [en, text] of Object.entries(fr)) expect([en, [...text.matchAll(/\{\w+\}/g)].join()]).toEqual([en, [...en.matchAll(/\{\w+\}/g)].join()]);
+	});
+
+	test('has a French text for every English one of the page', async () => {
+		const { fr } = (await import('../demo/i18n.js')) as { fr: Record<string, string> };
+		// Names, codes and token names stay as they are in every language.
+		const KEEP = /^(x-|xantoom\.dev$|Vixion$|Vixely$|Vexode$|Vixeeny$|LTR$|RTL$|fill$|brand$|accent$|bg$|surface$|raised$|success$|warning$|danger$|info$|Aster$|Nyx$|Orin$|Vale$|Ilse$|Teo$|Mira$|Kai$|ASS$|SRT$|VTT$|FR$|MA$|YB$|LF$|HM$|Deutsch$|Italiano$|Español$|English$|Français$|Mila Arnaud$|Yanis Benali$|Léa Fontaine$|Hugo Marchal$|[\w-]+\.(mp4|webm|srt)$)/;
+		const ATTRS = ['aria-label', 'placeholder', 'data-tip', 'data-tip-sub', 'data-label-system', 'data-label-light', 'data-label-dark', 'data-close-label', 'title', 'alt'];
+		const found = new Set<string>();
+		let skip = 0;
+		await new HTMLRewriter()
+			.on('script, style, code, kbd, svg, [translate="no"], [lang]:not(html)', { element: (e) => { skip++; e.onEndTag(() => { skip--; }); } })
+			.on('body *', {
+				element: (e) => { if (!skip) for (const a of ATTRS) { const v = e.getAttribute(a); if (v) found.add(v.replace(/\s+/g, ' ').trim()); } },
+				text: (t) => { const v = t.text.replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); if (!skip && v) found.add(v); },
+			})
+			.transform(new Response(html))
+			.text();
+		const missing = [...found].filter((v) => /[a-z]{2}/i.test(v) && !KEEP.test(v) && !(v in fr));
+		expect(missing).toEqual([]);
+	});
+
 	test('uses every class of the component reference', () => {
 		const classes = new Set(reference.match(/\bx-[a-z0-9]+(?:-[a-z0-9]+)*/g));
 		// A custom property (--x-…) is not a class; a class React draws counts when React renders it.

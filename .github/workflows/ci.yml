@@ -1,9 +1,12 @@
 name: CI
 
+# Every push and pull request is checked. The public demo is deployed from main only, after the checks pass.
+
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,3 +21,27 @@ jobs:
           bun-version: 1.4.5
       - run: bun install --frozen-lockfile
       - run: bun run check
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: demo
+      url: https://xantoom-design.xantoom.workers.dev
+    concurrency:
+      group: demo
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      # Skipped until the repository has the CLOUDFLARE_API_TOKEN secret.
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        run: bun run deploy

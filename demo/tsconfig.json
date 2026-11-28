@@ -1,4 +1,5 @@
 {
 	"extends": "../tsconfig.json",
-	"include": ["react.tsx"]
+	"compilerOptions": { "allowJs": true },
+	"include": ["react.tsx", "i18n.js"]
 }

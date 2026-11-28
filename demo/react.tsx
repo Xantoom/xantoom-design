@@ -1,6 +1,6 @@
-// The React components, live: `bun run demo` bundles this file on request (demo/serve.ts) into #react.
+// The React components, live: the demo server and the site build bundle this file into #react.
 // Every export of xantoom-design/react appears here (test/demo.test.ts checks it).
-import { StrictMode, useRef, useState, type ReactElement } from 'react';
+import { StrictMode, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
 	Avatar,
@@ -43,6 +43,7 @@ import {
 	useClose,
 	useModal,
 } from 'xantoom-design/react';
+import { currentLang, onLang, t } from './i18n.js';
 
 const icon = (d: string): ReactElement<Record<string, unknown>> => (
 	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -64,12 +65,11 @@ const I = {
 	moon: icon('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'),
 };
 
-const PLACES = ['Aster', 'Brume', 'Caldera', 'Dune', 'Éclat', 'Fjord', 'Grève', 'Havre', 'Isthme', 'Jade', 'Karst', 'Lagune', 'Mistral', 'Nacre'].map(
-	(p) => ({ value: p.toLowerCase(), label: p, detail: 'Place' }),
-);
-const COLOURS = { plane: 'Saturation and brightness', hue: 'Hue', hex: 'Hex code' };
+const PLACE_NAMES = ['Aster', 'Brume', 'Caldera', 'Dune', 'Éclat', 'Fjord', 'Grève', 'Havre', 'Isthme', 'Jade', 'Karst', 'Lagune', 'Mistral', 'Nacre'];
+const LANGUAGES = ['fr', 'en', 'de', 'it', 'es', 'pt', 'nl', 'pl', 'sv', 'da', 'fi', 'cs', 'ja', 'ko'];
+const colourLabels = (): { plane: string; hue: string; hex: string } => ({ plane: t('Saturation and brightness'), hue: t('Hue'), hex: t('Hex code') });
 
-function Demo({ title, children }: { title: string; children: React.ReactNode }): ReactElement {
+function Demo({ title, children }: { title: string; children: ReactNode }): ReactElement {
 	return (
 		<article className="x-card x-stack" data-gap="3">
 			<h3>{title}</h3>
@@ -78,102 +78,107 @@ function Demo({ title, children }: { title: string; children: React.ReactNode })
 	);
 }
 
-function Fields(): ReactElement {
+function Fields({ lang }: { lang: string }): ReactElement {
 	const [name, setName] = useState('');
 	const [notes, setNotes] = useState('');
 	const [font, setFont] = useState('sans');
-	const [lang, setLang] = useState('fr');
+	const [language, setLanguage] = useState('fr');
 	const [place, setPlace] = useState<string | null>(null);
+	const names = new Intl.DisplayNames([lang], { type: 'language' });
 	return (
-		<Demo title="Fields and pickers">
-			<TextField label="World name" hint="Shown on the cover." required value={name} onChange={(e) => setName(e.target.value)} error={name === 'x' ? 'Pick a longer name.' : undefined} />
-			<TextArea label="Notes" value={notes} onChange={(e) => setNotes(e.target.value)} />
-			<Field label="Password" hint="At least 12 characters.">
-				{(control) => <PasswordInput labels={{ show: 'Show the password', hide: 'Hide the password' }} autoComplete="new-password" {...control} />}
+		<Demo title={t('Fields and pickers')}>
+			<TextField label={t('World name')} hint={t('Shown on the cover.')} required value={name} onChange={(e) => setName(e.target.value)}
+				error={name.trim().length === 1 ? t('Pick a longer name.') : undefined} />
+			<TextArea label={t('Notes')} value={notes} onChange={(e) => setNotes(e.target.value)} />
+			<Field label={t('Password')} hint={t('At least 12 characters.')}>
+				{(control) => <PasswordInput labels={{ show: t('Show the password'), hide: t('Hide the password') }} autoComplete="new-password" {...control} />}
 			</Field>
 			<Select
-				label="Font"
+				label={t('Font')}
 				value={font}
 				onChange={setFont}
 				options={[
-					{ value: 'sans', label: 'Sans', detail: 'Default', group: 'Built in' },
-					{ value: 'serif', label: 'Serif', group: 'Built in', style: { fontFamily: 'serif' } },
-					{ value: 'mono', label: 'Mono', group: 'Built in', style: { fontFamily: 'monospace' } },
-					{ value: 'brand', label: 'Brand font', group: 'Custom', disabled: true, reason: 'Upload a font first' },
+					{ value: 'sans', label: t('Sans'), detail: t('Default'), group: t('Built in') },
+					{ value: 'serif', label: t('Serif'), group: t('Built in'), style: { fontFamily: 'serif' } },
+					{ value: 'mono', label: t('Mono'), group: t('Built in'), style: { fontFamily: 'monospace' } },
+					{ value: 'brand', label: t('Brand font'), group: t('Custom'), disabled: true, reason: t('Upload a font first') },
 				]}
 			/>
-			<Select label="Language" value={lang} onChange={setLang} icon={I.globe} search={{ label: 'Search languages', empty: 'No language matches.' }} rows={6}
-				options={['fr', 'en', 'de', 'it', 'es', 'pt', 'nl', 'pl', 'sv', 'da', 'fi', 'cs', 'ja', 'ko'].map((v) => ({ value: v, label: new Intl.DisplayNames(['en'], { type: 'language' }).of(v) ?? v }))}
-			/>
-			<Combobox label="Place" value={place} onChange={setPlace} options={PLACES} empty="No place matches." placeholder="Type a name" rows={6} />
+			<Select label={t('Language')} value={language} onChange={setLanguage} icon={I.globe} search={{ label: t('Search languages'), empty: t('No language matches.') }} rows={6}
+				options={LANGUAGES.map((v) => ({ value: v, label: names.of(v) ?? v }))} />
+			<Combobox label={t('Place')} value={place} onChange={setPlace} options={PLACE_NAMES.map((p) => ({ value: p.toLowerCase(), label: p, detail: t('Place') }))}
+				empty={t('No place matches.')} placeholder={t('Type a name')} rows={6} />
 		</Demo>
 	);
 }
 
-function Numbers(): ReactElement {
+function Numbers({ lang }: { lang: string }): ReactElement {
 	const [size, setSize] = useState(20);
 	const [time, setTime] = useState(92.5);
 	const [warmth, setWarmth] = useState(20);
 	const [volume, setVolume] = useState(60);
 	const [colour, setColour] = useState('#5c86ff');
 	const [tint, setTint] = useState('#ff8a5c');
+	const percent = new Intl.NumberFormat(lang, { style: 'percent' });
 	return (
-		<Demo title="Numbers, sliders and colours">
-			<NumberField label="Storage" value={size} onChange={setSize} min={1} max={500} unit="GB" />
-			<DurationField label="Start at" value={time} onChange={setTime} max={3600} />
-			<Slider label="Warmth" value={warmth} onChange={setWarmth} onCommit={() => toast('Warmth saved.', { timeout: 3000 })} min={-100} max={100} neutral={0}
-				format={(v) => (v > 0 ? `+${v}` : String(v))} reset="Back to neutral" hint="Double-click the thumb to reset."
+		<Demo title={t('Numbers, sliders and colours')}>
+			<NumberField label={t('Storage')} value={size} onChange={setSize} min={1} max={500} unit={t('GB')} locale={lang} />
+			<DurationField label={t('Start at')} value={time} onChange={setTime} max={3600} locale={lang} />
+			<Slider label={t('Warmth')} value={warmth} onChange={setWarmth} onCommit={() => toast(t('Warmth saved.'), { timeout: 3000 })} min={-100} max={100} neutral={0}
+				format={(v) => (v > 0 ? `+${v}` : String(v))} reset={t('Back to neutral')} hint={t('Double-click the thumb to reset.')}
 				track="linear-gradient(to right, #5c86ff, #f2f2f2, #ff8a5c)" />
-			<Slider label="Volume" value={volume} onChange={setVolume} format={(v) => `${v} %`} />
-			<ColorField label="Accent" value={colour} onChange={setColour} labels={COLOURS} />
+			<Slider label={t('Volume')} value={volume} onChange={setVolume} format={(v) => percent.format(v / 100)} />
+			<ColorField label={t('Accent')} value={colour} onChange={setColour} labels={colourLabels()} />
 			<div className="x-cluster" data-gap="2">
-				<Popover label="Tint" trigger={(props) => <button {...props} type="button" className="x-button" data-icon aria-label="Tint" style={{ background: tint }} />}>
-					<ColorPicker value={tint} onChange={setTint} labels={COLOURS} />
+				<Popover label={t('Tint')} trigger={(props) => <button {...props} type="button" className="x-button" data-icon aria-label={t('Tint')} style={{ background: tint }} />}>
+					<ColorPicker value={tint} onChange={setTint} labels={colourLabels()} />
 				</Popover>
-				<span className="x-muted">ColorPicker in a Popover: <code>{tint}</code></span>
+				<span className="x-muted">{t('ColorPicker in a Popover:')} <code>{tint}</code></span>
 			</div>
 		</Demo>
 	);
 }
 
-function Choices(): ReactElement {
+function Choices({ lang }: { lang: string }): ReactElement {
 	const [view, setView] = useState<'list' | 'grid'>('list');
 	const [align, setAlign] = useState<'start' | 'center' | 'end'>('start');
+	const [notify, setNotify] = useState(true);
 	const [chat, setChat] = useState(true);
 	const [quality, setQuality] = useState('1080');
 	const [bitrate, setBitrate] = useState(6000);
 	const [q, setQ] = useState('');
 	return (
-		<Demo title="Choices and settings">
+		<Demo title={t('Choices and settings')}>
 			<div className="x-cluster">
-				<Options legend="View" name="r-view" value={view} onChange={setView} options={[{ value: 'list', label: 'List', icon: I.list }, { value: 'grid', label: 'Grid', icon: I.grid }]} />
-				<Options legend="Alignment" name="r-align" value={align} onChange={setAlign}
-					options={[{ value: 'start', label: 'Start' }, { value: 'center', label: 'Centre' }, { value: 'end', label: 'End', disabled: true }]} />
+				<Options legend={t('View')} name="r-view" value={view} onChange={setView}
+					options={[{ value: 'list', label: t('List'), icon: I.list }, { value: 'grid', label: t('Grid'), icon: I.grid }]} />
+				<Options legend={t('Alignment')} name="r-align" value={align} onChange={setAlign}
+					options={[{ value: 'start', label: t('Start') }, { value: 'center', label: t('Centre') }, { value: 'end', label: t('End'), disabled: true }]} />
 			</div>
-			<Switch label="Notifications" checked={chat} onChange={setChat} />
-			<SearchField label="Search recordings" value={q} onChange={setQ} shortcut="/" clearLabel="Clear" />
-			<Settings title="Recording">
-				<SettingRow label="Save the chat" description="Keeps the messages next to the video.">
+			<Switch label={t('Notifications')} checked={notify} onChange={setNotify} />
+			<SearchField label={t('Search recordings')} value={q} onChange={setQ} shortcut="/" clearLabel={t('Clear')} />
+			<Settings title={t('Recording')}>
+				<SettingRow label={t('Save the chat')} description={t('Keeps the messages next to the video.')}>
 					{(control) => <Switch checked={chat} onChange={setChat} {...control} />}
 				</SettingRow>
-				<SettingRow label="Quality">
+				<SettingRow label={t('Quality')}>
 					{(control) => <Select value={quality} onChange={setQuality} options={[{ value: '720', label: '720p' }, { value: '1080', label: '1080p' }, { value: '2160', label: '4K' }]} {...control} />}
 				</SettingRow>
-				<SettingRow label="Bitrate" description="Higher looks better and takes more room.">
-					{(control) => <NumberField value={bitrate} onChange={setBitrate} min={1000} max={50000} step={500} unit="kb/s" {...control} />}
+				<SettingRow label={t('Bitrate')} description={t('Higher looks better and takes more room.')}>
+					{(control) => <NumberField value={bitrate} onChange={setBitrate} min={1000} max={50000} step={500} unit="kb/s" locale={lang} {...control} />}
 				</SettingRow>
 			</Settings>
 		</Demo>
 	);
 }
 
-function PopoverForm(): ReactElement {
+function FilterForm(): ReactElement {
 	const close = useClose();
 	return (
-		<form className="x-stack" data-gap="3" onSubmit={(e) => { e.preventDefault(); toast('Filters applied.', { tone: 'success', timeout: 4000 }); close(); }}>
-			<label className="x-check"><input type="checkbox" className="x-checkbox" defaultChecked /> Characters</label>
-			<label className="x-check"><input type="checkbox" className="x-checkbox" /> Places</label>
-			<Button variant="primary" type="submit" size="sm">Apply</Button>
+		<form className="x-stack" data-gap="3" onSubmit={(e) => { e.preventDefault(); toast(t('Filters applied.'), { tone: 'success', timeout: 4000 }); close(); }}>
+			<label className="x-check"><input type="checkbox" className="x-checkbox" defaultChecked /> {t('Characters')}</label>
+			<label className="x-check"><input type="checkbox" className="x-checkbox" /> {t('Places')}</label>
+			<Button variant="primary" type="submit" size="sm">{t('Apply')}</Button>
 		</form>
 	);
 }
@@ -182,7 +187,7 @@ function PopoverForm(): ReactElement {
 function Lightbox({ open, onClose }: { open: boolean; onClose: () => void }): ReactElement {
 	const { ref, shown, closed } = useModal(open, onClose);
 	return (
-		<dialog ref={ref} onClose={closed} className="x-dialog x-lightbox" aria-label="Brand tile, large" closedby="any">
+		<dialog ref={ref} onClose={closed} className="x-dialog x-lightbox" aria-label={t('Brand tile, large')} closedby="any">
 			{shown && <span className="x-tile" style={{ inlineSize: '12rem', blockSize: '12rem' }} aria-hidden="true" />}
 		</dialog>
 	);
@@ -196,56 +201,71 @@ function Overlays(): ReactElement {
 	const [files, setFiles] = useState<string[]>([]);
 	const close = (): void => setDialog('none');
 	const all = [
-		{ id: 'pages', label: 'Pages', items: ['Map of Aster', 'Tide charts', 'Northern coast'].map((label) => ({ id: label, label, detail: 'Place', onSelect: () => toast(`Opened “${label}”.`, { timeout: 3000 }) })) },
-		{ id: 'actions', label: 'Actions', items: [{ id: 'new', label: 'New character', hint: <kbd className="x-kbd" data-mod>N</kbd>, onSelect: () => toast('New character.', { timeout: 3000 }) }] },
+		{
+			id: 'pages',
+			label: t('Pages'),
+			items: ['Map of Aster', 'Tide charts', 'Northern coast'].map((label) => ({
+				id: label,
+				label: t(label),
+				detail: t('Place'),
+				onSelect: () => toast(t('Opened “{name}”.', { name: t(label) }), { timeout: 3000 }),
+			})),
+		},
+		{
+			id: 'actions',
+			label: t('Actions'),
+			items: [{ id: 'new', label: t('New character'), hint: <kbd className="x-kbd" data-mod>N</kbd>, onSelect: () => toast(t('New character.'), { timeout: 3000 }) }],
+		},
 	];
-	const groups = all.map((g) => ({ ...g, items: g.items.filter((i) => i.label.toLowerCase().includes(query.toLowerCase())) })).filter((g) => g.items.length > 0);
+	const groups = all
+		.map((g) => ({ ...g, items: g.items.filter((i) => i.label.toLowerCase().includes(query.toLowerCase())) }))
+		.filter((g) => g.items.length > 0);
 	return (
-		<Demo title="Buttons, menus and overlays">
+		<Demo title={t('Buttons, menus and overlays')}>
 			<div className="x-cluster" data-gap="2">
-				<Button variant="primary" busy={busy} onClick={() => { setBusy(true); setTimeout(() => setBusy(false), 1500); }}>Save</Button>
-				<Button onClick={() => setDialog('plain')}>Dialog</Button>
-				<Button variant="danger" onClick={() => setDialog('alert')}>Delete…</Button>
-				<Button variant="ghost" onClick={() => setDialog('sheet')}>Sheet</Button>
-				<a {...buttonProps({ variant: 'ghost' })} href="#react">A link as a button</a>
+				<Button variant="primary" busy={busy} onClick={() => { setBusy(true); setTimeout(() => setBusy(false), 1500); }}>{t('Save')}</Button>
+				<Button onClick={() => setDialog('plain')}>{t('Dialog')}</Button>
+				<Button variant="danger" onClick={() => setDialog('alert')}>{t('Delete…')}</Button>
+				<Button variant="ghost" onClick={() => setDialog('sheet')}>{t('Sheet')}</Button>
+				<a {...buttonProps({ variant: 'ghost' })} href="#react">{t('A link as a button')}</a>
 			</div>
 			<div className="x-cluster" data-gap="2">
-				<IconButton label="Bold" shortcut="Ctrl B" aria-pressed="true">{I.bold}</IconButton>
-				<Menu label="Actions" trigger={(props) => <IconButton label="More" {...props}>{I.more}</IconButton>}>
-					<MenuLabel>Recording</MenuLabel>
-					<MenuItem icon={I.edit} shortcut={<kbd className="x-kbd">F2</kbd>} onSelect={() => toast('Rename.', { timeout: 3000 })}>Rename…</MenuItem>
-					<MenuGroup label="Subtitles">
-						<MenuItem description="298 lines" detail="SRT" checked>English</MenuItem>
-						<MenuItem description="301 lines" detail="VTT">Français</MenuItem>
+				<IconButton label={t('Bold')} shortcut="Ctrl B" aria-pressed="true">{I.bold}</IconButton>
+				<Menu label={t('Actions')} trigger={(props) => <IconButton label={t('More')} {...props}>{I.more}</IconButton>}>
+					<MenuLabel>{t('Recording')}</MenuLabel>
+					<MenuItem icon={I.edit} shortcut={<kbd className="x-kbd">F2</kbd>} onSelect={() => toast(t('Rename.'), { timeout: 3000 })}>{t('Rename…')}</MenuItem>
+					<MenuGroup label={t('Subtitles')}>
+						<MenuItem description={t('298 lines')} detail="SRT" checked>{t('English')}</MenuItem>
+						<MenuItem description={t('301 lines')} detail="VTT">Français</MenuItem>
 					</MenuGroup>
-					<MenuItem href="https://github.com/Xantoom/xantoom-design" target="_blank">Source</MenuItem>
+					<MenuItem href="https://github.com/Xantoom/xantoom-design" target="_blank">{t('Source')}</MenuItem>
 					<MenuSeparator />
-					<MenuItem icon={I.trash} tone="danger" onSelect={() => setDialog('alert')}>Delete…</MenuItem>
+					<MenuItem icon={I.trash} tone="danger" onSelect={() => setDialog('alert')}>{t('Delete…')}</MenuItem>
 				</Menu>
-				<Popover label="Filters" trigger={(props) => <IconButton label="Filters" {...props}>{I.filter}</IconButton>}>
-					<PopoverForm />
+				<Popover label={t('Filters')} trigger={(props) => <IconButton label={t('Filters')} {...props}>{I.filter}</IconButton>}>
+					<FilterForm />
 				</Popover>
-				<Button onClick={() => setPalette(true)}>Command palette</Button>
+				<Button onClick={() => setPalette(true)}>{t('Command palette')}</Button>
 				<Button variant="ghost" onClick={() => setDialog('box')}>useModal()</Button>
-				<Tooltip content="Syncing" sub="Last sync 2 min ago"><span tabIndex={0}><Spinner label="Syncing" size="sm" /></span></Tooltip>
+				<Tooltip content={t('Syncing')} sub={t('Last sync 2 min ago')}><span tabIndex={0}><Spinner label={t('Syncing')} size="sm" /></span></Tooltip>
 			</div>
 			<FilePicker accept="image/*" multiple onFiles={(f) => setFiles(f.map((x) => x.name))}>
-				{(pick) => <Button onClick={pick}>{I.upload}Choose pictures</Button>}
+				{(pick) => <Button onClick={pick}>{I.upload}{t('Choose pictures')}</Button>}
 			</FilePicker>
-			<DropZone title="Drop a video here" hint="or click to choose" detail="MP4, WebM · 4 GB" icon={I.upload} accept="video/*" onFiles={(f) => setFiles(f.map((x) => x.name))} />
+			<DropZone title={t('Drop a video here')} hint={t('or click to choose')} detail={t('MP4, WebM · 4 GB')} icon={I.upload} accept="video/*" onFiles={(f) => setFiles(f.map((x) => x.name))} />
 			{files.length > 0 && <p className="x-muted x-truncate">{files.join(', ')}</p>}
 
-			<Dialog open={dialog === 'plain'} onClose={close} title="Rename the world" closeLabel="Close"
-				actions={<><Button onClick={close}>Cancel</Button><Button variant="primary" onClick={close}>Rename</Button></>}>
-				<TextField label="Name" defaultValue="Aster" />
+			<Dialog open={dialog === 'plain'} onClose={close} title={t('Rename the world')} closeLabel={t('Close')}
+				actions={<><Button onClick={close}>{t('Cancel')}</Button><Button variant="primary" onClick={close}>{t('Rename')}</Button></>}>
+				<TextField label={t('Name')} defaultValue="Aster" />
 			</Dialog>
-			<Dialog open={dialog === 'alert'} onClose={close} variant="alert" tone="danger" icon={I.trash} title="Delete this recording?"
-				description="“Northern coast, 26 November” and its 2.4 GB leave the disk for good."
-				actions={<><Button onClick={close}>Cancel</Button><Button variant="danger" onClick={() => { close(); toast('Recording deleted.', { tone: 'danger', timeout: 4000 }); }}>Delete</Button></>} />
-			<Dialog open={dialog === 'sheet'} onClose={close} variant="sheet" title="Filters" closeLabel="Close"><PopoverForm /></Dialog>
+			<Dialog open={dialog === 'alert'} onClose={close} variant="alert" tone="danger" icon={I.trash} title={t('Delete this recording?')}
+				description={t('“Northern coast, 26 November” and its 2.4 GB leave the disk for good.')}
+				actions={<><Button onClick={close}>{t('Cancel')}</Button><Button variant="danger" onClick={() => { close(); toast(t('Recording deleted.'), { tone: 'danger', timeout: 4000 }); }}>{t('Delete')}</Button></>} />
+			<Dialog open={dialog === 'sheet'} onClose={close} variant="sheet" title={t('Filters')} closeLabel={t('Close')}><FilterForm /></Dialog>
 			<Lightbox open={dialog === 'box'} onClose={close} />
-			<CommandPalette open={palette} onClose={() => { setPalette(false); setQuery(''); }} label="Commands" placeholder="Search commands"
-				query={query} onQueryChange={setQuery} groups={groups} empty="No command matches." />
+			<CommandPalette open={palette} onClose={() => { setPalette(false); setQuery(''); }} label={t('Commands')} placeholder={t('Search commands')}
+				query={query} onQueryChange={setQuery} groups={groups} empty={t('No command matches.')} />
 		</Demo>
 	);
 }
@@ -253,7 +273,7 @@ function Overlays(): ReactElement {
 function People(): ReactElement {
 	const broken = useRef('data:image/png;base64,broken');
 	return (
-		<Demo title="Brands, people and flags">
+		<Demo title={t('Brands, people and flags')}>
 			<div className="x-cluster">
 				{(['vixion', 'vixely', 'vexode', 'vixeeny'] as const).map((n) => <Brand key={n} name={n} size={40} label={n} />)}
 			</div>
@@ -262,22 +282,24 @@ function People(): ReactElement {
 				<Avatar name="Yanis Benali" seed="yanis.benali" size="lg" />
 				<Avatar name="Léa Fontaine" seed="lea.fontaine" shape="tile" />
 				<Avatar name="Hugo Marchal" src={broken.current} seed="hugo.marchal" />
-				<span className="x-readable" style={{ '--x-color': `oklch(0.6 0.2 ${hueOf('mila.arnaud')})` } as React.CSSProperties}>Mila (hueOf)</span>
+				<span className="x-readable" style={{ '--x-color': `oklch(0.6 0.2 ${hueOf('mila.arnaud')})` } as CSSProperties}>Mila (hueOf)</span>
 			</div>
 			<div className="x-cluster" data-gap="2">
 				{(['fr', 'gb', 'de', 'it', 'es'] as const).map((c) => <Flag key={c} code={c} />)}
 			</div>
-			<ThemeCycle labels={{ system: 'Colour scheme: system', light: 'Colour scheme: light', dark: 'Colour scheme: dark' }} icons={{ system: I.monitor, light: I.sun, dark: I.moon }} />
+			<ThemeCycle labels={{ system: t('Colour scheme: system'), light: t('Colour scheme: light'), dark: t('Colour scheme: dark') }}
+				icons={{ system: I.monitor, light: I.sun, dark: I.moon }} />
 		</Demo>
 	);
 }
 
 function App(): ReactElement {
+	const lang = useSyncExternalStore(onLang, currentLang);
 	return (
 		<div className="x-grid" data-min="lg">
-			<Fields />
-			<Numbers />
-			<Choices />
+			<Fields lang={lang} />
+			<Numbers lang={lang} />
+			<Choices lang={lang} />
 			<Overlays />
 			<People />
 		</div>

@@ -1,0 +1,10 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// The public demo: site/, built by `bun run site`. Deployed from CI on every push to main.
+	"name": "xantoom-design",
+	"account_id": "480ab55dd9b66a585ffd0d71676d26d2",
+	"compatibility_date": "2026-11-29",
+	"assets": { "directory": "./site" },
+	"workers_dev": true,
+	"preview_urls": false,
+}

@@ -60,7 +60,9 @@
 		"test": "bun test",
 		"lint": "oxlint scripts src test demo && tsc -p tsconfig.json --noEmit && tsc -p demo/tsconfig.json --noEmit",
 		"check": "bun run build && bun run lint && bun test && git diff --exit-code -- dist src/tokens.css src/brand-data.js",
-		"demo": "bun demo/serve.ts"
+		"demo": "bun demo/serve.ts",
+		"site": "bun scripts/site.ts",
+		"deploy": "bun run site && wrangler deploy"
 	},
 	"devDependencies": {
 		"@types/bun": "1.4.5",
@@ -70,7 +72,8 @@
 		"oxlint": "1.95.0",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
-		"typescript": "7.0.2"
+		"typescript": "7.0.2",
+		"wrangler": "4.169.0"
 	},
 	"peerDependencies": {
 		"react": ">=19.2"

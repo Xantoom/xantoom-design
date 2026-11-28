@@ -16,14 +16,17 @@ them too.
 - `skills/xantoom-design/`: the cross-agent skill (Agent Skills format), installed on each machine by
   `xantoom-design skill`, never into projects. It ships apart from the CSS: either installs without the other.
 - `demo/`: everything the design system offers on one page (`bun run demo`): `index.html` for the CSS and scripts,
-  `react.tsx` (bundled by `serve.ts` on request) for every React component.
+  `react.tsx` for every React component (bundled by `bundle.ts`), `i18n.js` for its French and English.
+- Public demo: `bun run site` builds `site/` (ignored) and CI deploys it from main to the `xantoom-design` Worker
+  (`wrangler.jsonc`), at https://xantoom-design.xantoom.workers.dev, with the `CLOUDFLARE_API_TOKEN` secret.
 
 ## Rules
 
 - Bun only, exact versions. `bun run check` must pass before every commit (build, oxlint, tests, `dist/` up to date).
 - Change a token in `tokens/`, never in `src/tokens.css` or `dist/`.
 - Every component change updates `references/components.md` and the demo. Every new rule for apps goes in the skill.
-  `test/demo.test.ts` fails when the demo misses a class of the reference, a React export or the current version.
+  `test/demo.test.ts` fails when the demo misses a class of the reference, a React export, the current version or a
+  French text for one of its English ones (add each new string to `demo/i18n.js`, React strings through `t()`).
 - Keep to the tests' guards: logical properties, no `transition: all`, no raw colours in `src/`, `!important` only for
   `hidden`, size budgets (CSS < 12 KB brotli, JS < 4.5 KB, React < 10 KB, extras < 2 KB each, theme and head script < 0.5 KB).
 - Before using a newer CSS or HTML feature, check its coverage against
