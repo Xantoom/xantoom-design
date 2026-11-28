@@ -15,13 +15,15 @@ them too.
   `xantoom-design` command (`skill`, `contrast`, `migrate`).
 - `skills/xantoom-design/`: the cross-agent skill (Agent Skills format), installed on each machine by
   `xantoom-design skill`, never into projects. It ships apart from the CSS: either installs without the other.
-- `demo/`: every component on one page (`bun run demo`).
+- `demo/`: everything the design system offers on one page (`bun run demo`): `index.html` for the CSS and scripts,
+  `react.tsx` (bundled by `serve.ts` on request) for every React component.
 
 ## Rules
 
 - Bun only, exact versions. `bun run check` must pass before every commit (build, oxlint, tests, `dist/` up to date).
 - Change a token in `tokens/`, never in `src/tokens.css` or `dist/`.
 - Every component change updates `references/components.md` and the demo. Every new rule for apps goes in the skill.
+  `test/demo.test.ts` fails when the demo misses a class of the reference, a React export or the current version.
 - Keep to the tests' guards: logical properties, no `transition: all`, no raw colours in `src/`, `!important` only for
   `hidden`, size budgets (CSS < 12 KB brotli, JS < 4.5 KB, React < 10 KB, extras < 2 KB each, theme and head script < 0.5 KB).
 - Before using a newer CSS or HTML feature, check its coverage against
@@ -30,4 +32,5 @@ them too.
 - No text in components: every label comes from the app.
 - Rejected designs, never propose them again: an `x-options` / segmented control variant where the chosen option is a
   raised or floating "pill" bubble (the joined cells with a thin divider and an accent-tinted choice stay).
-- Release: bump `version` in `package.json` and the skill's metadata, update `CHANGELOG.md`, tag `vX.Y.Z`.
+- Release: bump `version` in `package.json`, the skill's metadata and the demo (badge and banner), update `CHANGELOG.md`,
+  tag `vX.Y.Z`, push the tag, then `gh release create vX.Y.Z --title X.Y.Z` with that version's CHANGELOG entry as notes.

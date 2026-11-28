@@ -1,0 +1,288 @@
+// The React components, live: `bun run demo` bundles this file on request (demo/serve.ts) into #react.
+// Every export of xantoom-design/react appears here (test/demo.test.ts checks it).
+import { StrictMode, useRef, useState, type ReactElement } from 'react';
+import { createRoot } from 'react-dom/client';
+import {
+	Avatar,
+	Brand,
+	Button,
+	buttonProps,
+	ColorField,
+	ColorPicker,
+	Combobox,
+	CommandPalette,
+	Dialog,
+	DropZone,
+	DurationField,
+	Field,
+	FilePicker,
+	Flag,
+	hueOf,
+	IconButton,
+	Menu,
+	MenuGroup,
+	MenuItem,
+	MenuLabel,
+	MenuSeparator,
+	NumberField,
+	Options,
+	PasswordInput,
+	Popover,
+	SearchField,
+	Select,
+	SettingRow,
+	Settings,
+	Slider,
+	Spinner,
+	Switch,
+	TextArea,
+	TextField,
+	ThemeCycle,
+	toast,
+	Tooltip,
+	useClose,
+	useModal,
+} from 'xantoom-design/react';
+
+const icon = (d: string): ReactElement<Record<string, unknown>> => (
+	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+		<path d={d} />
+	</svg>
+);
+const I = {
+	more: icon('M5 12h.01M12 12h.01M19 12h.01'),
+	bold: icon('M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z'),
+	trash: icon('M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14'),
+	edit: icon('M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'),
+	filter: icon('M3 5h18M6 12h12M10 19h4'),
+	upload: icon('M12 15V3M7 8l5-5 5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'),
+	globe: icon('M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'),
+	list: icon('M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'),
+	grid: icon('M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z'),
+	monitor: icon('M2 3h20v14H2zM8 21h8M12 17v4'),
+	sun: icon('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2'),
+	moon: icon('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'),
+};
+
+const PLACES = ['Aster', 'Brume', 'Caldera', 'Dune', 'Éclat', 'Fjord', 'Grève', 'Havre', 'Isthme', 'Jade', 'Karst', 'Lagune', 'Mistral', 'Nacre'].map(
+	(p) => ({ value: p.toLowerCase(), label: p, detail: 'Place' }),
+);
+const COLOURS = { plane: 'Saturation and brightness', hue: 'Hue', hex: 'Hex code' };
+
+function Demo({ title, children }: { title: string; children: React.ReactNode }): ReactElement {
+	return (
+		<article className="x-card x-stack" data-gap="3">
+			<h3>{title}</h3>
+			{children}
+		</article>
+	);
+}
+
+function Fields(): ReactElement {
+	const [name, setName] = useState('');
+	const [notes, setNotes] = useState('');
+	const [font, setFont] = useState('sans');
+	const [lang, setLang] = useState('fr');
+	const [place, setPlace] = useState<string | null>(null);
+	return (
+		<Demo title="Fields and pickers">
+			<TextField label="World name" hint="Shown on the cover." required value={name} onChange={(e) => setName(e.target.value)} error={name === 'x' ? 'Pick a longer name.' : undefined} />
+			<TextArea label="Notes" value={notes} onChange={(e) => setNotes(e.target.value)} />
+			<Field label="Password" hint="At least 12 characters.">
+				{(control) => <PasswordInput labels={{ show: 'Show the password', hide: 'Hide the password' }} autoComplete="new-password" {...control} />}
+			</Field>
+			<Select
+				label="Font"
+				value={font}
+				onChange={setFont}
+				options={[
+					{ value: 'sans', label: 'Sans', detail: 'Default', group: 'Built in' },
+					{ value: 'serif', label: 'Serif', group: 'Built in', style: { fontFamily: 'serif' } },
+					{ value: 'mono', label: 'Mono', group: 'Built in', style: { fontFamily: 'monospace' } },
+					{ value: 'brand', label: 'Brand font', group: 'Custom', disabled: true, reason: 'Upload a font first' },
+				]}
+			/>
+			<Select label="Language" value={lang} onChange={setLang} icon={I.globe} search={{ label: 'Search languages', empty: 'No language matches.' }} rows={6}
+				options={['fr', 'en', 'de', 'it', 'es', 'pt', 'nl', 'pl', 'sv', 'da', 'fi', 'cs', 'ja', 'ko'].map((v) => ({ value: v, label: new Intl.DisplayNames(['en'], { type: 'language' }).of(v) ?? v }))}
+			/>
+			<Combobox label="Place" value={place} onChange={setPlace} options={PLACES} empty="No place matches." placeholder="Type a name" rows={6} />
+		</Demo>
+	);
+}
+
+function Numbers(): ReactElement {
+	const [size, setSize] = useState(20);
+	const [time, setTime] = useState(92.5);
+	const [warmth, setWarmth] = useState(20);
+	const [volume, setVolume] = useState(60);
+	const [colour, setColour] = useState('#5c86ff');
+	const [tint, setTint] = useState('#ff8a5c');
+	return (
+		<Demo title="Numbers, sliders and colours">
+			<NumberField label="Storage" value={size} onChange={setSize} min={1} max={500} unit="GB" />
+			<DurationField label="Start at" value={time} onChange={setTime} max={3600} />
+			<Slider label="Warmth" value={warmth} onChange={setWarmth} onCommit={() => toast('Warmth saved.', { timeout: 3000 })} min={-100} max={100} neutral={0}
+				format={(v) => (v > 0 ? `+${v}` : String(v))} reset="Back to neutral" hint="Double-click the thumb to reset."
+				track="linear-gradient(to right, #5c86ff, #f2f2f2, #ff8a5c)" />
+			<Slider label="Volume" value={volume} onChange={setVolume} format={(v) => `${v} %`} />
+			<ColorField label="Accent" value={colour} onChange={setColour} labels={COLOURS} />
+			<div className="x-cluster" data-gap="2">
+				<Popover label="Tint" trigger={(props) => <button {...props} type="button" className="x-button" data-icon aria-label="Tint" style={{ background: tint }} />}>
+					<ColorPicker value={tint} onChange={setTint} labels={COLOURS} />
+				</Popover>
+				<span className="x-muted">ColorPicker in a Popover: <code>{tint}</code></span>
+			</div>
+		</Demo>
+	);
+}
+
+function Choices(): ReactElement {
+	const [view, setView] = useState<'list' | 'grid'>('list');
+	const [align, setAlign] = useState<'start' | 'center' | 'end'>('start');
+	const [chat, setChat] = useState(true);
+	const [quality, setQuality] = useState('1080');
+	const [bitrate, setBitrate] = useState(6000);
+	const [q, setQ] = useState('');
+	return (
+		<Demo title="Choices and settings">
+			<div className="x-cluster">
+				<Options legend="View" name="r-view" value={view} onChange={setView} options={[{ value: 'list', label: 'List', icon: I.list }, { value: 'grid', label: 'Grid', icon: I.grid }]} />
+				<Options legend="Alignment" name="r-align" value={align} onChange={setAlign}
+					options={[{ value: 'start', label: 'Start' }, { value: 'center', label: 'Centre' }, { value: 'end', label: 'End', disabled: true }]} />
+			</div>
+			<Switch label="Notifications" checked={chat} onChange={setChat} />
+			<SearchField label="Search recordings" value={q} onChange={setQ} shortcut="/" clearLabel="Clear" />
+			<Settings title="Recording">
+				<SettingRow label="Save the chat" description="Keeps the messages next to the video.">
+					{(control) => <Switch checked={chat} onChange={setChat} {...control} />}
+				</SettingRow>
+				<SettingRow label="Quality">
+					{(control) => <Select value={quality} onChange={setQuality} options={[{ value: '720', label: '720p' }, { value: '1080', label: '1080p' }, { value: '2160', label: '4K' }]} {...control} />}
+				</SettingRow>
+				<SettingRow label="Bitrate" description="Higher looks better and takes more room.">
+					{(control) => <NumberField value={bitrate} onChange={setBitrate} min={1000} max={50000} step={500} unit="kb/s" {...control} />}
+				</SettingRow>
+			</Settings>
+		</Demo>
+	);
+}
+
+function PopoverForm(): ReactElement {
+	const close = useClose();
+	return (
+		<form className="x-stack" data-gap="3" onSubmit={(e) => { e.preventDefault(); toast('Filters applied.', { tone: 'success', timeout: 4000 }); close(); }}>
+			<label className="x-check"><input type="checkbox" className="x-checkbox" defaultChecked /> Characters</label>
+			<label className="x-check"><input type="checkbox" className="x-checkbox" /> Places</label>
+			<Button variant="primary" type="submit" size="sm">Apply</Button>
+		</form>
+	);
+}
+
+/** A native modal driven by useModal(), the hook behind Dialog. */
+function Lightbox({ open, onClose }: { open: boolean; onClose: () => void }): ReactElement {
+	const { ref, shown, closed } = useModal(open, onClose);
+	return (
+		<dialog ref={ref} onClose={closed} className="x-dialog x-lightbox" aria-label="Brand tile, large" closedby="any">
+			{shown && <span className="x-tile" style={{ inlineSize: '12rem', blockSize: '12rem' }} aria-hidden="true" />}
+		</dialog>
+	);
+}
+
+function Overlays(): ReactElement {
+	const [dialog, setDialog] = useState<'none' | 'plain' | 'alert' | 'sheet' | 'box'>('none');
+	const [palette, setPalette] = useState(false);
+	const [query, setQuery] = useState('');
+	const [busy, setBusy] = useState(false);
+	const [files, setFiles] = useState<string[]>([]);
+	const close = (): void => setDialog('none');
+	const all = [
+		{ id: 'pages', label: 'Pages', items: ['Map of Aster', 'Tide charts', 'Northern coast'].map((label) => ({ id: label, label, detail: 'Place', onSelect: () => toast(`Opened “${label}”.`, { timeout: 3000 }) })) },
+		{ id: 'actions', label: 'Actions', items: [{ id: 'new', label: 'New character', hint: <kbd className="x-kbd" data-mod>N</kbd>, onSelect: () => toast('New character.', { timeout: 3000 }) }] },
+	];
+	const groups = all.map((g) => ({ ...g, items: g.items.filter((i) => i.label.toLowerCase().includes(query.toLowerCase())) })).filter((g) => g.items.length > 0);
+	return (
+		<Demo title="Buttons, menus and overlays">
+			<div className="x-cluster" data-gap="2">
+				<Button variant="primary" busy={busy} onClick={() => { setBusy(true); setTimeout(() => setBusy(false), 1500); }}>Save</Button>
+				<Button onClick={() => setDialog('plain')}>Dialog</Button>
+				<Button variant="danger" onClick={() => setDialog('alert')}>Delete…</Button>
+				<Button variant="ghost" onClick={() => setDialog('sheet')}>Sheet</Button>
+				<a {...buttonProps({ variant: 'ghost' })} href="#react">A link as a button</a>
+			</div>
+			<div className="x-cluster" data-gap="2">
+				<IconButton label="Bold" shortcut="Ctrl B" aria-pressed="true">{I.bold}</IconButton>
+				<Menu label="Actions" trigger={(props) => <IconButton label="More" {...props}>{I.more}</IconButton>}>
+					<MenuLabel>Recording</MenuLabel>
+					<MenuItem icon={I.edit} shortcut={<kbd className="x-kbd">F2</kbd>} onSelect={() => toast('Rename.', { timeout: 3000 })}>Rename…</MenuItem>
+					<MenuGroup label="Subtitles">
+						<MenuItem description="298 lines" detail="SRT" checked>English</MenuItem>
+						<MenuItem description="301 lines" detail="VTT">Français</MenuItem>
+					</MenuGroup>
+					<MenuItem href="https://github.com/Xantoom/xantoom-design" target="_blank">Source</MenuItem>
+					<MenuSeparator />
+					<MenuItem icon={I.trash} tone="danger" onSelect={() => setDialog('alert')}>Delete…</MenuItem>
+				</Menu>
+				<Popover label="Filters" trigger={(props) => <IconButton label="Filters" {...props}>{I.filter}</IconButton>}>
+					<PopoverForm />
+				</Popover>
+				<Button onClick={() => setPalette(true)}>Command palette</Button>
+				<Button variant="ghost" onClick={() => setDialog('box')}>useModal()</Button>
+				<Tooltip content="Syncing" sub="Last sync 2 min ago"><span tabIndex={0}><Spinner label="Syncing" size="sm" /></span></Tooltip>
+			</div>
+			<FilePicker accept="image/*" multiple onFiles={(f) => setFiles(f.map((x) => x.name))}>
+				{(pick) => <Button onClick={pick}>{I.upload}Choose pictures</Button>}
+			</FilePicker>
+			<DropZone title="Drop a video here" hint="or click to choose" detail="MP4, WebM · 4 GB" icon={I.upload} accept="video/*" onFiles={(f) => setFiles(f.map((x) => x.name))} />
+			{files.length > 0 && <p className="x-muted x-truncate">{files.join(', ')}</p>}
+
+			<Dialog open={dialog === 'plain'} onClose={close} title="Rename the world" closeLabel="Close"
+				actions={<><Button onClick={close}>Cancel</Button><Button variant="primary" onClick={close}>Rename</Button></>}>
+				<TextField label="Name" defaultValue="Aster" />
+			</Dialog>
+			<Dialog open={dialog === 'alert'} onClose={close} variant="alert" tone="danger" icon={I.trash} title="Delete this recording?"
+				description="“Northern coast, 26 November” and its 2.4 GB leave the disk for good."
+				actions={<><Button onClick={close}>Cancel</Button><Button variant="danger" onClick={() => { close(); toast('Recording deleted.', { tone: 'danger', timeout: 4000 }); }}>Delete</Button></>} />
+			<Dialog open={dialog === 'sheet'} onClose={close} variant="sheet" title="Filters" closeLabel="Close"><PopoverForm /></Dialog>
+			<Lightbox open={dialog === 'box'} onClose={close} />
+			<CommandPalette open={palette} onClose={() => { setPalette(false); setQuery(''); }} label="Commands" placeholder="Search commands"
+				query={query} onQueryChange={setQuery} groups={groups} empty="No command matches." />
+		</Demo>
+	);
+}
+
+function People(): ReactElement {
+	const broken = useRef('data:image/png;base64,broken');
+	return (
+		<Demo title="Brands, people and flags">
+			<div className="x-cluster">
+				{(['vixion', 'vixely', 'vexode', 'vixeeny'] as const).map((n) => <Brand key={n} name={n} size={40} label={n} />)}
+			</div>
+			<div className="x-cluster" data-gap="2">
+				<Avatar name="Mila Arnaud" seed="mila.arnaud" />
+				<Avatar name="Yanis Benali" seed="yanis.benali" size="lg" />
+				<Avatar name="Léa Fontaine" seed="lea.fontaine" shape="tile" />
+				<Avatar name="Hugo Marchal" src={broken.current} seed="hugo.marchal" />
+				<span className="x-readable" style={{ '--x-color': `oklch(0.6 0.2 ${hueOf('mila.arnaud')})` } as React.CSSProperties}>Mila (hueOf)</span>
+			</div>
+			<div className="x-cluster" data-gap="2">
+				{(['fr', 'gb', 'de', 'it', 'es'] as const).map((c) => <Flag key={c} code={c} />)}
+			</div>
+			<ThemeCycle labels={{ system: 'Colour scheme: system', light: 'Colour scheme: light', dark: 'Colour scheme: dark' }} icons={{ system: I.monitor, light: I.sun, dark: I.moon }} />
+		</Demo>
+	);
+}
+
+function App(): ReactElement {
+	return (
+		<div className="x-grid" data-min="lg">
+			<Fields />
+			<Numbers />
+			<Choices />
+			<Overlays />
+			<People />
+		</div>
+	);
+}
+
+const root = document.getElementById('react');
+if (root) createRoot(root).render(<StrictMode><App /></StrictMode>);

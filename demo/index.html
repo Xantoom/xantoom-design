@@ -86,7 +86,7 @@
 		</svg>
 		<div class="x-banner" data-tone="info" role="status" id="banner">
 			<svg aria-hidden="true"><use href="#i-info"/></svg>
-			<p>Version 0.5.0: number field, card heads, labelled text, alerts, toasts over modals and more.</p>
+			<p>Version 0.7.7: Slider, PasswordInput, ColorPicker and a drawn range; every React component is live below.</p>
 			<button class="x-button" data-size="sm" type="button" command="show-modal" commandfor="palette">Try the palette</button>
 			<button class="x-banner-close" type="button" aria-label="Close" onclick="this.parentElement.remove()"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 		</div>
@@ -96,7 +96,7 @@
 				<div class="x-cluster" data-gap="2">
 					<span class="x-tile" aria-hidden="true"></span>
 					<strong translate="no">Xantoom design system</strong>
-					<span class="x-badge" data-tone="accent">0.5.0</span>
+					<span class="x-badge" data-tone="accent" id="version">0.7.7</span>
 				</div>
 				<div class="x-cluster" data-gap="2">
 					<label class="x-visually-hidden" for="theme">Theme</label>
@@ -560,6 +560,67 @@
 				</div>
 			</section>
 
+			<section class="x-stack" id="layout">
+				<h2>Layout and utilities</h2>
+				<div class="x-card" data-flush style="overflow: hidden">
+					<div class="x-shell" style="min-block-size: 16rem">
+						<header class="x-cluster" data-justify="between" style="padding: var(--x-space-3) var(--x-space-4); border-block-end: 1px solid var(--x-line)">
+							<strong>x-shell</strong><span class="x-muted">header</span>
+						</header>
+						<nav aria-label="Shell sample" class="x-stack" data-gap="1" style="padding: var(--x-space-3)">
+							<a class="x-navlink" href="#layout" aria-current="page"><svg aria-hidden="true"><use href="#i-grid"/></svg>Projects</a>
+							<a class="x-navlink" href="#layout"><svg aria-hidden="true"><use href="#i-list"/></svg>Recordings</a>
+						</nav>
+						<main class="x-stack x-cq" style="padding: var(--x-space-4)">
+							<p class="x-muted">The nav moves above main under 48 rem. This main is an <code>x-cq</code> size container.</p>
+							<div class="x-split">
+								<aside class="x-card" data-variant="flat">x-split: side</aside>
+								<div class="x-card" data-variant="flat">x-split: main, the side stacks once main would drop under 60 %</div>
+							</div>
+						</main>
+					</div>
+				</div>
+				<div class="x-grid">
+					<div class="x-card x-stack" data-gap="2">
+						<h3>Text utilities</h3>
+						<p class="x-tabular">x-tabular: 1 111 · 8 888 · 4 044</p>
+						<p class="x-mono">x-mono: const world = 'Aster';</p>
+						<p class="x-truncate" style="max-inline-size: 16rem">x-truncate: a long title that stops at the end of its box with an ellipsis</p>
+						<p class="x-muted">x-muted: quieter text</p>
+						<div class="x-cluster" data-gap="2">
+							<span class="x-surface" style="padding: var(--x-space-2) var(--x-space-3); border-radius: var(--x-radius-md)">x-surface</span>
+							<span class="x-raised" style="padding: var(--x-space-2) var(--x-space-3); border-radius: var(--x-radius-md)">x-raised</span>
+						</div>
+					</div>
+					<div class="x-card x-stack" data-gap="2">
+						<h3>Motion and touch</h3>
+						<button class="x-button x-pressable" type="button">x-pressable</button>
+						<button class="x-button x-enter" type="button" onclick="const n=this.cloneNode(true);this.replaceWith(n)">x-enter (press to replay)</button>
+						<span style="position: relative; display: inline-block; inline-size: fit-content">
+							<button class="x-button x-touch-target" data-size="sm" data-variant="ghost" data-icon type="button" aria-label="Close" data-tip="44 px hit area on touch screens"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+						</span>
+					</div>
+					<div class="x-card x-stack" data-gap="2">
+						<h3>Native file input</h3>
+						<label class="x-label" for="file-plain">Cover</label>
+						<input class="x-file" id="file-plain" type="file" accept="image/*">
+					</div>
+				</div>
+				<div class="x-grid">
+					<ul class="x-card x-stack x-scrollbar-none" style="max-block-size: 10rem; overflow: auto; list-style: none" aria-label="x-scrollbar-none" tabindex="0">
+						<li><strong>x-scrollbar-none</strong>: this list scrolls without a bar.</li>
+						<li>Second</li><li>Third</li><li>Fourth</li><li>Fifth</li><li>Sixth</li><li>Seventh</li><li>Eighth</li>
+					</ul>
+					<ol class="x-card x-stack" id="lazy" style="max-block-size: 10rem; overflow: auto; --x-lazy-size: 1.5rem" aria-label="x-lazy: 2,000 rows" tabindex="0"></ol>
+				</div>
+			</section>
+
+			<section class="x-stack">
+				<h2>React</h2>
+				<p class="x-muted">Every component of <code>xantoom-design/react</code>, live (bundled by <code>bun run demo</code>).</p>
+				<div id="react"></div>
+			</section>
+
 			<section class="x-reveal">
 				<h2>Scroll reveal</h2>
 				<p class="x-muted">This section rises in as it scrolls into view (not under reduced motion).</p>
@@ -606,7 +667,7 @@
 			</label>
 			<div class="x-command-list" role="listbox" id="palette-list" aria-label="Results">
 				<div role="group" aria-labelledby="g-pages"><span id="g-pages">Pages</span>
-					<div role="option" aria-selected="true"><span>Map of Aster</span><small>Places</small></div>
+					<div role="option" aria-selected="true"><span class="x-command-label">Map of Aster<span class="x-command-detail">The continent, its coasts and the old trade roads.</span></span><small>Places</small></div>
 					<div role="option"><span>Tide charts</span><small>Notes</small></div>
 					<div role="option"><span>Northern coast</span><small>Places</small></div>
 				</div>
@@ -614,6 +675,7 @@
 					<div role="option"><span>Import a map</span><kbd class="x-kbd" data-mod>I</kbd></div>
 					<div role="option"><span>New character</span><kbd class="x-kbd" data-mod>N</kbd></div>
 				</div>
+				<p class="x-command-empty" id="palette-empty" hidden>No command matches.</p>
 			</div>
 			<footer><span><kbd class="x-kbd">↑</kbd> <kbd class="x-kbd">↓</kbd> move</span><span><kbd class="x-kbd">Enter</kbd> open</span><span><kbd class="x-kbd">Esc</kbd> close</span></footer>
 		</dialog>
@@ -634,7 +696,10 @@
 			// The palette: filter the options as you type (the design system leaves filtering to the app).
 			document.getElementById('palette-input').addEventListener('input', (event) => {
 				const q = event.target.value.toLowerCase();
-				for (const o of document.querySelectorAll('#palette-list [role="option"]')) o.hidden = !o.textContent.toLowerCase().includes(q);
+				let shown = 0;
+				for (const o of document.querySelectorAll('#palette-list [role="option"]')) shown += (o.hidden = !o.textContent.toLowerCase().includes(q)) ? 0 : 1;
+				for (const g of document.querySelectorAll('#palette-list [role="group"]')) g.hidden = !g.querySelector('[role="option"]:not([hidden])');
+				document.getElementById('palette-empty').hidden = shown > 0;
 			});
 			for (const o of document.querySelectorAll('#palette-list [role="option"]'))
 				o.addEventListener('click', () => {
@@ -661,9 +726,12 @@
 			// Plain number fields and the contents list (extras.js: pages without React).
 			numbers();
 			contents();
+			// x-lazy: 2,000 rows, only those near the screen are rendered.
+			document.getElementById('lazy').append(...Array.from({ length: 2000 }, (_, i) => Object.assign(document.createElement('li'), { className: 'x-lazy', textContent: `Row ${i + 1}` })));
 			document.getElementById('toast-button').addEventListener('click', () => {
 				toast('Changes saved.', { tone: 'success', timeout: 6000 });
 			});
 		</script>
+		<script type="module" src="react.js"></script>
 	</body>
 </html>

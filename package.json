@@ -58,7 +58,7 @@
 	"scripts": {
 		"build": "bun scripts/build.ts",
 		"test": "bun test",
-		"lint": "oxlint scripts src test && tsc -p tsconfig.json --noEmit",
+		"lint": "oxlint scripts src test demo && tsc -p tsconfig.json --noEmit && tsc -p demo/tsconfig.json --noEmit",
 		"check": "bun run build && bun run lint && bun test && git diff --exit-code -- dist src/tokens.css src/brand-data.js",
 		"demo": "bun demo/serve.ts"
 	},
