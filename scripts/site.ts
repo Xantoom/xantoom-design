@@ -73,7 +73,7 @@ async function page(name: string): Promise<void> {
 	const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">\n?/g)];
 	const css = (await Promise.all(links.map(([, href]) => stylesheet(join(DEMO, href ?? ''))))).join('\n');
 	const cssUrl = await emit('site.css', css);
-	const font = css.match(/url\((\/assets\/inter-latin-wght-normal-[^)]+)\)/)?.[1];
+	const font = css.match(/url\((\/assets\/inter-latin-opsz-normal-[^)]+)\)/)?.[1];
 	const head = [`<link rel="stylesheet" href="${cssUrl}">`, font ? `<link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin>` : ''];
 	links.forEach(([tag], i) => {
 		html = html.replace(tag, i === 0 ? `${head.join('\n')}\n` : '');

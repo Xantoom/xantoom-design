@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.1
+
+- Fonts: Inter's optical-size cut (`@fontsource-variable/inter/opsz.css`) replaces the weight-only one in the skill,
+  the README and the demo. With `font-optical-sizing: auto` from the base, small text gets Inter's open text design
+  and titles its tighter display design, the way Apple's SF Text and SF Display split.
+
 ## 0.8.0
 
 Restraint: fewer boxes, a smaller scale, more room.

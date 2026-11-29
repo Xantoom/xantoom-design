@@ -82,7 +82,8 @@ import { Button, Dialog, Menu, MenuItem, TextField, Tooltip } from 'xantoom-desi
 ```
 
 Fonts: [Inter](https://rsms.me/inter/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/), both under the SIL
-Open Font License. Self-host them (for example `@fontsource-variable/inter`); the stacks fall back to system fonts.
+Open Font License. Self-host them (for example `@fontsource-variable/inter/opsz.css`, Inter with its optical sizes); the stacks fall
+back to system fonts.
 
 ## Themes
 

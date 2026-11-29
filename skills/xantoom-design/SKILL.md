@@ -4,7 +4,7 @@ description: The Xantoom design system, shared by every Xantoom web app (Vixion,
 license: MIT
 metadata:
   author: Xantoom
-  version: 0.8.0
+  version: 0.8.1
 ---
 
 # Xantoom design system
@@ -85,7 +85,7 @@ The CSS goes in the project; this skill stays on the machine (`bunx github:Xanto
 updates it). A project never holds a copy of the skill.
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.8.0
+bun add github:Xantoom/xantoom-design#v0.8.1
 ```
 
 ```css
@@ -123,8 +123,10 @@ import { Button, Dialog, Menu, MenuItem, TextField, Tooltip } from 'xantoom-desi
 <script type="module">import { enhance } from 'xantoom-design/js'; enhance();</script>
 ```
 
-Fonts: self-host Inter and JetBrains Mono (both under the OFL, so commercial use is allowed), for example with
-`@fontsource-variable/inter` and `@fontsource-variable/jetbrains-mono`. The stacks fall back to system fonts.
+Fonts: self-host Inter and JetBrains Mono (both under the OFL, so commercial use is allowed), with
+`@fontsource-variable/inter/opsz.css` and `@fontsource-variable/jetbrains-mono/wght.css`. Inter's optical-size axis
+follows the font size (`font-optical-sizing: auto`, set by the base): open text design in small sizes, tighter
+display design in titles, as Apple's SF Text and SF Display. The stacks fall back to system fonts.
 
 ## A new app or site
 
