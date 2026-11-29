@@ -4,7 +4,7 @@ description: The Xantoom design system, shared by every Xantoom web app (Vixion,
 license: MIT
 metadata:
   author: Xantoom
-  version: 0.8.6
+  version: 0.8.7
 ---
 
 # Xantoom design system
@@ -45,8 +45,11 @@ pages, key figures) and `extras.js` (contents that follow the reading, number fi
   square. Layouts adapt to their container, not to device names.
 - **Browsers** ([references/browsers.md](references/browsers.md)). Core features reach about 90 % of users, and
   enhancements must degrade gracefully. No polyfill without a reason recorded in that file.
-- **Icons over words** when the meaning is clear, always with an accessible name. Use `cursor: pointer` on
-  everything clickable (the reset does it for native controls).
+- **Icons over words** when the meaning is clear, always with an accessible name.
+- **Every clickable thing shows a pointer**, with no exception: links, buttons, labels, options, rows, cards, a
+  file input's own button, anything with a click handler. The reset covers native controls, roles, `popovertarget`
+  and `commandfor`; an app's own clickable element gets `cursor: pointer` in its CSS. A disabled one shows
+  `not-allowed`, never the arrow.
 - **Performance first.** No `transition: all`, no animated layout properties (accordion height is the one
   exception), `content-visibility` for long lists, and no blur filters on large surfaces.
 - **Native first.** Build on the platform (`<dialog>`, `popover`, `<select>`, radios) and this design
@@ -85,7 +88,7 @@ The CSS goes in the project; this skill stays on the machine (`bunx github:Xanto
 updates it). A project never holds a copy of the skill.
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.8.6
+bun add github:Xantoom/xantoom-design#v0.8.7
 ```
 
 ```css

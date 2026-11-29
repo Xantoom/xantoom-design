@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.7
+
+- Every clickable element shows a pointer: the reset restates it on a file input's own button and a colour swatch
+  (browsers set their own arrow there), and adds labels around a file input, sliders, `popovertarget` and
+  `commandfor`. A disabled file button, select option or number step shows `not-allowed` instead of the arrow.
+- The skill makes it a rule without exception, and a test rejects `cursor: default` or `auto` in the components.
+
 ## 0.8.6
 
 - `x-dropzone`: a pointer cursor, no text selection, and its file input stays hidden even pressed or focused (the

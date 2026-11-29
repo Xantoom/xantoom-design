@@ -606,7 +606,7 @@ textarea.x-input {
 
 		&:disabled {
 			opacity: 0.35;
-			cursor: default;
+			cursor: not-allowed;
 		}
 	}
 }
@@ -1178,7 +1178,7 @@ button.x-select {
 
 	/* Why it cannot be chosen is in its tooltip (data-tip); the lock says there is one. */
 	&[aria-disabled="true"] {
-		cursor: default;
+		cursor: not-allowed;
 
 		&[data-tip]::after {
 			content: "";

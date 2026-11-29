@@ -8,7 +8,7 @@ const NNB = '\u202f';
 export const fr = {
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.8.6: drop zones take a dropped file cleanly, with or without React.': `Version 0.8.6${NB}: les zones de dépôt prennent proprement un fichier glissé, avec ou sans React.`,
+	'Version 0.8.7: everything clickable shows a pointer, a file input’s button included.': `Version 0.8.7${NB}: tout ce qui se clique affiche la main, y compris le bouton d’un champ fichier.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

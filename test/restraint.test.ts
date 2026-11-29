@@ -41,4 +41,12 @@ describe('restraint', () => {
 		const flag = sources.find((s) => s.file.endsWith('content.css'))?.css.match(/^\.x-flag\.x-flag \{[\s\S]*?^\}/m)?.[0] ?? '';
 		expect(flag).toContain('aspect-ratio: 3 / 2;');
 	});
+
+	test('everything clickable shows a pointer, nothing turns it back', async () => {
+		// A clickable element never gets the arrow back, and a disabled one says so with not-allowed.
+		expect(find(/cursor:\s*(default|auto)/)).toEqual([]);
+		const reset = await Bun.file(join(ROOT, 'src/reset.css')).text();
+		// The file input's own button sets its own cursor in every browser: the reset restates it.
+		expect(reset).toMatch(/::file-selector-button,[^{]*\{\s*cursor: pointer;/);
+	});
 });
