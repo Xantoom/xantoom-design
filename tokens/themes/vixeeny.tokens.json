@@ -161,7 +161,7 @@
 			"$description": "Multiplies every radius."
 		},
 		"density": {
-			"$value": 0.95,
+			"$value": 1,
 			"$description": "Multiplies every space."
 		}
 	}

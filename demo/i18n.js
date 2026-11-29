@@ -8,7 +8,7 @@ const NNB = '\u202f';
 export const fr = {
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.8.2: no more coloured stripe on the current link or in the contents.': `Version 0.8.2${NB}: plus de bande colorée sur le lien actif ni dans le sommaire.`,
+	'Version 0.8.3: every app shares one density, so switching apps no longer looks like a zoom.': `Version 0.8.3${NB}: toutes les apps partagent la même densité, changer d’app ne ressemble plus à un zoom.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

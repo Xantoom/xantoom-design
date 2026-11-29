@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.3
+
+- Every theme keeps density 1: Vixely (0.9) and Vixeeny (0.95) no longer shrink every space, so switching apps no
+  longer looks like a zoom. A test holds every theme to it, and the registry's radii match the themes.
+
 ## 0.8.2
 
 - `x-navlink`: the current page gets a quiet ground and its icon in the accent, without the accent stripe on its edge.

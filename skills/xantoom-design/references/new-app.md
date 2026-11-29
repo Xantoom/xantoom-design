@@ -13,10 +13,10 @@ Add the app to the registry below in the same change.
 | App | What it is | Gradient (logo = fill unless noted) | Hue | Accent light / dark | Radius | Density |
 | --- | --- | --- | --- | --- | --- | --- |
 | xantoom.dev | Portfolio | `#ff5a2c → #ff7a21 → #ffae1a` | 20–40° | `#c23a12` / `#ff8a5c` | 1 | 1 |
-| Vixion | Screen monitor (Vix + vision) | `#ffd36e → #ffa574 → #ff94bf` (pastel) | 40° → 330° | `#a8461c` / `#ffb08f` | 1.2 | 1 |
+| Vixion | Screen monitor (Vix + vision) | `#ffd36e → #ffa574 → #ff94bf` (pastel) | 40° → 330° | `#a8461c` / `#ffb08f` | 1.1 | 1 |
 | Vexode | Worldbuilding codex (V, X, codex) | `#0b2a4a → #0f6478 → #1aa38f`; fill ends `#12806f` | 210° → 170° | `#0f6478` / `#4fd1bc` | 1.1 | 1 |
-| Vixely | Media and subtitle editor (Vix + pixel) | `#2f6bff → #5a4dff → #9b4dff`; fill `#2b62f0 → … → #8a45f5` | 225–270° | `#3d4fe6` / `#a3a9ff` | 0.8 | 0.9 |
-| Vixeeny | Screen capture (Vix + screen) | `#43464f → #1c1d23` graphite; dark fill `#f4f4f6 → #c4c6cd` | neutral | `#2e3038` / `#d4d5db` | 0.9 | 0.95 |
+| Vixely | Media and subtitle editor (Vix + pixel) | `#2f6bff → #5a4dff → #9b4dff`; fill `#2b62f0 → … → #8a45f5` | 225–270° | `#3d4fe6` / `#a3a9ff` | 0.9 | 1 |
+| Vixeeny | Screen capture (Vix + screen) | `#43464f → #1c1d23` graphite; dark fill `#f4f4f6 → #c4c6cd` | neutral | `#2e3038` / `#d4d5db` | 0.9 | 1 |
 
 Free hue ranges: 50–160° (yellow-green to green) and 280–320° (purple to magenta). Use them in that order, and
 split them as projects arrive.
@@ -30,8 +30,8 @@ Copy `tokens/themes/vexode.tokens.json` to `tokens/themes/<app>.tokens.json` and
   stop a dark value (the `app.xantoom.dark` extension) if the light one disappears on the dark ground.
 - `on-fill`: dark ink on light gradients, white on dark ones.
 - `accent`: a light-mode and a dark-mode colour, each reaching 4.5:1 on `bg`, `surface` and `raised`.
-- `shape.radius` (0.8 to 1.2) and `shape.density` (0.9 to 1): sharper and denser for pro tools, softer for
-  consumer apps.
+- `shape.radius` (0.9 to 1.1): sharper for pro tools, softer for consumer apps. `shape.density` stays 1 in every
+  app: one rhythm across them, so switching apps never looks like a zoom.
 
 Run `bun run check`. The contrast tests list every pair that fails. Then look at the demo with the new theme in light,
 dark, RTL and on a phone.

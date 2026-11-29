@@ -58,5 +58,9 @@ for (const file of themes) {
 			for (const name of ['--x-brand-1', '--x-brand-2', '--x-brand-3', '--x-on-fill', '--x-accent', '--x-shape-radius', '--x-shape-density'])
 				expect(theme.has(name)).toBe(true);
 		});
+		test('keeps the shared density', () => {
+			// Every app has one rhythm: a denser theme looked like a zoom when switching apps.
+			expect(theme.get('--x-shape-density')?.value).toBe(1);
+		});
 	});
 }

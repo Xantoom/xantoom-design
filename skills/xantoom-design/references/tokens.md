@@ -27,7 +27,7 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 | `--x-text-xs`, `-sm`, `-md`, `-xl`, `-3xl`, `-5xl` | Six sizes: 13, 15, 17, 22, 32 and 52 px (0.8125 to 3.25 rem). `lg`, `2xl` and `4xl` are deprecated aliases of `md`, `xl` and `5xl` |
 | `--x-text-display` | Fluid hero size, from 3xl to 5xl |
 | `--x-leading`, `--x-leading-tight` | Line heights, raised automatically for scripts that need it |
-| `--x-space-1`, `-2`, `-3`, `-4`, `-6`, `-10`, `-16` | Seven steps: 4, 8, 12, 16, 24, 40 and 64 px, multiplied by the theme density. `0-5` and `1-5` only inside a control; `5`, `8`, `12` and `24` are deprecated |
+| `--x-space-1`, `-2`, `-3`, `-4`, `-6`, `-10`, `-16` | Seven steps: 4, 8, 12, 16, 24, 40 and 64 px. `0-5` and `1-5` only inside a control; `5`, `8`, `12` and `24` are deprecated |
 | `--x-radius-sm`, `-md`, `-lg`, `-xl` | 6, 8, 10 and 14 px, multiplied by the theme radius (0.9 to 1.1: a theme tilts the shape, never changes it). Nest them concentrically: a child's radius is the parent's minus the gap. Shape follows the role: a word (status, label) has `sm` corners, a number that grows is a pill (`x-count`), a person is a circle, a switch keeps its round track |
 | `--x-control` | Height of buttons and fields: 2.5 rem, or 2.75 rem on touch screens |
 | `--x-size-container` | Page column (76 rem) |
@@ -43,7 +43,7 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 | `--x-on-fill` | Text and icons on the fill (4.5:1 on every stop, in both modes) |
 | `--x-accent` | Accent text, links, focus ring, selected tab, thin marks (4.5:1 on every surface) |
 | `--x-brand` (`--x-brand-1..3`) | The logo gradient. Decorative only |
-| `--x-radius`, `--x-density` | Knobs multiplying radii and spaces |
+| `--x-radius`, `--x-density` | Knobs multiplying radii and spaces. Density is 1 in every theme |
 
 The default stylesheet carries the `xantoom` theme. An app loads its own after it. To show several themes on one page
 (a picker, a preview), load `dist/themes/all.css` and set `data-x-theme="<app>"` on a container.
