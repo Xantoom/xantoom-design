@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.3
+
+- Menus, Select and Combobox lists and the command palette: a group's label is bold and muted (it was faint, like a
+  disabled item), and a group stands further from the one before than an item from the next.
+- The chosen item is marked by its check alone, no longer in bold, where it read as a heading.
+- An item's second line sits tight under it (tight leading, no gap), so the two read as one item.
+
 ## 0.9.2
 
 - `x-switch`: the knob sits exactly in the middle, with the same gap on every side, on or off. The track's edge is

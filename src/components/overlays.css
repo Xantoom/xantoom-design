@@ -283,8 +283,9 @@
 	& > .x-menu-text {
 		display: grid;
 		flex: 1;
-		gap: var(--x-space-0-5);
 		min-inline-size: 0;
+		/* The two lines read as one item: tight to each other, looser than the items around. */
+		line-height: var(--x-leading-tight);
 
 		& > * {
 			overflow: hidden;
@@ -308,7 +309,7 @@
 	.x-menu:has(.x-menu-text > small) {
 		--_row: max(
 			var(--x-control) - 0.25rem,
-			2 * var(--x-space-1-5) + var(--x-space-0-5) + (var(--x-text-sm) + var(--x-text-xs)) * var(--x-leading)
+			2 * var(--x-space-1-5) + (var(--x-text-sm) + var(--x-text-xs)) * var(--x-leading-tight)
 		);
 	}
 
@@ -335,10 +336,8 @@
 	}
 
 	/* The current choice (a language, a sort order), with a check at the end: aria-current on a link or a plain button,
-	   aria-checked on a menuitemradio. */
+	   aria-checked on a menuitemradio. The check says it alone: in bold, the choice would read as a heading. */
 	&:is([aria-current]:not([aria-current="false"]), [aria-checked="true"]) {
-		font-weight: var(--x-weight-medium);
-
 		&::after {
 			content: "";
 			flex: none;
@@ -367,9 +366,15 @@
 
 .x-menu-label {
 	padding: var(--x-space-2) var(--x-space-2) var(--x-space-1);
-	color: var(--x-fg-faint);
+	color: var(--x-fg-muted);
 	font-size: var(--x-text-xs);
-	font-weight: var(--x-weight-medium);
+	font-weight: var(--x-weight-bold);
+}
+
+/* A group stands further from the one before than an item from the next: a label starts a new block. */
+.x-menu-label:not(:first-child),
+.x-menu [role="group"]:not(:first-child) > .x-menu-label:first-child {
+	margin-block-start: var(--x-space-2);
 }
 
 /*

@@ -54,7 +54,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.9.2: a switch’s knob sits exactly in the middle of its track.': `Version 0.9.2${NB}: le rond d’un interrupteur est exactement au centre de sa piste.`,
+	'Version 0.9.3: menus and lists tell their labels, items and details apart.': `Version 0.9.3${NB}: les menus et les listes distinguent leurs titres, options et précisions.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

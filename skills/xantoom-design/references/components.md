@@ -217,6 +217,9 @@ padding on the panel itself: put it on a child.
   <button class="x-menu-item" type="button" data-tone="danger">Delete…</button>
 </div>
 <div class="x-popover" id="details" popover>…</div>
+<!-- Three kinds of text, three looks: a group's label is small, bold and muted, with more room above it than between
+     items; an item is plain text; its second line is small and faint, tight under it. The chosen item is marked by its
+     check alone, never bold (bold would read as a heading). A disabled item fades whole, so it never passes for a label. -->
 
 <!-- Language menu: flags next to names, the current one marked -->
 <button class="x-button" data-variant="ghost" popovertarget="lang" aria-label="Language: Français"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg></button>

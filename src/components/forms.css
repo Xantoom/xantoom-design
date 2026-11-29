@@ -1192,8 +1192,6 @@ button.x-select {
 	}
 
 	&[aria-selected="true"] {
-		font-weight: var(--x-weight-medium);
-
 		&::after {
 			content: "";
 			flex: none;

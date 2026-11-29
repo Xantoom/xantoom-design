@@ -91,6 +91,11 @@
 		padding: var(--x-space-2) 0.625rem var(--x-space-1);
 		color: var(--x-fg-muted);
 		font-size: var(--x-text-xs);
+		font-weight: var(--x-weight-bold);
+	}
+
+	& [role="group"] + [role="group"] > span {
+		margin-block-start: var(--x-space-2);
 	}
 
 	& [role="option"] {
