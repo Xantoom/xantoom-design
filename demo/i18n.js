@@ -8,7 +8,7 @@ const NNB = '\u202f';
 export const fr = {
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.8.4: flags at their official proportions, never squared.': `Version 0.8.4${NB}: les drapeaux à leurs proportions officielles, jamais carrés.`,
+	'Version 0.8.5: every flag has one 3:2 shape, never a square.': `Version 0.8.5${NB}: tous les drapeaux ont la même forme 3:2, jamais carrée.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

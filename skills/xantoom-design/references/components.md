@@ -128,7 +128,7 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
 | `<button class="x-chip" type="button" aria-pressed="false">Places</button>` | A filter. A removable value: `<span class="x-chip">…<button type="button" aria-label="Remove …">×</button></span>` |
 | `<span class="x-state" data-tone="danger"><svg aria-hidden>…</svg>Recording</span>` | A state is an icon and a word; `data-tone` only where it needs attention. `<span class="x-live">Live</span>` for live media. Nothing pulses |
 | `<dl class="x-stats"><div class="x-stat"><dt>…</dt><dd>1 284</dd><span data-trend="up">+38 this week</span></div></dl>` | Key figures; the trend says it in words too. In `components/extras.css` |
-| `<svg class="x-flag" viewBox="0 0 3 2" aria-hidden="true"><use href="#flag-fr"/></svg>` | A flag at its official proportions, always next to the language's name. Give the outer `svg` the symbol's `viewBox` (France, Italy, Spain 2:3; Germany 3:5; the United Kingdom 1:2): every flag shares one height and takes its own width, never a square. In a menu the names stay in one column. React `Flag` does it |
+| `<svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>` | Every flag has one shape, 3:2, so flags line up in a row or a list; each symbol keeps its own drawing (`preserveAspectRatio="xMidYMid slice"`), a wider flag losing a sliver at its ends. Never a square, and always next to the language's name |
 | `<main class="x-status-page"><span class="x-status-icon"><svg aria-hidden>…</svg></span><p data-code>404</p><h1>…</h1><p>…</p><div class="x-cluster">…</div></main>` | 404, errors, offline: one layout everywhere, always with a way out. The icon is a faint glyph, never in a tile. In `components/extras.css` |
 | `<div class="x-callout" data-tone="…" role="status"><svg aria-hidden>…</svg><p>…</p></div>` | Messages in the page, on a faint tint of their tone: no border and no side stripe. As tall as its text. Prefer them to toasts |
 | `<div class="x-table-scroll" role="region" aria-label="…" tabindex="0"><table class="x-table">` | Sticky headers. `data-numeric` on number cells. `<tbody data-long>` renders only rows on screen |
@@ -210,10 +210,10 @@ padding on the panel itself: put it on a child.
 <div class="x-popover" id="details" popover>…</div>
 
 <!-- Language menu: flags next to names, the current one marked -->
-<button class="x-button" data-variant="ghost" popovertarget="lang" aria-label="Language: Français"><svg class="x-flag" viewBox="0 0 3 2" aria-hidden="true"><use href="#flag-fr"/></svg></button>
+<button class="x-button" data-variant="ghost" popovertarget="lang" aria-label="Language: Français"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg></button>
 <div class="x-menu" id="lang" popover>
-  <a class="x-menu-item" href="/fr/" hreflang="fr" lang="fr" aria-current="true"><svg class="x-flag" viewBox="0 0 3 2" aria-hidden="true">…</svg>Français</a>
-  <a class="x-menu-item" href="/en/" hreflang="en" lang="en"><svg class="x-flag" viewBox="0 0 60 30" aria-hidden="true">…</svg>English</a>
+  <a class="x-menu-item" href="/fr/" hreflang="fr" lang="fr" aria-current="true"><svg class="x-flag" aria-hidden="true">…</svg>Français</a>
+  <a class="x-menu-item" href="/en/" hreflang="en" lang="en"><svg class="x-flag" aria-hidden="true">…</svg>English</a>
 </div>
 
 <!-- Command palette (components/extras.css): a dialog with a search and a listbox; the app filters, enhance() adds the keys -->

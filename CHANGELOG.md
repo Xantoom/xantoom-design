@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.5
+
+- `x-flag`: every flag has one shape, 3:2, so flags line up in a row or a list; a wider flag (the United Kingdom,
+  Germany) loses a sliver at its ends. The outer `viewBox` from 0.8.4 is no longer needed, and a menu item with a flag
+  is a plain row again.
+
 ## 0.8.4
 
 - `x-flag`: every flag at its official proportions (France, Italy, Spain 2:3; Germany 3:5; the United Kingdom 1:2),

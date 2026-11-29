@@ -275,12 +275,6 @@
 		margin-inline-start: auto;
 	}
 
-	/* Flags differ in width: a slot as wide as the widest (1:2) keeps the names in one column. */
-	&:has(> .x-flag) {
-		display: grid;
-		grid-template-columns: 1.8em 1fr auto;
-	}
-
 	/* A label with a second line under it: <span class="x-menu-text"><span>English</span><small>298 lines</small></span> */
 	& > .x-menu-text {
 		display: grid;

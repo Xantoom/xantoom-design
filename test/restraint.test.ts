@@ -37,11 +37,8 @@ describe('restraint', () => {
 		expect(grid).toContain('align-items: start');
 	});
 
-	test('every flag in the demo has the ratio of its symbol', async () => {
-		const html = await Bun.file(join(ROOT, 'demo/index.html')).text();
-		const symbols = new Map([...html.matchAll(/<symbol id="(flag-\w+)" viewBox="([^"]+)"/g)].map((m) => [m[1], m[2]]));
-		const flags = [...html.matchAll(/<svg class="x-flag"([^>]*)><use href="#(flag-\w+)"/g)];
-		expect(flags.length).toBeGreaterThan(0);
-		for (const [, attrs, id] of flags) expect([id, attrs?.match(/viewBox="([^"]+)"/)?.[1]]).toEqual([id, symbols.get(id ?? '')]);
+	test('every flag has one 3:2 shape', () => {
+		const flag = sources.find((s) => s.file.endsWith('content.css'))?.css.match(/^\.x-flag\.x-flag \{[\s\S]*?^\}/m)?.[0] ?? '';
+		expect(flag).toContain('aspect-ratio: 3 / 2;');
 	});
 });

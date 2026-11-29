@@ -152,7 +152,7 @@
 		</svg>
 		<div class="x-banner" data-tone="info" role="status" id="banner">
 			<svg aria-hidden="true"><use href="#i-info"/></svg>
-			<p>Version 0.8.4: flags at their official proportions, never squared.</p>
+			<p>Version 0.8.5: every flag has one 3:2 shape, never a square.</p>
 			<button class="x-button" data-size="sm" type="button" command="show-modal" commandfor="palette">Try the palette</button>
 			<button class="x-banner-close" type="button" aria-label="Close" onclick="this.parentElement.remove()"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 		</div>
@@ -162,15 +162,15 @@
 				<div class="x-cluster" data-gap="2">
 					<span class="x-tile" aria-hidden="true"></span>
 					<strong class="bar-name" translate="no">Xantoom design system</strong>
-					<span class="x-badge" data-tone="accent" id="version">0.8.4</span>
+					<span class="x-badge" data-tone="accent" id="version">0.8.5</span>
 				</div>
 				<div class="x-cluster" data-gap="2">
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language: English">
-						<svg class="x-flag" viewBox="0 0 60 30" aria-hidden="true"><use href="#flag-gb"/></svg>
+						<svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>
 					</button>
 					<div class="x-menu" id="ui-lang" popover>
-						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" viewBox="0 0 60 30" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
-						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" viewBox="0 0 3 2" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
 					</div>
 					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
 						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
@@ -495,11 +495,11 @@
 							<span class="x-state" data-tone="success"><svg aria-hidden="true"><use href="#i-check"/></svg>Up to date</span>
 						</div>
 						<div class="x-cluster" data-gap="2">
-							<button class="x-button" data-variant="ghost" type="button" popovertarget="lang" aria-label="Language: Français"><svg class="x-flag" viewBox="0 0 3 2" aria-hidden="true"><use href="#flag-fr"/></svg></button>
+							<button class="x-button" data-variant="ghost" type="button" popovertarget="lang" aria-label="Language: Français"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg></button>
 							<div class="x-menu" id="lang" popover>
-								<a class="x-menu-item" href="#lang" hreflang="fr" lang="fr" aria-current="true"><svg class="x-flag" viewBox="0 0 3 2" aria-hidden="true"><use href="#flag-fr"/></svg>Français</a>
-								<a class="x-menu-item" href="#lang" hreflang="de" lang="de"><svg class="x-flag" viewBox="0 0 5 3" aria-hidden="true"><use href="#flag-de"/></svg>Deutsch</a>
-								<a class="x-menu-item" href="#lang" hreflang="it" lang="it"><svg class="x-flag" viewBox="0 0 3 2" aria-hidden="true"><use href="#flag-it"/></svg>Italiano</a>
+								<a class="x-menu-item" href="#lang" hreflang="fr" lang="fr" aria-current="true"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</a>
+								<a class="x-menu-item" href="#lang" hreflang="de" lang="de"><svg class="x-flag" aria-hidden="true"><use href="#flag-de"/></svg>Deutsch</a>
+								<a class="x-menu-item" href="#lang" hreflang="it" lang="it"><svg class="x-flag" aria-hidden="true"><use href="#flag-it"/></svg>Italiano</a>
 							</div>
 							<button class="x-button" type="button" command="show-modal" commandfor="palette">Command palette</button>
 						</div>
@@ -783,9 +783,7 @@
 			const names = { en: 'English', fr: 'Français' };
 			const showLang = (lang) => {
 				setLang(lang);
-				const flag = langButton.querySelector('svg');
-				flag.setAttribute('viewBox', lang === 'fr' ? '0 0 3 2' : '0 0 60 30');
-				flag.querySelector('use').setAttribute('href', lang === 'fr' ? '#flag-fr' : '#flag-gb');
+				langButton.querySelector('use').setAttribute('href', lang === 'fr' ? '#flag-fr' : '#flag-gb');
 				langButton.setAttribute('aria-label', `${t('Language')}${lang === 'fr' ? '\u00a0' : ''}: ${names[lang]}`);
 				for (const item of document.querySelectorAll('#ui-lang [data-lang]')) if (item.dataset.lang === lang) item.setAttribute('aria-current', 'true');
 					else item.removeAttribute('aria-current');
