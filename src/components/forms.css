@@ -343,10 +343,13 @@ textarea.x-input {
 	inline-size: 2.25em;
 	block-size: 1.25em;
 	margin: 0;
-	border: 1.5px solid var(--x-control-border);
+	/* The edge is an inset shadow, not a border: a 1.5px border is rounded to whole device pixels, which left the knob
+	   a fraction of a pixel off centre. Without one, the knob has the same 0.25em gap on every side. */
+	border: 0;
 	border-radius: 999px;
 	background-color: color-mix(in oklab, var(--x-fg) 12%, var(--x-raised));
-	transition-property: background-color, border-color;
+	box-shadow: inset 0 0 0 1.5px var(--x-control-border);
+	transition-property: background-color, box-shadow;
 	transition-duration: var(--x-duration-fast);
 	transition-timing-function: var(--x-ease-out);
 
@@ -357,8 +360,9 @@ textarea.x-input {
 	&::before {
 		content: "";
 		position: absolute;
-		inset-block: 0.125em;
-		inset-inline-start: 0.125em;
+		/* (1.25em - 0.75em) / 2 on every side; checked, the knob moves by 1em and keeps that gap at the end. */
+		inset-block: 0.25em;
+		inset-inline-start: 0.25em;
 		inline-size: 0.75em;
 		aspect-ratio: 1;
 		border-radius: 50%;
@@ -376,10 +380,9 @@ textarea.x-input {
 	}
 
 	&:checked {
-		border-color: transparent;
 		background-color: var(--x-fill-2);
 		background-image: var(--x-fill);
-		background-origin: border-box;
+		box-shadow: none;
 
 		&::before {
 			translate: calc(var(--_dir) * 1em) 0;
@@ -387,8 +390,14 @@ textarea.x-input {
 		}
 
 		@media (forced-colors: active) {
-			border-color: Highlight;
+			outline-color: Highlight;
 		}
+	}
+
+	/* Forced colours drop shadows: the edge comes back as an outline inside the box, still outside the layout. */
+	@media (forced-colors: active) {
+		outline: 1px solid CanvasText;
+		outline-offset: -1px;
 	}
 
 }

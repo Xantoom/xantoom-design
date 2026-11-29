@@ -54,7 +54,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.9.1: a gradient fill reaches its edge, with no seam of another colour.': `Version 0.9.1${NB}: un dégradé va jusqu’à son bord, sans liseré d’une autre couleur.`,
+	'Version 0.9.2: a switch’s knob sits exactly in the middle of its track.': `Version 0.9.2${NB}: le rond d’un interrupteur est exactement au centre de sa piste.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

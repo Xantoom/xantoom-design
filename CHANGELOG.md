@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.2
+
+- `x-switch`: the knob sits exactly in the middle, with the same gap on every side, on or off. The track's edge is
+  now an inset shadow instead of a 1.5px border, which browsers round to whole device pixels and which left the knob
+  a fraction of a pixel low. Under forced colours the edge is an outline.
+
 ## 0.9.1
 
 - A primary button, a checked checkbox, radio and switch: the gradient starts under the transparent border
