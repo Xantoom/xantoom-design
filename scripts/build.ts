@@ -94,7 +94,7 @@ async function build(): Promise<void> {
 	if (!react.success) throw new AggregateError(react.logs, 'react build failed');
 	await Bun.write(at('dist/react.js'), (await react.outputs[0]?.text()) ?? '');
 	rmSync(at('dist/react'), { recursive: true, force: true });
-	const types = Bun.spawnSync(['bun', 'x', '--bun', 'tsc', '-p', at('tsconfig.json'), '--declaration', '--emitDeclarationOnly', '--outDir', at('dist/react'), '--rootDir', at('src/react')], { stdout: 'inherit', stderr: 'inherit' });
+	const types = Bun.spawnSync(['bun', 'x', 'tsrs', '-p', at('tsconfig.json'), '--declaration', '--emitDeclarationOnly', '--outDir', at('dist/react'), '--rootDir', at('src/react')], { stdout: 'inherit', stderr: 'inherit' });
 	if (types.exitCode !== 0) throw new Error('react types failed');
 
 	for (const file of ['dist/xantoom.css', 'dist/components/extras.css', 'dist/react.js', 'dist/foundation.css', 'dist/xantoom.js', 'dist/extras.js', 'dist/theme.js', 'dist/theme-head.js', 'dist/themes/vexode.css']) {

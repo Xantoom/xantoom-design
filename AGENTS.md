@@ -26,6 +26,8 @@ them too.
 ## Rules
 
 - Bun only, exact versions. `bun run check` must pass before every commit (build, oxlint, tests, `dist/` up to date).
+- Types go through tsrs (the Rust port of TypeScript, pinned exactly), never `tsc`: the type checks in `lint` and
+  the React declarations in `scripts/build.ts`.
 - Change a token in `tokens/`, never in `src/tokens.css` or `dist/`.
 - Every component change updates `references/components.md` and the demo. Every new rule for apps goes in the skill.
   `test/demo.test.ts` fails when the demo misses a class of the reference, a React export, the current version or a
