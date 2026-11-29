@@ -1,6 +1,6 @@
 /*
- * Extras: components few pages need, kept out of xantoom.css so it stays under its budget. A page that uses one
- * imports this file after the design system: @import "xantoom-design/components/extras.css";
+ * Extras: components few pages need, kept out of xantoom.css so pages without them do not load them. A page that
+ * uses one imports this file after the design system: @import "xantoom-design/components/extras.css";
  * Command palette, scrubber (a media timeline), error pages, key figures.
  */
 

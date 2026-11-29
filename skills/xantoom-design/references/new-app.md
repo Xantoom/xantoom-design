@@ -65,7 +65,7 @@ In the app: `bun add github:Xantoom/xantoom-design#vX.Y.Z`, then import `xantoom
 `<meta name="theme-color">` to `--x-bg` in each mode (`media="(prefers-color-scheme: dark)"`), and inline
 `xantoom-design/theme-head.js` after them (see the theme switch in components.md).
 
-A site with a size budget imports `xantoom-design/foundation` and only the families it uses. What each one weighs
+A site that wants to send less CSS imports `xantoom-design/foundation` and only the families it uses. What each one weighs
 (0.9.6):
 
 | File | Raw | gzip | brotli | Holds |

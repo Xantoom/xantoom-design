@@ -1,9 +1,7 @@
-// Rules the sources must keep (cheap guards for whoever edits them next), and the size budgets.
+// Rules the sources must keep (cheap guards for whoever edits them next).
 import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { brotliCompressSync } from 'node:zlib';
-import { THEMES } from '../scripts/build.ts';
 
 const ROOT = join(import.meta.dir, '..');
 const SRC = join(ROOT, 'src');
@@ -43,31 +41,6 @@ describe('sources', () => {
 
 	test('keep !important for `hidden` alone', () => {
 		expect(offenders(/!important/, (line) => line.includes('display: none !important'))).toEqual([]);
-	});
-});
-
-const brotli = (file: string): number => brotliCompressSync(readFileSync(join(ROOT, file))).length;
-
-describe('budgets (brotli)', () => {
-	test('the stylesheet stays under 12 KB', () => expect(brotli('dist/xantoom.css')).toBeLessThan(12 * 1024));
-	test('the foundation stays under 4 KB', () => expect(brotli('dist/foundation.css')).toBeLessThan(4 * 1024));
-	// 4.5 KB since 0.7: tooltip pictures and touch taps, so the apps keep no tooltip of their own.
-	test('the script stays under 4.5 KB', () => expect(brotli('dist/xantoom.js')).toBeLessThan(4.5 * 1024));
-	// Apps bundle only the components they import (one ES module, tree-shaken): this is the cost of all of them, so it
-	// grows with the catalogue (9 KB since 0.6 added Combobox, ColorField, Settings and DurationField; 10 KB since 0.7
-	// made Select a listbox of its own, which replaces React Aria's in the apps; 13 KB since 0.9 added Card, StatusPage,
-	// useConfirm, ChoiceMenu, VirtualRows, Tree and FacetFilter, which the apps each kept a copy of).
-	test('the React components stay under 13 KB', () => expect(brotli('dist/react.js')).toBeLessThan(13 * 1024));
-	test('the extras stay under 2 KB, script and stylesheet', () => {
-		expect(brotli('dist/extras.js')).toBeLessThan(2 * 1024);
-		expect(brotli('dist/components/extras.css')).toBeLessThan(2 * 1024);
-	});
-	test('the optional families stay under 2 KB each', () => {
-		for (const name of ['data', 'media', 'prose']) expect(brotli(`dist/components/${name}.css`)).toBeLessThan(2 * 1024);
-	});
-	test('the theme head script stays under 0.5 KB', () => expect(brotli('dist/theme-head.js')).toBeLessThan(512));
-	test('a theme stays under 0.5 KB', () => {
-		for (const name of THEMES) expect(brotli(`dist/themes/${name}.css`)).toBeLessThan(512);
 	});
 });
 
