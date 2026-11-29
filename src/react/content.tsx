@@ -216,10 +216,15 @@ export function Toaster({ label, closeLabel }: { label: string; closeLabel: stri
 	return <section className="x-toaster" popover="manual" role="region" aria-label={label} data-close-label={closeLabel} />;
 }
 
-/** The colour scheme switch (system, light, dark), on `xantoom-design/theme.js`. Call `applyTheme()` before paint. */
+/**
+ * The colour scheme switch (system, light, dark), on `xantoom-design/theme.js`. Call `applyTheme()` before paint.
+ * An app that keeps the choice itself (its own palettes for light and dark) passes `value`: the button then shows it
+ * and calls `onChange` with the next one, and the app applies it.
+ */
 export function ThemeCycle({
 	labels,
 	icons,
+	value,
 	onChange,
 	className,
 }: {
@@ -227,10 +232,17 @@ export function ThemeCycle({
 	labels: Record<'system' | 'light' | 'dark', string>;
 	/** One <svg> per state, in the order of the cycle. */
 	icons: Record<'system' | 'light' | 'dark', ReactElement<Record<string, unknown>>>;
+	/** The current choice, when the app keeps it; theme.js keeps it otherwise. */
+	value?: 'system' | 'light' | 'dark';
 	onChange?: (choice: 'system' | 'light' | 'dark') => void;
 	className?: string;
 }): ReactElement {
-	const ref = useCallback((button: HTMLButtonElement | null) => (button ? themeCycle(button, { onChange }) : undefined), [onChange]);
+	const controlled = value !== undefined;
+	const ref = useCallback(
+		(button: HTMLButtonElement | null) => (button && !controlled ? themeCycle(button, { onChange }) : undefined),
+		[onChange, controlled],
+	);
+	const order = Object.keys(icons) as (keyof typeof icons)[];
 	return (
 		<button
 			ref={ref}
@@ -239,9 +251,16 @@ export function ThemeCycle({
 			data-label-system={labels.system}
 			data-label-light={labels.light}
 			data-label-dark={labels.dark}
+			aria-label={controlled ? labels[value] : undefined}
+			onClick={controlled ? () => onChange?.(order[(order.indexOf(value) + 1) % order.length] ?? 'system') : undefined}
 		>
-			{(Object.keys(icons) as (keyof typeof icons)[]).map((state) =>
-				cloneElement(icons[state], { key: state, 'data-v': state, 'aria-hidden': true }),
+			{order.map((state) =>
+				cloneElement(icons[state], {
+					key: state,
+					'data-v': state,
+					'data-current': controlled && state === value ? '' : undefined,
+					'aria-hidden': true,
+				}),
 			)}
 		</button>
 	);

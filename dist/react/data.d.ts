@@ -2,15 +2,28 @@ import { type ReactElement, type ReactNode } from 'react';
 /**
  * A long list (thousands of rows, a log, a library) that draws only the rows in view. Rows have one fixed height;
  * `render` gives a row's content. The list takes the keyboard as one stop: arrows, Page Up and Down, Home and End
- * move, Enter (or a click) calls `onAction`. Give it a height in the app's CSS (`block-size`).
+ * move, Enter (or a click) calls `onAction`; a control inside a row (a checkbox, a link) keeps its own click and keys.
+ * Give it a height in the app's CSS (`block-size`).
+ *
+ * With `columns` it is a table: `render` returns the row's cells (`role="gridcell"`, one `role="rowheader"` naming
+ * the row), `header` the column headers (`role="columnheader"`), kept on top while the rows scroll, and `minWidth`
+ * the width under which it scrolls sideways.
  */
-export declare function VirtualRows({ count, rowHeight, render, label, onAction, className, }: {
+export declare function VirtualRows({ count, rowHeight, render, label, onAction, rowKey, columns, header, minWidth, className, }: {
     count: number;
     /** In pixels: every row has this height. */
     rowHeight: number;
     render: (index: number) => ReactNode;
     label: string;
     onAction?: (index: number) => void;
+    /** A row's stable key (its record's id): React keeps its cells across a scroll or a sort. */
+    rowKey?: (index: number) => string;
+    /** The table's columns, as `grid-template-columns` (`"48px minmax(220px, 2fr) repeat(3, minmax(140px, 1fr))"`). */
+    columns?: string;
+    /** The column headers' cells, with `columns`. */
+    header?: ReactNode;
+    /** In pixels: narrower than this, the table scrolls sideways. */
+    minWidth?: number;
     className?: string;
 }): ReactElement;
 export interface TreeNode {
@@ -33,10 +46,12 @@ export declare function Tree({ nodes, label, selected, onSelect, defaultExpanded
 }): ReactElement;
 /**
  * A filter above a table: a button with the facet's name and how many values are on, opening its values to check,
- * each with how many records have it.
+ * each with how many records have it. With `search`, a facet of more than six values gets a field that narrows
+ * them; with `clearLabel`, a button under them unchecks them all.
  */
-export declare function FacetFilter<T extends string>({ label, options, selected, onChange, }: {
+export declare function FacetFilter<T extends string>({ label, options, selected, onChange, search, clearLabel, }: {
     label: string;
+    /** A value's `label` is what the search matches when it is text; otherwise its `value`. */
     options: readonly {
         value: T;
         label: ReactNode;
@@ -44,4 +59,11 @@ export declare function FacetFilter<T extends string>({ label, options, selected
     }[];
     selected: readonly T[];
     onChange: (selected: T[]) => void;
+    /** The search's name, its clear button's, and the text shown when nothing matches. */
+    search?: {
+        label: string;
+        clearLabel: string;
+        noMatch: string;
+    };
+    clearLabel?: string;
 }): ReactElement;

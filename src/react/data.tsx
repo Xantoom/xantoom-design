@@ -1,11 +1,20 @@
 import { Button } from './button';
+import { SearchField } from './controls';
 import { Popover } from './popover';
-import { type KeyboardEvent, type ReactElement, type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { type CSSProperties, type KeyboardEvent, type ReactElement, type ReactNode, useEffect, useId, useRef, useState } from 'react';
+
+/** What a click inside a row leaves to itself: a control there does its own thing, not the row's action. */
+const CONTROLS = 'a[href], button, input, label, select, textarea, [role="checkbox"], [role="button"]';
 
 /**
  * A long list (thousands of rows, a log, a library) that draws only the rows in view. Rows have one fixed height;
  * `render` gives a row's content. The list takes the keyboard as one stop: arrows, Page Up and Down, Home and End
- * move, Enter (or a click) calls `onAction`. Give it a height in the app's CSS (`block-size`).
+ * move, Enter (or a click) calls `onAction`; a control inside a row (a checkbox, a link) keeps its own click and keys.
+ * Give it a height in the app's CSS (`block-size`).
+ *
+ * With `columns` it is a table: `render` returns the row's cells (`role="gridcell"`, one `role="rowheader"` naming
+ * the row), `header` the column headers (`role="columnheader"`), kept on top while the rows scroll, and `minWidth`
+ * the width under which it scrolls sideways.
  */
 export function VirtualRows({
 	count,
@@ -13,6 +22,10 @@ export function VirtualRows({
 	render,
 	label,
 	onAction,
+	rowKey,
+	columns,
+	header,
+	minWidth,
 	className,
 }: {
 	count: number;
@@ -21,14 +34,25 @@ export function VirtualRows({
 	render: (index: number) => ReactNode;
 	label: string;
 	onAction?: (index: number) => void;
+	/** A row's stable key (its record's id): React keeps its cells across a scroll or a sort. */
+	rowKey?: (index: number) => string;
+	/** The table's columns, as `grid-template-columns` (`"48px minmax(220px, 2fr) repeat(3, minmax(140px, 1fr))"`). */
+	columns?: string;
+	/** The column headers' cells, with `columns`. */
+	header?: ReactNode;
+	/** In pixels: narrower than this, the table scrolls sideways. */
+	minWidth?: number;
 	className?: string;
 }): ReactElement {
 	const id = useId();
 	const box = useRef<HTMLDivElement>(null);
+	const head = useRef<HTMLDivElement>(null);
 	// The first row in view, not the scroll offset: scrolling within a row renders nothing (React skips an equal state).
 	const [start, setStart] = useState(0);
 	const [height, setHeight] = useState(0);
 	const [active, setActive] = useState(0);
+	const table = columns !== undefined;
+	const above = table && header !== undefined ? 1 : 0;
 
 	useEffect(() => {
 		const node = box.current;
@@ -47,8 +71,10 @@ export function VirtualRows({
 		setActive(next);
 		const node = box.current;
 		if (!node) return;
-		const y = next * rowHeight;
-		if (y < node.scrollTop) node.scrollTop = y;
+		// The header stays on top: the rows start under it, and it hides what scrolls beneath.
+		const top = head.current?.offsetHeight ?? 0;
+		const y = next * rowHeight + top;
+		if (y - top < node.scrollTop) node.scrollTop = y - top;
 		else if (y + rowHeight > node.scrollTop + node.clientHeight) node.scrollTop = y + rowHeight - node.clientHeight;
 	};
 
@@ -66,18 +92,19 @@ export function VirtualRows({
 	for (let index = first; index < last; index++) {
 		rows.push(
 			<div
-				key={index}
+				key={rowKey ? rowKey(index) : index}
 				id={`${id}-${index}`}
 				role="row"
-				aria-rowindex={index + 1}
+				aria-rowindex={index + 1 + above}
 				data-active={index === active ? '' : undefined}
 				style={{ insetBlockStart: index * rowHeight, blockSize: rowHeight }}
-				onClick={() => {
+				onClick={(event) => {
 					setActive(index);
+					if (event.target instanceof Element && event.target.closest(CONTROLS)) return;
 					onAction?.(index);
 				}}
 			>
-				<div role="gridcell">{render(index)}</div>
+				{table ? render(index) : <div role="gridcell">{render(index)}</div>}
 			</div>,
 		);
 	}
@@ -88,18 +115,31 @@ export function VirtualRows({
 			className={className ? `x-rows ${className}` : 'x-rows'}
 			role="grid"
 			aria-label={label}
-			aria-rowcount={count}
+			aria-rowcount={count + above}
 			aria-activedescendant={count ? `${id}-${active}` : undefined}
 			tabIndex={0}
+			data-columns={table ? '' : undefined}
+			style={table ? ({ '--x-columns': columns } as CSSProperties) : undefined}
 			onScroll={(event) => setStart(Math.floor(event.currentTarget.scrollTop / rowHeight))}
 			onKeyDown={(event) => {
+				// The list's own keys: a key inside a control of a row (a checkbox, a field) keeps its meaning.
+				if (event.target !== event.currentTarget) return;
 				const move = keys[event.key];
 				if (!move) return;
 				event.preventDefault();
 				move();
 			}}
 		>
-			<div style={{ blockSize: count * rowHeight }}>{rows}</div>
+			<div style={minWidth ? { minInlineSize: minWidth } : undefined}>
+				{above ? (
+					<div ref={head} role="row" aria-rowindex={1} data-head="">
+						{header}
+					</div>
+				) : null}
+				<div data-body="" style={{ blockSize: count * rowHeight }}>
+					{rows}
+				</div>
+			</div>
 		</div>
 	);
 }
@@ -222,19 +262,32 @@ export function Tree({
 
 /**
  * A filter above a table: a button with the facet's name and how many values are on, opening its values to check,
- * each with how many records have it.
+ * each with how many records have it. With `search`, a facet of more than six values gets a field that narrows
+ * them; with `clearLabel`, a button under them unchecks them all.
  */
 export function FacetFilter<T extends string>({
 	label,
 	options,
 	selected,
 	onChange,
+	search,
+	clearLabel,
 }: {
 	label: string;
+	/** A value's `label` is what the search matches when it is text; otherwise its `value`. */
 	options: readonly { value: T; label: ReactNode; count?: number }[];
 	selected: readonly T[];
 	onChange: (selected: T[]) => void;
+	/** The search's name, its clear button's, and the text shown when nothing matches. */
+	search?: { label: string; clearLabel: string; noMatch: string };
+	clearLabel?: string;
 }): ReactElement {
+	const [query, setQuery] = useState('');
+	const needle = query.trim().toLocaleLowerCase();
+	const searching = search !== undefined && options.length > 6;
+	const shown = searching && needle
+		? options.filter((option) => (typeof option.label === 'string' ? option.label : option.value).toLocaleLowerCase().includes(needle))
+		: options;
 	return (
 		<Popover
 			label={label}
@@ -246,7 +299,9 @@ export function FacetFilter<T extends string>({
 			)}
 		>
 			<div className="x-facet">
-				{options.map((option) => (
+				{searching ? <SearchField label={search.label} clearLabel={search.clearLabel} value={query} onChange={setQuery} /> : null}
+				{searching && shown.length === 0 ? <p>{search.noMatch}</p> : null}
+				{shown.map((option) => (
 					<label key={option.value}>
 						<input
 							type="checkbox"
@@ -260,6 +315,11 @@ export function FacetFilter<T extends string>({
 						{option.count === undefined ? null : <small>{new Intl.NumberFormat().format(option.count)}</small>}
 					</label>
 				))}
+				{clearLabel && selected.length ? (
+					<Button variant="ghost" size="sm" onClick={() => onChange([])}>
+						{clearLabel}
+					</Button>
+				) : null}
 			</div>
 		</Popover>
 	);

@@ -26,7 +26,7 @@
 /*
  * A facet's choices in its popover: <div class="x-popover" id="f-status" popover><div class="x-facet"><label>
  * <input type="checkbox" class="x-checkbox">Done<small>12</small></label>…</div></div>. Each value with how many
- * records have it. React: FacetFilter.
+ * records have it; a long facet starts with an x-search, and a ghost button at the end clears it. React: FacetFilter.
  */
 .x-popover:has(> .x-facet) {
 	padding: var(--x-space-1);
@@ -56,6 +56,22 @@
 			color: var(--x-fg-faint);
 			font-variant-numeric: tabular-nums;
 		}
+	}
+
+	/* A long facet narrows its values (React: `search`) and clears them all (`clearLabel`). */
+	& > .x-search {
+		margin-block-end: var(--x-space-1);
+	}
+
+	& > p {
+		padding: var(--x-space-3) var(--x-space-2);
+		color: var(--x-fg-muted);
+		font-size: var(--x-text-sm);
+		text-align: center;
+	}
+
+	& > .x-button {
+		margin-block-start: var(--x-space-1);
 	}
 }
 
@@ -244,23 +260,28 @@
  * A long list drawn by the window (React: VirtualRows): <div class="x-rows" role="grid" tabindex="0">, rows placed
  * by the script at a fixed height. The app gives it a height. The current row shows when the list has the keyboard.
  * It lets the wheel through at its ends: a list in the page must never stop the page.
+ * With data-columns it is a table: each row a grid of --x-columns, a line between rows, and the header row
+ * (data-head) kept on top while the rows scroll under it, sideways with them.
  */
 .x-rows {
 	overflow: auto;
 	border-radius: var(--x-radius-md);
 	outline: none;
 
-	& > div {
+	& [data-body] {
 		position: relative;
 	}
 
 	& [role="row"] {
-		position: absolute;
-		inset-inline: 0;
 		display: flex;
 		align-items: center;
 		padding-inline: var(--x-space-3);
 		border-radius: var(--x-radius-sm);
+	}
+
+	& [data-body] > [role="row"] {
+		position: absolute;
+		inset-inline: 0;
 		cursor: pointer;
 		transition: background-color var(--x-duration-fast) var(--x-ease-out);
 
@@ -280,5 +301,39 @@
 	&:focus-visible [data-active] {
 		outline: var(--x-ring);
 		outline-offset: -2px;
+	}
+
+	&[data-columns] {
+		border-radius: 0;
+
+		& [role="row"] {
+			display: grid;
+			grid-template-columns: var(--x-columns);
+			padding-inline: 0;
+			border-radius: 0;
+			border-block-end: 1px solid var(--x-line);
+		}
+
+		& [data-head] {
+			position: sticky;
+			inset-block-start: 0;
+			z-index: 1;
+			min-block-size: var(--x-control);
+			/* Like a table's header (x-table). */
+			background-color: var(--x-surface);
+			color: var(--x-fg-muted);
+			font-size: var(--x-text-xs);
+			font-weight: var(--x-weight-medium);
+		}
+
+		& :is([role="gridcell"], [role="rowheader"], [role="columnheader"]) {
+			display: flex;
+			align-items: center;
+			gap: var(--x-space-2);
+			min-inline-size: 0;
+			padding-inline: var(--x-space-4);
+			font-weight: inherit;
+			text-align: start;
+		}
 	}
 }

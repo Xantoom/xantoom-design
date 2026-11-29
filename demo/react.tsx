@@ -315,6 +315,8 @@ function Data({ lang }: { lang: string }): ReactElement {
 	const [status, setStatus] = useState<string[]>(['done']);
 	const [page, setPage] = useState('cities');
 	const [theme, setTheme] = useState<'system' | 'light' | 'dark'>('system');
+	const [places, setPlaces] = useState<string[]>([]);
+	const [picked, setPicked] = useState<ReadonlySet<number>>(new Set([2]));
 	const [confirm, ask] = useConfirm();
 	const number = new Intl.NumberFormat(lang);
 	const people = ['Mila Arnaud', 'Yanis Benali', 'Léa Fontaine', 'Hugo Marchal', 'Aster', 'Nyx', 'Orin'].map((name) => ({ id: name.toLowerCase(), name }));
@@ -324,6 +326,12 @@ function Data({ lang }: { lang: string }): ReactElement {
 			<div className="x-cluster" data-gap="2">
 				<FacetFilter label={t('Status')} selected={status} onChange={setStatus}
 					options={[{ value: 'done', label: t('Done'), count: 128 }, { value: 'queued', label: t('Queued'), count: 12 }, { value: 'failed', label: t('Failed'), count: 3 }]} />
+				<FacetFilter label={t('Place')} selected={places} onChange={setPlaces} clearLabel={t('Clear filter')}
+					search={{ label: t('Search places'), clearLabel: t('Clear search'), noMatch: t('No place matches.') }}
+					options={['Aster', 'Brume', 'Cendre', 'Dorval', 'Estran', 'Falaise', 'Givre', 'Hautval'].map((name, i) => ({ value: name, label: name, count: (i * 7) % 23 + 1 }))} />
+				<ThemeCycle value={theme} onChange={setTheme}
+					labels={{ system: t('Colour scheme: system'), light: t('Colour scheme: light'), dark: t('Colour scheme: dark') }}
+					icons={schemes} />
 				<ChoiceMenu label={t('Colour scheme')} value={theme} onChange={setTheme}
 					trigger={(props) => <IconButton label={t('Colour scheme')} {...props}>{schemes[theme]}</IconButton>}
 					choices={[{ value: 'system', label: t('System'), icon: I.system }, { value: 'light', label: t('Light'), icon: I.sun }, { value: 'dark', label: t('Dark'), icon: I.moon }]} />
@@ -343,6 +351,26 @@ function Data({ lang }: { lang: string }): ReactElement {
 				<VirtualRows count={5000} rowHeight={36} label={t('Log')} className="demo-rows"
 					onAction={(i) => toast(t('Opened “{name}”.', { name: t('Line {n}', { n: number.format(i + 1) }) }), { timeout: 3000 })}
 					render={(i) => <><span className="x-muted x-tabular">{number.format(i + 1)}</span><span className="x-truncate">{t('Frame {n} written', { n: number.format(i * 25) })}</span></>} />
+			</Card>
+			<Card title={t('Recordings')} count={number.format(2000)} flush>
+				<VirtualRows count={2000} rowHeight={44} label={t('Recordings')} className="demo-rows" minWidth={480}
+					columns="3rem minmax(12rem, 2fr) minmax(6rem, 1fr) minmax(6rem, 1fr)"
+					onAction={(i) => toast(t('Opened “{name}”.', { name: t('Recording {n}', { n: number.format(i + 1) }) }), { timeout: 3000 })}
+					header={<>
+						<span role="columnheader"><input type="checkbox" className="x-checkbox" aria-label={t('Select all')} checked={picked.size === 2000}
+							onChange={(event) => setPicked(event.target.checked ? new Set(Array.from({ length: 2000 }, (_, i) => i)) : new Set())} /></span>
+						<span role="columnheader">{t('Name')}</span><span role="columnheader">{t('Length')}</span><span role="columnheader">{t('Size')}</span>
+					</>}
+					render={(i) => {
+						const name = t('Recording {n}', { n: number.format(i + 1) });
+						return <>
+							<span role="gridcell"><input type="checkbox" className="x-checkbox" aria-label={t('Select {name}', { name })} checked={picked.has(i)}
+								onChange={(event) => { const next = new Set(picked); if (event.target.checked) next.add(i); else next.delete(i); setPicked(next); }} /></span>
+							<span role="rowheader" className="x-truncate">{name}</span>
+							<span role="gridcell" className="x-tabular">{`${String(1 + (i % 9))}:${String((i * 17) % 60).padStart(2, '0')}`}</span>
+							<span role="gridcell" className="x-tabular x-muted">{t('{n} MB', { n: number.format(((i * 37) % 900) / 10 + 1) })}</span>
+						</>;
+					}} />
 			</Card>
 			<div className="x-card demo-status" data-variant="flat">
 				<StatusPage as="div" code="404" title={t('This page does not exist')} text={t('The link may be old, or the page has moved.')} icon={I.compass}>

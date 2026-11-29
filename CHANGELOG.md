@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.10.0
+
+- React `VirtualRows` draws a table too: `columns` (a `grid-template-columns`) makes each row a grid of cells that
+  `render` returns (`role="gridcell"`, one `"rowheader"`), `header` adds the column headers, kept on top while the
+  rows scroll and sideways with them, and `minWidth` makes it scroll sideways under that width. `rowKey` keeps a
+  row's cells across a scroll. A control inside a row (a checkbox, a link) keeps its click and keys instead of
+  running the row's action. CSS: `.x-rows[data-columns]` with `--x-columns`.
+- React `FacetFilter`: `search` (`{ label, clearLabel, noMatch }`) adds a field that narrows a facet of more than six
+  values, and `clearLabel` a button that unchecks them all.
+- React `ThemeCycle`: with `value`, the app keeps the choice (its own palettes for light and dark): the button shows
+  it and `onChange` gets the next one, without `theme.js` storing or applying anything.
+
 ## 0.9.9
 
 - `tailwind.css`: the rule that makes an app's links inherit their colour sits in the design system's base layer

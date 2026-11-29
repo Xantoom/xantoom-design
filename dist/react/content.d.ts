@@ -100,12 +100,18 @@ export declare function Toaster({ label, closeLabel }: {
     label: string;
     closeLabel: string;
 }): ReactElement;
-/** The colour scheme switch (system, light, dark), on `xantoom-design/theme.js`. Call `applyTheme()` before paint. */
-export declare function ThemeCycle({ labels, icons, onChange, className, }: {
+/**
+ * The colour scheme switch (system, light, dark), on `xantoom-design/theme.js`. Call `applyTheme()` before paint.
+ * An app that keeps the choice itself (its own palettes for light and dark) passes `value`: the button then shows it
+ * and calls `onChange` with the next one, and the app applies it.
+ */
+export declare function ThemeCycle({ labels, icons, value, onChange, className, }: {
     /** The button's name in each state, e.g. "Theme: system. Switch to light". */
     labels: Record<'system' | 'light' | 'dark', string>;
     /** One <svg> per state, in the order of the cycle. */
     icons: Record<'system' | 'light' | 'dark', ReactElement<Record<string, unknown>>>;
+    /** The current choice, when the app keeps it; theme.js keeps it otherwise. */
+    value?: 'system' | 'light' | 'dark';
     onChange?: (choice: 'system' | 'light' | 'dark') => void;
     className?: string;
 }): ReactElement;
