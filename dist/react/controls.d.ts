@@ -62,7 +62,10 @@ interface FileOptions {
 export declare function FilePicker({ accept, multiple, onFiles, children }: FileOptions & {
     children: (pick: () => void) => ReactNode;
 }): ReactElement;
-/** A drop zone that is also a button: drop files on it, or press it to choose them. */
+/**
+ * A drop zone that is also a button: drop files on it, or press it to choose them. A dropped file that its `accept`
+ * refuses is left out, and only the first is kept unless `multiple`.
+ */
 export declare function DropZone({ title, hint, detail, icon, className, ...options }: FileOptions & {
     title: ReactNode;
     hint?: ReactNode;

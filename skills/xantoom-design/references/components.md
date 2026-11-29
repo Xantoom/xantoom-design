@@ -71,7 +71,7 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
 <div class="x-search"><svg aria-hidden>…</svg><input class="x-input" type="search" placeholder=" " aria-label="…">
   <kbd class="x-kbd">/</kbd><button type="button" aria-label="Clear"><svg aria-hidden>…</svg></button></div>
 <label class="x-dropzone"><svg aria-hidden>…</svg><strong>Drop files here</strong><span>or choose</span>
-  <small>MP4, WebM · 4 GB</small><input type="file" class="x-visually-hidden"></label>   <!-- data-drag while dragging -->
+  <small>MP4, WebM · 4 GB</small><input type="file" accept="video/*"></label>   <!-- data-drag while dragging -->
 <div class="x-slider"><div><label for="t">Warmth</label><output aria-hidden="true">+20</output></div>
   <input class="x-range" id="t" type="range" aria-valuetext="+20" style="--_low: 50%; --_high: 60%"><small>…</small></div>
   <!-- x-range: a thin track filled from --_low to --_high, or --x-range-track (a gradient) in its place -->
@@ -103,7 +103,11 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
   Never − and + buttons on both sides. React: `NumberField` (or `DurationField` for m:ss.cc). Without React,
   `numbers()` from `xantoom-design/extras.js` gives it the same keys, steps and grip (limits from the input's
   `aria-valuemin` and `aria-valuemax`, the step from `data-step`).
-- Settings: rows in one frame, each a label, a muted line saying what it does, and the control at the end. The title
+- A drop zone is pressed to pick files or takes them dropped. Its file input stays hidden even pressed or focused (the
+  zone shows the focus ring). Without React, `dropzones()` from `xantoom-design/extras.js` hands dropped files to the
+  input, filtered by its `accept` and `multiple`, fires `input` and `change`, and sets `data-drag` while a file is over
+  it; React: `DropZone`.
+- Settings: rows on the page, each a label, a muted line saying what it does, and the control at the end. The title
   reads like an `x-dl` term (never small grey capitals). When the frame is narrow, a control without room moves under
   its label; a select or a text field then takes the width, a number keeps its own.
 - A combobox (a search picking one choice from a long list) and a colour field are React components (`Combobox`,
@@ -309,7 +313,7 @@ arrow buttons Windows draws.
 | `<PasswordInput labels={{ show, hide }} …input>` | `x-password`: the input with a button that shows what was typed. Bare: put it in a `Field` |
 | `<NumberField label? value onChange min max step unit format locale>` | Without `label` (and for DurationField too), the bare `x-number`, named by `id`, `aria-label`, `aria-labelledby` and `aria-describedby`: a SettingRow's control. `x-number`: typed freely (checked on leaving or Enter, Escape undoes), dragged from the grip, arrow keys (Shift ×10), Page Up and Down, Home and End, the small arrows; shown with `Intl.NumberFormat` |
 | `<SearchField label value onChange shortcut clearLabel>` | `x-search`: the shortcut (one key, "/") focuses it while empty, then the clear button; Escape clears it before closing what holds it |
-| `<FilePicker accept multiple onFiles>{(pick) => …}</FilePicker>`, `<DropZone title hint detail icon accept multiple onFiles>` | A hidden file input any button opens; the `x-dropzone`, with its drag state |
+| `<FilePicker accept multiple onFiles>{(pick) => …}</FilePicker>`, `<DropZone title hint detail icon accept multiple onFiles>` | A hidden file input any button opens; the `x-dropzone`, with its drag state, keeping only files its `accept` takes (the first one unless `multiple`) |
 | `<Brand name size label>` | An app's logo from `xantoom-design/brand`, its ids unique |
 | `<CommandPalette open onClose label query onQueryChange groups empty>` | Needs `xantoom-design/components/extras.css`. `x-command`: the app filters `groups` (`{ id, label, items: [{ id, label, icon, detail, hint, onSelect }] }`); the first item is active, the arrow keys move it, Enter or a click closes and runs it |
 | `<Toaster label closeLabel>` and `toast()` | The toast region, once per page |

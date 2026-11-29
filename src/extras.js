@@ -1,6 +1,7 @@
 // Xantoom design system: behaviour few pages need, apart from xantoom.js so that one stays small.
 // `contents()` marks the link of the section being read in an .x-toc; `numbers()` gives a plain .x-number field (no
-// React) its keys, steps and grip. Call them once the page is parsed, and again on content inserted later.
+// React) its keys, steps and grip; `dropzones()` lets a plain .x-dropzone take dropped files. Call them once the page is
+// parsed, and again on content inserted later.
 
 const within = (root, selector) => [
 	...(root instanceof Element && root.matches(selector) ? [root] : []),
@@ -100,5 +101,57 @@ export function numbers(root = document) {
 				box.removeAttribute('data-scrubbing');
 			});
 		set(value);
+	}
+}
+
+// --- Drop zones: a dropped file goes to the zone's file input, which fires input and change as if it was picked -----
+
+/** Whether `input`'s accept list (".srt", "video/*", "image/png") takes `file`. */
+const takes = (input, file) => {
+	const accept = input.accept.toLowerCase().split(',').map((a) => a.trim()).filter(Boolean);
+	const name = file.name.toLowerCase();
+	const type = file.type.toLowerCase();
+	return accept.length === 0 || accept.some((a) => (a.startsWith('.') ? name.endsWith(a) : a.endsWith('/*') ? type.startsWith(a.slice(0, -1)) : type === a));
+};
+
+export function dropzones(root = document) {
+	for (const zone of within(root, '.x-dropzone:not([data-x-ready])')) {
+		const input = zone.querySelector('input[type="file"]');
+		if (!input) continue;
+		zone.setAttribute('data-x-ready', '');
+		// Enter and leave fire on every child crossed: a count says when the file has really left the zone.
+		let depth = 0;
+		const files = (event) => event.dataTransfer?.types.includes('Files') && !input.disabled;
+		const end = () => {
+			depth = 0;
+			zone.removeAttribute('data-drag');
+		};
+		zone.addEventListener('dragenter', (event) => {
+			if (!files(event)) return;
+			event.preventDefault();
+			depth += 1;
+			zone.setAttribute('data-drag', '');
+		});
+		zone.addEventListener('dragover', (event) => {
+			if (!files(event)) return;
+			event.preventDefault();
+			event.dataTransfer.dropEffect = 'copy';
+		});
+		zone.addEventListener('dragleave', () => {
+			depth -= 1;
+			if (depth <= 0) end();
+		});
+		zone.addEventListener('drop', (event) => {
+			if (!files(event)) return;
+			event.preventDefault();
+			end();
+			const taken = [...event.dataTransfer.files].filter((file) => takes(input, file)).slice(0, input.multiple ? undefined : 1);
+			if (taken.length === 0) return;
+			const list = new DataTransfer();
+			for (const file of taken) list.items.add(file);
+			input.files = list.files;
+			input.dispatchEvent(new Event('input', { bubbles: true }));
+			input.dispatchEvent(new Event('change', { bubbles: true }));
+		});
 	}
 }

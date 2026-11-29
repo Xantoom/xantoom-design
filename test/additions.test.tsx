@@ -40,7 +40,8 @@ describe('react controls', () => {
 
 	test('a drop zone is a label around a hidden file input', () => {
 		const out = html(<DropZone title="Drop" accept="image/*" onFiles={noop} />);
-		expect(out).toMatch(/^<label class="x-dropzone"><strong>Drop<\/strong><input accept="image\/\*" class="x-visually-hidden" type="file"\/><\/label>$/);
+		// data-x-ready: extras.js dropzones() leaves it to React. The CSS hides the input, even pressed or focused.
+		expect(out).toMatch(/^<label class="x-dropzone" data-x-ready=""><strong>Drop<\/strong><input accept="image\/\*" type="file"\/><\/label>$/);
 	});
 
 	test('a disabled option stays visible, its radio disabled', () => {

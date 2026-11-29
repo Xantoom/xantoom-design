@@ -2,6 +2,7 @@ import { IconButton } from './button';
 import { Field, type ControlProps, type FieldProps } from './field';
 import {
 	type CSSProperties,
+	type DragEvent,
 	type InputHTMLAttributes,
 	type KeyboardEvent,
 	type PointerEvent,
@@ -366,7 +367,20 @@ function FileInput({ onFiles, ...props }: FileOptions & Omit<InputHTMLAttributes
 	);
 }
 
-/** A drop zone that is also a button: drop files on it, or press it to choose them. */
+/** Whether an accept list (".srt", "video/*", "image/png") takes `file`. */
+function takes(accept: string | undefined, file: File): boolean {
+	const types = (accept ?? '').toLowerCase().split(',').map((a) => a.trim()).filter(Boolean);
+	const name = file.name.toLowerCase();
+	const type = file.type.toLowerCase();
+	return types.length === 0 || types.some((a) => (a.startsWith('.') ? name.endsWith(a) : a.endsWith('/*') ? type.startsWith(a.slice(0, -1)) : type === a));
+}
+
+const carriesFiles = (event: DragEvent): boolean => event.dataTransfer.types.includes('Files');
+
+/**
+ * A drop zone that is also a button: drop files on it, or press it to choose them. A dropped file that its `accept`
+ * refuses is left out, and only the first is kept unless `multiple`.
+ */
 export function DropZone({
 	title,
 	hint,
@@ -376,34 +390,49 @@ export function DropZone({
 	...options
 }: FileOptions & { title: ReactNode; hint?: ReactNode; detail?: ReactNode; icon?: ReactNode; className?: string }): ReactElement {
 	const [over, setOver] = useState(false);
+	// Enter and leave fire on every child crossed: a count says when the file has really left the zone.
+	const depth = useRef(0);
+	const end = (): void => {
+		depth.current = 0;
+		setOver(false);
+	};
 	return (
 		<label
 			className={className ? `x-dropzone ${className}` : 'x-dropzone'}
+			// Marked ready, so extras.js dropzones() leaves it to React.
+			data-x-ready=""
 			data-drag={over ? '' : undefined}
-			onDragOver={(event) => {
+			onDragEnter={(event) => {
+				if (!carriesFiles(event)) return;
 				event.preventDefault();
+				depth.current += 1;
 				setOver(true);
 			}}
-			onDragLeave={(event) => {
-				if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOver(false);
+			onDragOver={(event) => {
+				if (!carriesFiles(event)) return;
+				event.preventDefault();
+				event.dataTransfer.dropEffect = 'copy';
+			}}
+			onDragLeave={() => {
+				depth.current -= 1;
+				if (depth.current <= 0) end();
 			}}
 			onDrop={(event) => {
+				if (!carriesFiles(event)) return;
 				event.preventDefault();
-				setOver(false);
-				const files = [...event.dataTransfer.files];
-				if (files.length > 0) options.onFiles(multiple(options) ? files : files.slice(0, 1));
+				end();
+				const files = [...event.dataTransfer.files].filter((file) => takes(options.accept, file));
+				if (files.length > 0) options.onFiles(options.multiple === true ? files : files.slice(0, 1));
 			}}
 		>
 			{icon}
 			<strong>{title}</strong>
 			{hint ? <span>{hint}</span> : null}
 			{detail ? <small>{detail}</small> : null}
-			<FileInput {...options} className="x-visually-hidden" />
+			<FileInput {...options} />
 		</label>
 	);
 }
-
-const multiple = (options: FileOptions): boolean => options.multiple === true;
 
 /**
  * A setting on a range: its label, the value (`format`), and the range filled from the neutral value to the thumb, or

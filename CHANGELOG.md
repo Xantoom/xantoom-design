@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.6
+
+- `x-dropzone`: a pointer cursor, no text selection, and its file input stays hidden even pressed or focused (the
+  native "Choose file" button no longer flashes in); the zone shows the focus ring. Write `<input type="file">` inside
+  it, without `x-visually-hidden`.
+- `dropzones()` in `extras.js`: a plain drop zone takes dropped files, filtered by the input's `accept` and
+  `multiple`, and fires `input` and `change` as if they had been picked; `data-drag` holds while the file crosses the
+  zone's children.
+- React `DropZone`: the drag state no longer flickers over its text, a dragged text or link is ignored, and a dropped
+  file its `accept` refuses is left out.
+
 ## 0.8.5
 
 - `x-flag`: every flag has one shape, 3:2, so flags line up in a row or a list; a wider flag (the United Kingdom,

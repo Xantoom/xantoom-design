@@ -8,7 +8,7 @@ const NNB = '\u202f';
 export const fr = {
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.8.5: every flag has one 3:2 shape, never a square.': `Version 0.8.5${NB}: tous les drapeaux ont la même forme 3:2, jamais carrée.`,
+	'Version 0.8.6: drop zones take a dropped file cleanly, with or without React.': `Version 0.8.6${NB}: les zones de dépôt prennent proprement un fichier glissé, avec ou sans React.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',
@@ -223,6 +223,7 @@ export const fr = {
 	'x-enter (press to replay)': 'x-enter (appuyez pour rejouer)',
 	'44 px hit area on touch screens': `Zone de 44${NB}px sur écran tactile`,
 	'Native file input': 'Champ fichier natif',
+	'Ready: {names}': `Prêt${NB}: {names}`,
 	Scrolling: 'Défilement',
 	Cover: 'Couverture',
 	': this list scrolls without a bar.': `${NB}: cette liste défile sans barre.`,
