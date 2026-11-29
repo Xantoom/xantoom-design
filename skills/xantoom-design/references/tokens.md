@@ -12,11 +12,15 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 | `--x-surface` | A band or panel on the ground |
 | `--x-raised` | Cards, fields, menus, dialogs |
 | `--x-line` | Decorative separators. Never the only edge of a control |
+| `--x-sunken`, `--x-sunken-strong` | A well below the ground: code blocks, an inspector's inset, a track. Derived from `--x-bg`, so a theme's ground follows |
+| `--x-stage` | Behind a picture or a video: near black in dark mode, a deep grey in light, so the frame reads as a frame |
 | `--x-line-strong` | Lines that must show: outlined tags, scrollbars, emphasised dividers |
 | `--x-control-border` | Edge of fields, checkboxes and switches (3:1 on every surface) |
 | `--x-fg`, `--x-fg-muted`, `--x-fg-faint` | Text: body, secondary, metadata and placeholders (all 4.5:1) |
 | `--x-success`, `--x-warning`, `--x-danger`, `--x-info` | Status text and marks (4.5:1). Tints: `color-mix(in oklab, var(--x-danger) 14%, transparent)` |
 | `--x-on-danger` | Text on a `--x-danger` fill |
+| `--x-on-accent` | Text on a flat `--x-accent` background (a selected day, a small marker); text on the gradient is `--x-on-fill` |
+| `--x-series-1` to `-6`, `--x-on-series` | Chart and category colours (blue, orange, green, magenta, violet, teal), 4.5:1 on every surface, with their ink. `data-series="1"`–`"6"` picks one for a zone |
 | `--x-overlay` | Modal backdrop |
 | `--x-accent-hover` | Hovered links and accent text (pulled toward `--x-fg`) |
 | `--x-hover`, `--x-press` | Translucent tints for hovered and pressed surfaces |
@@ -67,6 +71,9 @@ checked options, links, focus rings.
 `--x-scope-ink` is required; `--x-scope-text` defaults to `--x-scope`. The zone's fill is flat (`--x-fill` becomes
 `linear-gradient(var(--x-scope) 0 0)`, never a bare colour: it is a background image). Test the colours with
 `xantoom-design contrast` like a theme's.
+
+`data-series="1"` to `"6"` is the same zone with a chart series' colours, contrast-tested already. `data-x-scheme="dark"`
+(or `"light"`) holds a zone in one scheme whatever the page's: a player, a code preview.
 
 ## Writing CSS with tokens
 

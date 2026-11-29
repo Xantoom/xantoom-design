@@ -169,3 +169,31 @@ export function MenuGroup({ label, children }: { label: string; children: ReactN
 export function MenuSeparator(): ReactElement {
 	return <hr className="x-menu-separator" />;
 }
+
+/**
+ * A button of the caller's (an icon, a flag) that opens a short list of choices, the current one checked: a language, a
+ * theme, a track. Unlike a Select, the button shows nothing of the choice by itself.
+ */
+export function ChoiceMenu<T extends string>({
+	trigger,
+	label,
+	choices,
+	value,
+	onChange,
+}: {
+	trigger: (props: MenuTriggerProps) => ReactNode;
+	label: string;
+	choices: readonly { value: T; label: ReactNode; icon?: ReactNode; description?: ReactNode }[];
+	value: T;
+	onChange: (value: T) => void;
+}): ReactElement {
+	return (
+		<Menu trigger={trigger} label={label}>
+			{choices.map((choice) => (
+				<MenuItem key={choice.value} icon={choice.icon} description={choice.description} checked={choice.value === value} onSelect={() => onChange(choice.value)}>
+					{choice.label}
+				</MenuItem>
+			))}
+		</Menu>
+	);
+}

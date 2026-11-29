@@ -33,6 +33,13 @@ describe('signature', () => {
 			for (const surface of SURFACES)
 				expect(contrast(color(base, '--x-control-border', mode), color(base, surface, mode))).toBeGreaterThanOrEqual(NON_TEXT);
 		});
+		test(`chart series are legible on every surface and under their ink (${mode})`, () => {
+			for (let n = 1; n <= 6; n++) {
+				const series = color(base, `--x-series-${n}`, mode);
+				for (const surface of SURFACES) expect(contrast(series, color(base, surface, mode))).toBeGreaterThanOrEqual(TEXT);
+				expect(contrast(color(base, '--x-on-series', mode), series)).toBeGreaterThanOrEqual(TEXT);
+			}
+		});
 		test(`text on a danger fill is legible (${mode})`, () => {
 			expect(contrast(color(base, '--x-on-danger', mode), color(base, '--x-danger', mode))).toBeGreaterThanOrEqual(TEXT);
 		});
@@ -48,6 +55,9 @@ for (const file of themes) {
 			test(`on-fill reads on every fill stop (${mode})`, () => {
 				for (const stop of ['--x-fill-1', '--x-fill-2', '--x-fill-3'])
 					expect(contrast(color(theme, '--x-on-fill', mode), color(theme, stop, mode))).toBeGreaterThanOrEqual(TEXT);
+			});
+			test(`on-accent reads on the accent (${mode})`, () => {
+				expect(contrast(color(base, '--x-on-accent', mode), color(theme, '--x-accent', mode))).toBeGreaterThanOrEqual(TEXT);
 			});
 			test(`the accent is text-legible on every surface (${mode})`, () => {
 				for (const surface of SURFACES)

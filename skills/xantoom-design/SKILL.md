@@ -4,7 +4,7 @@ description: The Xantoom design system, shared by every Xantoom web app (Vixion,
 license: MIT
 metadata:
   author: Xantoom
-  version: 0.8.7
+  version: 0.9.0
 ---
 
 # Xantoom design system
@@ -16,7 +16,7 @@ The package is `xantoom-design` (github.com/Xantoom/xantoom-design). It ships pu
 10 KB brotli), one theme file per app (`dist/themes/<app>.css`), DTCG tokens (`tokens/`) and an optional script
 (`dist/xantoom.js`, about 4.5 KB) for what CSS cannot do alone, plus the theme head script and the apps' logos
 (`xantoom-design/brand`). What few pages need is apart: `components/extras.css` (command palette, scrubber, error
-pages, key figures) and `extras.js` (contents that follow the reading, number fields and drop zones without React).
+pages, key figures) and `extras.js` (contents that follow the reading, number fields, drop zones and code copy without React).
 
 ## Before you write UI
 
@@ -78,6 +78,10 @@ pages, key figures) and `extras.js` (contents that follow the reading, number fi
   height (`data-stretch` only for true peers).
 - **Real content, phone first.** Design with the app's real words and numbers, never lorem ipsum or "Item 1", and
   check the result at 360 px wide before the desktop.
+- **Charts and categories use the series.** `--x-series-1` to `-6` (or `data-series`), in order, never the accent
+  or the status colours for data. A seventh category groups the rest as "Other"; the legend names each in words.
+- **Ask, do not confirm().** A destructive or lasting choice asks through `useConfirm()` (or an alert dialog), the
+  verb on its button; never the browser's `confirm()` or `alert()`.
 - **Theme contrast.** An app with its own themes runs `bunx xantoom-design contrast <themes.css> --theme <app>` in its
   tests or CI (`--prefix <app>` when it names some colours itself, `--ground <name>` for each ground of its own): text
   pairs reach 4.5:1 and interface colours 3:1 in every theme. It checks the `data-x-accent` zones in the file too.
@@ -88,7 +92,7 @@ The CSS goes in the project; this skill stays on the machine (`bunx github:Xanto
 updates it). A project never holds a copy of the skill.
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.8.7
+bun add github:Xantoom/xantoom-design#v0.9.0
 ```
 
 ```css
@@ -99,7 +103,9 @@ bun add github:Xantoom/xantoom-design#v0.8.7
 
 A site that uses only some components imports `xantoom-design/foundation` (tokens, reset, base, motion and
 utilities, about 3 KB brotli) plus their families, `xantoom-design/components/<family>.css` (`actions`, `forms`,
-`content`, `feedback`, `navigation`, `overlays`, `extras`; a toast's close button needs `actions`). The skip link is in the
+`content`, `feedback`, `navigation`, `overlays`, `extras`; a toast's close button needs `actions`). Three families are
+never in the full stylesheet: `data` (toolbar, facets, tree, long rows, chart legend), `media` (a player) and `prose`
+(heading anchors, external links, code blocks). The skip link is in the
 foundation: every page has one.
 
 A React and Tailwind app uses the design system's components through `xantoom-design/react` and its tokens through

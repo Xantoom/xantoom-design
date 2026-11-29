@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.9.0
+
+- Tokens: `--x-stage` (behind a picture or a video), `--x-sunken` and `--x-sunken-strong` (code, insets),
+  `--x-on-accent`, and six chart series `--x-series-1` to `-6` with `--x-on-series`, each 4.5:1 on every ground and
+  under its ink (tested). `data-series="1"`–`"6"` gives a zone a series' colours, for a category badge or a tile;
+  `data-x-scheme="dark"` or `"light"` holds a zone in one scheme.
+- Three families outside the full stylesheet. `components/data.css`: `x-toolbar`, `x-facet` (a facet's values with
+  their counts), `x-tree`, `x-rows`, `x-legend`, `x-chart-tip`. `components/media.css`: `x-player` with its bar,
+  time and `x-volume`. `components/prose.css`: heading anchors, an arrow on links that leave the site, `x-code` with a
+  copy button (`copies()` in `extras.js`).
+- `x-avatars` (overlapping people), `x-loading` (shows after a beat), `.x-field[data-layout="row"]` (an inspector
+  row), `x-tile` for any brand (`--x-tile`, `data-ink="dark"`) or category, and sign-in buttons documented.
+- A busy button keeps its pointer events and shows the progress cursor; `enhance()` swallows a second press.
+- Menus and popovers grow from their button.
+- React: `Card`, `StatusPage`, `Loading`, `AvatarStack`, `ChoiceMenu`, `useConfirm()` (an alert dialog that resolves
+  to true or false), `VirtualRows`, `Tree` (ARIA tree keys) and `FacetFilter`. The React budget is 13 KB.
+- The skill: chart and category colours come from the series; a lasting choice asks through `useConfirm()`, never
+  `confirm()`.
+
 ## 0.8.7
 
 - Every clickable element shows a pointer: the reset restates it on a file input's own button and a colour swatch

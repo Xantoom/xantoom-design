@@ -105,12 +105,12 @@
 		inline-size: 100%;
 	}
 
-	/* Busy: a spinner over the label, which keeps its room (nothing beside the button moves) and stays its name; no
-	   second submit. */
+	/* Busy: a spinner over the label, which keeps its room (nothing beside the button moves) and stays its name; the
+	   progress cursor says it is working, and xantoom.js swallows a second press (no second submit). */
 	&[aria-busy="true"] {
 		position: relative;
 		color: transparent;
-		pointer-events: none;
+		cursor: progress;
 
 		&::before {
 			content: "";

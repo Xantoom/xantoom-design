@@ -1,4 +1,5 @@
 import { closeTopLayer, enhance, focusInitial } from 'xantoom-design/js';
+import { Button } from './button';
 import { CloseProvider } from './popover';
 import {
 	type DialogHTMLAttributes,
@@ -151,4 +152,61 @@ export function useModal(
 		onClose();
 	}, [onClose]);
 	return { ref, element, shown, closed };
+}
+
+export interface ConfirmOptions {
+	title: ReactNode;
+	description?: ReactNode;
+	/** The button that says yes (the action's verb: "Delete"), last. */
+	confirm: ReactNode;
+	/** The button that says no, first and focused. */
+	cancel: ReactNode;
+	tone?: 'danger';
+	icon?: ReactNode;
+}
+
+/**
+ * A question that waits for its answer, in place of the browser's confirm(): render `dialog` once, then
+ * `if (await ask({ title, confirm, cancel }))`. Escape and the cancel button answer false.
+ */
+export function useConfirm(): [dialog: ReactElement, ask: (options: ConfirmOptions) => Promise<boolean>] {
+	const [open, setOpen] = useState(false);
+	// The last question stays drawn while the dialog closes.
+	const [options, setOptions] = useState<ConfirmOptions | null>(null);
+	const resolve = useRef<((yes: boolean) => void) | null>(null);
+	const ask = useCallback(
+		(next: ConfirmOptions) =>
+			new Promise<boolean>((done) => {
+				resolve.current?.(false);
+				resolve.current = done;
+				setOptions(next);
+				setOpen(true);
+			}),
+		[],
+	);
+	const settle = (yes: boolean): void => {
+		resolve.current?.(yes);
+		resolve.current = null;
+		setOpen(false);
+	};
+	const dialog = (
+		<Dialog
+			open={open}
+			onClose={() => settle(false)}
+			variant="alert"
+			tone={options?.tone}
+			icon={options?.icon}
+			title={options?.title}
+			description={options?.description}
+			actions={
+				<>
+					<Button onClick={() => settle(false)}>{options?.cancel}</Button>
+					<Button variant={options?.tone === 'danger' ? 'danger' : 'primary'} onClick={() => settle(true)}>
+						{options?.confirm}
+					</Button>
+				</>
+			}
+		/>
+	);
+	return [dialog, ask];
 }

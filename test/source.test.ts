@@ -55,11 +55,15 @@ describe('budgets (brotli)', () => {
 	test('the script stays under 4.5 KB', () => expect(brotli('dist/xantoom.js')).toBeLessThan(4.5 * 1024));
 	// Apps bundle only the components they import (one ES module, tree-shaken): this is the cost of all of them, so it
 	// grows with the catalogue (9 KB since 0.6 added Combobox, ColorField, Settings and DurationField; 10 KB since 0.7
-	// made Select a listbox of its own, which replaces React Aria's in the apps).
-	test('the React components stay under 10 KB', () => expect(brotli('dist/react.js')).toBeLessThan(10 * 1024));
+	// made Select a listbox of its own, which replaces React Aria's in the apps; 13 KB since 0.9 added Card, StatusPage,
+	// useConfirm, ChoiceMenu, VirtualRows, Tree and FacetFilter, which the apps each kept a copy of).
+	test('the React components stay under 13 KB', () => expect(brotli('dist/react.js')).toBeLessThan(13 * 1024));
 	test('the extras stay under 2 KB, script and stylesheet', () => {
 		expect(brotli('dist/extras.js')).toBeLessThan(2 * 1024);
 		expect(brotli('dist/components/extras.css')).toBeLessThan(2 * 1024);
+	});
+	test('the optional families stay under 2 KB each', () => {
+		for (const name of ['data', 'media', 'prose']) expect(brotli(`dist/components/${name}.css`)).toBeLessThan(2 * 1024);
 	});
 	test('the theme head script stays under 0.5 KB', () => expect(brotli('dist/theme-head.js')).toBeLessThan(512));
 	test('a theme stays under 0.5 KB', () => {

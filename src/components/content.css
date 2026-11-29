@@ -257,6 +257,35 @@
 	}
 }
 
+/*
+ * People together (who is here, who took part): <div class="x-avatars" role="group" aria-label="3 people here">
+ * <span class="x-avatar">…</span>…<span class="x-avatar">+4</span></div>. Each overlaps the one before, cut out of
+ * it by a ring of the ground; the last says how many more.
+ */
+.x-avatars {
+	display: flex;
+	align-items: center;
+
+	& > .x-avatar {
+		box-shadow: 0 0 0 2px var(--_ring, var(--x-bg));
+		/* A touch smaller initials, so the next avatar never covers a letter. */
+		font-size: calc(var(--_size, 2.5rem) * 0.36);
+
+		& + .x-avatar {
+			margin-inline-start: calc(var(--_size, 2.5rem) * -0.15);
+		}
+
+		/* The plain ground is a tint: made solid here, so the avatar under it does not show through. */
+		&:not([data-hue]) {
+			background-color: color-mix(in oklab, var(--x-fg) 7%, var(--_ring, var(--x-bg)));
+		}
+	}
+
+	& > :is(a, button) {
+		border-radius: 50%;
+	}
+}
+
 .x-kbd {
 	display: inline-flex;
 	align-items: center;

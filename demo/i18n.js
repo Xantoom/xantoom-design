@@ -6,9 +6,55 @@ const NNB = '\u202f';
 
 /** @type {Record<string, string>} */
 export const fr = {
+	'Chart series': 'Séries de graphique',
+	'Signups': 'Inscriptions',
+	'Trials': 'Essais',
+	'Renewals': 'Renouvellements',
+	'Upgrades': 'Montées en gamme',
+	'Referrals': 'Parrainages',
+	'Imports': 'Imports',
+	'Research': 'Recherche',
+	'Fieldwork': 'Terrain',
+	'Archive': 'Archives',
+	'In a category': 'Dans une catégorie',
+	'Data, media and reading': 'Données, médias et lecture',
+	'New recording': 'Nouvel enregistrement',
+	'Tree': 'Arborescence',
+	'First age': 'Premier âge',
+	'People here': 'Personnes présentes',
+	'7 people here': '7 personnes présentes',
+	'{count} people here': '{count} personnes présentes',
+	'Inspector': 'Inspecteur',
+	'Frame rate': 'Images par seconde',
+	'Loop': 'En boucle',
+	'Starts again at the end.': 'Reprend au début à la fin.',
+	'Chart readout': 'Lecture du graphique',
+	'Nov 28': '28 nov.',
+	'Player': 'Lecteur',
+	'Play': 'Lecture',
+	'Mute': 'Couper le son',
+	'Full screen': 'Plein écran',
+	'Sign in': 'Connexion',
+	'Continue with a passkey': 'Continuer avec une clé d’accès',
+	'Continue with email': 'Continuer avec un e-mail',
+	'Setup': 'Installation',
+	'Link to this section': 'Lien vers cette section',
+	'Install the package from': 'Installez le paquet depuis',
+	'its repository': 'son dépôt',
+	', then import it:': `, puis importez-le${NB}:`,
+	'Copy': 'Copier',
+	'Copied': 'Copié',
+	'Data and pages': 'Données et pages',
+	'Colour scheme': 'Mode de couleur',
+	'System': 'Système',
+	'Light': 'Clair',
+	'Dark': 'Sombre',
+	'Log': 'Journal',
+	'Line {n}': 'Ligne {n}',
+	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.8.7: everything clickable shows a pointer, a file input’s button included.': `Version 0.8.7${NB}: tout ce qui se clique affiche la main, y compris le bouton d’un champ fichier.`,
+	'Version 0.9.0: data, media and reading families, chart series, Card, Tree, long rows and a confirm that waits.': `Version 0.9.0${NB}: familles données, médias et lecture, séries de graphique, Card, Tree, longues listes et une confirmation qui attend.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',
@@ -367,7 +413,7 @@ export function onLang(fn) {
 	return () => listeners.delete(fn);
 }
 
-const ATTRS = ['aria-label', 'placeholder', 'data-tip', 'data-tip-sub', 'data-label-system', 'data-label-light', 'data-label-dark', 'data-close-label', 'title', 'alt', 'aria-valuetext'];
+const ATTRS = ['aria-label', 'placeholder', 'data-tip', 'data-tip-sub', 'data-label-system', 'data-label-light', 'data-label-dark', 'data-close-label', 'title', 'alt', 'aria-valuetext', 'data-copied'];
 const SKIP = 'script, style, code, kbd, [translate="no"], #react';
 const texts = new WeakMap();
 const attrs = new WeakMap();

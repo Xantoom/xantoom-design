@@ -345,6 +345,190 @@
 					"hex": "#1f0805"
 				}
 			}
+		},
+		"on-accent": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [
+					1.0,
+					1.0,
+					1.0
+				],
+				"hex": "#ffffff"
+			},
+			"$description": "Text on the plain accent (a selected row, a badge filled with it); text on the gradient is on-fill.",
+			"$extensions": {
+				"app.xantoom.dark": {
+					"colorSpace": "srgb",
+					"components": [
+						0.0667,
+						0.0706,
+						0.0863
+					],
+					"hex": "#111216"
+				}
+			}
+		},
+		"series-1": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [
+					0.0941,
+					0.4157,
+					0.7725
+				],
+				"hex": "#186ac5"
+			},
+			"$description": "Series 1 (blue): a chart line, bar or category. Reaches 4.5:1 on every surface, so it can colour text too.",
+			"$extensions": {
+				"app.xantoom.dark": {
+					"colorSpace": "srgb",
+					"components": [
+						0.1804,
+						0.5412,
+						0.9569
+					],
+					"hex": "#2e8af4"
+				}
+			}
+		},
+		"series-2": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [
+					0.6824,
+					0.3059,
+					0.102
+				],
+				"hex": "#ae4e1a"
+			},
+			"$description": "Series 2 (orange).",
+			"$extensions": {
+				"app.xantoom.dark": {
+					"colorSpace": "srgb",
+					"components": [
+						0.9922,
+						0.4118,
+						0.0
+					],
+					"hex": "#fd6900"
+				}
+			}
+		},
+		"series-3": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [
+					0.0078,
+					0.4824,
+					0.2157
+				],
+				"hex": "#027b37"
+			},
+			"$description": "Series 3 (green).",
+			"$extensions": {
+				"app.xantoom.dark": {
+					"colorSpace": "srgb",
+					"components": [
+						0.0,
+						0.7804,
+						0.3608
+					],
+					"hex": "#00c75c"
+				}
+			}
+		},
+		"series-4": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [
+					0.7529,
+					0.1686,
+					0.5137
+				],
+				"hex": "#c02b83"
+			},
+			"$description": "Series 4 (pink).",
+			"$extensions": {
+				"app.xantoom.dark": {
+					"colorSpace": "srgb",
+					"components": [
+						0.902,
+						0.3176,
+						0.6392
+					],
+					"hex": "#e651a3"
+				}
+			}
+		},
+		"series-5": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [
+					0.5098,
+					0.2784,
+					0.8039
+				],
+				"hex": "#8247cd"
+			},
+			"$description": "Series 5 (violet).",
+			"$extensions": {
+				"app.xantoom.dark": {
+					"colorSpace": "srgb",
+					"components": [
+						0.6471,
+						0.4235,
+						0.9647
+					],
+					"hex": "#a56cf6"
+				}
+			}
+		},
+		"series-6": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [
+					0.0275,
+					0.4588,
+					0.5373
+				],
+				"hex": "#077589"
+			},
+			"$description": "Series 6 (teal).",
+			"$extensions": {
+				"app.xantoom.dark": {
+					"colorSpace": "srgb",
+					"components": [
+						0.0,
+						0.8196,
+						0.9529
+					],
+					"hex": "#00d1f3"
+				}
+			}
+		},
+		"on-series": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [
+					1.0,
+					1.0,
+					1.0
+				],
+				"hex": "#ffffff"
+			},
+			"$description": "Text on a series colour filled in (a category tile, a bar label).",
+			"$extensions": {
+				"app.xantoom.dark": {
+					"colorSpace": "srgb",
+					"components": [
+						0.0667,
+						0.0706,
+						0.0863
+					],
+					"hex": "#111216"
+				}
+			}
 		}
 	},
 	"font": {

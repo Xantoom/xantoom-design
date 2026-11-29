@@ -1,0 +1,80 @@
+/*
+ * Media: a player's frame and its controls. Not in the full stylesheet: import components/media.css where a page plays
+ * video or audio. The bar uses the actions (buttons), forms (x-range) and extras (x-scrubber) families.
+ *
+ * <div class="x-player" data-x-scheme="dark"><video …></video>
+ *   <div class="x-player-bar"><button class="x-button" data-variant="ghost" data-icon aria-label="Play">…</button>
+ *     <div class="x-scrubber" …>…</div><span class="x-player-time">0:43 / 2:04</span>
+ *     <div class="x-volume"><button class="x-button" data-variant="ghost" data-icon aria-label="Mute">…</button>
+ *       <input class="x-range" type="range" aria-label="Volume"></div></div></div>
+ * data-x-scheme="dark" keeps the player dark in both themes. The bar shows while the pointer or the focus is on the
+ * player, and always while it is paused (data-paused, set by the app).
+ */
+.x-player {
+	position: relative;
+	display: grid;
+	overflow: hidden;
+	border-radius: var(--x-radius-lg);
+	background-color: var(--x-stage);
+	container-type: inline-size;
+
+	& > :is(video, img, canvas) {
+		grid-area: 1 / 1;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: contain;
+	}
+}
+
+.x-player-bar {
+	grid-area: 1 / 1;
+	align-self: end;
+	display: flex;
+	align-items: center;
+	gap: var(--x-space-2);
+	padding: var(--x-space-6) var(--x-space-3) var(--x-space-2);
+	/* A scrim under the controls only, so the picture keeps its colours above them. */
+	background: linear-gradient(transparent, color-mix(in oklab, black 72%, transparent));
+	color: var(--x-fg);
+	opacity: 0;
+	transition: opacity var(--x-duration-base) var(--x-ease-out);
+
+	.x-player:is(:hover, :focus-within, [data-paused]) > & {
+		opacity: 1;
+	}
+
+	& > .x-scrubber {
+		flex: 1;
+		min-inline-size: 4rem;
+	}
+
+	/* On a touch screen nothing hovers: the bar stays. */
+	@media (hover: none) {
+		opacity: 1;
+	}
+}
+
+.x-player-time {
+	flex: none;
+	font-size: var(--x-text-sm);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* A speaker button and its level beside it; the level folds away in a narrow player. */
+.x-volume {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--x-space-1);
+
+	& > .x-range {
+		inline-size: 5rem;
+	}
+
+	@container (width < 28rem) {
+		& > .x-range {
+			display: none;
+		}
+	}
+}

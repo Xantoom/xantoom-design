@@ -102,6 +102,115 @@ export function Spinner({ label, size }: { label: string; size?: 'sm' | 'lg' }):
 	return <span className="x-spinner" role="status" aria-label={label} data-size={size} />;
 }
 
+/** People together (who is here, who took part): their avatars overlapping, past `max` the rest as "+N". */
+export function AvatarStack({
+	people,
+	label,
+	max = 4,
+	size,
+}: {
+	people: readonly { id: string; name: string; src?: string | null }[];
+	/** Names the group, with its count ("3 people here"). */
+	label: string;
+	max?: number;
+	size?: 'sm' | 'lg';
+}): ReactElement {
+	const shown = people.length > max ? people.slice(0, max - 1) : people;
+	const rest = people.length - shown.length;
+	return (
+		<div className="x-avatars" role="group" aria-label={label}>
+			{shown.map((person) => (
+				<Avatar key={person.id} name={person.name} src={person.src} seed={person.id} size={size} />
+			))}
+			{rest > 0 ? (
+				<span className="x-avatar" data-size={size} aria-hidden="true">
+					+{rest}
+				</span>
+			) : null}
+		</div>
+	);
+}
+
+/** A page or a panel that waits: it fills its box, and shows only after a beat (a quick answer never flashes it). */
+export function Loading({ label }: { label: string }): ReactElement {
+	return (
+		<div className="x-loading" role="status" aria-label={label}>
+			<span className="x-spinner" data-size="lg" aria-hidden="true" />
+		</div>
+	);
+}
+
+/** A titled block (a card): its head with a mark, a count and actions, then what it holds. */
+export function Card({
+	title,
+	count,
+	mark,
+	actions,
+	level = 3,
+	flush,
+	variant,
+	children,
+	className,
+}: {
+	title: ReactNode;
+	/** A total, quiet after the title. */
+	count?: ReactNode;
+	/** A number or an icon before the title. */
+	mark?: ReactNode;
+	/** Buttons at the end of the head. */
+	actions?: ReactNode;
+	level?: 2 | 3 | 4;
+	/** The content edge to edge (a table, a list): the head keeps its padding and a line under it. */
+	flush?: boolean;
+	variant?: 'flat';
+	children?: ReactNode;
+	className?: string;
+}): ReactElement {
+	const Heading = `h${level}` as const;
+	return (
+		<section className={className ? `x-card ${className}` : 'x-card'} data-flush={flush ? '' : undefined} data-variant={variant}>
+			<header className="x-card-head">
+				{mark === undefined ? null : <span className="x-card-mark">{mark}</span>}
+				<Heading>
+					{title}
+					{count === undefined ? null : <> <span className="x-count">{count}</span></>}
+				</Heading>
+				{actions ? <div className="x-card-actions">{actions}</div> : null}
+			</header>
+			{children}
+		</section>
+	);
+}
+
+/** 404, an error, offline: what happened and a way out (`children`: the buttons). The same layout in every app. */
+export function StatusPage({
+	title,
+	text,
+	code,
+	icon,
+	children,
+	as: Root = 'main',
+}: {
+	title: ReactNode;
+	text?: ReactNode;
+	/** "404", "500": small, above the title. */
+	code?: ReactNode;
+	icon?: ReactNode;
+	children?: ReactNode;
+	/** `div` inside a page that has its own <main>. */
+	as?: 'main' | 'div';
+}): ReactElement {
+	return (
+		<Root className="x-status-page">
+			{icon ? <span className="x-status-icon">{icon}</span> : null}
+			{code === undefined ? null : <p data-code="">{code}</p>}
+			<h1>{title}</h1>
+			{text ? <p>{text}</p> : null}
+			{children ? <div className="x-cluster">{children}</div> : null}
+		</Root>
+	);
+}
+
 /** The page's toast region, for `toast()`. One per page. */
 export function Toaster({ label, closeLabel }: { label: string; closeLabel: string }): ReactElement {
 	return <section className="x-toaster" popover="manual" role="region" aria-label={label} data-close-label={closeLabel} />;

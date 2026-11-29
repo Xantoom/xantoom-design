@@ -1,7 +1,7 @@
 // Xantoom design system: behaviour few pages need, apart from xantoom.js so that one stays small.
 // `contents()` marks the link of the section being read in an .x-toc; `numbers()` gives a plain .x-number field (no
-// React) its keys, steps and grip; `dropzones()` lets a plain .x-dropzone take dropped files. Call them once the page is
-// parsed, and again on content inserted later.
+// React) its keys, steps and grip; `dropzones()` lets a plain .x-dropzone take dropped files; `copies()` wires the copy
+// button of each .x-code block. Call them once the page is parsed, and again on content inserted later.
 
 const within = (root, selector) => [
 	...(root instanceof Element && root.matches(selector) ? [root] : []),
@@ -152,6 +152,28 @@ export function dropzones(root = document) {
 			input.files = list.files;
 			input.dispatchEvent(new Event('input', { bubbles: true }));
 			input.dispatchEvent(new Event('change', { bubbles: true }));
+		});
+	}
+}
+
+// --- Code blocks: the copy button copies the block, then says so for a moment ------------------------------------
+
+export function copies(root = document) {
+	for (const button of within(root, '.x-code-copy:not([data-x-ready])')) {
+		button.setAttribute('data-x-ready', '');
+		const label = button.getAttribute('aria-label');
+		let timer = 0;
+		button.addEventListener('click', async () => {
+			const code = button.closest('.x-code')?.querySelector('pre');
+			if (!code) return;
+			await navigator.clipboard.writeText(code.innerText);
+			button.setAttribute('data-state', 'copied');
+			button.setAttribute('aria-label', button.dataset.copied ?? label ?? '');
+			clearTimeout(timer);
+			timer = setTimeout(() => {
+				button.removeAttribute('data-state');
+				if (label) button.setAttribute('aria-label', label);
+			}, 2000);
 		});
 	}
 }

@@ -16,6 +16,14 @@
 		--x-danger: light-dark(#b42318, #ff8a80);
 		--x-info: light-dark(#2457c5, #8fb3ff);
 		--x-on-danger: light-dark(#ffffff, #1f0805);
+		--x-on-accent: light-dark(#ffffff, #111216);
+		--x-series-1: light-dark(#186ac5, #2e8af4);
+		--x-series-2: light-dark(#ae4e1a, #fd6900);
+		--x-series-3: light-dark(#027b37, #00c75c);
+		--x-series-4: light-dark(#c02b83, #e651a3);
+		--x-series-5: light-dark(#8247cd, #a56cf6);
+		--x-series-6: light-dark(#077589, #00d1f3);
+		--x-on-series: light-dark(#ffffff, #111216);
 		--x-font-sans: "Inter Variable", "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", "Roboto", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 		--x-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Menlo", "Consolas", "Noto Sans Mono", monospace;
 		--x-weight-regular: 400;

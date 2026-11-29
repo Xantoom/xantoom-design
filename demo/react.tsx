@@ -4,6 +4,9 @@ import { StrictMode, useRef, useState, useSyncExternalStore, type CSSProperties,
 import { createRoot } from 'react-dom/client';
 import {
 	Avatar,
+	AvatarStack,
+	Card,
+	ChoiceMenu,
 	Brand,
 	Button,
 	buttonProps,
@@ -13,12 +16,14 @@ import {
 	CommandPalette,
 	Dialog,
 	DropZone,
+	FacetFilter,
 	DurationField,
 	Field,
 	FilePicker,
 	Flag,
 	hueOf,
 	IconButton,
+	Loading,
 	Menu,
 	MenuGroup,
 	MenuItem,
@@ -34,14 +39,18 @@ import {
 	Settings,
 	Slider,
 	Spinner,
+	StatusPage,
 	Switch,
 	TextArea,
 	TextField,
 	ThemeCycle,
 	toast,
 	Tooltip,
+	Tree,
 	useClose,
+	useConfirm,
 	useModal,
+	VirtualRows,
 } from 'xantoom-design/react';
 import { currentLang, onLang, t } from './i18n.js';
 
@@ -63,6 +72,9 @@ const I = {
 	monitor: icon('M2 3h20v14H2zM8 21h8M12 17v4'),
 	sun: icon('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2'),
 	moon: icon('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'),
+	folder: icon('M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z'),
+	file: icon('M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5ZM14 3v5h5'),
+	compass: icon('M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M16 8l-2 6-6 2 2-6z'),
 };
 
 const PLACE_NAMES = ['Aster', 'Brume', 'Caldera', 'Dune', 'Éclat', 'Fjord', 'Grève', 'Havre', 'Isthme', 'Jade', 'Karst', 'Lagune', 'Mistral', 'Nacre'];
@@ -293,6 +305,49 @@ function People(): ReactElement {
 	);
 }
 
+function Data({ lang }: { lang: string }): ReactElement {
+	const [status, setStatus] = useState<string[]>(['done']);
+	const [page, setPage] = useState('cities');
+	const [theme, setTheme] = useState<'system' | 'light' | 'dark'>('system');
+	const [confirm, ask] = useConfirm();
+	const number = new Intl.NumberFormat(lang);
+	const people = ['Mila Arnaud', 'Yanis Benali', 'Léa Fontaine', 'Hugo Marchal', 'Aster', 'Nyx', 'Orin'].map((name) => ({ id: name.toLowerCase(), name }));
+	const schemes = { system: I.monitor, light: I.sun, dark: I.moon };
+	return (
+		<Demo title={t('Data and pages')}>
+			<div className="x-cluster" data-gap="2">
+				<FacetFilter label={t('Status')} selected={status} onChange={setStatus}
+					options={[{ value: 'done', label: t('Done'), count: 128 }, { value: 'queued', label: t('Queued'), count: 12 }, { value: 'failed', label: t('Failed'), count: 3 }]} />
+				<ChoiceMenu label={t('Colour scheme')} value={theme} onChange={setTheme}
+					trigger={(props) => <IconButton label={t('Colour scheme')} {...props}>{schemes[theme]}</IconButton>}
+					choices={[{ value: 'system', label: t('System'), icon: I.monitor }, { value: 'light', label: t('Light'), icon: I.sun }, { value: 'dark', label: t('Dark'), icon: I.moon }]} />
+				<Button variant="danger" onClick={async () => {
+					if (await ask({ title: t('Delete this recording?'), description: t('“Northern coast, 26 November” and its 2.4 GB leave the disk for good.'), confirm: t('Delete'), cancel: t('Cancel'), tone: 'danger', icon: I.trash }))
+						toast(t('Recording deleted.'), { tone: 'danger', timeout: 4000 });
+				}}>{t('Delete…')}</Button>
+				<AvatarStack people={people} label={t('{count} people here', { count: String(people.length) })} />
+			</div>
+			{confirm}
+			<Tree label={t('Pages')} selected={page} onSelect={setPage} defaultExpanded={['aster']}
+				nodes={[
+					{ id: 'aster', label: 'Aster', icon: I.folder, children: [{ id: 'cities', label: t('Cities'), icon: I.file }, { id: 'coast', label: t('Northern coast'), icon: I.file }] },
+					{ id: 'timeline', label: t('Timeline'), icon: I.folder, children: [{ id: 'first', label: t('First age'), icon: I.file }] },
+				]} />
+			<Card title={t('Log')} count={number.format(5000)} flush>
+				<VirtualRows count={5000} rowHeight={36} label={t('Log')} className="demo-rows"
+					onAction={(i) => toast(t('Opened “{name}”.', { name: t('Line {n}', { n: number.format(i + 1) }) }), { timeout: 3000 })}
+					render={(i) => <><span className="x-muted x-tabular">{number.format(i + 1)}</span><span className="x-truncate">{t('Frame {n} written', { n: number.format(i * 25) })}</span></>} />
+			</Card>
+			<div className="x-card demo-status" data-variant="flat">
+				<StatusPage as="div" code="404" title={t('This page does not exist')} text={t('The link may be old, or the page has moved.')} icon={I.compass}>
+					<a {...buttonProps({ variant: 'primary' })} href="#main">{t('Back home')}</a>
+				</StatusPage>
+			</div>
+			<div style={{ blockSize: '8rem' }}><Loading label={t('Loading…')} /></div>
+		</Demo>
+	);
+}
+
 function App(): ReactElement {
 	const lang = useSyncExternalStore(onLang, currentLang);
 	return (
@@ -302,6 +357,7 @@ function App(): ReactElement {
 			<Choices lang={lang} />
 			<Overlays />
 			<People />
+			<Data lang={lang} />
 		</div>
 	);
 }

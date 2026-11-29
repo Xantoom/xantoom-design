@@ -24,7 +24,7 @@ name and message comes from the app's translations. `demo/index.html` shows each
 <button class="x-button">Cancel</button>
 <button class="x-button" data-variant="ghost" data-icon aria-label="Settings"><svg aria-hidden="true">…</svg></button>
 <button class="x-button" data-variant="danger">Delete…</button>
-<button class="x-button" data-variant="primary" aria-busy="true" disabled>Saving…</button>
+<button class="x-button" data-variant="primary" aria-busy="true">Saving…</button>   <!-- progress cursor; enhance() swallows a second press -->
 <div class="x-button-group">…buttons…</div>
 <button class="x-cycle" type="button" aria-label="…"><svg data-v="system" data-current>…</svg><svg data-v="light">…</svg><svg data-v="dark">…</svg></button>
 ```
@@ -53,6 +53,8 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
 ## Forms
 
 ```html
+<!-- An inspector or properties row: the label at the start, the control at the end, the hint under both -->
+<div class="x-field" data-layout="row"><label class="x-label" for="fps">Frame rate</label><input class="x-input" id="fps" …></div>
 <div class="x-field">
   <label class="x-label" for="email">Email</label>
   <input class="x-input" id="email" name="email" type="email" autocomplete="email" required
@@ -126,6 +128,7 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
 | `<span class="x-badge" data-tone="accent|success|warning|danger|info">` | Always with text, never colour alone. `data-tone` sets `--x-tone` (not inherited) for any component, the app's own included; without it, muted |
 | `<span class="x-count">12</span>` | A number that grows (unread, results): a pill. A word goes in a badge |
 | `<span class="x-avatar">AB</span>` or with an `<img alt>` | `data-size="sm|lg"`, `data-shape="tile"` (app-icon corner). A quiet ground by default; `data-hue style="--x-hue: 212"`: a colour of the person's own (React `seed`, `hueOf(id)`), readable in both themes |
+| `<div class="x-avatars" role="group" aria-label="4 people here"><span class="x-avatar">…</span>…<span class="x-avatar" aria-hidden="true">+3</span></div>` | People together, overlapping, each ringed in the ground (`--_ring` on another ground). Past four, the rest as "+N". React: `AvatarStack` |
 | `<nav class="x-toc" aria-label="…"><a href="#coasts">Coasts</a><a href="#light" data-level="2">…</a></nav>` | Contents of a long page; `contents()` from `xantoom-design/extras.js` marks the section being read (`aria-current="true"`): its text turns full strength, with no rail or stripe |
 | `<figure class="x-figure"><button type="button" command="show-modal" commandfor="big" aria-label="Enlarge: …"><img …></button><figcaption>…</figcaption></figure>` and `<dialog class="x-dialog x-lightbox" id="big" aria-label="…" closedby="any">…<img …></dialog>` | A captioned picture that opens large |
 | `<kbd class="x-kbd" data-mod>K</kbd>` | `data-mod`: `enhance()` adds ⌘ on Apple devices, Ctrl elsewhere (and says it to screen readers). Join keys with `&nbsp;` |
@@ -144,6 +147,8 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
 ```html
 <progress class="x-progress" value="40" max="100" aria-label="Upload"></progress>   <!-- no value: indeterminate -->
 <span class="x-spinner" role="status" aria-label="Loading…"></span>
+<div class="x-loading" role="status" aria-label="Loading…"><span class="x-spinner" data-size="lg" aria-hidden="true"></span></div>
+<!-- a page or a panel that waits: it fills its box and shows only after 400 ms, so a quick answer never flashes it -->
 <span class="x-skeleton"></span>   <!-- size it (in the app layer) exactly like the content it stands for -->
 <div class="x-banner" data-tone="warning" role="status"><svg aria-hidden>…</svg><p>…</p>
   <button class="x-button" data-size="sm">…</button><button class="x-banner-close" type="button" aria-label="…">…</button></div>
@@ -269,10 +274,33 @@ toast(t('saved'), { tone: 'success', timeout: 6000 });   // persistent without t
 - An alert (`role="alertdialog"`) asks one question that needs an answer: no click outside
   (`closedby="closerequest"`), focus on the safe action.
 
+## Data, media and prose
+
+Three families outside the full stylesheet, each imported where a page needs it: `components/data.css`,
+`components/media.css`, `components/prose.css`.
+
+| Markup | Notes |
+| --- | --- |
+| `<div class="x-toolbar"><div class="x-search">…</div><button class="x-button" popovertarget="f" aria-haspopup="true">Status <span class="x-count">2</span></button><div data-end>…</div></div>` | Above a table or a list: the search takes the room, `data-end` goes to the end. Data family |
+| `<div class="x-popover" id="f" popover><div class="x-facet"><label><input type="checkbox" class="x-checkbox">Done<small>12</small></label>…</div></div>` | A facet's values, each with how many records have it. React: `FacetFilter` |
+| `<ul class="x-tree" role="tree" aria-label="…"><li role="treeitem" aria-expanded="true" aria-selected="false" tabindex="0"><span class="x-tree-row">…<span>Label</span></span><ul role="group">…</ul></li></ul>` | A folder has `aria-expanded` and a chevron, a leaf neither; the keys come with React's `Tree` |
+| `<div class="x-rows" role="grid" tabindex="0">` | A long list drawn by the window: React's `VirtualRows` places its rows. Give it a height |
+| `<ul class="x-legend"><li data-series="1">Signups</li>…</ul>` | A chart's legend: each series a square of its colour and its name |
+| `<div class="x-chart-tip"><p>Nov 28</p><dl><div data-series="1"><dt>Signups</dt><dd>128</dd></div></dl></div>` | What sits under the pointer in a chart; the app places it |
+| `<div class="x-player" data-x-scheme="dark"><video …></video><div class="x-player-bar">…play… <div class="x-scrubber">…</div><span class="x-player-time">0:43 / 2:04</span><div class="x-volume">…mute… <input class="x-range" type="range" aria-label="Volume"></div></div></div>` | A player: the picture on the stage ground, the bar on a scrim while the pointer or focus is on it, and always while paused (`data-paused`) or on a touch screen. The level folds away under 28 rem. Media family, with the scrubber from extras |
+| `<article class="x-prose"><h2 id="setup">Setup <a class="x-anchor" href="#setup" aria-label="Link to this section">#</a></h2>…</article>` | Headings keep clear of a sticky bar when linked; their anchor shows on hover and focus. A link with `target="_blank"` or `rel="external"` ends with a small arrow. Prose family |
+| `<div class="x-code"><pre><code>…</code></pre><button class="x-button x-code-copy" data-variant="ghost" data-size="sm" data-icon type="button" aria-label="Copy" data-copied="Copied"><svg>copy</svg><svg>check</svg></button></div>` | A code block on the sunken ground; `copies()` from `xantoom-design/extras.js` copies it and shows the check for two seconds |
+
+Chart series use `--x-series-1` to `--x-series-6` (blue, orange, green, magenta, violet, teal), each 4.5:1 on every
+ground and under `--x-on-series`, in this order so neighbours differ in hue and lightness. Past six, group the rest
+as "Other". `data-series="1"`–`"6"` on any element sets `--x-scope` (and `--x-scope-ink`) to that series, and the
+accent inside it: a category badge, a tag, a tile.
+
 ## Utilities
 
 `x-visually-hidden`, `x-tabular` (tabular numbers), `x-mono`, `x-muted`, `x-truncate`, `x-display` (hero size),
-`x-flip-rtl` (directional icons), `x-tile` (the brand tile), `x-surface`, `x-raised`, `x-reveal` (rises in on scroll),
+`x-flip-rtl` (directional icons), `x-tile` (the brand tile; `style="--x-tile: <the brand's colour>"` for another brand,
+`data-ink="dark"` on a light one, `data-series` for a category), `x-surface`, `x-raised`, `x-reveal` (rises in on scroll),
 `x-pressable`, `x-enter` and `x-stagger` (see motion), and:
 
 | Utility | Use |
@@ -281,6 +309,11 @@ toast(t('saved'), { tone: 'success', timeout: 6000 });   // persistent without t
 | `x-lazy` | An item of a long list, rendered only near the screen. Set `--x-lazy-size` to its usual height |
 | `x-readable` | A colour someone else chose (a chat name, a label): set `--x-color`, it stays legible in both themes |
 | `x-scrollbar-none`, `x-scrollbar-stable` | Hide a scrollbar (the box still scrolls), or keep its room so content never shifts |
+| `data-x-scheme="dark"` or `"light"` | A zone that keeps one scheme in both themes (a player, a code preview, a photo editor): every token inside follows it |
+
+Sign-in buttons are ordinary buttons with the provider's own mark, which the app supplies (never redrawn or
+recoloured): `<a class="x-button" data-block href="…"><svg aria-hidden="true">…</svg>Continue with …</a>`, one per
+provider, in a stack, the one most people use first. The words come from the app.
 
 Scrollbars are styled everywhere: a rounded thumb of `--x-scrollbar-thumb` (the control edge, 3:1 on every surface,
 the text colour under `prefers-contrast: more`) on `--x-scrollbar-track`, thickening under the pointer. Set those two
@@ -320,3 +353,12 @@ arrow buttons Windows draws.
 | `<Avatar name src size shape seed decorative>`, `<Flag code>`, `<Spinner label>` | Initials when the picture is missing or fails, on a colour of the person's own with `seed` (their id; `hueOf(id)` gives the same hue for a cursor or a name); `decorative` hides it from assistive technology when the name is written beside it; drawn flags (fr, gb, de, it, es) |
 | `<Options legend name value options onChange>` | `x-options`; icon-only when every option has an icon; `disabled` on an option fades it and the arrows skip it |
 | `<ThemeCycle labels icons>` | The `x-cycle` theme switch on `theme.js` |
+| `<Card title count mark actions level flush variant>` | `.x-card` with its `x-card-head`: the mark, the title (`h3`, or `level`) with its count, the actions at the end, then the children |
+| `<StatusPage title text code icon as>` | `.x-status-page` (extras.css): 404, errors, offline; the children are the way out (buttons). `as="div"` inside a page with its own `<main>` |
+| `<Loading label>` | `.x-loading`: a page or a panel that waits, shown only after a beat |
+| `<AvatarStack people label max size>` | `.x-avatars`: `people` (`{ id, name, src }`) overlapping, past `max` the rest as "+N" |
+| `<ChoiceMenu trigger label choices value onChange>` | A Menu of choices (`{ value, label, icon, description }`), the current one checked: a language, a theme, a track |
+| `const [dialog, ask] = useConfirm()` | `if (await ask({ title, description, confirm, cancel, tone, icon }))`: an alert Dialog in place of `confirm()`; render `dialog` once. Escape and cancel answer false |
+| `<VirtualRows count rowHeight render label onAction>` | `.x-rows`: thousands of rows of one height, only those in view drawn; one tab stop, arrows, Page Up and Down, Home and End, Enter or a click for `onAction` |
+| `<Tree nodes label selected onSelect defaultExpanded>` | `.x-tree` from `nodes` (`{ id, label, icon, children }`, `children` on a folder) with the ARIA tree keys; a click selects, and opens or closes a folder |
+| `<FacetFilter label options selected onChange>` | A button with the facet's name and its count, opening `.x-facet` checkboxes (`{ value, label, count }`) |

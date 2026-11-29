@@ -7,3 +7,8 @@ export function numbers(root?: ParentNode): void;
  * input, filtered by its `accept` and `multiple`, which fires `input` and `change` as if they had been picked.
  */
 export function dropzones(root?: ParentNode): void;
+/**
+ * Wires the copy button (`.x-code-copy`) of each `.x-code` block under `root`: it copies the block's text, then for two
+ * seconds has `data-state="copied"` and its `data-copied` label (the app's word for it), read out by screen readers.
+ */
+export function copies(root?: ParentNode): void;

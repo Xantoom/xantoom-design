@@ -14,6 +14,24 @@
 	align-content: start;
 }
 
+/*
+ * An inspector's row: the label reads at the start, the control sits at the end on the same line (a property panel, a
+ * dense form). The hint and the error go under both.
+ */
+.x-field[data-layout="row"] {
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: var(--x-space-4);
+
+	& > :not(.x-label, .x-hint, .x-error) {
+		grid-column: 2;
+	}
+
+	& > :is(.x-hint, .x-error) {
+		grid-column: 1 / -1;
+	}
+}
+
 /* A button standing for the control (a colour, a date): its own width, not the field's. */
 .x-field > .x-button {
 	justify-self: start;

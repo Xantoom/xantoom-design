@@ -16,6 +16,9 @@
 		<link rel="stylesheet" href="../node_modules/@fontsource-variable/jetbrains-mono/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
 		<link rel="stylesheet" href="../dist/components/extras.css">
+		<link rel="stylesheet" href="../dist/components/data.css">
+		<link rel="stylesheet" href="../dist/components/media.css">
+		<link rel="stylesheet" href="../dist/components/prose.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
 		<style>
 			@layer x, demo;
@@ -105,6 +108,14 @@
 				}
 
 				/* A scrolling list: a rule above and below shows where it ends. */
+				.demo-status > .x-status-page {
+					min-block-size: 0;
+				}
+
+				.demo-rows {
+					block-size: 16rem;
+				}
+
 				.demo-scroll {
 					padding-block: var(--x-space-3);
 					border-block: 1px solid var(--x-line);
@@ -145,6 +156,14 @@
 			<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
 			<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
 			<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+			<symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></symbol>
+			<symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+			<symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+			<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+			<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5ZM14 3v5h5"/></symbol>
+			<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect width="12" height="12" x="9" y="9" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+			<symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></symbol>
+			<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-de" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
@@ -152,7 +171,7 @@
 		</svg>
 		<div class="x-banner" data-tone="info" role="status" id="banner">
 			<svg aria-hidden="true"><use href="#i-info"/></svg>
-			<p>Version 0.8.7: everything clickable shows a pointer, a file input’s button included.</p>
+			<p>Version 0.9.0: data, media and reading families, chart series, Card, Tree, long rows and a confirm that waits.</p>
 			<button class="x-button" data-size="sm" type="button" command="show-modal" commandfor="palette">Try the palette</button>
 			<button class="x-banner-close" type="button" aria-label="Close" onclick="this.parentElement.remove()"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 		</div>
@@ -162,7 +181,7 @@
 				<div class="x-cluster" data-gap="2">
 					<span class="x-tile" aria-hidden="true"></span>
 					<strong class="bar-name" translate="no">Xantoom design system</strong>
-					<span class="x-badge" data-tone="accent" id="version">0.8.7</span>
+					<span class="x-badge" data-tone="accent" id="version">0.9.0</span>
 				</div>
 				<div class="x-cluster" data-gap="2">
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language: English">
@@ -229,6 +248,18 @@
 					<div class="swatch"><span style="background: var(--x-warning)"></span>warning</div>
 					<div class="swatch"><span style="background: var(--x-danger)"></span>danger</div>
 					<div class="swatch"><span style="background: var(--x-info)"></span>info</div>
+					<div class="swatch"><span style="background: var(--x-sunken)"></span>sunken</div>
+					<div class="swatch"><span style="background: var(--x-stage)"></span>stage</div>
+				</div>
+				<ul class="x-legend" aria-label="Chart series">
+					<li data-series="1">Signups</li><li data-series="2">Trials</li><li data-series="3">Renewals</li>
+					<li data-series="4">Upgrades</li><li data-series="5">Referrals</li><li data-series="6">Imports</li>
+				</ul>
+				<div class="x-cluster" data-gap="2">
+					<span class="x-badge" data-tone="accent" data-series="1">Research</span>
+					<span class="x-badge" data-tone="accent" data-series="3">Fieldwork</span>
+					<span class="x-badge" data-tone="accent" data-series="4">Archive</span>
+					<button class="x-button" data-variant="primary" type="button" data-series="5">In a category</button>
 				</div>
 			</section>
 
@@ -239,7 +270,7 @@
 					<button class="x-button" type="button">Cancel</button>
 					<button class="x-button" data-variant="ghost" type="button">Ghost</button>
 					<button class="x-button" data-variant="danger" type="button">Delete…</button>
-					<button class="x-button" data-variant="primary" type="button" aria-busy="true" disabled>Saving…</button>
+					<button class="x-button" data-variant="primary" type="button" aria-busy="true">Saving…</button>
 					<button class="x-button" type="button" disabled>Disabled</button>
 					<button class="x-button" data-variant="ghost" data-icon type="button" aria-label="Settings" data-tip="Settings">
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
@@ -550,6 +581,102 @@
 			</section>
 
 			<section class="x-stack" data-gap="6">
+				<h2>Data, media and reading</h2>
+				<div class="x-toolbar">
+					<div class="x-search">
+						<svg aria-hidden="true"><use href="#i-search"/></svg>
+						<input class="x-input" type="search" placeholder="Search recordings" aria-label="Search recordings">
+					</div>
+					<button class="x-button" type="button" popovertarget="f-status" aria-haspopup="true">Status <span class="x-count">2</span></button>
+					<div class="x-popover" id="f-status" popover aria-label="Status">
+						<div class="x-facet">
+							<label><input type="checkbox" class="x-checkbox" checked>Done<small>128</small></label>
+							<label><input type="checkbox" class="x-checkbox" checked>Queued<small>12</small></label>
+							<label><input type="checkbox" class="x-checkbox">Failed<small>3</small></label>
+						</div>
+					</div>
+					<div data-end><button class="x-button" data-variant="primary" type="button">New recording</button></div>
+				</div>
+				<div class="demo-pair">
+					<div class="x-stack" data-gap="4">
+						<h3>Tree</h3>
+						<ul class="x-tree" role="tree" aria-label="Pages">
+							<li role="treeitem" aria-expanded="true" aria-selected="false" tabindex="0" onclick="if(event.target.closest('[role=treeitem]')===this)this.ariaExpanded=String(this.ariaExpanded!=='true')">
+								<span class="x-tree-row"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Aster</span></span>
+								<ul role="group">
+									<li role="treeitem" aria-selected="true" tabindex="-1"><span class="x-tree-row"><svg aria-hidden="true"><use href="#i-file"/></svg><span>Cities</span></span></li>
+									<li role="treeitem" aria-selected="false" tabindex="-1"><span class="x-tree-row"><svg aria-hidden="true"><use href="#i-file"/></svg><span>Northern coast</span></span></li>
+								</ul>
+							</li>
+							<li role="treeitem" aria-expanded="false" aria-selected="false" tabindex="-1" onclick="this.ariaExpanded=String(this.ariaExpanded!=='true')">
+								<span class="x-tree-row"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Timeline</span></span>
+								<ul role="group"><li role="treeitem" aria-selected="false" tabindex="-1"><span class="x-tree-row"><svg aria-hidden="true"><use href="#i-file"/></svg><span>First age</span></span></li></ul>
+							</li>
+						</ul>
+						<h3>People here</h3>
+						<div class="x-avatars" role="group" aria-label="7 people here">
+							<span class="x-avatar" data-hue style="--x-hue: 212">MA</span>
+							<span class="x-avatar" data-hue style="--x-hue: 28">YB</span>
+							<span class="x-avatar" data-hue style="--x-hue: 152">LF</span>
+							<span class="x-avatar" aria-hidden="true">+4</span>
+						</div>
+						<h3>Inspector</h3>
+						<div class="x-stack" data-gap="2">
+							<div class="x-field" data-layout="row"><label class="x-label" for="fps">Frame rate</label><input class="x-input" id="fps" value="25" inputmode="numeric" size="4"></div>
+							<div class="x-field" data-layout="row"><label class="x-label" for="loop">Loop</label><input type="checkbox" class="x-switch" switch role="switch" id="loop" aria-describedby="loop-hint"><p class="x-hint" id="loop-hint">Starts again at the end.</p></div>
+						</div>
+					</div>
+					<div class="x-stack" data-gap="4">
+						<h3>Chart readout</h3>
+						<div class="x-chart-tip" style="pointer-events: auto">
+							<p>Nov 28</p>
+							<dl>
+								<div data-series="1"><dt>Signups</dt><dd>128</dd></div>
+								<div data-series="2"><dt>Trials</dt><dd>46</dd></div>
+							</dl>
+						</div>
+						<h3>Player</h3>
+						<div class="x-player" data-x-scheme="dark" data-paused style="aspect-ratio: 16 / 9">
+							<div class="x-player-bar">
+								<button class="x-button" data-variant="ghost" data-icon type="button" aria-label="Play"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+								<div class="x-scrubber" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="124" aria-valuenow="43" aria-valuetext="0:43" style="--value: 35%; --buffered: 70%">
+									<div class="x-scrubber-track"></div><div class="x-scrubber-thumb"></div>
+								</div>
+								<span class="x-player-time">0:43 / 2:04</span>
+								<div class="x-volume">
+									<button class="x-button" data-variant="ghost" data-icon type="button" aria-label="Mute"><svg aria-hidden="true"><use href="#i-volume"/></svg></button>
+									<input class="x-range" type="range" aria-label="Volume" value="70">
+								</div>
+								<button class="x-button" data-variant="ghost" data-icon type="button" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+							</div>
+						</div>
+						<h3>Sign in</h3>
+						<div class="x-stack" data-gap="2" style="max-inline-size: 22rem">
+							<button class="x-button" data-block type="button"><svg aria-hidden="true"><use href="#i-key"/></svg>Continue with a passkey</button>
+							<button class="x-button" data-block type="button"><svg aria-hidden="true"><use href="#i-mail"/></svg>Continue with email</button>
+						</div>
+						<div class="x-cluster" data-gap="2">
+							<span class="x-tile" style="--x-tile: #24292f" aria-hidden="true"><svg><use href="#i-file"/></svg></span>
+							<span class="x-tile" style="--x-tile: #f6c344" data-ink="dark" aria-hidden="true"><svg><use href="#i-folder"/></svg></span>
+							<span class="x-tile" data-series="3" aria-hidden="true"><svg><use href="#i-mail"/></svg></span>
+						</div>
+					</div>
+				</div>
+				<article class="x-prose x-stack">
+					<h3 id="setup">Setup <a class="x-anchor" href="#setup" aria-label="Link to this section">#</a></h3>
+					<p>Install the package from <a href="https://github.com/Xantoom/xantoom-design" target="_blank" rel="noopener">its repository</a>, then import it:</p>
+					<div class="x-code">
+						<pre><code>@layer x, app;
+@import "xantoom-design/css";</code></pre>
+						<button class="x-button x-code-copy" data-variant="ghost" data-size="sm" data-icon type="button" aria-label="Copy" data-copied="Copied"><svg aria-hidden="true"><use href="#i-copy"/></svg><svg aria-hidden="true"><use href="#i-check"/></svg></button>
+					</div>
+				</article>
+				<div class="x-card" data-variant="flat" style="block-size: 12rem">
+					<div class="x-loading" role="status" aria-label="Loading…"><span class="x-spinner" data-size="lg" aria-hidden="true"></span></div>
+				</div>
+			</section>
+
+			<section class="x-stack" data-gap="6">
 				<h2>Navigation</h2>
 				<nav aria-label="Breadcrumb">
 					<ol class="x-breadcrumb"><li><a href="#main">Worlds</a></li><li><a href="#main">Aster</a></li><li aria-current="page">Cities</li></ol>
@@ -773,7 +900,7 @@
 
 		<script type="module">
 			import { enhance, toast } from '../dist/xantoom.js';
-			import { contents, dropzones, numbers } from '../dist/extras.js';
+			import { contents, copies, dropzones, numbers } from '../dist/extras.js';
 			import { themeCycle } from '../dist/theme.js';
 			import { initialLang, setLang, t } from './i18n.js';
 
@@ -842,6 +969,7 @@
 			// Plain number fields and the contents list (extras.js: pages without React).
 			numbers();
 			contents();
+			copies();
 			dropzones();
 			for (const input of document.querySelectorAll('.x-dropzone > input'))
 				input.addEventListener('change', () => {

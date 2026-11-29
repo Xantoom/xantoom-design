@@ -1,0 +1,94 @@
+/*
+ * Long reading (an article, docs, a changelog) inside .x-prose: anchors on headings, a mark on links that leave the
+ * site, code blocks with a copy button. Not in the full stylesheet: import components/prose.css where a page has them.
+ */
+.x-prose {
+	& :is(h2, h3)[id] {
+		scroll-margin-block-start: var(--x-space-16);
+	}
+
+	/* <h2 id="setup">Setup <a class="x-anchor" href="#setup" aria-label="Link to this section">#</a></h2> */
+	& .x-anchor {
+		margin-inline-start: 0.3em;
+		color: var(--x-fg-faint);
+		font-weight: var(--x-weight-regular);
+		text-decoration: none;
+		opacity: 0;
+		transition: opacity var(--x-duration-fast) var(--x-ease-out);
+
+		:is(h2, h3):hover > &,
+		&:focus-visible {
+			opacity: 1;
+		}
+
+		@media (hover: none) {
+			opacity: 1;
+		}
+	}
+
+	/* A link that leaves the site (target="_blank" or rel="external") ends with a small arrow. */
+	& a:is([target="_blank"], [rel~="external"]):not(.x-button)::after {
+		content: "";
+		display: inline-block;
+		inline-size: 0.7em;
+		block-size: 0.7em;
+		margin-inline-start: 0.15em;
+		background-color: currentcolor;
+		mask: var(--x-icon-external) no-repeat center / contain;
+		vertical-align: 0.05em;
+	}
+
+	& a:is([target="_blank"], [rel~="external"]):dir(rtl)::after {
+		scale: -1 1;
+	}
+}
+
+/*
+ * <div class="x-code"><pre><code>…</code></pre><button class="x-button x-code-copy" data-variant="ghost" data-size="sm"
+ * data-icon type="button" aria-label="Copy" data-copied="Copied">…</button></div>. copies() from extras.js copies the
+ * block and says so; the button shows on hover and focus, and always on a touch screen.
+ */
+.x-code {
+	position: relative;
+
+	& > pre {
+		margin: 0;
+		padding: var(--x-space-4);
+		overflow-x: auto;
+		border-radius: var(--x-radius-md);
+		background-color: var(--x-sunken);
+		font-family: var(--x-font-mono);
+		font-size: var(--x-text-sm);
+		line-height: 1.6;
+		tab-size: 2;
+	}
+
+	& > .x-code-copy {
+		position: absolute;
+		inset-block-start: var(--x-space-2);
+		inset-inline-end: var(--x-space-2);
+		opacity: 0;
+		transition: opacity var(--x-duration-fast) var(--x-ease-out);
+
+		@media (hover: none) {
+			opacity: 1;
+		}
+	}
+
+	/* Two icons in the button: the first (copy) until it has copied, then the second (a check). */
+	& > .x-code-copy {
+		& > svg + svg,
+		&[data-state="copied"] > svg:first-child {
+			display: none;
+		}
+
+		&[data-state="copied"] > svg + svg {
+			display: block;
+		}
+	}
+
+	&:is(:hover, :focus-within) > .x-code-copy,
+	& > .x-code-copy[data-state="copied"] {
+		opacity: 1;
+	}
+}

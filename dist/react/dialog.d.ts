@@ -36,4 +36,19 @@ export declare function useModal(open: boolean, onClose: () => void): {
     shown: boolean;
     closed: () => void;
 };
+export interface ConfirmOptions {
+    title: ReactNode;
+    description?: ReactNode;
+    /** The button that says yes (the action's verb: "Delete"), last. */
+    confirm: ReactNode;
+    /** The button that says no, first and focused. */
+    cancel: ReactNode;
+    tone?: 'danger';
+    icon?: ReactNode;
+}
+/**
+ * A question that waits for its answer, in place of the browser's confirm(): render `dialog` once, then
+ * `if (await ask({ title, confirm, cancel }))`. Escape and the cancel button answer false.
+ */
+export declare function useConfirm(): [dialog: ReactElement, ask: (options: ConfirmOptions) => Promise<boolean>];
 export {};

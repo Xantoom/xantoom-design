@@ -638,6 +638,17 @@ export function enhance(root = document) {
 		document.addEventListener('focusin', (event) => {
 			if (!event.target.closest?.('.x-toaster')) lastFocus = event.target;
 		});
+		// A busy button (aria-busy="true") is working: a second press does nothing, a second submit neither.
+		document.addEventListener(
+			'click',
+			(event) => {
+				if (event.target.closest?.('[aria-busy="true"]')) {
+					event.preventDefault();
+					event.stopImmediatePropagation();
+				}
+			},
+			true,
+		);
 	}
 	invokerCommands();
 	anchorFallback();

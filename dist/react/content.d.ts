@@ -52,6 +52,49 @@ export declare function Spinner({ label, size }: {
     label: string;
     size?: 'sm' | 'lg';
 }): ReactElement;
+/** People together (who is here, who took part): their avatars overlapping, past `max` the rest as "+N". */
+export declare function AvatarStack({ people, label, max, size, }: {
+    people: readonly {
+        id: string;
+        name: string;
+        src?: string | null;
+    }[];
+    /** Names the group, with its count ("3 people here"). */
+    label: string;
+    max?: number;
+    size?: 'sm' | 'lg';
+}): ReactElement;
+/** A page or a panel that waits: it fills its box, and shows only after a beat (a quick answer never flashes it). */
+export declare function Loading({ label }: {
+    label: string;
+}): ReactElement;
+/** A titled block (a card): its head with a mark, a count and actions, then what it holds. */
+export declare function Card({ title, count, mark, actions, level, flush, variant, children, className, }: {
+    title: ReactNode;
+    /** A total, quiet after the title. */
+    count?: ReactNode;
+    /** A number or an icon before the title. */
+    mark?: ReactNode;
+    /** Buttons at the end of the head. */
+    actions?: ReactNode;
+    level?: 2 | 3 | 4;
+    /** The content edge to edge (a table, a list): the head keeps its padding and a line under it. */
+    flush?: boolean;
+    variant?: 'flat';
+    children?: ReactNode;
+    className?: string;
+}): ReactElement;
+/** 404, an error, offline: what happened and a way out (`children`: the buttons). The same layout in every app. */
+export declare function StatusPage({ title, text, code, icon, children, as: Root, }: {
+    title: ReactNode;
+    text?: ReactNode;
+    /** "404", "500": small, above the title. */
+    code?: ReactNode;
+    icon?: ReactNode;
+    children?: ReactNode;
+    /** `div` inside a page that has its own <main>. */
+    as?: 'main' | 'div';
+}): ReactElement;
 /** The page's toast region, for `toast()`. One per page. */
 export declare function Toaster({ label, closeLabel }: {
     label: string;

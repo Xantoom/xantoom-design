@@ -218,14 +218,18 @@
 	overflow-y: auto;
 	overscroll-behavior: contain;
 
+	/* It grows out of its button: a little smaller and nearer to it, then in place. */
 	@media (prefers-reduced-motion: no-preference) {
 		scale: 0.97;
+		translate: 0 calc(-1 * var(--x-space-1));
 
 		&:popover-open:where(:not([data-closing])) {
 			scale: 1;
+			translate: none;
 
 			@starting-style {
 				scale: 0.97;
+				translate: 0 calc(-1 * var(--x-space-1));
 			}
 		}
 	}

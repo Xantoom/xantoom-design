@@ -25,6 +25,11 @@
 	/* Scrollbar thumb: the control edge, 3:1 on every surface, so how far a page has scrolled can be seen. */
 	--x-scrollbar-thumb: var(--x-control-border);
 	--x-scrollbar-track: transparent;
+	/* Behind media (a video, a picture being edited): a step below the ground, deeper in the dark. */
+	--x-stage: light-dark(color-mix(in oklab, var(--x-bg) 97%, black), color-mix(in oklab, var(--x-bg) 55%, black));
+	/* Recessed fills (a track, a well, a hovered row in a list on the ground), then a deeper one. */
+	--x-sunken: color-mix(in oklab, var(--x-bg) 95%, var(--x-fg));
+	--x-sunken-strong: color-mix(in oklab, var(--x-bg) 90%, var(--x-fg));
 
 	@media (pointer: coarse) {
 		--x-control: var(--x-size-control-touch);
@@ -100,13 +105,60 @@
  * --x-scope fills (primary buttons, checked controls), --x-scope-ink is the text on it, --x-scope-text colours text,
  * links and focus rings (defaults to --x-scope). Everything that follows the accent inside the zone takes it.
  */
-:where([data-x-accent]) {
+:where([data-x-accent], [data-series]) {
 	--x-fill-1: var(--x-scope);
 	--x-fill-2: var(--x-scope);
 	--x-fill-3: var(--x-scope);
 	--x-fill: linear-gradient(var(--x-scope) 0 0);
 	--x-on-fill: var(--x-scope-ink);
 	--x-accent: var(--x-scope-text, var(--x-scope));
+}
+
+/*
+ * A category of the app (a media type, a chart series): data-series="1" to "6" makes it a zone of that series colour,
+ * contrast-tested in both modes: a tile, a badge or a button inside takes it.
+ */
+:where([data-series]) {
+	--x-scope: var(--_series);
+	--x-scope-ink: var(--x-on-series);
+}
+
+:where([data-series="1"]) {
+	--_series: var(--x-series-1);
+}
+
+:where([data-series="2"]) {
+	--_series: var(--x-series-2);
+}
+
+:where([data-series="3"]) {
+	--_series: var(--x-series-3);
+}
+
+:where([data-series="4"]) {
+	--_series: var(--x-series-4);
+}
+
+:where([data-series="5"]) {
+	--_series: var(--x-series-5);
+}
+
+:where([data-series="6"]) {
+	--_series: var(--x-series-6);
+}
+
+/*
+ * A zone that stays dark (or light) in both themes, a video player or a picture viewer: data-x-scheme="dark". Every
+ * token resolves for that scheme inside it.
+ */
+:where([data-x-scheme="dark"]) {
+	color-scheme: dark;
+	color: var(--x-fg);
+}
+
+:where([data-x-scheme="light"]) {
+	color-scheme: light;
+	color: var(--x-fg);
 }
 
 /* Scripts that need more room between lines, and CJK, which must not be letter-spaced. */

@@ -80,6 +80,18 @@
 	}
 }
 
+/*
+ * A page or a panel that waits: <div class="x-loading" role="status" aria-label="Loading…"><span class="x-spinner"
+ * aria-hidden="true"></span></div>. It fills its box and shows only after a beat, so a quick answer never flashes it.
+ */
+.x-loading {
+	display: grid;
+	place-items: center;
+	min-block-size: 12rem;
+	block-size: 100%;
+	animation: x-fade var(--x-duration-base) var(--x-ease-out) 400ms backwards;
+}
+
 /* Mirrors the final content's size exactly: no layout shift when it arrives. */
 .x-skeleton {
 	display: block;
