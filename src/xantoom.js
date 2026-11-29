@@ -166,14 +166,21 @@ function anchorFallback() {
 			},
 			true,
 		);
-	// Kept on its button as the page or a box scrolls; closed once the button is out of sight.
+	// Kept on its button as the page or a box scrolls; closed once the button is out of sight. Measured once a frame,
+	// and only while a panel is open.
+	let frame = 0;
 	const follow = (event) => {
-		for (const [panel, source] of open) {
-			const a = source.getBoundingClientRect();
-			const box = event.target.contains?.(source) ? event.target.getBoundingClientRect() : {}; // {}: the viewport alone
-			if (a.bottom < box.top || a.top > box.bottom || a.bottom < 0 || a.top > innerHeight) void closeTopLayer(panel);
-			else place(panel, source);
-		}
+		if (open.size === 0 || frame) return;
+		const scroller = event.target;
+		frame = requestAnimationFrame(() => {
+			frame = 0;
+			for (const [panel, source] of open) {
+				const a = source.getBoundingClientRect();
+				const box = scroller.contains?.(source) ? scroller.getBoundingClientRect() : {}; // {}: the viewport alone
+				if (a.bottom < box.top || a.top > box.bottom || a.bottom < 0 || a.top > innerHeight) void closeTopLayer(panel);
+				else place(panel, source);
+			}
+		});
 	};
 	addEventListener('scroll', follow, { capture: true, passive: true });
 	addEventListener('resize', follow);
@@ -299,6 +306,7 @@ function placeTip() {
 
 function hideTip() {
 	clearTimeout(tipTimer);
+	tipTimer = 0;
 	if (tipHost) tipLeft = Date.now();
 	tipHost = null;
 	tip?.togglePopover(false);
@@ -345,7 +353,8 @@ export function tooltips(root = document) {
 		},
 		true,
 	);
-	addEventListener('scroll', hideTip, { capture: true, passive: true });
+	// Every scroll of every box reaches here: nothing to do unless a tooltip is shown or about to be.
+	addEventListener('scroll', () => (tipHost || tipTimer) && hideTip(), { capture: true, passive: true });
 	addEventListener('blur', hideTip);
 	document.addEventListener('keydown', (event) => {
 		if (event.key === 'Escape') hideTip();

@@ -30,7 +30,7 @@ them too.
   `test/demo.test.ts` fails when the demo misses a class of the reference, a React export, the current version or a
   French text for one of its English ones (add each new string to `demo/i18n.js`, React strings through `t()`).
 - Keep to the tests' guards: logical properties, no `transition: all`, no raw colours in `src/`, `!important` only for
-  `hidden`, size budgets (CSS < 12 KB brotli, JS < 4.5 KB, React < 10 KB, extras < 2 KB each, theme and head script < 0.5 KB).
+  `hidden`, size budgets (CSS < 12 KB brotli, JS < 4.5 KB, React < 13 KB, extras and the data, media and prose families < 2 KB each, theme and head script < 0.5 KB).
 - Before using a newer CSS or HTML feature, check its coverage against
   [references/browsers.md](skills/xantoom-design/references/browsers.md) and give it a fallback that leaves the page
   usable.

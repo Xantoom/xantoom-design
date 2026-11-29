@@ -44,8 +44,13 @@ async function stylesheet(path: string): Promise<string> {
 }
 
 /** A module, minified, with its own imports already resolved by the caller. */
-const minified = async (path: string): Promise<string> => {
-	const out = await Bun.build({ entrypoints: [path], minify: true, format: 'esm', target: 'browser' });
+const minified = async (path: string, external: string[] = []): Promise<string> => {
+	// `external` skips relative paths: a plugin keeps those imports as written (the caller points them at their asset).
+	const keep: Bun.BunPlugin = {
+		name: 'keep',
+		setup: (build) => build.onResolve({ filter: /.*/ }, ({ path: p }) => (external.includes(p) ? { path: p, external: true } : undefined)),
+	};
+	const out = await Bun.build({ entrypoints: [path], minify: true, format: 'esm', target: 'browser', plugins: [keep] });
 	const [js] = out.outputs;
 	if (!out.success || js === undefined) throw new AggregateError(out.logs, `${path} failed`);
 	return js.text();
@@ -56,7 +61,13 @@ const modules: Record<string, () => Promise<string>> = {
 	'../dist/xantoom.js': () => asset(join(ROOT, 'dist/xantoom.js'), () => Bun.file(join(ROOT, 'dist/xantoom.js')).text()),
 	'../dist/extras.js': () => asset(join(ROOT, 'dist/extras.js'), () => Bun.file(join(ROOT, 'dist/extras.js')).text()),
 	'../dist/theme.js': () => asset(join(ROOT, 'dist/theme.js'), () => Bun.file(join(ROOT, 'dist/theme.js')).text()),
-	'./i18n.js': () => asset(join(DEMO, 'i18n.js'), () => minified(join(DEMO, 'i18n.js'))),
+	// The French, fetched by i18n.js only for a French page (and early by the page's head for a French visitor).
+	'./fr.js': () => asset(join(DEMO, 'fr.js'), () => minified(join(DEMO, 'fr.js'))),
+	'./i18n.js': () =>
+		asset(join(DEMO, 'i18n.js'), async () => {
+			const fr = await modules['./fr.js']!();
+			return (await minified(join(DEMO, 'i18n.js'), ['./fr.js'])).replace(/(["'])\.\/fr\.js\1/g, `"${fr}"`);
+		}),
 	'./react.js': async () => {
 		const shared = { js: await modules['../dist/xantoom.js']!(), theme: await modules['../dist/theme.js']!(), i18n: await modules['./i18n.js']!() };
 		return asset(join(DEMO, 'react.tsx'), () => bundleReact(shared, true), 'react.js');
@@ -86,7 +97,8 @@ async function page(name: string): Promise<void> {
 		if (!quoted.test(html)) continue;
 		const target = await url();
 		html = html.replace(quoted, `'${target}'`);
-		if (specifier !== './react.js') preload.push(`<link rel="modulepreload" href="${target}">`);
+		// React and the French load on demand: never preloaded for every visitor.
+		if (specifier !== './react.js' && specifier !== './fr.js') preload.push(`<link rel="modulepreload" href="${target}">`);
 	}
 	html = html.replace('</head>', `${preload.join('\n')}\n</head>`);
 

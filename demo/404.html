@@ -10,6 +10,8 @@
 		<title>Page not found · Xantoom design system</title>
 		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
 		<script src="../dist/theme-head.js"></script>
+		<!-- A French visitor fetches the French with the page, not after it. -->
+		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
 		<link rel="stylesheet" href="../node_modules/@fontsource-variable/inter/opsz.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
 		<link rel="stylesheet" href="../dist/components/extras.css">
@@ -24,7 +26,7 @@
 		</main>
 		<script type="module">
 			import { initialLang, setLang } from './i18n.js';
-			setLang(initialLang());
+			void setLang(initialLang());
 		</script>
 	</body>
 </html>

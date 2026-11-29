@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.6
+
+- `VirtualRows` renders again only when the first row in view changes, not on every scroll event.
+- The tooltip's scroll listener does nothing while no tooltip is shown or pending, and the menus' placement fallback
+  (browsers without anchor positioning) does its work once per frame and only while a menu is open.
+- `contents()` (extras.js) writes `aria-current` only when the current section changes.
+- `package.json` declares `sideEffects`: a bundler drops the React components and script functions an app does not
+  import, and keeps the stylesheets and the theme head script.
+- The demo loads its French only for French readers (preloaded early, so the page is French from its first paint),
+  and builds its 2,000 lazy rows only when they come near: a third of the page's elements on load.
+
 ## 0.9.5
 
 - Switching the colour scheme cross-fades the whole page over 420 ms (a view transition) instead of flipping from

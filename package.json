@@ -1,6 +1,6 @@
 {
 	"name": "xantoom-design",
-	"version": "0.9.5",
+	"version": "0.9.6",
 	"description": "The Xantoom design system: tokens, pure-CSS components, motion and an agent skill, one theme per app.",
 	"license": "MIT",
 	"author": "Xantoom",
@@ -9,6 +9,10 @@
 		"url": "git+https://github.com/Xantoom/xantoom-design.git"
 	},
 	"type": "module",
+	"sideEffects": [
+		"*.css",
+		"./dist/theme-head.js"
+	],
 	"files": [
 		"dist",
 		"src",

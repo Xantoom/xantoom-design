@@ -18,6 +18,7 @@ export function contents(root = document) {
 			.filter(([, target]) => target);
 		if (links.length === 0) continue;
 		let frame = 0;
+		let shown;
 		const update = (scroller) => {
 			frame = 0;
 			const box = scroller instanceof Element ? scroller.getBoundingClientRect() : { top: 0, height: innerHeight };
@@ -25,6 +26,9 @@ export function contents(root = document) {
 			let current = links[0];
 			for (const pair of links) if (pair[1].getBoundingClientRect().top - box.top <= box.height / 5) current = pair;
 			if (end) current = links.at(-1);
+			// Written only when the section changes: a write each frame would restyle the list each frame.
+			if (current === shown) return;
+			shown = current;
 			for (const [link] of links) link.setAttribute('aria-current', String(link === current[0]));
 		};
 		addEventListener(

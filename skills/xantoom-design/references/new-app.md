@@ -66,18 +66,22 @@ In the app: `bun add github:Xantoom/xantoom-design#vX.Y.Z`, then import `xantoom
 `xantoom-design/theme-head.js` after them (see the theme switch in components.md).
 
 A site with a size budget imports `xantoom-design/foundation` and only the families it uses. What each one weighs
-(0.5.0):
+(0.9.6):
 
 | File | Raw | gzip | brotli | Holds |
 | --- | --- | --- | --- | --- |
-| `foundation` | 10.5 KB | 3.5 KB | 3.1 KB | Tokens, reset, base, layout, motion, utilities, skip link |
-| `components/actions.css` | 3.6 KB | 1.2 KB | 1.0 KB | Button, button group, cycle |
-| `components/content.css` | 10.1 KB | 2.6 KB | 2.3 KB | Card, card head, dl, badge, avatar, kbd, callout, table, accordion, empty, stats, chip, flag |
-| `components/feedback.css` | 4.2 KB | 1.4 KB | 1.2 KB | Progress, spinner, skeleton, banner, scrubber |
-| `components/forms.css` | 11.8 KB | 2.8 KB | 2.5 KB | Field, input, select, checks, switch, options, number, search, drop zone |
-| `components/navigation.css` | 3.8 KB | 1.3 KB | 1.1 KB | Nav links, breadcrumb, pagination, tabs |
-| `components/overlays.css` | 9.6 KB | 2.6 KB | 2.2 KB | Dialog, sheet, alert, menu, popover, tooltip, command palette, toasts |
-| `xantoom.css` (all) | 54.3 KB | 11.3 KB | 10.0 KB | Everything |
+| `foundation` | 12.3 KB | 3.9 KB | 3.4 KB | Tokens, reset, base, layout, motion, utilities, skip link |
+| `components/actions.css` | 3.7 KB | 1.2 KB | 1.0 KB | Button, button group, cycle |
+| `components/content.css` | 10.3 KB | 2.8 KB | 2.4 KB | Card, card head, dl, badge, avatar, kbd, callout, table, accordion, empty, stats, chip, flag |
+| `components/feedback.css` | 2.9 KB | 1.0 KB | 0.9 KB | Progress, spinner, skeleton, banner |
+| `components/forms.css` | 20.3 KB | 4.4 KB | 3.9 KB | Field, input, select, checks, switch, options, number, search, drop zone |
+| `components/navigation.css` | 4.1 KB | 1.3 KB | 1.1 KB | Nav links, breadcrumb, pagination, tabs |
+| `components/overlays.css` | 8.3 KB | 2.4 KB | 2.1 KB | Dialog, sheet, alert, menu, popover, tooltip, toasts |
+| `xantoom.css` (all of the above) | 62.8 KB | 12.9 KB | 11.3 KB | Everything in the full stylesheet |
+| `components/extras.css` | 5.0 KB | 1.5 KB | 1.3 KB | Command palette, scrubber, error pages, key figures |
+| `components/data.css` | 3.9 KB | 1.3 KB | 1.1 KB | Toolbar, facets, tree, legend, chart tip, long lists |
+| `components/media.css` | 1.0 KB | 0.5 KB | 0.4 KB | Video player, its bar, time and volume |
+| `components/prose.css` | 1.7 KB | 0.8 KB | 0.7 KB | Heading anchors, external link marks, code block with copy |
 
 A Tailwind app also runs `@shadcn/lint` (or any lint that checks colours) with the bridge declared as its theme, or
 it rejects every design-system colour. In `.oxlintrc.json`:

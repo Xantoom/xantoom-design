@@ -25,7 +25,8 @@ export function VirtualRows({
 }): ReactElement {
 	const id = useId();
 	const box = useRef<HTMLDivElement>(null);
-	const [top, setTop] = useState(0);
+	// The first row in view, not the scroll offset: scrolling within a row renders nothing (React skips an equal state).
+	const [start, setStart] = useState(0);
 	const [height, setHeight] = useState(0);
 	const [active, setActive] = useState(0);
 
@@ -37,8 +38,8 @@ export function VirtualRows({
 		return () => observer.disconnect();
 	}, []);
 
-	const first = Math.max(0, Math.floor(top / rowHeight) - 4);
-	const last = Math.min(count, Math.ceil((top + height) / rowHeight) + 4);
+	const first = Math.max(0, start - 4);
+	const last = Math.min(count, start + Math.ceil(height / rowHeight) + 5);
 	const page = Math.max(1, Math.floor(height / rowHeight) - 1);
 
 	const go = (index: number): void => {
@@ -90,7 +91,7 @@ export function VirtualRows({
 			aria-rowcount={count}
 			aria-activedescendant={count ? `${id}-${active}` : undefined}
 			tabIndex={0}
-			onScroll={(event) => setTop(event.currentTarget.scrollTop)}
+			onScroll={(event) => setStart(Math.floor(event.currentTarget.scrollTop / rowHeight))}
 			onKeyDown={(event) => {
 				const move = keys[event.key];
 				if (!move) return;
