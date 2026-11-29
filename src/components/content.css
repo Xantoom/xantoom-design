@@ -605,27 +605,24 @@
 	display: grid;
 	align-content: start;
 	gap: var(--x-space-1);
-	border-inline-start: 1px solid var(--x-line);
 	font-size: var(--x-text-sm);
 
+	/* The section being read stands out by its text alone: full strength and weight, no rail or stripe. */
 	& > a {
-		margin-inline-start: -1px;
-		padding: var(--x-space-1) var(--x-space-3);
-		border-inline-start: 2px solid transparent;
-		color: var(--x-fg-muted);
+		padding-block: var(--x-space-1);
+		color: var(--x-fg-faint);
 		text-decoration: none;
-		transition: color var(--x-duration-fast) var(--x-ease-out), border-color var(--x-duration-fast) var(--x-ease-out);
+		transition: color var(--x-duration-fast) var(--x-ease-out);
 
 		&:hover {
 			color: var(--x-fg);
 		}
 
 		&[data-level="2"] {
-			padding-inline-start: var(--x-space-6);
+			padding-inline-start: var(--x-space-4);
 		}
 
 		&[aria-current="true"] {
-			border-color: var(--x-accent);
 			color: var(--x-fg);
 			font-weight: var(--x-weight-medium);
 		}

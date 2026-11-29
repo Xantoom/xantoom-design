@@ -8,7 +8,7 @@ const NNB = '\u202f';
 export const fr = {
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.8.1: Inter with its optical sizes, open in small text and tighter in titles.': `Version 0.8.1${NB}: Inter avec ses tailles optiques, plus ouverte en petit texte et plus serrée dans les titres.`,
+	'Version 0.8.2: no more coloured stripe on the current link or in the contents.': `Version 0.8.2${NB}: plus de bande colorée sur le lien actif ni dans le sommaire.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

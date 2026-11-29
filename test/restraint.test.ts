@@ -12,6 +12,9 @@ const find = (pattern: RegExp): string[] =>
 describe('restraint', () => {
 	test('no coloured stripe on one side of a box', () => {
 		expect(find(/border-inline-(start|end)\s*:\s*[2-9]px solid (?!transparent)/)).toEqual([]);
+		// The same stripe drawn as an inset shadow on a side, or as a side border turned to the accent.
+		expect(find(/inset -?[1-9]px 0 0/)).toEqual([]);
+		expect(find(/border-inline-(start|end)(-color)?\s*:.*--x-accent/)).toEqual([]);
 	});
 
 	test('type sizes come from the six steps', () => {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.2
+
+- `x-navlink`: the current page gets a quiet ground and its icon in the accent, without the accent stripe on its edge.
+- `x-toc`: no rail and no stripe; the section being read is marked by its text at full strength.
+- A test now rejects a side stripe drawn as an inset shadow or as an accent side border too.
+
 ## 0.8.1
 
 - Fonts: Inter's optical-size cut (`@fontsource-variable/inter/opsz.css`) replaces the weight-only one in the skill,

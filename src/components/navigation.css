@@ -25,13 +25,13 @@
 		color: var(--x-fg);
 	}
 
+	/* The current page: a quiet ground and full-strength text, its icon in the accent. No stripe on its edge. */
 	&[aria-current="page"] {
-		background-color: color-mix(in oklab, var(--x-accent) 12%, transparent);
+		background-color: var(--x-press);
 		color: var(--x-fg);
-		box-shadow: inset 2px 0 0 var(--x-accent);
 
-		&:dir(rtl) {
-			box-shadow: inset -2px 0 0 var(--x-accent);
+		& > svg {
+			color: var(--x-accent);
 		}
 
 		@media (forced-colors: active) {

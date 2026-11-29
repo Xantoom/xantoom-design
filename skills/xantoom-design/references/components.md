@@ -122,7 +122,7 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
 | `<span class="x-badge" data-tone="accent|success|warning|danger|info">` | Always with text, never colour alone. `data-tone` sets `--x-tone` (not inherited) for any component, the app's own included; without it, muted |
 | `<span class="x-count">12</span>` | A number that grows (unread, results): a pill. A word goes in a badge |
 | `<span class="x-avatar">AB</span>` or with an `<img alt>` | `data-size="sm|lg"`, `data-shape="tile"` (app-icon corner). A quiet ground by default; `data-hue style="--x-hue: 212"`: a colour of the person's own (React `seed`, `hueOf(id)`), readable in both themes |
-| `<nav class="x-toc" aria-label="…"><a href="#coasts">Coasts</a><a href="#light" data-level="2">…</a></nav>` | Contents of a long page; `contents()` from `xantoom-design/extras.js` marks the section being read (`aria-current="true"`) |
+| `<nav class="x-toc" aria-label="…"><a href="#coasts">Coasts</a><a href="#light" data-level="2">…</a></nav>` | Contents of a long page; `contents()` from `xantoom-design/extras.js` marks the section being read (`aria-current="true"`): its text turns full strength, with no rail or stripe |
 | `<figure class="x-figure"><button type="button" command="show-modal" commandfor="big" aria-label="Enlarge: …"><img …></button><figcaption>…</figcaption></figure>` and `<dialog class="x-dialog x-lightbox" id="big" aria-label="…" closedby="any">…<img …></dialog>` | A captioned picture that opens large |
 | `<kbd class="x-kbd" data-mod>K</kbd>` | `data-mod`: `enhance()` adds ⌘ on Apple devices, Ctrl elsewhere (and says it to screen readers). Join keys with `&nbsp;` |
 | `<button class="x-chip" type="button" aria-pressed="false">Places</button>` | A filter. A removable value: `<span class="x-chip">…<button type="button" aria-label="Remove …">×</button></span>` |
@@ -172,6 +172,7 @@ Show a spinner or skeleton only after about 200 ms, and for at least about 400 m
 </div>
 ```
 
+The current `x-navlink` gets a quiet ground and its icon in the accent, never a stripe on its edge.
 Tabs are not page navigation: use links with `aria-current` for that. Write the initial state in the HTML.
 `enhance()` adds selection, arrow keys, Home and End, find-in-page, and scrolls the selected tab into view. Put no
 padding on the panel itself: put it on a child.
