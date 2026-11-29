@@ -36,4 +36,12 @@ describe('restraint', () => {
 		const grid = sources.find((s) => s.file.endsWith('layout.css'))?.css.match(/^\.x-grid \{[\s\S]*?^\}/m)?.[0] ?? '';
 		expect(grid).toContain('align-items: start');
 	});
+
+	test('every flag in the demo has the ratio of its symbol', async () => {
+		const html = await Bun.file(join(ROOT, 'demo/index.html')).text();
+		const symbols = new Map([...html.matchAll(/<symbol id="(flag-\w+)" viewBox="([^"]+)"/g)].map((m) => [m[1], m[2]]));
+		const flags = [...html.matchAll(/<svg class="x-flag"([^>]*)><use href="#(flag-\w+)"/g)];
+		expect(flags.length).toBeGreaterThan(0);
+		for (const [, attrs, id] of flags) expect([id, attrs?.match(/viewBox="([^"]+)"/)?.[1]]).toEqual([id, symbols.get(id ?? '')]);
+	});
 });

@@ -584,16 +584,19 @@
 }
 
 /*
- * A flag, filling its box at its own proportions: <svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>,
- * each symbol drawn with preserveAspectRatio="xMidYMid slice". Always next to the language's name.
+ * A flag at its official proportions: <svg class="x-flag" viewBox="0 0 3 2" aria-hidden="true"><use href="#flag-fr"/></svg>.
+ * The outer viewBox gives the ratio (France 2:3, Germany 3:5, the United Kingdom 1:2), so every flag shares one height
+ * and takes its own width. Always next to the language's name.
+ * The class is doubled to outrank the square icon size of the button, menu item or link it sits in.
  */
-.x-flag {
+.x-flag.x-flag {
 	display: block;
 	flex: none;
-	inline-size: 1.35rem;
-	block-size: 0.95rem;
+	inline-size: auto;
+	block-size: 0.9em;
+	aspect-ratio: auto 3 / 2;
 	overflow: hidden;
-	border-radius: 3px;
+	border-radius: 2px;
 	box-shadow: 0 0 0 1px color-mix(in oklab, var(--x-fg) 14%, transparent);
 }
 

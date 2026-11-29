@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.4
+
+- `x-flag`: every flag at its official proportions (France, Italy, Spain 2:3; Germany 3:5; the United Kingdom 1:2),
+  one height and its own width. A flag in a button or a menu item is no longer squared by the icon size. Give the
+  outer `svg` the symbol's `viewBox`; React `Flag` does it.
+- A menu item with a flag keeps the names in one column whatever the flag's width.
+
 ## 0.8.3
 
 - Every theme keeps density 1: Vixely (0.9) and Vixeeny (0.95) no longer shrink every space, so switching apps no
