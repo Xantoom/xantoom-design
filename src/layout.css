@@ -58,7 +58,7 @@
 	}
 }
 
-:is(.x-stack, .x-cluster) {
+:is(.x-stack, .x-cluster, .x-grid) {
 	&[data-gap="1"] {
 		--x-gap: var(--x-space-1);
 	}
@@ -71,12 +71,13 @@
 		--x-gap: var(--x-space-6);
 	}
 
-	&[data-gap="8"] {
-		--x-gap: var(--x-space-8);
+	/* 8 and 12 are the old names of 10 and 16, kept for apps. */
+	&:is([data-gap="8"], [data-gap="10"]) {
+		--x-gap: var(--x-space-10);
 	}
 
-	&[data-gap="12"] {
-		--x-gap: var(--x-space-12);
+	&:is([data-gap="12"], [data-gap="16"]) {
+		--x-gap: var(--x-space-16);
 	}
 }
 
@@ -84,7 +85,13 @@
 .x-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(var(--x-min, 16rem), 100%), 1fr));
+	/* Each item keeps its own height: a short one leaves the space to the page, not a tall empty box. */
+	align-items: start;
 	gap: var(--x-gap, var(--x-space-4));
+
+	&[data-stretch] {
+		align-items: stretch;
+	}
 
 	&[data-min="sm"] {
 		--x-min: 11rem;

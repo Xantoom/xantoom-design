@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.8.0
+
+Restraint: fewer boxes, a smaller scale, more room.
+
+- Six type sizes (13, 15, 17, 22, 32 and 52 px) and seven spaces (4, 8, 12, 16, 24, 40 and 64 px). `--x-text-lg`,
+  `-2xl` and `-4xl` and `--x-space-5`, `-8`, `-12` and `-24` stay as deprecated aliases. `x-stack` and `x-cluster`
+  take `data-gap="10|16"` (8 and 12 mean the same), and `x-grid` takes `data-gap` too.
+- `x-grid` items keep their own height; `data-stretch` gives a row one height.
+- `x-card`: a hairline edge without a shadow, more padding; `x-card-mark` is a faint figure without a box.
+- `x-callout` and toasts: a faint tint of their tone instead of a side stripe and border; a callout is as tall as
+  its text.
+- `x-empty`, `x-dropzone` and the status page: more room, no dashed frame around the empty state, and the status
+  icon is a glyph without a tile.
+- `x-settings`: rows on the page, without a framed box. `x-dl`: terms and their text closer, the groups further apart.
+- `x-avatar`: a quiet ground instead of a gradient.
+- The skill asks for restraint: the scales, no card in a card, no side stripes, real content, phone first.
+
 ## 0.7.8
 
 - React `Dialog`: while closed, it no longer names a title or description (`aria-labelledby`, `aria-describedby`)

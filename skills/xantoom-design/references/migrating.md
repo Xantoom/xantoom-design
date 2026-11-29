@@ -54,3 +54,7 @@ or the classes). Keep a local wrapper only to adapt props, never to restyle.
 - **The lint rejects bridge colours** until `themeImports` names the bridge (new-app.md).
 - **CSS budgets.** Importing `xantoom-design/css` in a site that uses three components costs about 10 KB brotli:
   import the families it uses (the table in new-app.md).
+- **0.8.0 scales.** `--x-text-lg`, `-2xl` and `-4xl` and `--x-space-5`, `-8`, `-12` and `-24` still work but are
+  deprecated: move to the six sizes and seven spaces (tokens.md). `x-stack data-gap="8|12"` now means 10 and 16.
+  Grids no longer stretch their items: add `data-stretch` where a row must share one height. Cards lost their shadow,
+  callouts and toasts their side stripe: an app that drew its own stripe or shadow on them removes it.

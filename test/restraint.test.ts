@@ -1,0 +1,36 @@
+// Guards against the patterns the design system dropped in 0.8.0 (decoration in place of hierarchy).
+import { describe, expect, test } from 'bun:test';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const ROOT = join(import.meta.dir, '..');
+const files = ['src/base.css', 'src/layout.css', 'src/utilities.css', 'src/motion.css', ...readdirSync(join(ROOT, 'src/components')).map((f) => `src/components/${f}`)];
+const sources = await Promise.all(files.map(async (file) => ({ file, css: await Bun.file(join(ROOT, file)).text() })));
+const find = (pattern: RegExp): string[] =>
+	sources.flatMap(({ file, css }) => css.split('\n').flatMap((line, i) => (pattern.test(line) ? [`${file}:${i + 1}: ${line.trim()}`] : [])));
+
+describe('restraint', () => {
+	test('no coloured stripe on one side of a box', () => {
+		expect(find(/border-inline-(start|end)\s*:\s*[2-9]px solid (?!transparent)/)).toEqual([]);
+	});
+
+	test('type sizes come from the six steps', () => {
+		expect(find(/--x-text-(lg|2xl|4xl)\b/)).toEqual([]);
+	});
+
+	test('spaces between elements come from the seven steps', () => {
+		// 8 and 12 appear only as the old data-gap names in layout.css.
+		expect(find(/--x-space-(5|8|12|24)\)/)).toEqual([]);
+	});
+
+	test('a card has an edge or a shadow, not both', () => {
+		const card = sources.find((s) => s.file.endsWith('content.css'))?.css.match(/^\.x-card \{[\s\S]*?^\}/m)?.[0] ?? '';
+		expect(card).toContain('border:');
+		expect(card).not.toContain('box-shadow');
+	});
+
+	test('grid items keep their own height unless asked', () => {
+		const grid = sources.find((s) => s.file.endsWith('layout.css'))?.css.match(/^\.x-grid \{[\s\S]*?^\}/m)?.[0] ?? '';
+		expect(grid).toContain('align-items: start');
+	});
+});

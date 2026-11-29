@@ -176,7 +176,7 @@
 	grid-template-columns: auto minmax(0, 1fr);
 	gap: var(--x-space-2) var(--x-space-3);
 	align-items: center;
-	margin-block-end: var(--x-space-5);
+	margin-block-end: var(--x-space-6);
 
 	& > svg {
 		inline-size: 1.5rem;
@@ -185,7 +185,7 @@
 	}
 
 	& > :is(h1, h2) {
-		font-size: var(--x-text-lg);
+		font-size: var(--x-text-xl);
 	}
 
 	& > p {
@@ -480,9 +480,8 @@
 	padding-block: var(--x-space-3);
 	padding-inline: var(--x-space-4) var(--x-space-3);
 	border: 1px solid var(--x-line);
-	border-inline-start: 3px solid var(--_tone);
 	border-radius: var(--x-radius-lg);
-	background-color: var(--x-raised);
+	background-color: color-mix(in oklab, var(--_tone) 8%, var(--x-raised));
 	box-shadow: var(--x-shadow-lg);
 	font-size: var(--x-text-sm);
 	transition-property: opacity, translate;

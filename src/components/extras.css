@@ -270,7 +270,7 @@
 	max-inline-size: 28rem;
 	min-block-size: 70dvh;
 	margin-inline: auto;
-	padding: var(--x-space-8) var(--x-space-4);
+	padding: var(--x-space-10) var(--x-space-4);
 	text-align: center;
 
 	& > [data-code] {
@@ -281,7 +281,7 @@
 	}
 
 	& > :is(h1, h2) {
-		font-size: var(--x-text-2xl);
+		font-size: var(--x-text-3xl);
 	}
 
 	& > p:not([data-code]) {
@@ -297,15 +297,11 @@
 .x-status-icon {
 	display: grid;
 	place-items: center;
-	inline-size: 3.5rem;
-	aspect-ratio: 1;
-	border-radius: var(--x-radius-lg);
-	background-color: color-mix(in oklab, var(--x-accent) 14%, transparent);
-	color: var(--x-accent);
+	color: var(--x-fg-faint);
 
 	& > svg {
-		inline-size: 1.75rem;
-		block-size: 1.75rem;
+		inline-size: 2.5rem;
+		block-size: 2.5rem;
 	}
 }
 
@@ -338,7 +334,7 @@
 
 	& > dd {
 		margin: 0;
-		font-size: var(--x-text-2xl);
+		font-size: var(--x-text-xl);
 		font-weight: var(--x-weight-bold);
 		font-variant-numeric: tabular-nums;
 		line-height: 1.1;

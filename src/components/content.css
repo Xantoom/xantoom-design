@@ -4,12 +4,11 @@
 	container-type: inline-size;
 	display: flex;
 	flex-direction: column;
-	gap: var(--x-space-3);
-	padding: var(--x-space-5);
+	gap: var(--x-space-4);
+	padding: var(--x-space-6);
 	border: 1px solid var(--x-line);
 	border-radius: var(--x-radius-lg);
 	background-color: var(--_ground, var(--x-raised));
-	box-shadow: var(--x-shadow-sm);
 
 	/*
 	 * A whole-card link: <article class="x-card" data-interactive> … <a class="x-card-link" href>Title</a>
@@ -34,7 +33,6 @@
 
 	&[data-variant="flat"] {
 		--_ground: var(--x-surface);
-		box-shadow: none;
 	}
 }
 
@@ -69,7 +67,7 @@
 	& > :is(h1, h2, h3, h4) {
 		flex: 1 1 12ch;
 		min-inline-size: 0;
-		font-size: var(--x-text-lg);
+		font-size: var(--x-text-md);
 	}
 }
 
@@ -101,7 +99,7 @@
 
 	& > .x-card-head {
 		min-block-size: 3.5rem;
-		padding: var(--x-space-2) var(--x-space-5);
+		padding: var(--x-space-2) var(--x-space-6);
 		border-block-end: 1px solid var(--x-line);
 	}
 
@@ -115,13 +113,8 @@
 	display: grid;
 	flex: none;
 	place-items: center;
-	min-inline-size: 2rem;
-	block-size: 2rem;
-	padding-inline: var(--x-space-1-5);
-	border-radius: var(--x-radius-md);
-	background-color: var(--x-hover);
-	color: var(--x-fg-muted);
-	font-size: var(--x-text-sm);
+	color: var(--x-fg-faint);
+	font-size: var(--x-text-md);
 	font-weight: var(--x-weight-bold);
 	font-variant-numeric: tabular-nums;
 
@@ -139,14 +132,13 @@
 .x-dl {
 	container-type: inline-size;
 	display: grid;
-	gap: var(--x-space-3);
+	gap: var(--x-space-6);
 	margin: 0;
-	font-size: var(--x-text-sm);
 
-	/* The term sits right on its text, so each pair reads as one block; the pairs stand apart. */
+	/* The term sits right on its text, so each pair reads as one block; the pairs stand well apart. */
 	& > div {
 		display: grid;
-		gap: var(--x-space-0-5);
+		gap: var(--x-space-1);
 	}
 
 	& dt {
@@ -220,7 +212,7 @@
 	}
 }
 
-/* Initials on the theme fill, or an image. data-shape="tile" gives the app-icon corner (25 %). */
+/* Initials on a quiet ground (a colour of their own with data-hue), or an image. data-shape="tile" gives the app-icon corner (25 %). */
 .x-avatar {
 	display: inline-grid;
 	place-items: center;
@@ -229,9 +221,8 @@
 	aspect-ratio: 1;
 	overflow: hidden;
 	border-radius: 50%;
-	background-color: var(--x-fill-2);
-	background-image: var(--x-fill);
-	color: var(--x-on-fill);
+	background-color: var(--x-hover);
+	color: var(--x-fg-muted);
 	font-size: calc(var(--_size, 2.5rem) * 0.4);
 	font-weight: var(--x-weight-bold);
 	line-height: 1;
@@ -293,12 +284,11 @@
 
 	display: grid;
 	grid-template-columns: auto 1fr;
+	align-self: start;
 	gap: var(--x-space-1) var(--x-space-3);
 	padding: var(--x-space-4);
-	border: 1px solid color-mix(in oklab, var(--_tone) 30%, var(--x-line));
-	border-inline-start: 3px solid var(--_tone);
 	border-radius: var(--x-radius-md);
-	background-color: color-mix(in oklab, var(--_tone) 7%, var(--x-raised));
+	background-color: color-mix(in oklab, var(--_tone) 9%, var(--x-surface));
 
 	& > svg {
 		inline-size: 1.25rem;
@@ -455,9 +445,7 @@
 	display: grid;
 	justify-items: center;
 	gap: var(--x-space-3);
-	padding: var(--x-space-12) var(--x-space-6);
-	border: 1px dashed var(--x-line);
-	border-radius: var(--x-radius-lg);
+	padding: var(--x-space-10) var(--x-space-6);
 	color: var(--x-fg-muted);
 	text-align: center;
 
@@ -469,7 +457,7 @@
 
 	& > :is(h2, h3, h4) {
 		color: var(--x-fg);
-		font-size: var(--x-text-lg);
+		font-size: var(--x-text-xl);
 	}
 }
 
@@ -563,7 +551,7 @@
 		place-items: center;
 		inline-size: 0.875rem;
 		block-size: 0.875rem;
-		margin-inline-start: var(--x-space-0-5);
+		margin-inline-start: var(--x-space-1);
 		padding: 0;
 		border: 0;
 		background: none;
@@ -616,7 +604,7 @@
 .x-toc {
 	display: grid;
 	align-content: start;
-	gap: var(--x-space-0-5);
+	gap: var(--x-space-1);
 	border-inline-start: 1px solid var(--x-line);
 	font-size: var(--x-text-sm);
 

@@ -88,9 +88,26 @@
 					}
 				}
 
-				section > h2 {
-					margin-block-end: var(--x-space-4);
+				main > section > h2 {
 					font-size: var(--x-text-xl);
+				}
+
+				/* A main sample and a narrower column beside it, stacked on a phone. */
+				.demo-pair {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					align-items: start;
+					gap: var(--x-space-10);
+
+					@media (width >= 56rem) {
+						grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+					}
+				}
+
+				/* A scrolling list: a rule above and below shows where it ends. */
+				.demo-scroll {
+					padding-block: var(--x-space-3);
+					border-block: 1px solid var(--x-line);
 				}
 
 				.swatch {
@@ -135,7 +152,7 @@
 		</svg>
 		<div class="x-banner" data-tone="info" role="status" id="banner">
 			<svg aria-hidden="true"><use href="#i-info"/></svg>
-			<p>Version 0.7.8: a closed Dialog no longer points at a title it has not rendered; every React component is live below.</p>
+			<p>Version 0.8.0: fewer boxes, six type sizes and seven spaces, and more room between groups.</p>
 			<button class="x-button" data-size="sm" type="button" command="show-modal" commandfor="palette">Try the palette</button>
 			<button class="x-banner-close" type="button" aria-label="Close" onclick="this.parentElement.remove()"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 		</div>
@@ -145,7 +162,7 @@
 				<div class="x-cluster" data-gap="2">
 					<span class="x-tile" aria-hidden="true"></span>
 					<strong class="bar-name" translate="no">Xantoom design system</strong>
-					<span class="x-badge" data-tone="accent" id="version">0.7.8</span>
+					<span class="x-badge" data-tone="accent" id="version">0.8.0</span>
 				</div>
 				<div class="x-cluster" data-gap="2">
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language: English">
@@ -184,7 +201,7 @@
 			</div>
 		</header>
 
-		<main id="main" class="x-container x-stack" data-gap="12">
+		<main id="main" class="x-container x-stack" data-gap="16">
 			<section class="x-stack" data-gap="6">
 				<h1 class="x-display">One signature, one theme per app.</h1>
 				<p class="x-prose x-muted">
@@ -199,7 +216,7 @@
 				</div>
 			</section>
 
-			<section>
+			<section class="x-stack" data-gap="6">
 				<h2>Colours</h2>
 				<div class="x-grid" data-min="sm">
 					<div class="swatch"><span style="background: var(--x-fill)"></span>fill</div>
@@ -215,7 +232,7 @@
 				</div>
 			</section>
 
-			<section>
+			<section class="x-stack" data-gap="6">
 				<h2>Buttons</h2>
 				<div class="x-cluster">
 					<button class="x-button" data-variant="primary" type="button">Save changes</button>
@@ -238,7 +255,7 @@
 				</div>
 			</section>
 
-			<section>
+			<section class="x-stack" data-gap="6">
 				<h2>Forms</h2>
 				<form class="x-grid" data-min="lg" action="#" method="post">
 					<div class="x-stack">
@@ -322,46 +339,48 @@
 				</form>
 			</section>
 
-			<section>
+			<section class="x-stack" data-gap="6">
 				<h2>Content</h2>
-				<div class="x-grid">
+				<div class="demo-pair">
 					<article class="x-card">
 						<header class="x-card-head">
 							<span class="x-card-mark">12</span>
-							<h3>Theme head script</h3>
-							<span class="x-badge" data-tone="accent">Recommended</span>
+							<h3>The northern reaches</h3>
+							<span class="x-badge" data-tone="accent">Draft</span>
 						</header>
 						<dl class="x-dl">
-							<div><dt>Today</dt><dd>Each site applies the theme before the first paint and syncs the browser bar by hand.</dd></div>
-							<div><dt>Proposed</dt><dd>A short script to inline in the head, and a theme switch that keeps the bar in step.</dd></div>
+							<div><dt>Region</dt><dd>The cold coast north of the capital, cut off at high tide.</dd></div>
+							<div><dt>Last edit</dt><dd>Today, by Mila Arnaud.</dd></div>
 						</dl>
 					</article>
-					<article class="x-card" data-interactive>
-						<div class="x-cluster" data-gap="2">
-							<span class="x-avatar" data-shape="tile" translate="no">VX</span>
-							<a class="x-card-link" href="#main"><strong>Northern reaches</strong></a>
+					<div class="x-stack" data-gap="6">
+						<article class="x-card" data-interactive>
+							<div class="x-cluster" data-gap="3">
+								<span class="x-avatar" data-shape="tile" translate="no">AS</span>
+								<a class="x-card-link" href="#main"><strong translate="no">Aster</strong></a>
+							</div>
+							<p class="x-muted">A world of two moons and tidal fords.</p>
+							<div class="x-cluster" data-gap="2">
+								<span class="x-badge" data-tone="success">Published</span>
+								<span class="x-badge">12 chapters</span>
+							</div>
+						</article>
+						<div class="x-callout" data-tone="info" role="status">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>
+							<p><strong>Sync paused.</strong> Changes are kept on this device until you are back online.</p>
 						</div>
-						<p class="x-muted">A whole-card link with one focus ring.</p>
-						<div class="x-cluster" data-gap="2">
-							<span class="x-badge" data-tone="success">Published</span>
-							<span class="x-badge">12 chapters</span>
-						</div>
-					</article>
-					<div class="x-callout" data-tone="info" role="status">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>
-						<p><strong>Sync paused.</strong> Changes are kept on this device until you are back online.</p>
 					</div>
-					<div class="x-empty">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>
-						<h3>No projects yet</h3>
-						<p>Create one to start.</p>
-						<button class="x-button" data-variant="primary" type="button">New project…</button>
-					</div>
+				</div>
+				<div class="x-empty">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 8v6M14 11h6"/></svg>
+					<h3>No characters yet</h3>
+					<p>Add the first one to start the cast.</p>
+					<button class="x-button" data-variant="primary" type="button">New character…</button>
 				</div>
 				<p class="x-muted">Press <kbd class="x-kbd">Ctrl</kbd>&nbsp;+&nbsp;<kbd class="x-kbd">K</kbd> to search.</p>
 			</section>
 
-			<section class="x-stack">
+			<section class="x-stack" data-gap="6">
 				<h2>Settings, sections and reading</h2>
 				<div class="x-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr))">
 					<section class="x-settings" aria-labelledby="set-rec">
@@ -439,10 +458,12 @@
 				</dialog>
 			</section>
 
-			<section class="x-stack">
+			<section class="x-stack" data-gap="6">
 				<h2>More components</h2>
-				<div class="x-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr))">
-					<div class="x-stack" data-gap="3">
+				<div class="demo-pair">
+					<div class="x-stack" data-gap="10">
+					<div class="x-stack" data-gap="4">
+						<h3>Search and filters</h3>
 						<div class="x-search">
 							<svg aria-hidden="true"><use href="#i-search"/></svg>
 							<input class="x-input" type="search" placeholder="Search places" aria-label="Search places">
@@ -464,6 +485,9 @@
 							<span>Inbox <span class="x-count">12</span></span>
 							<span>Open the palette <kbd class="x-kbd" data-mod>K</kbd></span>
 						</div>
+					</div>
+					<div class="x-stack" data-gap="4">
+						<h3>States</h3>
 						<div class="x-cluster" data-gap="4">
 							<span class="x-live">Live</span>
 							<span class="x-state" data-tone="danger"><svg aria-hidden="true"><use href="#i-rec"/></svg>Recording</span>
@@ -483,7 +507,9 @@
 							<div class="x-scrubber-track"></div><div class="x-scrubber-thumb"></div><output aria-hidden="true">0:00:00</output>
 						</div>
 					</div>
-					<div class="x-stack" data-gap="3">
+					</div>
+					<div class="x-stack" data-gap="4">
+						<h3>Media</h3>
 						<dl class="x-stats">
 							<div class="x-stat"><dt>Recordings</dt><dd>1,284</dd><span data-trend="up">+38 this week</span></div>
 							<div class="x-stat"><dt>Space used</dt><dd>412 GB</dd><span data-trend="down">6 % left</span></div>
@@ -507,7 +533,7 @@
 				</div>
 			</section>
 
-			<section>
+			<section class="x-stack" data-gap="6">
 				<h2>Table</h2>
 				<div class="x-table-scroll" role="region" aria-label="Exports" tabindex="0">
 					<table class="x-table">
@@ -523,7 +549,7 @@
 				</div>
 			</section>
 
-			<section class="x-stack">
+			<section class="x-stack" data-gap="6">
 				<h2>Navigation</h2>
 				<nav aria-label="Breadcrumb">
 					<ol class="x-breadcrumb"><li><a href="#main">Worlds</a></li><li><a href="#main">Aster</a></li><li aria-current="page">Cities</li></ol>
@@ -556,7 +582,7 @@
 				</div>
 			</section>
 
-			<section class="x-stack">
+			<section class="x-stack" data-gap="6">
 				<h2>Overlays and feedback</h2>
 				<div class="x-cluster">
 					<button class="x-button" type="button" popovertarget="menu">Actions</button>
@@ -596,20 +622,20 @@
 				<details class="x-accordion" name="faq"><summary>Does it need JavaScript?</summary><div><p>No. The optional script adds keyboards, exits and toasts.</p></div></details>
 			</section>
 
-			<section class="x-stack">
+			<section class="x-stack" data-gap="6">
 				<h2>Languages</h2>
-				<div class="x-grid">
-					<div class="x-card demo-sample" lang="fr"><h3>Monde d’Aster</h3><p>Une carte, des peuples, une chronologie : tout ce qu’il faut pour bâtir un univers.</p></div>
-					<div class="x-card demo-sample" lang="ar" dir="rtl"><h3>عالم أستر</h3><p>خريطة وشعوب وخط زمني: كل ما تحتاجه لبناء عالم كامل.</p><button class="x-button" data-variant="primary" type="button">حفظ</button></div>
-					<div class="x-card demo-sample" lang="ja"><h3>アスターの世界</h3><p>地図、民族、年表。世界を築くために必要なものがすべて揃っています。</p></div>
-					<div class="x-card demo-sample" lang="hi"><h3>एस्टर की दुनिया</h3><p>एक नक्शा, लोग और समयरेखा: एक पूरी दुनिया बनाने के लिए सब कुछ।</p></div>
+				<div class="x-grid" data-min="lg" data-gap="10">
+					<div class="x-stack demo-sample" data-gap="2" lang="fr"><h3>Monde d’Aster</h3><p>Une carte, des peuples, une chronologie : tout ce qu’il faut pour bâtir un univers.</p></div>
+					<div class="x-stack demo-sample" data-gap="2" lang="ar" dir="rtl"><h3>عالم أستر</h3><p>خريطة وشعوب وخط زمني: كل ما تحتاجه لبناء عالم كامل.</p><button class="x-button" data-variant="primary" type="button">حفظ</button></div>
+					<div class="x-stack demo-sample" data-gap="2" lang="ja"><h3>アスターの世界</h3><p>地図、民族、年表。世界を築くために必要なものがすべて揃っています。</p></div>
+					<div class="x-stack demo-sample" data-gap="2" lang="hi"><h3>एस्टर की दुनिया</h3><p>एक नक्शा, लोग और समयरेखा: एक पूरी दुनिया बनाने के लिए सब कुछ।</p></div>
 				</div>
 			</section>
 
-			<section>
+			<section class="x-stack" data-gap="6">
 				<h2>Lists and scrollbars</h2>
 				<div class="x-grid">
-					<ul class="x-card x-stack x-stagger x-scrollbar-stable" style="max-block-size: 12rem; overflow: auto; list-style: none" aria-label="Chat">
+					<ul class="x-stack x-stagger x-scrollbar-stable demo-scroll" style="max-block-size: 12rem; overflow: auto; list-style: none" aria-label="Chat">
 						<li><b class="x-readable" style="--x-color: #ffd400">Aster</b> First light over the ridge.</li>
 						<li><b class="x-readable" style="--x-color: #1e90ff">Nyx</b> The map is finally done.</li>
 						<li><b class="x-readable" style="--x-color: #ff69b4">Orin</b> Who drew the northern coast?</li>
@@ -622,7 +648,7 @@
 				</div>
 			</section>
 
-			<section class="x-stack" id="layout">
+			<section class="x-stack" data-gap="6" id="layout">
 				<h2>Layout and utilities</h2>
 				<div class="x-card" data-flush style="overflow: hidden">
 					<div class="x-shell" style="min-block-size: 16rem">
@@ -636,14 +662,14 @@
 						<main class="x-stack x-cq" style="padding: var(--x-space-4)">
 							<p class="x-muted">The nav moves above main under 48 rem. This main is an <code>x-cq</code> size container.</p>
 							<div class="x-split">
-								<aside class="x-card" data-variant="flat">x-split: side</aside>
-								<div class="x-card" data-variant="flat">x-split: main, the side stacks once main would drop under 60 %</div>
+								<aside class="x-muted">x-split: side</aside>
+								<div>x-split: main, the side stacks once main would drop under 60 %</div>
 							</div>
 						</main>
 					</div>
 				</div>
-				<div class="x-grid">
-					<div class="x-card x-stack" data-gap="2">
+				<div class="x-grid" data-gap="10">
+					<div class="x-stack" data-gap="3">
 						<h3>Text utilities</h3>
 						<p class="x-tabular">x-tabular: 1 111 · 8 888 · 4 044</p>
 						<p class="x-mono">x-mono: const world = 'Aster';</p>
@@ -654,7 +680,7 @@
 							<span class="x-raised" style="padding: var(--x-space-2) var(--x-space-3); border-radius: var(--x-radius-md)">x-raised</span>
 						</div>
 					</div>
-					<div class="x-card x-stack" data-gap="2">
+					<div class="x-stack" data-gap="3">
 						<h3>Motion and touch</h3>
 						<button class="x-button x-pressable" type="button">x-pressable</button>
 						<button class="x-button x-enter" type="button" onclick="const n=this.cloneNode(true);this.replaceWith(n)">x-enter (press to replay)</button>
@@ -662,28 +688,29 @@
 							<button class="x-button x-touch-target" data-size="sm" data-variant="ghost" data-icon type="button" aria-label="Close" data-tip="44 px hit area on touch screens"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 						</span>
 					</div>
-					<div class="x-card x-stack" data-gap="2">
+					<div class="x-stack" data-gap="3">
 						<h3>Native file input</h3>
 						<label class="x-label" for="file-plain">Cover</label>
 						<input class="x-file" id="file-plain" type="file" accept="image/*">
 					</div>
-				</div>
-				<div class="x-grid">
-					<ul class="x-card x-stack x-scrollbar-none" style="max-block-size: 10rem; overflow: auto; list-style: none" aria-label="x-scrollbar-none" tabindex="0">
+					<div class="x-stack" data-gap="3">
+						<h3>Scrolling</h3>
+					<ul class="x-stack x-scrollbar-none demo-scroll" style="max-block-size: 10rem; overflow: auto; list-style: none" aria-label="x-scrollbar-none" tabindex="0">
 						<li><strong>x-scrollbar-none</strong>: this list scrolls without a bar.</li>
 						<li>Second</li><li>Third</li><li>Fourth</li><li>Fifth</li><li>Sixth</li><li>Seventh</li><li>Eighth</li>
 					</ul>
-					<ol class="x-card x-stack" id="lazy" style="max-block-size: 10rem; overflow: auto; --x-lazy-size: 1.5rem" aria-label="x-lazy: 2,000 rows" tabindex="0"></ol>
+					<ol class="x-stack demo-scroll" id="lazy" style="max-block-size: 10rem; overflow: auto; --x-lazy-size: 1.5rem" aria-label="x-lazy: 2,000 rows" tabindex="0"></ol>
+					</div>
 				</div>
 			</section>
 
-			<section class="x-stack">
+			<section class="x-stack" data-gap="6">
 				<h2>React</h2>
 				<p class="x-muted">Every component of <code>xantoom-design/react</code>, live.</p>
 				<div id="react"></div>
 			</section>
 
-			<section class="x-reveal">
+			<section class="x-reveal x-stack" data-gap="2">
 				<h2>Scroll reveal</h2>
 				<p class="x-muted">This section rises in as it scrolls into view (not under reduced motion).</p>
 			</section>

@@ -4,7 +4,7 @@ description: The Xantoom design system, shared by every Xantoom web app (Vixion,
 license: MIT
 metadata:
   author: Xantoom
-  version: 0.7.8
+  version: 0.8.0
 ---
 
 # Xantoom design system
@@ -66,6 +66,15 @@ pages, key figures) and `extras.js` (contents that follow the reading, number fi
 - **Labels read as headings.** A label over its text (a term, a field's caption, a card's section) is the text's
   colour and bold, the text under it muted, close to it; groups stand further apart than a label from its text. Use
   `x-dl`, and `x-card-head` for a card's title row. No small uppercase grey labels above brighter text.
+- **Restraint.** Six type sizes (`xs`, `sm`, `md`, `xl`, `3xl`, `5xl`), seven spaces (4, 8, 12, 16, 24, 40,
+  64 px), one accent. Space shows the structure: tight inside a group (a label and its text: 4 px), wider between
+  groups (24 px), widest between sections (40 to 64 px). Empty space is allowed; do not fill it.
+- **Fewer boxes.** A card holds one object the user acts on; text, settings, samples and key facts sit on the page.
+  Never a card in a card, never a coloured side stripe on a card, callout, toast or list item (a tint or an icon says
+  the tone), no gradient or shadow for decoration, no icon tile above every heading. Items in a grid keep their own
+  height (`data-stretch` only for true peers).
+- **Real content, phone first.** Design with the app's real words and numbers, never lorem ipsum or "Item 1", and
+  check the result at 360 px wide before the desktop.
 - **Theme contrast.** An app with its own themes runs `bunx xantoom-design contrast <themes.css> --theme <app>` in its
   tests or CI (`--prefix <app>` when it names some colours itself, `--ground <name>` for each ground of its own): text
   pairs reach 4.5:1 and interface colours 3:1 in every theme. It checks the `data-x-accent` zones in the file too.
@@ -76,7 +85,7 @@ The CSS goes in the project; this skill stays on the machine (`bunx github:Xanto
 updates it). A project never holds a copy of the skill.
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.7.8
+bun add github:Xantoom/xantoom-design#v0.8.0
 ```
 
 ```css

@@ -71,10 +71,10 @@ const colourLabels = (): { plane: string; hue: string; hex: string } => ({ plane
 
 function Demo({ title, children }: { title: string; children: ReactNode }): ReactElement {
 	return (
-		<article className="x-card x-stack" data-gap="3">
+		<section className="x-stack" data-gap="4">
 			<h3>{title}</h3>
 			{children}
-		</article>
+		</section>
 	);
 }
 
@@ -296,7 +296,7 @@ function People(): ReactElement {
 function App(): ReactElement {
 	const lang = useSyncExternalStore(onLang, currentLang);
 	return (
-		<div className="x-grid" data-min="lg">
+		<div className="x-grid" data-min="lg" data-gap="10">
 			<Fields lang={lang} />
 			<Numbers lang={lang} />
 			<Choices lang={lang} />

@@ -9,9 +9,9 @@ name and message comes from the app's translations. `demo/index.html` shows each
 | Class | What it does |
 | --- | --- |
 | `x-container` | Centred column with safe-area gutters. `data-width="narrow"` (44 rem) or `"wide"` (120 rem) |
-| `x-stack` | Vertical flow. `data-gap="1|2|6|8|12"` (default 4) |
+| `x-stack` | Vertical flow. `data-gap="1|2|6|10|16"` (default 4; 8 and 12 still mean 10 and 16) |
 | `x-cluster` | Wrapping row. `data-justify="end|between"`, `data-gap` |
-| `x-grid` | As many columns as fit. `data-min="sm|lg"` (11, 16 or 22 rem) |
+| `x-grid` | As many columns as fit. `data-min="sm|lg"` (11, 16 or 22 rem), `data-gap`. Each item keeps its own height; `data-stretch` gives a row one height, only where the items are true peers |
 | `x-split` | Side and main columns. They stack once the main one would drop under 60 % |
 | `x-shell` | App frame with `<header>`, `<nav>` and `<main>` children. The nav moves above main under 48 rem |
 | `x-prose` | 68ch text column |
@@ -115,13 +115,13 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
 
 | Markup | Notes |
 | --- | --- |
-| `<article class="x-card">` | `data-variant="flat"`; `data-interactive` with one `<a class="x-card-link">` makes the whole card clickable |
-| `<header class="x-card-head"><span class="x-card-mark">12</span><h3>…</h3>…</header>` | A card's heading row: the mark (a number, an icon) centred on the title, anything after it at the end. A total in the title: `<h3>Recordings <span class="x-count">24</span></h3>` (quiet there). Actions: `<div class="x-card-actions">` |
+| `<article class="x-card">` | A hairline edge, no shadow. `data-variant="flat"` drops the raised ground; `data-interactive` with one `<a class="x-card-link">` makes the whole card clickable. A card holds one object you can act on; text, settings and samples sit on the page without one, and a card never holds another |
+| `<header class="x-card-head"><span class="x-card-mark">12</span><h3>…</h3>…</header>` | A card's heading row: the mark (a number, an icon, faint and without a box) centred on the title, anything after it at the end. A total in the title: `<h3>Recordings <span class="x-count">24</span></h3>` (quiet there). Actions: `<div class="x-card-actions">` |
 | `<section class="x-card" data-flush><header class="x-card-head">…</header><div class="x-table-scroll">…</div></section>` | Content edge to edge (a table, a console, a list): the head keeps its padding and a line under it, a table loses its own frame |
 | `<dl class="x-dl"><div><dt>Today</dt><dd>…</dd></div>…</dl>` | Labelled text: each term a small bold heading, its text muted and tight under it, the groups well apart. `data-layout="row"`: the term beside its text once the list is 32 rem wide. Never small uppercase grey labels over brighter text: the label must not look quieter than what it labels while weighing more |
 | `<span class="x-badge" data-tone="accent|success|warning|danger|info">` | Always with text, never colour alone. `data-tone` sets `--x-tone` (not inherited) for any component, the app's own included; without it, muted |
 | `<span class="x-count">12</span>` | A number that grows (unread, results): a pill. A word goes in a badge |
-| `<span class="x-avatar">AB</span>` or with an `<img alt>` | `data-size="sm|lg"`, `data-shape="tile"` (app-icon corner). `data-hue style="--x-hue: 212"`: a colour of the person's own (React `seed`, `hueOf(id)`), readable in both themes |
+| `<span class="x-avatar">AB</span>` or with an `<img alt>` | `data-size="sm|lg"`, `data-shape="tile"` (app-icon corner). A quiet ground by default; `data-hue style="--x-hue: 212"`: a colour of the person's own (React `seed`, `hueOf(id)`), readable in both themes |
 | `<nav class="x-toc" aria-label="…"><a href="#coasts">Coasts</a><a href="#light" data-level="2">…</a></nav>` | Contents of a long page; `contents()` from `xantoom-design/extras.js` marks the section being read (`aria-current="true"`) |
 | `<figure class="x-figure"><button type="button" command="show-modal" commandfor="big" aria-label="Enlarge: …"><img …></button><figcaption>…</figcaption></figure>` and `<dialog class="x-dialog x-lightbox" id="big" aria-label="…" closedby="any">…<img …></dialog>` | A captioned picture that opens large |
 | `<kbd class="x-kbd" data-mod>K</kbd>` | `data-mod`: `enhance()` adds ⌘ on Apple devices, Ctrl elsewhere (and says it to screen readers). Join keys with `&nbsp;` |
@@ -129,11 +129,11 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
 | `<span class="x-state" data-tone="danger"><svg aria-hidden>…</svg>Recording</span>` | A state is an icon and a word; `data-tone` only where it needs attention. `<span class="x-live">Live</span>` for live media. Nothing pulses |
 | `<dl class="x-stats"><div class="x-stat"><dt>…</dt><dd>1 284</dd><span data-trend="up">+38 this week</span></div></dl>` | Key figures; the trend says it in words too. In `components/extras.css` |
 | `<svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>` | Flags fill their box (`preserveAspectRatio="xMidYMid slice"` on each symbol) and always sit next to the language's name |
-| `<main class="x-status-page"><span class="x-status-icon"><svg aria-hidden>…</svg></span><p data-code>404</p><h1>…</h1><p>…</p><div class="x-cluster">…</div></main>` | 404, errors, offline: one layout everywhere, always with a way out. In `components/extras.css` |
-| `<div class="x-callout" data-tone="…" role="status"><svg aria-hidden>…</svg><p>…</p></div>` | Messages in the page. Prefer them to toasts |
+| `<main class="x-status-page"><span class="x-status-icon"><svg aria-hidden>…</svg></span><p data-code>404</p><h1>…</h1><p>…</p><div class="x-cluster">…</div></main>` | 404, errors, offline: one layout everywhere, always with a way out. The icon is a faint glyph, never in a tile. In `components/extras.css` |
+| `<div class="x-callout" data-tone="…" role="status"><svg aria-hidden>…</svg><p>…</p></div>` | Messages in the page, on a faint tint of their tone: no border and no side stripe. As tall as its text. Prefer them to toasts |
 | `<div class="x-table-scroll" role="region" aria-label="…" tabindex="0"><table class="x-table">` | Sticky headers. `data-numeric` on number cells. `<tbody data-long>` renders only rows on screen |
 | `<details class="x-accordion" name="group"><summary>…</summary><div>…</div></details>` | `name` makes the group exclusive |
-| `<div class="x-empty"><svg aria-hidden>…</svg><h3>…</h3><p>…</p><a class="x-button">…</a></div>` | Every empty or error state offers a next step |
+| `<div class="x-empty"><svg aria-hidden>…</svg><h3>…</h3><p>…</p><a class="x-button">…</a></div>` | Every empty or error state offers a next step. No frame: space sets it apart |
 
 ## Feedback
 
@@ -258,7 +258,7 @@ toast(t('saved'), { tone: 'success', timeout: 6000 });   // persistent without t
   link, a button, a field, a label, a switch, a slider, a tab) shows it, and a second tap or a tap elsewhere hides
   it; a control does what it does instead, so never put needed information only there. The older
   `interestfor` + `popover="hint"` markup still works, in Chromium only.
-- Toasts are for supplemental news; keep their actions available elsewhere. During a modal, `toast()` moves the
+- A toast sits on a faint tint of its tone, with no side stripe. Toasts are for supplemental news; keep their actions available elsewhere. During a modal, `toast()` moves the
   region into the modal (the page behind is inert), so a toast shows over it, clickable, and moves back when it
   closes.
 - An alert (`role="alertdialog"`) asks one question that needs an answer: no click outside

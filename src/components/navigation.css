@@ -151,7 +151,7 @@
 	overflow-x: auto;
 	scrollbar-width: none;
 	scroll-snap-type: inline proximity;
-	scroll-padding-inline: var(--x-space-8);
+	scroll-padding-inline: var(--x-space-10);
 	border-block-end: 1px solid var(--x-line);
 
 	/* Fades the edges that have more tabs beyond them (scroll-driven, so it costs nothing when the tabs fit). */

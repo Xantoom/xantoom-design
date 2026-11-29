@@ -393,39 +393,41 @@
 		"$type": "dimension",
 		"xs": {
 			"$value": {
-				"value": 0.75,
+				"value": 0.8125,
 				"unit": "rem"
 			}
 		},
 		"sm": {
 			"$value": {
-				"value": 0.875,
+				"value": 0.9375,
 				"unit": "rem"
 			}
 		},
 		"md": {
 			"$value": {
-				"value": 1,
+				"value": 1.0625,
 				"unit": "rem"
 			}
 		},
 		"lg": {
 			"$value": {
-				"value": 1.125,
+				"value": 1.0625,
 				"unit": "rem"
-			}
+			},
+			"$deprecated": "Use text.md: the scale keeps six sizes (xs, sm, md, xl, 3xl, 5xl)."
 		},
 		"xl": {
 			"$value": {
-				"value": 1.25,
+				"value": 1.375,
 				"unit": "rem"
 			}
 		},
 		"2xl": {
 			"$value": {
-				"value": 1.5,
+				"value": 1.375,
 				"unit": "rem"
-			}
+			},
+			"$deprecated": "Use text.xl: the scale keeps six sizes (xs, sm, md, xl, 3xl, 5xl)."
 		},
 		"3xl": {
 			"$value": {
@@ -435,16 +437,18 @@
 		},
 		"4xl": {
 			"$value": {
-				"value": 2.75,
+				"value": 3.25,
 				"unit": "rem"
-			}
+			},
+			"$deprecated": "Use text.5xl: the scale keeps six sizes (xs, sm, md, xl, 3xl, 5xl)."
 		},
 		"5xl": {
 			"$value": {
-				"value": 3.75,
+				"value": 3.25,
 				"unit": "rem"
 			}
-		}
+		},
+		"$description": "Six sizes: xs 13 px (captions, hints), sm 15 px (controls, secondary text), md 17 px (body), xl 22 px (titles), 3xl 32 px (page headings), 5xl 52 px (display). lg, 2xl and 4xl are kept as aliases."
 	},
 	"space": {
 		"1": {
@@ -475,7 +479,8 @@
 			"$value": {
 				"value": 1.25,
 				"unit": "rem"
-			}
+			},
+			"$deprecated": "Outside the spacing scale (4, 8, 12, 16, 24, 40, 64 px: space 1, 2, 3, 4, 6, 10, 16)."
 		},
 		"6": {
 			"$value": {
@@ -487,7 +492,8 @@
 			"$value": {
 				"value": 2,
 				"unit": "rem"
-			}
+			},
+			"$deprecated": "Outside the spacing scale (4, 8, 12, 16, 24, 40, 64 px: space 1, 2, 3, 4, 6, 10, 16)."
 		},
 		"10": {
 			"$value": {
@@ -499,7 +505,8 @@
 			"$value": {
 				"value": 3,
 				"unit": "rem"
-			}
+			},
+			"$deprecated": "Outside the spacing scale (4, 8, 12, 16, 24, 40, 64 px: space 1, 2, 3, 4, 6, 10, 16)."
 		},
 		"16": {
 			"$value": {
@@ -511,10 +518,11 @@
 			"$value": {
 				"value": 6,
 				"unit": "rem"
-			}
+			},
+			"$deprecated": "Outside the spacing scale (4, 8, 12, 16, 24, 40, 64 px: space 1, 2, 3, 4, 6, 10, 16)."
 		},
 		"$type": "dimension",
-		"$description": "Multiplied by the theme density.",
+		"$description": "Seven steps between elements: 1, 2, 3, 4, 6, 10, 16 (4 to 64 px). Inside a control, 0-5 and 1-5 too.",
 		"$extensions": {
 			"app.xantoom.scale": "density"
 		},
@@ -522,13 +530,15 @@
 			"$value": {
 				"value": 0.125,
 				"unit": "rem"
-			}
+			},
+			"$description": "Inside a control only (a menu row, a chip): never between elements."
 		},
 		"1-5": {
 			"$value": {
 				"value": 0.375,
 				"unit": "rem"
-			}
+			},
+			"$description": "Inside a control only (a menu row, a chip): never between elements."
 		}
 	},
 	"radius": {
