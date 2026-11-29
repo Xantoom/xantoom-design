@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.8
+
+- `xantoom-design/foundation` holds the layout classes (`x-container`, `x-stack`, `x-cluster`, `x-grid` and the rest
+  of `layout.css`): a page built from the foundation and a few families had none of them. It weighs about 4 KB
+  brotli (was 3.4).
+
 ## 0.9.7
 
 - The public demo's first screen paints from the first round trip (about 14 KB): its HTML holds the rules that screen

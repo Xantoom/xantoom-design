@@ -46,8 +46,8 @@ instead (`ln -s <checkout>/skills/xantoom-design ~/.claude/skills/xantoom-design
 @import "xantoom-design/themes/vexode.css";
 ```
 
-A site that uses only some components imports `xantoom-design/foundation` (tokens, reset, base, motion and
-utilities) plus their families: `@import "xantoom-design/components/forms.css";` (`actions`, `forms`, `content`,
+A site that uses only some components imports `xantoom-design/foundation` (tokens, reset, base, layout, motion
+and utilities) plus their families: `@import "xantoom-design/components/forms.css";` (`actions`, `forms`, `content`,
 `feedback`, `navigation`, `overlays`, and `extras` for the rare ones).
 
 React and Tailwind apps import the foundation, the families they use and `xantoom-design/tailwind.css`, which gives

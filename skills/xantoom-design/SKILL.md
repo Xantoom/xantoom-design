@@ -4,7 +4,7 @@ description: The Xantoom design system, shared by every Xantoom web app (Vixion,
 license: MIT
 metadata:
   author: Xantoom
-  version: 0.9.7
+  version: 0.9.8
 ---
 
 # Xantoom design system
@@ -92,7 +92,7 @@ The CSS goes in the project; this skill stays on the machine (`bunx github:Xanto
 updates it). A project never holds a copy of the skill.
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.9.7
+bun add github:Xantoom/xantoom-design#v0.9.8
 ```
 
 ```css
@@ -101,8 +101,8 @@ bun add github:Xantoom/xantoom-design#v0.9.7
 @import "xantoom-design/themes/vexode.css";
 ```
 
-A site that uses only some components imports `xantoom-design/foundation` (tokens, reset, base, motion and
-utilities, about 3 KB brotli) plus their families, `xantoom-design/components/<family>.css` (`actions`, `forms`,
+A site that uses only some components imports `xantoom-design/foundation` (tokens, reset, base, layout, motion
+and utilities, about 4 KB brotli) plus their families, `xantoom-design/components/<family>.css` (`actions`, `forms`,
 `content`, `feedback`, `navigation`, `overlays`, `extras`; a toast's close button needs `actions`). Three families are
 never in the full stylesheet: `data` (toolbar, facets, tree, long rows, chart legend), `media` (a player) and `prose`
 (heading anchors, external links, code blocks). The skip link is in the

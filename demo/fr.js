@@ -54,7 +54,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.9.7: the first screen of this page paints from its first round trip, before the full stylesheet arrives.': `Version 0.9.7${NB}: le premier écran de cette page s’affiche dès le premier aller-retour réseau, avant la feuille de style complète.`,
+	'Version 0.9.8: the foundation now holds the layout classes, so a page built from it and a few families can lay itself out.': `Version 0.9.8${NB}: la fondation contient maintenant les classes de mise en page, donc une page faite d’elle et de quelques familles peut se mettre en page.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

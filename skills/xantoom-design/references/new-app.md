@@ -66,11 +66,11 @@ In the app: `bun add github:Xantoom/xantoom-design#vX.Y.Z`, then import `xantoom
 `xantoom-design/theme-head.js` after them (see the theme switch in components.md).
 
 A site that wants to send less CSS imports `xantoom-design/foundation` and only the families it uses. What each one weighs
-(0.9.6):
+(0.9.8):
 
 | File | Raw | gzip | brotli | Holds |
 | --- | --- | --- | --- | --- |
-| `foundation` | 12.3 KB | 3.9 KB | 3.4 KB | Tokens, reset, base, motion, utilities, skip link (no layout: `x-container`, `x-stack`… are in the full stylesheet) |
+| `foundation` | 14.1 KB | 4.5 KB | 3.9 KB | Tokens, reset, base, layout (container, stack, cluster, grid…), motion, utilities, skip link |
 | `components/actions.css` | 3.7 KB | 1.2 KB | 1.0 KB | Button, button group, cycle |
 | `components/content.css` | 10.3 KB | 2.8 KB | 2.4 KB | Card, card head, dl, badge, avatar, kbd, callout, table, accordion, empty, stats, chip, flag |
 | `components/feedback.css` | 2.9 KB | 1.0 KB | 0.9 KB | Progress, spinner, skeleton, banner |
