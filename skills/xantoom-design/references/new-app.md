@@ -70,7 +70,7 @@ A site that wants to send less CSS imports `xantoom-design/foundation` and only 
 
 | File | Raw | gzip | brotli | Holds |
 | --- | --- | --- | --- | --- |
-| `foundation` | 12.3 KB | 3.9 KB | 3.4 KB | Tokens, reset, base, layout, motion, utilities, skip link |
+| `foundation` | 12.3 KB | 3.9 KB | 3.4 KB | Tokens, reset, base, motion, utilities, skip link (no layout: `x-container`, `x-stack`… are in the full stylesheet) |
 | `components/actions.css` | 3.7 KB | 1.2 KB | 1.0 KB | Button, button group, cycle |
 | `components/content.css` | 10.3 KB | 2.8 KB | 2.4 KB | Card, card head, dl, badge, avatar, kbd, callout, table, accordion, empty, stats, chip, flag |
 | `components/feedback.css` | 2.9 KB | 1.0 KB | 0.9 KB | Progress, spinner, skeleton, banner |
@@ -82,6 +82,12 @@ A site that wants to send less CSS imports `xantoom-design/foundation` and only 
 | `components/data.css` | 3.9 KB | 1.3 KB | 1.1 KB | Toolbar, facets, tree, legend, chart tip, long lists |
 | `components/media.css` | 1.0 KB | 0.5 KB | 0.4 KB | Video player, its bar, time and volume |
 | `components/prose.css` | 1.7 KB | 0.8 KB | 0.7 KB | Heading anchors, external link marks, code block with copy |
+
+The first screen should arrive in the first round trip: a new connection sends about 14 KB (10 packets) before it
+waits for the browser, so a page whose first screen needs more pays a round trip, or several, before it paints. Inline
+the theme head script, keep the HTML up to the end of the first screen small (no large inline sprite or data before
+it), and when the stylesheet is heavy, inline the rules that screen uses and load the full sheet without blocking the
+paint (`scripts/site.ts` does it for the public demo: about 9 KB brotli for its first screen).
 
 A Tailwind app also runs `@shadcn/lint` (or any lint that checks colours) with the bridge declared as its theme, or
 it rejects every design-system colour. In `.oxlintrc.json`:

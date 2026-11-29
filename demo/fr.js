@@ -54,7 +54,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.9.6: lighter on long lists, scrolling and first load; the French of this page loads only for French readers.': `Version 0.9.6${NB}: plus léger sur les longues listes, le défilement et le premier chargement${NNB}; le français de cette page ne se charge que pour qui lit en français.`,
+	'Version 0.9.7: the first screen of this page paints from its first round trip, before the full stylesheet arrives.': `Version 0.9.7${NB}: le premier écran de cette page s’affiche dès le premier aller-retour réseau, avant la feuille de style complète.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

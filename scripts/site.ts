@@ -3,7 +3,7 @@
 // name, so _headers can cache it for a year. React is fetched only when its section nears the screen.
 import { mkdirSync, rmSync } from 'node:fs';
 import { basename, dirname, extname, join } from 'node:path';
-import { transform } from 'lightningcss';
+import { bundle, transform } from 'lightningcss';
 import { bundleReact } from '../demo/bundle.ts';
 
 const ROOT = join(import.meta.dir, '..');
@@ -74,7 +74,52 @@ const modules: Record<string, () => Promise<string>> = {
 	},
 };
 
-async function page(name: string): Promise<void> {
+/**
+ * What the index's first screen (banner, bar, heading, buttons) needs, inlined so that screen paints from the first
+ * round trip (about 14 KB): the full stylesheet's rules for the classes up to the end of the first section, in its order.
+ * The full stylesheet follows and restates all of it in that order, so the cascade ends the same.
+ */
+async function firstScreen(html: string): Promise<string> {
+	const entry = join(OUT, 'first-screen.css');
+	const src = (file: string): string => `../src/${file}`;
+	await Bun.write(
+		entry,
+		[
+			'@layer x.reset, x.tokens, x.theme, x.base, x.layout, x.components, x.motion, x.utilities;',
+			`@import "${src('tokens.css')}";`,
+			`@import "${src('reset.css')}" layer(x.reset);`,
+			`@import "${src('base.css')}" layer(x.base);`,
+			`@import "${src('layout.css')}" layer(x.layout);`,
+			`@import "${src('icons.css')}" layer(x.components);`,
+			...['actions', 'forms', 'content', 'feedback', 'navigation', 'overlays'].map((f) => `@import "${src(`components/${f}.css`)}" layer(x.components);`),
+			`@import "${src('motion.css')}" layer(x.motion);`,
+			`@import "${src('utilities.css')}" layer(x.utilities);`,
+		].join('\n'),
+	);
+	// Only the rules of the classes the first screen holds: a rule whose every selector names another x- class goes.
+	const top = html.slice(0, html.indexOf('</section>'));
+	const used = new Set([...top.matchAll(/class="([^"]+)"/g)].flatMap(([, list]) => (list ?? '').split(/\s+/)));
+	const elsewhere = (selector: { type: string; name?: string }[]): boolean =>
+		selector.some((part) => part.type === 'class' && part.name?.startsWith('x-') === true && !used.has(part.name));
+	const bundled = bundle({ filename: entry, errorRecovery: false }).code;
+	rmSync(entry);
+	// A visitor on bundle() fails on the imports it rewrites: the bundled sheet goes through transform() instead.
+	const { code } = transform({
+		filename: 'first-screen.css',
+		code: bundled,
+		minify: true,
+		visitor: {
+			Rule: {
+				style: (rule) => (rule.value.selectors.every((selector) => elsewhere(selector as { type: string; name?: string }[])) ? { type: 'ignored', value: null } : undefined),
+			},
+		},
+	});
+	const fonts = (await stylesheet(join(ROOT, 'node_modules/@fontsource-variable/inter/opsz.css'))).replace(/\/\*[\s\S]*?\*\//g, '');
+	const themes = await Bun.file(join(ROOT, 'dist/themes/all.css')).text();
+	return transform({ filename: 'first.css', code: Buffer.from(fonts + code.toString() + themes), minify: true }).code.toString();
+}
+
+async function page(name: string, split = false): Promise<void> {
 	let html = await Bun.file(join(DEMO, name)).text();
 
 	// The theme script runs before the first paint: inline, as the design system asks of apps.
@@ -85,7 +130,30 @@ async function page(name: string): Promise<void> {
 	const css = (await Promise.all(links.map(([, href]) => stylesheet(join(DEMO, href ?? ''))))).join('\n');
 	const cssUrl = await emit('site.css', css);
 	const font = css.match(/url\((\/assets\/inter-latin-opsz-normal-[^)]+)\)/)?.[1];
-	const head = [`<link rel="stylesheet" href="${cssUrl}">`, font ? `<link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin>` : ''];
+	if (split) {
+		// The sprite's symbols the first screen does not draw move to the end of the page, out of the first round trip.
+		const sprite = html.match(/<svg width="0" height="0"[^>]*>\n?([\s\S]*?)<\/svg>/);
+		const top = html.slice(0, html.indexOf('</section>'));
+		if (sprite?.[1]) {
+			const symbols = sprite[1].match(/<symbol[\s\S]*?<\/symbol>/g) ?? [];
+			const shown = (symbol: string): boolean => top.includes(`href="#${symbol.match(/id="([^"]+)"/)?.[1]}"`);
+			const later = symbols.filter((symbol) => !shown(symbol));
+			html = html.replace(sprite[1], symbols.filter(shown).join('\n'));
+			html = html.replace('</body>', `<svg width="0" height="0" style="position: absolute" aria-hidden="true">${later.join('')}</svg>\n</body>`);
+		}
+	}
+	const fontLink = font ? `<link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin>` : '';
+	const head = split
+		? [
+				`<style>${await firstScreen(html)}</style>`,
+				fontLink,
+				// The rest without holding the paint; a French visitor's paint still waits for it, so the page never shows
+				// in English before i18n.js translates it (the language script before has preloaded the French).
+				`<script>if(document.querySelector('link[rel=modulepreload][href*="/fr-"]'))document.write('<link rel="stylesheet" href="${cssUrl}">')</script>`,
+				`<link rel="preload" href="${cssUrl}" as="style" onload="this.onload=null;this.rel='stylesheet'">`,
+				`<noscript><link rel="stylesheet" href="${cssUrl}"></noscript>`,
+			]
+		: [`<link rel="stylesheet" href="${cssUrl}">`, fontLink];
 	links.forEach(([tag], i) => {
 		html = html.replace(tag, i === 0 ? `${head.join('\n')}\n` : '');
 	});
@@ -111,7 +179,7 @@ async function page(name: string): Promise<void> {
 	await Bun.write(join(OUT, name), html);
 }
 
-await page('index.html');
+await page('index.html', true);
 await page('404.html');
 await Bun.write(join(OUT, 'favicon.svg'), Bun.file(join(DEMO, 'favicon.svg')));
 await Bun.write(

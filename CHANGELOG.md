@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.7
+
+- The public demo's first screen paints from the first round trip (about 14 KB): its HTML holds the rules that screen
+  uses (about 9 KB brotli with the markup) and loads the full stylesheet without holding the paint; a French reader's
+  paint still waits for it, so the page never shows in English first. The icons below the first screen move to the
+  end of the page.
+- new-app.md: why a first screen should fit in the first round trip, and how; the foundation's row no longer claims
+  the layout classes, which only the full stylesheet has. No size budgets in the tests any more: the build prints
+  each file's weight.
+
 ## 0.9.6
 
 - `VirtualRows` renders again only when the first row in view changes, not on every scroll event.
