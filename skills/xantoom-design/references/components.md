@@ -34,7 +34,8 @@ name and message comes from the app's translations. `demo/index.html` shows each
 `x-cycle` is one button for a choice of two or three states: it shows the current one, a press moves to the next.
 Never a row of buttons or a dropdown for the theme. Its icons: a sun for light, a moon for dark, and for the system
 a circle half filled (`<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>`), which
-reads at once as "light or dark, as the device says"; never a monitor, which reads as a screen setting. The theme
+reads at once as "light or dark, as the device says"; never a monitor, which reads as a screen setting. React:
+`<SystemIcon />`. The theme
 switch takes two pieces:
 
 - In `<head>`, after the `theme-color` metas and before the stylesheets, inline `xantoom-design/theme-head.js` (a
@@ -359,6 +360,7 @@ arrow buttons Windows draws.
 | `<Avatar name src size shape seed decorative>`, `<Flag code>`, `<Spinner label>` | Initials when the picture is missing or fails, on a colour of the person's own with `seed` (their id; `hueOf(id)` gives the same hue for a cursor or a name); `decorative` hides it from assistive technology when the name is written beside it; drawn flags (fr, gb, de, it, es) |
 | `<Options legend name value options onChange>` | `x-options`; icon-only when every option has an icon; `disabled` on an option fades it and the arrows skip it |
 | `<ThemeCycle labels icons value? onChange?>` | The `x-cycle` theme switch on `theme.js`; with `value`, the app keeps the choice (its own palettes for light and dark): the button shows it and `onChange` gets the next one |
+| `<SystemIcon size>` | The system theme's icon (a circle half filled), for a `ThemeCycle`, a menu or a setting; `size` in pixels or any length |
 | `<Card title count mark actions level flush variant>` | `.x-card` with its `x-card-head`: the mark, the title (`h3`, or `level`) with its count, the actions at the end, then the children |
 | `<StatusPage title text code icon as>` | `.x-status-page` (extras.css): 404, errors, offline; the children are the way out (buttons). `as="div"` inside a page with its own `<main>` |
 | `<Loading label>` | `.x-loading`: a page or a panel that waits, shown only after a beat |

@@ -54,7 +54,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.10.0: long tables with VirtualRows, facets you can search and clear, and a theme switch an app can drive.': `Version 0.10.0${NB}: de longues tables avec VirtualRows, des facettes où chercher et qu’on peut effacer, et un sélecteur de thème piloté par l’app.`,
+	'Version 0.10.1: the system theme’s icon, SystemIcon, for every app’s theme switch.': `Version 0.10.1${NB}: l’icône du thème système, SystemIcon, pour le sélecteur de thème de chaque app.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

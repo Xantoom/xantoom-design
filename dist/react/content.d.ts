@@ -1,4 +1,4 @@
-import { type ReactElement, type ReactNode } from 'react';
+import { type ReactElement, type ReactNode, type SVGProps } from 'react';
 /** A stable hue (0–359) from an id: the same person keeps one colour on every screen (avatar, cursor, comments). */
 export declare function hueOf(seed: string): number;
 /**
@@ -99,6 +99,13 @@ export declare function StatusPage({ title, text, code, icon, children, as: Root
 export declare function Toaster({ label, closeLabel }: {
     label: string;
     closeLabel: string;
+}): ReactElement;
+/**
+ * The system theme's icon: a circle half filled, "light or dark, as the device says" (never a monitor). Drawn like
+ * the common icon sets (24 units, a 2-unit stroke in the current colour), for a ThemeCycle, a menu or a setting.
+ */
+export declare function SystemIcon({ size, ...props }: SVGProps<SVGSVGElement> & {
+    size?: number | string;
 }): ReactElement;
 /**
  * The colour scheme switch (system, light, dark), on `xantoom-design/theme.js`. Call `applyTheme()` before paint.

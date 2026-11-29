@@ -1,5 +1,5 @@
 import { themeCycle } from 'xantoom-design/theme.js';
-import { cloneElement, type ReactElement, type ReactNode, useCallback, useState } from 'react';
+import { cloneElement, type ReactElement, type ReactNode, type SVGProps, useCallback, useState } from 'react';
 
 /** Initials from a name: the first letter of its first two words. */
 const initials = (name: string): string =>
@@ -214,6 +214,29 @@ export function StatusPage({
 /** The page's toast region, for `toast()`. One per page. */
 export function Toaster({ label, closeLabel }: { label: string; closeLabel: string }): ReactElement {
 	return <section className="x-toaster" popover="manual" role="region" aria-label={label} data-close-label={closeLabel} />;
+}
+
+/**
+ * The system theme's icon: a circle half filled, "light or dark, as the device says" (never a monitor). Drawn like
+ * the common icon sets (24 units, a 2-unit stroke in the current colour), for a ThemeCycle, a menu or a setting.
+ */
+export function SystemIcon({ size, ...props }: SVGProps<SVGSVGElement> & { size?: number | string }): ReactElement {
+	return (
+		<svg
+			viewBox="0 0 24 24"
+			width={size}
+			height={size}
+			fill="none"
+			stroke="currentColor"
+			strokeWidth={2}
+			strokeLinejoin="round"
+			aria-hidden="true"
+			{...props}
+		>
+			<circle cx="12" cy="12" r="9" />
+			<path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
+		</svg>
+	);
 }
 
 /**

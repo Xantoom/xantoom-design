@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.1
+
+- React `SystemIcon`: the system theme’s icon (a circle half filled), so an app’s `ThemeCycle`, menu or setting
+  no longer draws its own. The demo uses it.
+
 ## 0.10.0
 
 - React `VirtualRows` draws a table too: `columns` (a `grid-template-columns`) makes each row a grid of cells that

@@ -1,5 +1,5 @@
 export { Button, IconButton, buttonProps, type ButtonProps, type ButtonSize, type ButtonVariant, type IconButtonProps } from './button';
-export { Avatar, AvatarStack, Card, Flag, Loading, StatusPage, Options, Spinner, ThemeCycle, Toaster, hueOf, type FlagCode, type Option } from './content';
+export { Avatar, AvatarStack, Card, Flag, Loading, StatusPage, Options, Spinner, SystemIcon, ThemeCycle, Toaster, hueOf, type FlagCode, type Option } from './content';
 export { Brand } from './brand';
 export { DropZone, DurationField, FilePicker, NumberField, PasswordInput, SearchField, Slider, Switch, type NumberFieldProps } from './controls';
 export { ColorField, ColorPicker, Combobox, Select, SettingRow, Settings, type Choice, type SelectProps } from './pickers';
