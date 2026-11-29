@@ -44,6 +44,7 @@
 		padding-inline: var(--x-space-2);
 		border-radius: var(--x-radius-sm);
 		font-size: var(--x-text-sm);
+		transition: background-color var(--x-duration-fast) var(--x-ease-out);
 
 		&:hover {
 			background-color: var(--x-hover);
@@ -83,6 +84,15 @@
 		display: none;
 	}
 
+	/* An opened folder's children come in under it. */
+	& [aria-expanded="true"] > [role="group"] {
+		animation: x-fade var(--x-duration-base) var(--x-ease-out);
+
+		@media (prefers-reduced-motion: no-preference) {
+			animation-name: x-enter;
+		}
+	}
+
 	& [role="treeitem"] {
 		outline: none;
 
@@ -109,6 +119,9 @@
 	font-size: var(--x-text-sm);
 	cursor: pointer;
 	user-select: none;
+	transition-property: background-color, color;
+	transition-duration: var(--x-duration-fast);
+	transition-timing-function: var(--x-ease-out);
 
 	&:hover {
 		background-color: var(--x-hover);
@@ -230,10 +243,10 @@
 /*
  * A long list drawn by the window (React: VirtualRows): <div class="x-rows" role="grid" tabindex="0">, rows placed
  * by the script at a fixed height. The app gives it a height. The current row shows when the list has the keyboard.
+ * It lets the wheel through at its ends: a list in the page must never stop the page.
  */
 .x-rows {
 	overflow: auto;
-	overscroll-behavior: contain;
 	border-radius: var(--x-radius-md);
 	outline: none;
 
@@ -249,6 +262,7 @@
 		padding-inline: var(--x-space-3);
 		border-radius: var(--x-radius-sm);
 		cursor: pointer;
+		transition: background-color var(--x-duration-fast) var(--x-ease-out);
 
 		&:hover {
 			background-color: var(--x-hover);

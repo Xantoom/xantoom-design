@@ -84,6 +84,11 @@
 
 		&[data-state="copied"] > svg + svg {
 			display: block;
+			animation: x-fade var(--x-duration-fast) var(--x-ease-out);
+
+			@media (prefers-reduced-motion: no-preference) {
+				animation-name: x-pop;
+			}
 		}
 	}
 

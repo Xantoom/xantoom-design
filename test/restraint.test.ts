@@ -17,6 +17,12 @@ describe('restraint', () => {
 		expect(find(/border-inline-(start|end)(-color)?\s*:.*--x-accent/)).toEqual([]);
 	});
 
+	test('only layers over the page keep the wheel at their ends', () => {
+		// overscroll-behavior: contain on a box in the page stops the page scrolling while the pointer is over it.
+		const trapped = find(/overscroll-behavior:\s*(contain|none)/).filter((line) => !/src\/components\/(overlays|extras)\.css/.test(line));
+		expect(trapped).toEqual([]);
+	});
+
 	test('a gradient fill starts under its border', () => {
 		// From the padding box, a gradient repeats into a transparent border: a 1px seam of its other end.
 		const seams = sources.flatMap(({ file, css }) =>

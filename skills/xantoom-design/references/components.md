@@ -32,7 +32,10 @@ name and message comes from the app's translations. `demo/index.html` shows each
 `data-size="sm|lg"`, `data-block` (full width). A link that looks like a button is still an `<a href>`.
 
 `x-cycle` is one button for a choice of two or three states: it shows the current one, a press moves to the next.
-Never a row of buttons or a dropdown for the theme. The theme switch takes two pieces:
+Never a row of buttons or a dropdown for the theme. Its icons: a sun for light, a moon for dark, and for the system
+a circle half filled (`<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>`), which
+reads at once as "light or dark, as the device says"; never a monitor, which reads as a screen setting. The theme
+switch takes two pieces:
 
 - In `<head>`, after the `theme-color` metas and before the stylesheets, inline `xantoom-design/theme-head.js` (a
   classic script of about 300 bytes; a module would run after the first paint). It applies the stored choice and

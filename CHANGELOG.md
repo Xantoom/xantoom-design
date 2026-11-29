@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.4
+
+- `x-rows` (React `VirtualRows`) no longer stops the page scrolling: at its top or bottom the wheel passes to the
+  page (it had `overscroll-behavior: contain`). A test keeps that setting to layers over the page.
+- Motion where things changed abruptly: an opened folder's children come in (`x-tree`), the shown tab panel fades in
+  and the selected tab's line spreads from its middle, the copy check pops in, and the hover of pagination, tree
+  rows, facet values and long-list rows fades. New keyframes `x-pop` and `x-spread`; under reduced motion, a fade.
+- The theme switch's system icon is a circle half filled (light or dark, as the device says), no longer a monitor.
+  The reference gives its drawing.
+
 ## 0.9.3
 
 - Menus, Select and Combobox lists and the command palette: a group's label is bold and muted (it was faint, like a

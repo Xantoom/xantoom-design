@@ -69,7 +69,13 @@ const I = {
 	globe: icon('M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'),
 	list: icon('M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'),
 	grid: icon('M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z'),
-	monitor: icon('M2 3h20v14H2zM8 21h8M12 17v4'),
+	// The system theme: half light, half dark, as the colour scheme follows the device.
+	system: (
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+			<circle cx="12" cy="12" r="9" />
+			<path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
+		</svg>
+	),
 	sun: icon('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2'),
 	moon: icon('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'),
 	folder: icon('M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z'),
@@ -300,7 +306,7 @@ function People(): ReactElement {
 				{(['fr', 'gb', 'de', 'it', 'es'] as const).map((c) => <Flag key={c} code={c} />)}
 			</div>
 			<ThemeCycle labels={{ system: t('Colour scheme: system'), light: t('Colour scheme: light'), dark: t('Colour scheme: dark') }}
-				icons={{ system: I.monitor, light: I.sun, dark: I.moon }} />
+				icons={{ system: I.system, light: I.sun, dark: I.moon }} />
 		</Demo>
 	);
 }
@@ -312,7 +318,7 @@ function Data({ lang }: { lang: string }): ReactElement {
 	const [confirm, ask] = useConfirm();
 	const number = new Intl.NumberFormat(lang);
 	const people = ['Mila Arnaud', 'Yanis Benali', 'Léa Fontaine', 'Hugo Marchal', 'Aster', 'Nyx', 'Orin'].map((name) => ({ id: name.toLowerCase(), name }));
-	const schemes = { system: I.monitor, light: I.sun, dark: I.moon };
+	const schemes = { system: I.system, light: I.sun, dark: I.moon };
 	return (
 		<Demo title={t('Data and pages')}>
 			<div className="x-cluster" data-gap="2">
@@ -320,7 +326,7 @@ function Data({ lang }: { lang: string }): ReactElement {
 					options={[{ value: 'done', label: t('Done'), count: 128 }, { value: 'queued', label: t('Queued'), count: 12 }, { value: 'failed', label: t('Failed'), count: 3 }]} />
 				<ChoiceMenu label={t('Colour scheme')} value={theme} onChange={setTheme}
 					trigger={(props) => <IconButton label={t('Colour scheme')} {...props}>{schemes[theme]}</IconButton>}
-					choices={[{ value: 'system', label: t('System'), icon: I.monitor }, { value: 'light', label: t('Light'), icon: I.sun }, { value: 'dark', label: t('Dark'), icon: I.moon }]} />
+					choices={[{ value: 'system', label: t('System'), icon: I.system }, { value: 'light', label: t('Light'), icon: I.sun }, { value: 'dark', label: t('Dark'), icon: I.moon }]} />
 				<Button variant="danger" onClick={async () => {
 					if (await ask({ title: t('Delete this recording?'), description: t('“Northern coast, 26 November” and its 2.4 GB leave the disk for good.'), confirm: t('Delete'), cancel: t('Cancel'), tone: 'danger', icon: I.trash }))
 						toast(t('Recording deleted.'), { tone: 'danger', timeout: 4000 });

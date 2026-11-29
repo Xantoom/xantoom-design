@@ -54,7 +54,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.9.3: menus and lists tell their labels, items and details apart.': `Version 0.9.3${NB}: les menus et les listes distinguent leurs titres, options et précisions.`,
+	'Version 0.9.4: long lists let the page scroll, opened folders and tabs move in, and the system theme has its own icon.': `Version 0.9.4${NB}: les longues listes laissent défiler la page, dossiers et onglets s’ouvrent en douceur, et le thème système a sa propre icône.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

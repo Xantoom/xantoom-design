@@ -95,6 +95,9 @@
 		font-size: var(--x-text-sm);
 		font-variant-numeric: tabular-nums;
 		text-decoration: none;
+		transition-property: background-color, border-color, color;
+		transition-duration: var(--x-duration-fast);
+		transition-timing-function: var(--x-ease-out);
 
 		&:hover {
 			background-color: var(--x-hover);
@@ -138,9 +141,18 @@
 	grid-template: "list" auto "panel" 1fr / minmax(0, 1fr);
 	row-gap: var(--x-space-4);
 
-	/* Every panel in one cell: hidden="until-found" panels keep their box. */
+	/* Every panel in one cell: hidden="until-found" panels keep their box. The shown one fades in. */
 	& > [role="tabpanel"] {
 		grid-area: panel;
+		transition: opacity var(--x-duration-base) var(--x-ease-out);
+
+		&[hidden] {
+			opacity: 0;
+		}
+
+		@starting-style {
+			opacity: 0;
+		}
 	}
 }
 
@@ -230,6 +242,11 @@
 			inset: auto var(--x-space-2) 0;
 			border-block-end: 2px solid var(--x-accent);
 			border-radius: 2px;
+			animation: x-fade var(--x-duration-base) var(--x-ease-out);
+
+			@media (prefers-reduced-motion: no-preference) {
+				animation-name: x-spread;
+			}
 		}
 	}
 }
