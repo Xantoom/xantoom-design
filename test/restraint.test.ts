@@ -17,6 +17,18 @@ describe('restraint', () => {
 		expect(find(/border-inline-(start|end)(-color)?\s*:.*--x-accent/)).toEqual([]);
 	});
 
+	test('a gradient fill starts under its border', () => {
+		// From the padding box, a gradient repeats into a transparent border: a 1px seam of its other end.
+		const seams = sources.flatMap(({ file, css }) =>
+			css
+				.split(/[{}]/)
+				.filter((run) => /background-image:[^;]*(?:--x-fill\)|--_image)/.test(run) && /border(?:-color)?:[^;]*(?:transparent|var\(--_edge\))/.test(run))
+				.filter((run) => !run.includes('background-origin: border-box'))
+				.map((run) => `${file}: ${run.trim().slice(0, 60)}`),
+		);
+		expect(seams).toEqual([]);
+	});
+
 	test('type sizes come from the six steps', () => {
 		expect(find(/--x-text-(lg|2xl|4xl)\b/)).toEqual([]);
 	});

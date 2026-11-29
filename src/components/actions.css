@@ -22,6 +22,9 @@
 	border-radius: var(--x-radius-md);
 	background-color: var(--_bg);
 	background-image: linear-gradient(var(--_tint) 0 0), var(--_image);
+	/* The fill starts under the transparent border: from the padding box, it would repeat into the border and show its
+	   other end as a 1px seam. */
+	background-origin: border-box;
 	color: var(--_fg);
 	font-size: var(--x-text-sm);
 	font-weight: var(--x-weight-medium);

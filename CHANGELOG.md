@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.1
+
+- A primary button, a checked checkbox, radio and switch: the gradient starts under the transparent border
+  (`background-origin: border-box`). It used to repeat into the border, a 1px seam of its other end at each side.
+  A test rejects a gradient fill over a transparent border without it.
+
 ## 0.9.0
 
 - Tokens: `--x-stage` (behind a picture or a video), `--x-sunken` and `--x-sunken-strong` (code, insets),

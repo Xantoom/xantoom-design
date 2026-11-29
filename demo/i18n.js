@@ -54,7 +54,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.9.0: data, media and reading families, chart series, Card, Tree, long rows and a confirm that waits.': `Version 0.9.0${NB}: familles données, médias et lecture, séries de graphique, Card, Tree, longues listes et une confirmation qui attend.`,
+	'Version 0.9.1: a gradient fill reaches its edge, with no seam of another colour.': `Version 0.9.1${NB}: un dégradé va jusqu’à son bord, sans liseré d’une autre couleur.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

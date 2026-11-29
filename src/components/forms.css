@@ -299,6 +299,7 @@ textarea.x-input {
 		border-color: transparent;
 		background-color: var(--x-fill-2);
 		background-image: var(--x-fill);
+		background-origin: border-box;
 
 		&::before {
 			scale: 1;
@@ -378,6 +379,7 @@ textarea.x-input {
 		border-color: transparent;
 		background-color: var(--x-fill-2);
 		background-image: var(--x-fill);
+		background-origin: border-box;
 
 		&::before {
 			translate: calc(var(--_dir) * 1em) 0;
