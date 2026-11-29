@@ -82,8 +82,10 @@
 /*
  * With the preflight under the design system, its content links (accent, underlined) would reach every link of the
  * interface; in a Tailwind app links are interface and inherit, as the preflight had them. Prose keeps its links.
+ * In the design system's base layer: it replaces the content-link colour there, and a link drawn as a component (a
+ * primary button, a menu item) still takes the component's colour.
  */
-@layer components {
+@layer x.base {
 	:where(a:any-link):not(:where(.x-prose *)) {
 		color: inherit;
 		text-decoration: inherit;

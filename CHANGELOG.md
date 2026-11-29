@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.9
+
+- `tailwind.css`: the rule that makes an app's links inherit their colour sits in the design system's base layer
+  instead of `components`, which came after the components: a link drawn as a primary button (or any component) had
+  the surrounding text colour, dark on the dark gradient in a light theme. An app that copied that rule into its own
+  CSS removes its copy.
+
 ## 0.9.8
 
 - `xantoom-design/foundation` holds the layout classes (`x-container`, `x-stack`, `x-cluster`, `x-grid` and the rest
