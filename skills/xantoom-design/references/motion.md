@@ -43,6 +43,10 @@ Same-document view transitions take the Xantoom timing automatically. A multi-pa
 with `@view-transition { navigation: auto; }` in its own CSS. Name only the elements that really travel
 (`view-transition-name`), and keep the default cross-fade for the rest.
 
+A change of colour scheme cross-fades the page (`themeCycle()` does it; an app's own control calls `switchTheme(choice)`
+from `xantoom-design/theme.js`), even under reduced motion: a fade moves nothing, and a page flipping from dark to
+light at once is a flash. Never call `applyTheme()` on a press: it is for the first paint.
+
 ## Brand motion (videos, social posts)
 
 Make them with HyperFrames (HTML compositions rendered to video, Apache 2.0) using these same tokens: the brand

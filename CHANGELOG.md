@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.5
+
+- Switching the colour scheme cross-fades the whole page over 420 ms (a view transition) instead of flipping from
+  dark to light at once; even under reduced motion, since a fade moves nothing. The components' own colour
+  transitions wait meanwhile, so the new page arrives whole. Browsers without view transitions switch at once.
+- `themeCycle()` (and React `ThemeCycle`) does it; `switchTheme(choice)` in `theme.js` does it for an app's own
+  control. `applyTheme()` stays for the first paint.
+
 ## 0.9.4
 
 - `x-rows` (React `VirtualRows`) no longer stops the page scrolling: at its top or bottom the wheel passes to the

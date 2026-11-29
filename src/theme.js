@@ -37,6 +37,19 @@ export function applyTheme(choice = storedTheme()) {
 	for (const meta of metas) meta.content = forced ?? meta.dataset.xColor;
 }
 
+/**
+ * Applies a choice with a cross-fade from the old colours to the new ones, where the browser has view transitions
+ * (elsewhere at once, as applyTheme). For an app's own theme control; themeCycle() uses it.
+ */
+export function switchTheme(choice) {
+	const root = document.documentElement;
+	if (!document.startViewTransition) return applyTheme(choice);
+	root.setAttribute('data-x-theming', '');
+	document
+		.startViewTransition(() => applyTheme(choice))
+		.finished.finally(() => root.removeAttribute('data-x-theming'));
+}
+
 function store(choice) {
 	try {
 		if (choice === 'system') localStorage.removeItem(KEY);
@@ -62,7 +75,7 @@ export function themeCycle(button, { onChange } = {}) {
 		const current = storedTheme();
 		const next = order[(order.indexOf(current) + 1) % order.length] ?? 'system';
 		store(next);
-		applyTheme(next);
+		switchTheme(next);
 		show(next);
 		onChange?.(next);
 	};

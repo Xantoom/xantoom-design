@@ -54,7 +54,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.9.4: long lists let the page scroll, opened folders and tabs move in, and the system theme has its own icon.': `Version 0.9.4${NB}: les longues listes laissent défiler la page, dossiers et onglets s’ouvrent en douceur, et le thème système a sa propre icône.`,
+	'Version 0.9.5: switching between dark and light cross-fades the page instead of flashing.': `Version 0.9.5${NB}: passer du sombre au clair fait un fondu enchaîné au lieu d’un flash.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

@@ -110,3 +110,20 @@
 		animation-duration: 100ms;
 	}
 }
+
+/*
+ * A change of colour scheme (theme.js) cross-fades the whole page, even under reduced motion: a fade moves nothing,
+ * and a page that flips from dark to light at once is the flash this avoids. Meanwhile the components' own colour
+ * transitions wait, so the new page arrives whole instead of each control catching up on its own.
+ */
+:root[data-x-theming] {
+	&::view-transition-old(root),
+	&::view-transition-new(root) {
+		animation-duration: var(--x-duration-slow);
+		animation-timing-function: var(--x-ease-in-out);
+	}
+
+	& * {
+		transition: none;
+	}
+}
