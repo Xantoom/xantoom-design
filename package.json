@@ -83,7 +83,7 @@
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"tsrs": "7.1.0-beta.tsrs6",
-		"wrangler": "4.169.0"
+		"wrangler": "4.169.1"
 	},
 	"peerDependencies": {
 		"react": ">=19.2"
