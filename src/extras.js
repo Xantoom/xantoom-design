@@ -1,7 +1,8 @@
 // Xantoom design system: behaviour few pages need, apart from xantoom.js so that one stays small.
 // `contents()` marks the link of the section being read in an .x-toc; `numbers()` gives a plain .x-number field (no
 // React) its keys, steps and grip; `dropzones()` lets a plain .x-dropzone take dropped files; `copies()` wires the copy
-// button of each .x-code block. Call them once the page is parsed, and again on content inserted later.
+// button of each .x-code block and the anchors that copy their section's address. Call them once the page is parsed,
+// and again on content inserted later.
 
 const within = (root, selector) => [
 	...(root instanceof Element && root.matches(selector) ? [root] : []),
@@ -163,21 +164,42 @@ export function dropzones(root = document) {
 // --- Code blocks: the copy button copies the block, then says so for a moment ------------------------------------
 
 export function copies(root = document) {
+	// Shows the copied state for two seconds, under the app's word for it (read out by screen readers).
+	const copied = (button, label) => {
+		clearTimeout(button.xCopied);
+		button.setAttribute('data-state', 'copied');
+		button.setAttribute('aria-label', button.dataset.copied ?? label ?? '');
+		button.xCopied = setTimeout(() => {
+			button.removeAttribute('data-state');
+			if (label) button.setAttribute('aria-label', label);
+		}, 2000);
+	};
 	for (const button of within(root, '.x-code-copy:not([data-x-ready])')) {
 		button.setAttribute('data-x-ready', '');
 		const label = button.getAttribute('aria-label');
-		let timer = 0;
 		button.addEventListener('click', async () => {
 			const code = button.closest('.x-code')?.querySelector('pre');
 			if (!code) return;
 			await navigator.clipboard.writeText(code.innerText);
-			button.setAttribute('data-state', 'copied');
-			button.setAttribute('aria-label', button.dataset.copied ?? label ?? '');
-			clearTimeout(timer);
-			timer = setTimeout(() => {
-				button.removeAttribute('data-state');
-				if (label) button.setAttribute('aria-label', label);
-			}, 2000);
+			copied(button, label);
+		});
+	}
+	// A section's anchor with data-copied: it goes to its section, and copies the section's address too.
+	for (const anchor of within(root, '.x-anchor[data-copied]:not([data-x-ready])')) {
+		anchor.setAttribute('data-x-ready', '');
+		const label = anchor.getAttribute('aria-label');
+		anchor.addEventListener('click', async (event) => {
+			const target = document.getElementById(decodeURIComponent(anchor.hash.slice(1)));
+			if (!target || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+			event.preventDefault();
+			history.replaceState(history.state, '', anchor.hash);
+			target.scrollIntoView({ block: 'start' });
+			try {
+				await navigator.clipboard.writeText(anchor.href);
+				copied(anchor, label);
+			} catch {
+				// The clipboard refused: the address bar holds the section's address all the same.
+			}
 		});
 	}
 }

@@ -1,6 +1,6 @@
 {
 	"name": "xantoom-design",
-	"version": "0.10.1",
+	"version": "0.11.0",
 	"description": "The Xantoom design system: tokens, pure-CSS components, motion and an agent skill, one theme per app.",
 	"license": "MIT",
 	"author": "Xantoom",
@@ -49,6 +49,10 @@
 		"./brand": {
 			"types": "./src/brand.d.ts",
 			"default": "./dist/brand.js"
+		},
+		"./flags": {
+			"types": "./src/flags.d.ts",
+			"default": "./dist/flags.js"
 		},
 		"./theme-head.js": "./dist/theme-head.js",
 		"./tailwind.css": "./src/tailwind.css",

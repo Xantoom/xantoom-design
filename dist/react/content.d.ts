@@ -1,3 +1,4 @@
+import { type FlagCode } from 'xantoom-design/flags';
 import { type ReactElement, type ReactNode, type SVGProps } from 'react';
 /** A stable hue (0–359) from an id: the same person keeps one colour on every screen (avatar, cursor, comments). */
 export declare function hueOf(seed: string): number;
@@ -19,29 +20,7 @@ export declare function Avatar({ src, name, size, shape, seed, decorative, class
     decorative?: boolean;
     className?: string;
 }): ReactElement;
-declare const FLAGS: {
-    readonly fr: {
-        readonly box: '0 0 3 2';
-        readonly body: import("react").JSX.Element;
-    };
-    readonly de: {
-        readonly box: '0 0 5 3';
-        readonly body: import("react").JSX.Element;
-    };
-    readonly it: {
-        readonly box: '0 0 3 2';
-        readonly body: import("react").JSX.Element;
-    };
-    readonly es: {
-        readonly box: '0 0 3 2';
-        readonly body: import("react").JSX.Element;
-    };
-    readonly gb: {
-        readonly box: '0 0 60 30';
-        readonly body: import("react").JSX.Element;
-    };
-};
-export type FlagCode = keyof typeof FLAGS;
+export type { FlagCode };
 /** A country's flag, drawn (Windows shows flag emojis as two letters). It always sits next to the language's name. */
 export declare function Flag({ code, className }: {
     code: FlagCode;
@@ -139,4 +118,3 @@ export declare function Options<T extends string>({ legend, name, value, options
     onChange: (value: T) => void;
     className?: string;
 }): ReactElement;
-export {};

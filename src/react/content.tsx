@@ -1,4 +1,5 @@
 import { themeCycle } from 'xantoom-design/theme.js';
+import { flagDrawing, type FlagCode } from 'xantoom-design/flags';
 import { cloneElement, type ReactElement, type ReactNode, type SVGProps, useCallback, useState } from 'react';
 
 /** Initials from a name: the first letter of its first two words. */
@@ -66,34 +67,20 @@ export function Avatar({
 	);
 }
 
-const FLAGS = {
-	fr: { box: '0 0 3 2', body: <><rect width="1" height="2" fill="#002654" /><rect x="1" width="1" height="2" fill="#fff" /><rect x="2" width="1" height="2" fill="#ce1126" /></> },
-	de: { box: '0 0 5 3', body: <><rect width="5" height="1" fill="#000" /><rect y="1" width="5" height="1" fill="#dd0000" /><rect y="2" width="5" height="1" fill="#ffce00" /></> },
-	it: { box: '0 0 3 2', body: <><rect width="1" height="2" fill="#009246" /><rect x="1" width="1" height="2" fill="#fff" /><rect x="2" width="1" height="2" fill="#ce2b37" /></> },
-	es: { box: '0 0 3 2', body: <><rect width="3" height="2" fill="#aa151b" /><rect y="0.5" width="3" height="1" fill="#f1bf00" /></> },
-	gb: {
-		box: '0 0 60 30',
-		body: (
-			<>
-				<rect width="60" height="30" fill="#012169" />
-				<path d="M0 0L60 30M60 0L0 30" stroke="#fff" strokeWidth="6" />
-				<path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" strokeWidth="2.4" />
-				<path d="M30 0v30M0 15h60" stroke="#fff" strokeWidth="10" />
-				<path d="M30 0v30M0 15h60" stroke="#c8102e" strokeWidth="6" />
-			</>
-		),
-	},
-} as const;
-
-export type FlagCode = keyof typeof FLAGS;
+export type { FlagCode };
 
 /** A country's flag, drawn (Windows shows flag emojis as two letters). It always sits next to the language's name. */
 export function Flag({ code, className }: { code: FlagCode; className?: string }): ReactElement {
-	const flag = FLAGS[code];
+	const { viewBox, body } = flagDrawing(code);
 	return (
-		<svg className={className ? `x-flag ${className}` : 'x-flag'} viewBox={flag.box} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-			{flag.body}
-		</svg>
+		<svg
+			className={className ? `x-flag ${className}` : 'x-flag'}
+			viewBox={viewBox}
+			preserveAspectRatio="xMidYMid slice"
+			aria-hidden="true"
+			// The markup is the design system's own drawings (xantoom-design/flags), not user input.
+			dangerouslySetInnerHTML={{ __html: body }}
+		/>
 	);
 }
 

@@ -17,12 +17,34 @@
 		transition: opacity var(--x-duration-fast) var(--x-ease-out);
 
 		:is(h2, h3):hover > &,
-		&:focus-visible {
+		&:focus-visible,
+		&[data-state="copied"] {
 			opacity: 1;
 		}
 
 		@media (hover: none) {
 			opacity: 1;
+		}
+
+		/* With data-copied, copies() copies the section's address: a second icon (a check) shows once it has. */
+		&[data-state="copied"] {
+			color: var(--x-success);
+		}
+
+		& > svg {
+			display: inline-block;
+			inline-size: 1em;
+			block-size: 1em;
+			vertical-align: -0.1em;
+		}
+
+		& > svg + svg,
+		&[data-state="copied"] > svg:first-child {
+			display: none;
+		}
+
+		&[data-state="copied"] > svg + svg {
+			display: inline-block;
 		}
 	}
 
@@ -47,9 +69,35 @@
  * <div class="x-code"><pre><code>…</code></pre><button class="x-button x-code-copy" data-variant="ghost" data-size="sm"
  * data-icon type="button" aria-label="Copy" data-copied="Copied">…</button></div>. copies() from extras.js copies the
  * block and says so; the button shows on hover and focus, and always on a touch screen.
+ * A file's name: <p class="x-code-title">example.ts</p> first in the block, a bar over the code that holds the button.
  */
 .x-code {
+	/* A small button's height (actions.css). */
+	--_button: calc(var(--x-size-control) - 0.5rem);
+
 	position: relative;
+
+	& > .x-code-title {
+		display: flex;
+		align-items: center;
+		min-block-size: calc(var(--_button) + 2 * var(--x-space-1));
+		margin: 0;
+		padding-block: var(--x-space-1);
+		padding-inline: var(--x-space-4) calc(var(--_button) + 2 * var(--x-space-2));
+		border-block-end: 1px solid var(--x-line);
+		border-start-start-radius: var(--x-radius-md);
+		border-start-end-radius: var(--x-radius-md);
+		background-color: var(--x-sunken);
+		color: var(--x-fg-muted);
+		font-family: var(--x-font-mono);
+		font-size: var(--x-text-xs);
+		overflow-wrap: anywhere;
+	}
+
+	& > .x-code-title + pre {
+		border-start-start-radius: 0;
+		border-start-end-radius: 0;
+	}
 
 	& > pre {
 		margin: 0;
@@ -93,7 +141,13 @@
 	}
 
 	&:is(:hover, :focus-within) > .x-code-copy,
-	& > .x-code-copy[data-state="copied"] {
+	& > .x-code-copy[data-state="copied"],
+	&:has(> .x-code-title) > .x-code-copy {
 		opacity: 1;
+	}
+
+	/* In the title's bar, centred on it. */
+	&:has(> .x-code-title) > .x-code-copy {
+		inset-block-start: var(--x-space-1);
 	}
 }

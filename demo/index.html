@@ -175,7 +175,7 @@
 		</svg>
 		<div class="x-banner" data-tone="info" role="status" id="banner">
 			<svg aria-hidden="true"><use href="#i-info"/></svg>
-			<p>Version 0.10.1: the system theme’s icon, SystemIcon, for every app’s theme switch.</p>
+			<p>Version 0.11.0: flags without React, a file’s name over a code block, and anchors that copy their section’s address.</p>
 			<button class="x-button" data-size="sm" type="button" command="show-modal" commandfor="palette">Try the palette</button>
 			<button class="x-banner-close" type="button" aria-label="Close" onclick="this.parentElement.remove()"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 		</div>
@@ -185,7 +185,7 @@
 				<div class="x-cluster" data-gap="2">
 					<span class="x-tile" aria-hidden="true"></span>
 					<strong class="bar-name" translate="no">Xantoom design system</strong>
-					<span class="x-badge" data-tone="accent" id="version">0.10.1</span>
+					<span class="x-badge" data-tone="accent" id="version">0.11.0</span>
 				</div>
 				<div class="x-cluster" data-gap="2">
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language: English">
@@ -667,9 +667,10 @@
 					</div>
 				</div>
 				<article class="x-prose x-stack">
-					<h3 id="setup">Setup <a class="x-anchor" href="#setup" aria-label="Link to this section">#</a></h3>
+					<h3 id="setup">Setup <a class="x-anchor" href="#setup" aria-label="Link to this section" data-copied="Link copied">#</a></h3>
 					<p>Install the package from <a href="https://github.com/Xantoom/xantoom-design" target="_blank" rel="noopener">its repository</a>, then import it:</p>
 					<div class="x-code">
+						<p class="x-code-title">app.css</p>
 						<pre><code>@layer x, app;
 @import "xantoom-design/css";</code></pre>
 						<button class="x-button x-code-copy" data-variant="ghost" data-size="sm" data-icon type="button" aria-label="Copy" data-copied="Copied"><svg aria-hidden="true"><use href="#i-copy"/></svg><svg aria-hidden="true"><use href="#i-check"/></svg></button>

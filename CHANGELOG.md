@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.0
+
+- `xantoom-design/flags`: the languages' flags without React. `flag('fr')` returns the whole SVG (`x-flag`,
+  decorative), `flags` lists the codes and `flagDrawing()` gives a flag's viewBox and drawing. React's `Flag` draws
+  from it, so the drawings live in one place.
+- `x-code-title`: a file's name, first in an `x-code` block, as a bar over the code that holds the copy button.
+- `copies()` (extras.js): a section's anchor (`x-anchor`) with `data-copied` goes to its section and copies its
+  address, then shows the copied state for two seconds (the success colour, and its second icon if it has two).
+
 ## 0.10.1
 
 - React `SystemIcon`: the system theme’s icon (a circle half filled), so an app’s `ThemeCycle`, menu or setting

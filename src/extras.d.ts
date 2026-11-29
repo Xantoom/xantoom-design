@@ -10,5 +10,8 @@ export function dropzones(root?: ParentNode): void;
 /**
  * Wires the copy button (`.x-code-copy`) of each `.x-code` block under `root`: it copies the block's text, then for two
  * seconds has `data-state="copied"` and its `data-copied` label (the app's word for it), read out by screen readers.
+ *
+ * A section's anchor (`.x-anchor`) with `data-copied` goes to its section and copies its address, with the same
+ * copied state: its second icon, if it has two, shows meanwhile.
  */
 export function copies(root?: ParentNode): void;
