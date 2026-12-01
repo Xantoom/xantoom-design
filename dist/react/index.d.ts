@@ -1,7 +1,7 @@
 export { Button, IconButton, buttonProps, type ButtonProps, type ButtonSize, type ButtonVariant, type IconButtonProps } from './button';
-export { Avatar, AvatarStack, Card, Flag, Loading, StatusPage, Options, Spinner, SystemIcon, ThemeCycle, Toaster, hueOf, type FlagCode, type Option } from './content';
+export { Avatar, AvatarStack, Card, Delta, Flag, Loading, StatusPage, Options, Spinner, SystemIcon, ThemeCycle, Toaster, hueOf, type FlagCode, type Option } from './content';
 export { Brand } from './brand';
-export { DropZone, DurationField, FilePicker, NumberField, PasswordInput, SearchField, Slider, Switch, type NumberFieldProps } from './controls';
+export { Checks, DropZone, DurationField, FilePicker, NumberField, PasswordInput, SearchField, Slider, Switch, type NumberFieldProps } from './controls';
 export { ColorField, ColorPicker, Combobox, Select, SettingRow, Settings, type Choice, type SelectProps } from './pickers';
 export { CommandPalette, type CommandGroup, type CommandItem, type CommandPaletteProps } from './command';
 export { Dialog, useConfirm, useModal, type ConfirmOptions, type DialogProps } from './dialog';
@@ -9,6 +9,7 @@ export { FacetFilter, Tree, VirtualRows, type TreeNode } from './data';
 export { Field, TextArea, TextField, type ControlProps, type FieldProps } from './field';
 export { ChoiceMenu, Menu, MenuGroup, MenuItem, MenuLabel, MenuSeparator, type MenuItemProps, type MenuTriggerProps } from './menu';
 export { CloseProvider, Popover, useClose, type PopoverTriggerProps } from './popover';
+export { Tabs, type Tab } from './tabs';
 export { Tooltip } from './tooltip';
 export { toast } from 'xantoom-design/js';
 declare module 'react' {

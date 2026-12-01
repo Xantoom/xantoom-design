@@ -134,6 +134,22 @@
 			--_dir: -1;
 		}
 
+		/* Its title and actions stay in place while its body (.x-dialog-body) scrolls. */
+		&[open] {
+			display: flex;
+			flex-direction: column;
+			overflow: hidden;
+
+			& > * {
+				flex: none;
+			}
+
+			& > .x-dialog-actions {
+				margin-block-start: auto;
+				padding-block-start: var(--x-space-4);
+			}
+		}
+
 		@media (prefers-reduced-motion: no-preference) {
 			translate: calc(var(--_dir) * 100%) 0;
 			scale: 1;
@@ -156,6 +172,16 @@
 	justify-content: flex-end;
 	gap: var(--x-space-2);
 	margin-block-start: var(--x-space-6);
+}
+
+/* A sheet's scrolling part, between its title and its actions: <div class="x-dialog-body">…</div> */
+.x-dialog-body {
+	flex: 1 1 auto;
+	min-block-size: 0;
+	margin-inline: calc(-1 * var(--x-space-2));
+	padding-inline: var(--x-space-2);
+	overflow-y: auto;
+	overscroll-behavior: contain;
 }
 
 /* A close button in the corner: <button class="x-button x-dialog-close" data-variant="ghost" data-icon aria-label="…"> */

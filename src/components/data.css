@@ -262,11 +262,16 @@
  * It lets the wheel through at its ends: a list in the page must never stop the page.
  * With data-columns it is a table: each row a grid of --x-columns, a line between rows, and the header row
  * (data-head) kept on top while the rows scroll under it, sideways with them.
+ * data-fit makes it as tall as its rows, up to --x-rows-max (by default the screen less 12rem, never under 20rem).
  */
 .x-rows {
 	overflow: auto;
 	border-radius: var(--x-radius-md);
 	outline: none;
+
+	&[data-fit] {
+		max-block-size: var(--x-rows-max, max(20rem, 100dvh - 12rem));
+	}
 
 	& [data-body] {
 		position: relative;

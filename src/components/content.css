@@ -181,6 +181,11 @@
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
 
+	/* A category (data-series="1" to "6"): the series colour, as a chart's legend shows it. */
+	&[data-series] {
+		--_tone: var(--x-accent);
+	}
+
 	& > svg {
 		inline-size: 1em;
 		block-size: 1em;
@@ -188,6 +193,22 @@
 
 	@media (forced-colors: active) {
 		border: 1px solid CanvasText;
+	}
+}
+
+/*
+ * A change against the period before (React: Delta): <span class="x-delta" data-trend="up">+12.5 %</span>. Up in
+ * success, down in danger (the app says which way is good: a cost going down is "up"); the sign says it too.
+ */
+.x-delta {
+	font-variant-numeric: tabular-nums;
+
+	&[data-trend="up"] {
+		color: var(--x-success);
+	}
+
+	&[data-trend="down"] {
+		color: var(--x-danger);
 	}
 }
 

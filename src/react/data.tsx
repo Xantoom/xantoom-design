@@ -14,7 +14,11 @@ const CONTROLS = 'a[href], button, input, label, select, textarea, [role="checkb
  *
  * With `columns` it is a table: `render` returns the row's cells (`role="gridcell"`, one `role="rowheader"` naming
  * the row), `header` the column headers (`role="columnheader"`), kept on top while the rows scroll, and `minWidth`
- * the width under which it scrolls sideways.
+ * the width under which it scrolls sideways. `narrow` rearranges it instead when the list is narrower than `at`
+ * (640 px by default): its `columns` replace the others, and `render` and `header` (then a function) get `true` to
+ * draw only those cells (the row's name and what matters most).
+ *
+ * `fit` makes it as tall as its rows, up to `--x-rows-max`: a short list shows whole, a long one scrolls inside.
  */
 export function VirtualRows({
 	count,
@@ -26,23 +30,31 @@ export function VirtualRows({
 	columns,
 	header,
 	minWidth,
+	narrow,
+	fit = false,
 	className,
+	style,
 }: {
 	count: number;
 	/** In pixels: every row has this height. */
 	rowHeight: number;
-	render: (index: number) => ReactNode;
+	render: (index: number, narrow: boolean) => ReactNode;
 	label: string;
 	onAction?: (index: number) => void;
 	/** A row's stable key (its record's id): React keeps its cells across a scroll or a sort. */
 	rowKey?: (index: number) => string;
 	/** The table's columns, as `grid-template-columns` (`"48px minmax(220px, 2fr) repeat(3, minmax(140px, 1fr))"`). */
 	columns?: string;
-	/** The column headers' cells, with `columns`. */
-	header?: ReactNode;
-	/** In pixels: narrower than this, the table scrolls sideways. */
+	/** The column headers' cells, with `columns`; a function when the table has a `narrow` layout. */
+	header?: ReactNode | ((narrow: boolean) => ReactNode);
+	/** In pixels: narrower than this, the table scrolls sideways (not in its `narrow` layout). */
 	minWidth?: number;
+	/** The table's layout under `at` pixels (640 by default): fewer `columns`, which `render` and `header` draw. */
+	narrow?: { columns: string; at?: number };
+	/** As tall as its rows, up to `--x-rows-max`. Without it, give the list a height. */
+	fit?: boolean;
 	className?: string;
+	style?: CSSProperties;
 }): ReactElement {
 	const id = useId();
 	const box = useRef<HTMLDivElement>(null);
@@ -50,14 +62,20 @@ export function VirtualRows({
 	// The first row in view, not the scroll offset: scrolling within a row renders nothing (React skips an equal state).
 	const [start, setStart] = useState(0);
 	const [height, setHeight] = useState(0);
+	const [width, setWidth] = useState(Number.POSITIVE_INFINITY);
 	const [active, setActive] = useState(0);
 	const table = columns !== undefined;
+	const small = table && narrow !== undefined && width < (narrow.at ?? 640);
+	const heading = typeof header === 'function' ? header(small) : header;
 	const above = table && header !== undefined ? 1 : 0;
 
 	useEffect(() => {
 		const node = box.current;
 		if (!node) return;
-		const observer = new ResizeObserver(() => setHeight(node.clientHeight));
+		const observer = new ResizeObserver(() => {
+			setHeight(node.clientHeight);
+			setWidth(node.clientWidth);
+		});
 		observer.observe(node);
 		return () => observer.disconnect();
 	}, []);
@@ -104,7 +122,7 @@ export function VirtualRows({
 					onAction?.(index);
 				}}
 			>
-				{table ? render(index) : <div role="gridcell">{render(index)}</div>}
+				{table ? render(index, small) : <div role="gridcell">{render(index, small)}</div>}
 			</div>,
 		);
 	}
@@ -119,7 +137,9 @@ export function VirtualRows({
 			aria-activedescendant={count ? `${id}-${active}` : undefined}
 			tabIndex={0}
 			data-columns={table ? '' : undefined}
-			style={table ? ({ '--x-columns': columns } as CSSProperties) : undefined}
+			data-narrow={small ? '' : undefined}
+			data-fit={fit ? '' : undefined}
+			style={table ? ({ ...style, '--x-columns': small ? narrow?.columns : columns } as CSSProperties) : style}
 			onScroll={(event) => setStart(Math.floor(event.currentTarget.scrollTop / rowHeight))}
 			onKeyDown={(event) => {
 				// The list's own keys: a key inside a control of a row (a checkbox, a field) keeps its meaning.
@@ -130,10 +150,10 @@ export function VirtualRows({
 				move();
 			}}
 		>
-			<div style={minWidth ? { minInlineSize: minWidth } : undefined}>
+			<div style={minWidth && !small ? { minInlineSize: minWidth } : undefined}>
 				{above ? (
 					<div ref={head} role="row" aria-rowindex={1} data-head="">
-						{header}
+						{heading}
 					</div>
 				) : null}
 				<div data-body="" style={{ blockSize: count * rowHeight }}>

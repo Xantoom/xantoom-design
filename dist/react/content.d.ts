@@ -118,3 +118,19 @@ export declare function Options<T extends string>({ legend, name, value, options
     onChange: (value: T) => void;
     className?: string;
 }): ReactElement;
+/**
+ * `.x-delta`: a value against the period before, as a signed percentage ("+12.5 %"), up in success and down in
+ * danger; `invert` when less is better (a cost, a load time). `label` puts the change in the app's words ("{change}
+ * vs last month"), `fresh` says something started from nothing, `children` come first (a key figure's own line,
+ * then " · " and the change). From 0 to 0 it shows only `children`, or nothing.
+ */
+export declare function Delta({ now, before, invert, label, fresh, locale, children, }: {
+    now: number;
+    before: number;
+    invert?: boolean;
+    label?: (change: string) => ReactNode;
+    fresh?: ReactNode;
+    /** For the percentage; the page's language by default. */
+    locale?: string;
+    children?: ReactNode;
+}): ReactElement | null;

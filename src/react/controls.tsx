@@ -555,3 +555,53 @@ export function PasswordInput({
 		</div>
 	);
 }
+
+/**
+ * A few choices of which any may be ticked: `x-fieldset` with its legend and an `x-check` per option, `x-cluster` to
+ * wrap them. None ticked is a value of its own: the hint says what it means ("None: every plan").
+ */
+export function Checks<T extends string>({
+	legend,
+	hint,
+	value,
+	onChange,
+	options,
+}: {
+	legend: ReactNode;
+	hint?: ReactNode;
+	value: readonly T[];
+	onChange: (value: T[]) => void;
+	options: readonly { value: T; label: ReactNode; disabled?: boolean }[];
+}): ReactElement {
+	const hintId = useId();
+	return (
+		<fieldset className="x-fieldset" aria-describedby={hint ? hintId : undefined}>
+			<legend>{legend}</legend>
+			<div className="x-cluster">
+				{options.map((option) => (
+					<label key={option.value} className="x-check">
+						<input
+							type="checkbox"
+							className="x-checkbox"
+							checked={value.includes(option.value)}
+							disabled={option.disabled}
+							onChange={(event) =>
+								onChange(
+									event.currentTarget.checked
+										? [...value, option.value]
+										: value.filter((item) => item !== option.value),
+								)
+							}
+						/>
+						{option.label}
+					</label>
+				))}
+			</div>
+			{hint ? (
+				<p className="x-hint" id={hintId}>
+					{hint}
+				</p>
+			) : null}
+		</fieldset>
+	);
+}

@@ -108,4 +108,19 @@ export declare function PasswordInput({ labels, className, ref, ...input }: Omit
     };
     ref?: Ref<HTMLInputElement>;
 }): ReactElement;
+/**
+ * A few choices of which any may be ticked: `x-fieldset` with its legend and an `x-check` per option, `x-cluster` to
+ * wrap them. None ticked is a value of its own: the hint says what it means ("None: every plan").
+ */
+export declare function Checks<T extends string>({ legend, hint, value, onChange, options, }: {
+    legend: ReactNode;
+    hint?: ReactNode;
+    value: readonly T[];
+    onChange: (value: T[]) => void;
+    options: readonly {
+        value: T;
+        label: ReactNode;
+        disabled?: boolean;
+    }[];
+}): ReactElement;
 export {};

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.12.0
+
+- React `Tabs` (`label`, `tabs: [{ id, label, panel }]`, optional `value` and `onChange`): `.x-tabs` with one tab
+  stop, the arrow keys (mirrored right to left), Home and End; only the shown panel is drawn.
+- React `Checks`: a few choices any of which may be ticked, `x-fieldset` with its legend, an `x-check` per option
+  and a hint (what none ticked means).
+- React `Delta` and `.x-delta`: a value against the period before as a signed percentage, up in success and down in
+  danger (`invert` when less is better), in the app's words through `label`; inside `x-stat` it is the figure's line.
+- `.x-badge[data-series]` takes its series colour without `data-tone`.
+- React `VirtualRows`: `fit` makes the list as tall as its rows up to `--x-rows-max` (CSS `.x-rows[data-fit]`);
+  `narrow: { columns, at }` rearranges a table under `at` pixels (640 by default) instead of scrolling sideways,
+  `render` and `header` getting `true` to draw only those cells; `style` passes through.
+- Side sheets (`data-variant="sheet"`) keep their title and actions in place and scroll `.x-dialog-body`; React's
+  `Dialog` wraps a sheet's children in it.
+
 ## 0.11.0
 
 - `xantoom-design/flags`: the languages' flags without React. `flag('fr')` returns the whole SVG (`x-flag`,

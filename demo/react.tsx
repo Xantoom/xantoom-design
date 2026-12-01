@@ -6,6 +6,7 @@ import {
 	Avatar,
 	AvatarStack,
 	Card,
+	Checks,
 	ChoiceMenu,
 	Brand,
 	Button,
@@ -14,6 +15,7 @@ import {
 	ColorPicker,
 	Combobox,
 	CommandPalette,
+	Delta,
 	Dialog,
 	DropZone,
 	FacetFilter,
@@ -44,6 +46,7 @@ import {
 	TextArea,
 	TextField,
 	SystemIcon,
+	Tabs,
 	ThemeCycle,
 	toast,
 	Tooltip,
@@ -161,6 +164,7 @@ function Choices({ lang }: { lang: string }): ReactElement {
 	const [quality, setQuality] = useState('1080');
 	const [bitrate, setBitrate] = useState(6000);
 	const [q, setQ] = useState('');
+	const [plans, setPlans] = useState<string[]>(['pro']);
 	return (
 		<Demo title={t('Choices and settings')}>
 			<div className="x-cluster">
@@ -170,6 +174,8 @@ function Choices({ lang }: { lang: string }): ReactElement {
 					options={[{ value: 'start', label: t('Start') }, { value: 'center', label: t('Centre') }, { value: 'end', label: t('End'), disabled: true }]} />
 			</div>
 			<Switch label={t('Notifications')} checked={notify} onChange={setNotify} />
+			<Checks legend={t('Shown to')} hint={t('None ticked: every plan.')} value={plans} onChange={setPlans}
+				options={[{ value: 'free', label: t('Free') }, { value: 'pro', label: 'Pro' }, { value: 'ultra', label: 'Ultra' }]} />
 			<SearchField label={t('Search recordings')} value={q} onChange={setQ} shortcut="/" clearLabel={t('Clear')} />
 			<Settings title={t('Recording')}>
 				<SettingRow label={t('Save the chat')} description={t('Keeps the messages next to the video.')}>
@@ -343,27 +349,41 @@ function Data({ lang }: { lang: string }): ReactElement {
 					{ id: 'aster', label: 'Aster', icon: I.folder, children: [{ id: 'cities', label: t('Cities'), icon: I.file }, { id: 'coast', label: t('Northern coast'), icon: I.file }] },
 					{ id: 'timeline', label: t('Timeline'), icon: I.folder, children: [{ id: 'first', label: t('First age'), icon: I.file }] },
 				]} />
+			<Tabs label={t('Recordings')} tabs={[
+				{ id: 'week', label: t('This week'), panel: (
+					<dl className="x-stats">
+						<div className="x-stat"><dt>{t('Recordings')}</dt><dd>{number.format(1284)}</dd>
+							<Delta now={1284} before={1142} locale={lang} label={(change) => t('{change} vs last week', { change })}>{t('{n} new', { n: number.format(38) })}</Delta></div>
+						<div className="x-stat"><dt>{t('Load time')}</dt><dd>{t('{n} ms', { n: number.format(212) })}</dd>
+							<Delta now={212} before={190} locale={lang} invert label={(change) => t('{change} vs last week', { change })} /></div>
+					</dl>
+				) },
+				{ id: 'month', label: t('This month'), panel: <p>{t('Channels')} <Delta now={27} before={27} locale={lang} /> <Delta now={31} before={27} locale={lang} /></p> },
+			]} />
 			<Card title={t('Log')} count={number.format(5000)} flush>
 				<VirtualRows count={5000} rowHeight={36} label={t('Log')} className="demo-rows"
 					onAction={(i) => toast(t('Opened “{name}”.', { name: t('Line {n}', { n: number.format(i + 1) }) }), { timeout: 3000 })}
 					render={(i) => <><span className="x-muted x-tabular">{number.format(i + 1)}</span><span className="x-truncate">{t('Frame {n} written', { n: number.format(i * 25) })}</span></>} />
 			</Card>
 			<Card title={t('Recordings')} count={number.format(2000)} flush>
-				<VirtualRows count={2000} rowHeight={44} label={t('Recordings')} className="demo-rows" minWidth={480}
+				<VirtualRows count={2000} rowHeight={44} label={t('Recordings')} fit style={{ '--x-rows-max': '16rem' } as CSSProperties} minWidth={480}
 					columns="3rem minmax(12rem, 2fr) minmax(6rem, 1fr) minmax(6rem, 1fr)"
+					narrow={{ columns: '3rem minmax(0, 1fr) 5rem', at: 480 }}
 					onAction={(i) => toast(t('Opened “{name}”.', { name: t('Recording {n}', { n: number.format(i + 1) }) }), { timeout: 3000 })}
-					header={<>
+					header={(narrow) => <>
 						<span role="columnheader"><input type="checkbox" className="x-checkbox" aria-label={t('Select all')} checked={picked.size === 2000}
 							onChange={(event) => setPicked(event.target.checked ? new Set(Array.from({ length: 2000 }, (_, i) => i)) : new Set())} /></span>
-						<span role="columnheader">{t('Name')}</span><span role="columnheader">{t('Length')}</span><span role="columnheader">{t('Size')}</span>
+						<span role="columnheader">{t('Name')}</span>
+						{narrow ? null : <span role="columnheader">{t('Length')}</span>}
+						<span role="columnheader">{t('Size')}</span>
 					</>}
-					render={(i) => {
+					render={(i, narrow) => {
 						const name = t('Recording {n}', { n: number.format(i + 1) });
 						return <>
 							<span role="gridcell"><input type="checkbox" className="x-checkbox" aria-label={t('Select {name}', { name })} checked={picked.has(i)}
 								onChange={(event) => { const next = new Set(picked); if (event.target.checked) next.add(i); else next.delete(i); setPicked(next); }} /></span>
 							<span role="rowheader" className="x-truncate">{name}</span>
-							<span role="gridcell" className="x-tabular">{`${String(1 + (i % 9))}:${String((i * 17) % 60).padStart(2, '0')}`}</span>
+							{narrow ? null : <span role="gridcell" className="x-tabular">{`${String(1 + (i % 9))}:${String((i * 17) % 60).padStart(2, '0')}`}</span>}
 							<span role="gridcell" className="x-tabular x-muted">{t('{n} MB', { n: number.format(((i * 37) % 900) / 10 + 1) })}</span>
 						</>;
 					}} />
