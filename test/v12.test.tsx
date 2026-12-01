@@ -38,6 +38,8 @@ describe('0.12', () => {
 		const out = html(<Dialog open={false} onClose={noop} variant="sheet" title="Filters" />);
 		expect(out).toContain('data-variant="sheet"');
 		expect(await css('overlays.css')).toContain('.x-dialog-body {');
+		// The sheet's children keep their height, but not the body, which must shrink to scroll.
+		expect(await css('overlays.css')).toContain('& > :not(.x-dialog-body) {');
 	});
 
 	test('rows: fit and a narrow layout', () => {

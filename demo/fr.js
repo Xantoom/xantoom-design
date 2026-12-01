@@ -55,7 +55,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.12.0: tabs, ticked choices and period changes in React, tables that fit their rows and rearrange when narrow, and side sheets that scroll their body.': `Version 0.12.0${NB}: onglets, cases à cocher et écarts de période en React, tableaux à la hauteur de leurs lignes qui se réorganisent quand ils sont étroits, et panneaux latéraux qui font défiler leur contenu.`,
+	'Version 0.12.1: a side sheet with a long body scrolls it and keeps its actions in view. Since 0.12: tabs, ticked choices and period changes in React, tables that fit their rows and rearrange when narrow.': `Version 0.12.1${NB}: un panneau latéral au contenu long le fait défiler et garde ses actions en vue. Depuis la 0.12${NB}: onglets, cases à cocher et écarts de période en React, tableaux à la hauteur de leurs lignes qui se réorganisent quand ils sont étroits.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

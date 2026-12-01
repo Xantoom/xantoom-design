@@ -140,7 +140,8 @@
 			flex-direction: column;
 			overflow: hidden;
 
-			& > * {
+			/* Everything but the body keeps its height; the body takes the rest and scrolls. */
+			& > :not(.x-dialog-body) {
 				flex: none;
 			}
 

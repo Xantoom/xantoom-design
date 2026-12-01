@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.1
+
+- Side sheets: `.x-dialog-body` now shrinks and scrolls when the content is taller than the screen, so the actions
+  stay in view (the sheet's `flex: none` on its children applied to the body too).
+
 ## 0.12.0
 
 - React `Tabs` (`label`, `tabs: [{ id, label, panel }]`, optional `value` and `onChange`): `.x-tabs` with one tab
