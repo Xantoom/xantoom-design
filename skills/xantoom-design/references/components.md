@@ -367,6 +367,7 @@ arrow buttons Windows draws.
 | `<SystemIcon size>` | The system theme's icon (a circle half filled), for a `ThemeCycle`, a menu or a setting; `size` in pixels or any length |
 | `<Card title count mark actions level flush variant>` | `.x-card` with its `x-card-head`: the mark, the title (`h3`, or `level`) with its count, the actions at the end, then the children |
 | `<StatusPage title text code icon as>` | `.x-status-page` (extras.css): 404, errors, offline; the children are the way out (buttons). `as="div"` inside a page with its own `<main>` |
+| `<ErrorPage title text? code? icon? retryLabel onRetry as?>` | `StatusPage` for error boundaries: a primary retry button (`retryLabel` / `onRetry`), a default warning triangle when `icon` is omitted, and optional `children` as a secondary way out |
 | `<Loading label>` | `.x-loading`: a page or a panel that waits, shown only after a beat |
 | `<AvatarStack people label max size>` | `.x-avatars`: `people` (`{ id, name, src }`) overlapping, past `max` the rest as "+N" |
 | `<ChoiceMenu trigger label choices value onChange>` | A Menu of choices (`{ value, label, icon, description }`), the current one checked: a language, a theme, a track |

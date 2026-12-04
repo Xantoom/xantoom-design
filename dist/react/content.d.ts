@@ -74,6 +74,23 @@ export declare function StatusPage({ title, text, code, icon, children, as: Root
     /** `div` inside a page that has its own <main>. */
     as?: 'main' | 'div';
 }): ReactElement;
+export interface ErrorPageProps {
+    title: ReactNode;
+    text?: ReactNode;
+    /** Optional status code (e.g. "500") shown above the title. */
+    code?: ReactNode;
+    /** Defaults to a subtle warning triangle when omitted. */
+    icon?: ReactNode;
+    /** Label of the primary recovery button (from the app's translations). */
+    retryLabel: ReactNode;
+    onRetry: () => void;
+    /** Secondary way out (e.g. a link styled with `buttonProps`). */
+    children?: ReactNode;
+    /** `div` inside a page that has its own <main>. */
+    as?: 'main' | 'div';
+}
+/** Error boundary view: `StatusPage` with a primary retry action and an optional secondary way out (`children`). */
+export declare function ErrorPage({ title, text, code, icon, retryLabel, onRetry, children, as, }: ErrorPageProps): ReactElement;
 /** The page's toast region, for `toast()`. One per page. */
 export declare function Toaster({ label, closeLabel }: {
     label: string;

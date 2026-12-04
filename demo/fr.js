@@ -55,7 +55,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.12.1: a side sheet with a long body scrolls it and keeps its actions in view. Since 0.12: tabs, ticked choices and period changes in React, tables that fit their rows and rearrange when narrow.': `Version 0.12.1${NB}: un panneau latéral au contenu long le fait défiler et garde ses actions en vue. Depuis la 0.12${NB}: onglets, cases à cocher et écarts de période en React, tableaux à la hauteur de leurs lignes qui se réorganisent quand ils sont étroits.`,
+	'Version 0.13.0: React ErrorPage for error boundaries, with a primary retry action and an optional way out. Since 0.12: tabs, ticked choices, period changes and scrolling side sheets.': `Version 0.13.0${NB}: ErrorPage React pour les écrans d’erreur, avec une action principale pour réessayer et une sortie optionnelle. Depuis la 0.12${NB}: onglets, cases à cocher, écarts de période et panneaux latéraux défilants.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',
@@ -405,4 +405,8 @@ export const fr = {
 	'{n} new': '{n} nouveaux',
 	'Load time': 'Temps de chargement',
 	'{n} ms': '{n}' + NNB + 'ms',
+	'Something went wrong': 'Une erreur est survenue',
+	'An unexpected error interrupted this screen.': 'Une erreur inattendue a interrompu cet écran.',
+	'Try again': 'Réessayer',
+	'Retrying…': 'Nouvelle tentative…',
 };

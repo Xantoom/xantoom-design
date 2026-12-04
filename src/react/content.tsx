@@ -1,6 +1,7 @@
 import { themeCycle } from 'xantoom-design/theme.js';
 import { flagDrawing, type FlagCode } from 'xantoom-design/flags';
 import { cloneElement, type ReactElement, type ReactNode, type SVGProps, useCallback, useState } from 'react';
+import { Button } from './button';
 
 /** Initials from a name: the first letter of its first two words. */
 const initials = (name: string): string =>
@@ -195,6 +196,59 @@ export function StatusPage({
 			{text ? <p>{text}</p> : null}
 			{children ? <div className="x-cluster">{children}</div> : null}
 		</Root>
+	);
+}
+
+const DEFAULT_ERROR_ICON = (
+	<svg
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth={1.5}
+		strokeLinecap="round"
+		strokeLinejoin="round"
+		aria-hidden="true"
+	>
+		<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+		<path d="M12 9v4" />
+		<path d="M12 17h.01" />
+	</svg>
+);
+
+export interface ErrorPageProps {
+	title: ReactNode;
+	text?: ReactNode;
+	/** Optional status code (e.g. "500") shown above the title. */
+	code?: ReactNode;
+	/** Defaults to a subtle warning triangle when omitted. */
+	icon?: ReactNode;
+	/** Label of the primary recovery button (from the app's translations). */
+	retryLabel: ReactNode;
+	onRetry: () => void;
+	/** Secondary way out (e.g. a link styled with `buttonProps`). */
+	children?: ReactNode;
+	/** `div` inside a page that has its own <main>. */
+	as?: 'main' | 'div';
+}
+
+/** Error boundary view: `StatusPage` with a primary retry action and an optional secondary way out (`children`). */
+export function ErrorPage({
+	title,
+	text,
+	code,
+	icon = DEFAULT_ERROR_ICON,
+	retryLabel,
+	onRetry,
+	children,
+	as = 'main',
+}: ErrorPageProps): ReactElement {
+	return (
+		<StatusPage as={as} code={code} icon={icon} title={title} text={text}>
+			<Button variant="primary" onClick={onRetry}>
+				{retryLabel}
+			</Button>
+			{children}
+		</StatusPage>
 	);
 }
 

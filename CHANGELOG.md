@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.0
+
+- React `ErrorPage` (`title`, `text?`, `code?`, `icon?`, `retryLabel`, `onRetry`, `children?`, `as?`): a `StatusPage`
+  for error boundaries, with a primary retry button, a default warning triangle when `icon` is omitted, and optional
+  secondary actions in `children`.
+- Skill: craft and anti-AI-slop rules (`references/craft.md` and `SKILL.md`), covering decorative status dots, stacked
+  eyebrows, middle-dot soup, filler card triplets, raw emojis as UI icons, ambient glows, hover theatrics on static
+  elements, cookie-cutter icon grids and hollow microcopy.
+
 ## 0.12.1
 
 - Side sheets: `.x-dialog-body` now shrinks and scrolls when the content is taller than the screen, so the actions

@@ -18,8 +18,9 @@ import {
 	Delta,
 	Dialog,
 	DropZone,
-	FacetFilter,
 	DurationField,
+	ErrorPage,
+	FacetFilter,
 	Field,
 	FilePicker,
 	Flag,
@@ -392,6 +393,17 @@ function Data({ lang }: { lang: string }): ReactElement {
 				<StatusPage as="div" code="404" title={t('This page does not exist')} text={t('The link may be old, or the page has moved.')} icon={I.compass}>
 					<a {...buttonProps({ variant: 'primary' })} href="#main">{t('Back home')}</a>
 				</StatusPage>
+			</div>
+			<div className="x-card demo-status" data-variant="flat">
+				<ErrorPage
+					as="div"
+					title={t('Something went wrong')}
+					text={t('An unexpected error interrupted this screen.')}
+					retryLabel={t('Try again')}
+					onRetry={() => toast(t('Retrying…'))}
+				>
+					<a {...buttonProps({ variant: 'secondary' })} href="#main">{t('Back home')}</a>
+				</ErrorPage>
 			</div>
 			<div style={{ blockSize: '8rem' }}><Loading label={t('Loading…')} /></div>
 		</Demo>
