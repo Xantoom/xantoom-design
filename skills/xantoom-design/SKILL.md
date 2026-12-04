@@ -69,7 +69,13 @@ reading, number fields, drop zones and code copy without React).
   forking it; when an app already holds a copy, replace it with the design system's at the next migration.
 - **Labels read as headings.** A label over its text (a term, a field's caption, a card's section) is the text's
   colour and bold, the text under it muted, close to it; groups stand further apart than a label from its text. Use
-  `x-dl`, and `x-card-head` for a card's title row. No small uppercase grey labels above brighter text.
+  `x-dl`, and `x-card-head` for a card's title row. No small uppercase grey labels or stacked eyebrow text above
+  headings.
+- **Craft, no AI slop** ([references/craft.md](references/craft.md)). No decorative status dots on static labels, no
+  middle-dot (`·`) soup of unlabelled values or buzzwords, no raw emojis or sparkles (`✨`) as UI icons, no filler
+  subtitles that restate the heading, no glow blobs or gradient text, no hover lift on non-interactive cards, no
+  cookie-cutter three-card icon grids and no fabricated metrics or buzzword copy. Keep heading casing consistent and
+  design empty, loading and error states alongside the filled one.
 - **Restraint.** Six type sizes (`xs`, `sm`, `md`, `xl`, `3xl`, `5xl`), seven spaces (4, 8, 12, 16, 24, 40,
   64 px), one accent. Space shows the structure: tight inside a group (a label and its text: 4 px), wider between
   groups (24 px), widest between sections (40 to 64 px). Empty space is allowed; do not fill it.
@@ -162,5 +168,6 @@ project-specific UI in the project, written with the tokens.
 | Languages, RTL, CJK | [references/i18n.md](references/i18n.md) |
 | Screen sizes | [references/responsive.md](references/responsive.md) |
 | Browser support policy | [references/browsers.md](references/browsers.md) |
+| Craft and anti-slop rules | [references/craft.md](references/craft.md) |
 | New app: theme, logo, registry, CSS weights, lint | [references/new-app.md](references/new-app.md) |
 | Moving an existing app, and its pitfalls | [references/migrating.md](references/migrating.md) |
