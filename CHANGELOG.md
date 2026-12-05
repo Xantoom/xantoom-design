@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.16.0
+
+- React `LanguageMenu` (`label`, `languages`, `value`, `onChange`, `size?`): the one language switch of every app. The
+  language icon on its button opens the languages (`{ code, name, flag }`), each with its flag and its own name in its
+  own `lang`, the current one checked; the tooltip's second line names the current language. Without React, the same
+  markup is in `references/components.md`.
+- React `LanguagesIcon`: the language icon (a script sign over a Latin A), drawn like `SystemIcon`.
+- Skill: the language switch is always this menu, never a flag or a globe on the button, nor a select.
+
 ## 0.15.1
 
 - Menus: an item's second line (`.x-menu-text > small`) and its end value (`[data-detail]`) are now `--x-fg-muted`, as

@@ -8,6 +8,8 @@ import {
 	Card,
 	Checks,
 	ChoiceMenu,
+	LanguageMenu,
+	LanguagesIcon,
 	Brand,
 	Button,
 	buttonProps,
@@ -136,7 +138,7 @@ function Fields({ lang }: { lang: string }): ReactElement {
 					{ value: 'brand', label: t('Brand font'), group: t('Custom'), disabled: true, reason: t('Upload a font first') },
 				]}
 			/>
-			<Select label={t('Language')} value={language} onChange={setLanguage} icon={I.globe} search={{ label: t('Search languages'), empty: t('No language matches.') }} rows={6}
+			<Select label={t('Language')} value={language} onChange={setLanguage} icon={<LanguagesIcon />} search={{ label: t('Search languages'), empty: t('No language matches.') }} rows={6}
 				options={LANGUAGES.map((v) => ({ value: v, label: names.of(v) ?? v }))} />
 			<Combobox label={t('Place')} value={place} onChange={setPlace} options={PLACE_NAMES.map((p) => ({ value: p.toLowerCase(), label: p, detail: t('Place') }))}
 				empty={t('No place matches.')} placeholder={t('Type a name')} rows={6} />
@@ -333,6 +335,7 @@ function Data({ lang }: { lang: string }): ReactElement {
 	const [status, setStatus] = useState<string[]>(['done']);
 	const [page, setPage] = useState('cities');
 	const [theme, setTheme] = useState<'system' | 'light' | 'dark'>('system');
+	const [language, setLanguage] = useState<'en' | 'fr' | 'de' | 'it'>('en');
 	const [places, setPlaces] = useState<string[]>([]);
 	const [picked, setPicked] = useState<ReadonlySet<number>>(new Set([2]));
 	const [confirm, ask] = useConfirm();
@@ -350,6 +353,8 @@ function Data({ lang }: { lang: string }): ReactElement {
 				<ThemeCycle value={theme} onChange={setTheme}
 					labels={{ system: t('Colour scheme: system'), light: t('Colour scheme: light'), dark: t('Colour scheme: dark') }}
 					icons={schemes} />
+				<LanguageMenu label={t('Language')} value={language} onChange={setLanguage}
+					languages={[{ code: 'en', name: 'English', flag: 'gb' }, { code: 'fr', name: 'Français', flag: 'fr' }, { code: 'de', name: 'Deutsch', flag: 'de' }, { code: 'it', name: 'Italiano', flag: 'it' }]} />
 				<ChoiceMenu label={t('Colour scheme')} value={theme} onChange={setTheme}
 					trigger={(props) => <IconButton label={t('Colour scheme')} {...props}>{schemes[theme]}</IconButton>}
 					choices={[{ value: 'system', label: t('System'), icon: I.system }, { value: 'light', label: t('Light'), icon: I.sun }, { value: 'dark', label: t('Dark'), icon: I.moon }]} />

@@ -55,7 +55,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	"Version 0.15.1: menu second lines legible on the active item, and the command palette's own placeholder colour. Since 0.15: compact and large text fields, badge text at 4.5:1 on its own tint, and answers that wrap without a lone last word.": `Version 0.15.1${NB}: la seconde ligne des menus lisible sur l’élément actif, et la couleur d’indication propre à la palette de commandes. Depuis la 0.15${NB}: des champs compacts et grands, le texte des badges à 4,5${NB}:1 sur leur teinte, et des réponses sans mot seul en dernière ligne.`,
+	'Version 0.16.0: one language menu for every app, the language icon on its button. Since 0.15: compact and large text fields, badge text at 4.5:1 on its own tint, legible menu second lines, and answers that wrap without a lone last word.': `Version 0.16.0${NB}: un seul menu de langue pour toutes les apps, l’icône de langue sur son bouton. Depuis la 0.15${NB}: des champs compacts et grands, le texte des badges à 4,5${NB}:1 sur leur teinte, la seconde ligne des menus lisible, et des réponses sans mot seul en dernière ligne.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',
@@ -68,8 +68,6 @@ export const fr = {
 	Direction: 'Sens',
 	'Theme and direction': 'Thème et sens',
 	Language: 'Langue',
-	'Language: English': `Langue${NB}: English`,
-	'Language: Français': `Langue${NB}: Français`,
 	'One signature, one theme per app.': 'Une signature, un thème par app.',
 	'Pure CSS components with tokens, motion and accessibility built in. Switch the theme, the colour scheme and the direction above; resize the window from a phone to an ultra-wide screen.':
 		`Des composants en CSS pur, avec tokens, animations et accessibilité intégrés. Changez le thème, les couleurs, la langue et le sens en haut${NB}; redimensionnez la fenêtre, du téléphone à l’écran ultra-large.`,

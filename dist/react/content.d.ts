@@ -104,6 +104,13 @@ export declare function SystemIcon({ size, ...props }: SVGProps<SVGSVGElement> &
     size?: number | string;
 }): ReactElement;
 /**
+ * The language icon: a script sign over a Latin A, "change the language" (never a globe, which reads as a region, and
+ * never a flag, which reads as one country). Drawn like SystemIcon, for a LanguageMenu's button or a setting.
+ */
+export declare function LanguagesIcon({ size, ...props }: SVGProps<SVGSVGElement> & {
+    size?: number | string;
+}): ReactElement;
+/**
  * The colour scheme switch (system, light, dark), on `xantoom-design/theme.js`. Call `applyTheme()` before paint.
  * An app that keeps the choice itself (its own palettes for light and dark) passes `value`: the button then shows it
  * and calls `onChange` with the next one, and the app applies it.

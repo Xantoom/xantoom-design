@@ -1,4 +1,6 @@
 import { closeTopLayer, enhance } from 'xantoom-design/js';
+import { type ButtonSize, IconButton } from './button';
+import { Flag, type FlagCode, LanguagesIcon } from './content';
 import { CloseProvider } from './popover';
 import { createContext, type ReactElement, type ReactNode, useCallback, useContext, useId, useState } from 'react';
 
@@ -195,5 +197,50 @@ export function ChoiceMenu<T extends string>({
 				</MenuItem>
 			))}
 		</Menu>
+	);
+}
+
+/** A language the interface speaks: its code (`lang`), its name in itself ("Français") and its flag. */
+export interface Language<T extends string = string> {
+	code: T;
+	name: string;
+	flag: FlagCode;
+}
+
+/**
+ * The language switch of every Xantoom app: a button with the language icon opens the languages, each with its flag
+ * and its own name (in its own `lang`), the current one checked. The tooltip names the current language on its second
+ * line. `label` is the app's word for it ("Language", "Langue"): the button's name and the menu's.
+ */
+export function LanguageMenu<T extends string>({
+	label,
+	languages,
+	value,
+	onChange,
+	size,
+}: {
+	label: string;
+	languages: readonly Language<T>[];
+	value: T;
+	onChange: (code: T) => void;
+	size?: ButtonSize;
+}): ReactElement {
+	const current = languages.find((language) => language.code === value);
+	return (
+		<ChoiceMenu
+			label={label}
+			value={value}
+			onChange={onChange}
+			choices={languages.map((language) => ({
+				value: language.code,
+				label: <span lang={language.code}>{language.name}</span>,
+				icon: <Flag code={language.flag} />,
+			}))}
+			trigger={(props) => (
+				<IconButton {...props} label={label} shortcut={current?.name} size={size}>
+					<LanguagesIcon />
+				</IconButton>
+			)}
+		/>
 	);
 }

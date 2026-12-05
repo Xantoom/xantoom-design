@@ -224,11 +224,13 @@ padding on the panel itself: put it on a child.
 </div>
 <div class="x-popover" id="details" popover>…</div>
 <!-- Three kinds of text, three looks: a group's label is small, bold and muted, with more room above it than between
-     items; an item is plain text; its second line is small and faint, tight under it. The chosen item is marked by its
+     items; an item is plain text; its second line is small and muted, tight under it. The chosen item is marked by its
      check alone, never bold (bold would read as a heading). A disabled item fades whole, so it never passes for a label. -->
 
-<!-- Language menu: flags next to names, the current one marked -->
-<button class="x-button" data-variant="ghost" popovertarget="lang" aria-label="Language: Français"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg></button>
+<!-- Language menu, the same in every app: the language icon (LanguagesIcon's drawing) opens the languages, each with its
+     flag and its own name in its own lang, the current one marked; the tooltip names it on its second line. Never a flag
+     or a globe on the button. React: <LanguageMenu>. -->
+<button class="x-button" data-variant="ghost" data-icon popovertarget="lang" aria-label="Langue" data-tip="Langue" data-tip-sub="Français"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4"/></svg></button>
 <div class="x-menu" id="lang" popover>
   <a class="x-menu-item" href="/fr/" hreflang="fr" lang="fr" aria-current="true"><svg class="x-flag" aria-hidden="true">…</svg>Français</a>
   <a class="x-menu-item" href="/en/" hreflang="en" lang="en"><svg class="x-flag" aria-hidden="true">…</svg>English</a>
@@ -362,7 +364,7 @@ arrow buttons Windows draws.
 | `<Brand name size label>` | An app's logo from `xantoom-design/brand`, its ids unique |
 | `<CommandPalette open onClose label query onQueryChange groups empty>` | Needs `xantoom-design/components/extras.css`. `x-command`: the app filters `groups` (`{ id, label, items: [{ id, label, icon, detail, hint, onSelect }] }`); the first item is active, the arrow keys move it, Enter or a click closes and runs it |
 | `<Toaster label closeLabel>` and `toast()` | The toast region, once per page |
-| `<Avatar name src size shape seed decorative>`, `<Flag code>`, `<Spinner label>` | Initials when the picture is missing or fails, on a colour of the person's own with `seed` (their id; `hueOf(id)` gives the same hue for a cursor or a name); `decorative` hides it from assistive technology when the name is written beside it; drawn flags (fr, gb, de, it, es) |
+| `<Avatar name src size shape seed decorative>`, `<Flag code>`, `<LanguagesIcon>`, `<Spinner label>` | Initials when the picture is missing or fails, on a colour of the person's own with `seed` (their id; `hueOf(id)` gives the same hue for a cursor or a name); `decorative` hides it from assistive technology when the name is written beside it; drawn flags (fr, gb, de, it, es) |
 | `<Options legend name value options onChange>` | `x-options`; icon-only when every option has an icon; `disabled` on an option fades it and the arrows skip it |
 | `<ThemeCycle labels icons value? onChange?>` | The `x-cycle` theme switch on `theme.js`; with `value`, the app keeps the choice (its own palettes for light and dark): the button shows it and `onChange` gets the next one |
 | `<SystemIcon size>` | The system theme's icon (a circle half filled), for a `ThemeCycle`, a menu or a setting; `size` in pixels or any length |
@@ -371,7 +373,8 @@ arrow buttons Windows draws.
 | `<ErrorPage title text? code? icon? retryLabel onRetry as?>` | `StatusPage` for error boundaries: a primary retry button (`retryLabel` / `onRetry`), a default warning triangle when `icon` is omitted, and optional `children` as a secondary way out |
 | `<Loading label>` | `.x-loading`: a page or a panel that waits, shown only after a beat |
 | `<AvatarStack people label max size>` | `.x-avatars`: `people` (`{ id, name, src }`) overlapping, past `max` the rest as "+N" |
-| `<ChoiceMenu trigger label choices value onChange>` | A Menu of choices (`{ value, label, icon, description }`), the current one checked: a language, a theme, a track |
+| `<ChoiceMenu trigger label choices value onChange>` | A Menu of choices (`{ value, label, icon, description }`), the current one checked: a theme, a track |
+| `<LanguageMenu label languages value onChange size?>` | The language switch of every app: `LanguagesIcon` on an IconButton opens `languages` (`{ code, name, flag }`, the name in its own language), each with its `Flag`, the current one checked; the tooltip's second line names it. `label` is the app's word ("Langue"). In an overflow menu on a phone, the same languages go in a `MenuGroup` |
 | `const [dialog, ask] = useConfirm()` | `if (await ask({ title, description, confirm, cancel, tone, icon }))`: an alert Dialog in place of `confirm()`; render `dialog` once. Escape and cancel answer false |
 | `<VirtualRows count rowHeight render label onAction rowKey? columns? header? minWidth?>` | `.x-rows`: thousands of rows of one height, only those in view drawn; one tab stop, arrows, Page Up and Down, Home and End, Enter or a click for `onAction`; a control in a row (a checkbox, a link) keeps its click and keys. With `columns` (a `grid-template-columns`) it is a table: `render` returns the cells (`role="gridcell"`, one `"rowheader"`), `header` the column headers, kept on top, and `minWidth` (px) makes it scroll sideways below that width. `narrow: { columns, at }` rearranges it instead under `at` px (640 by default): `render(index, narrow)` and `header(narrow)` draw only the name and what matters most. `fit`: as tall as its rows, up to `--x-rows-max`; a short list shows whole |
 | `<Tree nodes label selected onSelect defaultExpanded>` | `.x-tree` from `nodes` (`{ id, label, icon, children }`, `children` on a folder) with the ARIA tree keys; a click selects, and opens or closes a folder |

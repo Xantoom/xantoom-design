@@ -1,3 +1,5 @@
+import { type ButtonSize } from './button';
+import { type FlagCode } from './content';
 import { type ReactElement, type ReactNode } from 'react';
 /** What the menu's button must carry: it opens the menu, and says so. */
 export interface MenuTriggerProps {
@@ -65,4 +67,22 @@ export declare function ChoiceMenu<T extends string>({ trigger, label, choices, 
     }[];
     value: T;
     onChange: (value: T) => void;
+}): ReactElement;
+/** A language the interface speaks: its code (`lang`), its name in itself ("Français") and its flag. */
+export interface Language<T extends string = string> {
+    code: T;
+    name: string;
+    flag: FlagCode;
+}
+/**
+ * The language switch of every Xantoom app: a button with the language icon opens the languages, each with its flag
+ * and its own name (in its own `lang`), the current one checked. The tooltip names the current language on its second
+ * line. `label` is the app's word for it ("Language", "Langue"): the button's name and the menu's.
+ */
+export declare function LanguageMenu<T extends string>({ label, languages, value, onChange, size, }: {
+    label: string;
+    languages: readonly Language<T>[];
+    value: T;
+    onChange: (code: T) => void;
+    size?: ButtonSize;
 }): ReactElement;
