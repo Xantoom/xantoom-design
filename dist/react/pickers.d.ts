@@ -1,6 +1,6 @@
 import { type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { type FieldProps } from './field';
-type FieldText = Pick<FieldProps, 'label' | 'hint' | 'error' | 'required' | 'className'>;
+type FieldText = Pick<FieldProps, 'label' | 'hint' | 'error' | 'required' | 'hideLabel' | 'className'>;
 export interface Choice<T extends string> {
     value: T;
     label: string;
@@ -56,12 +56,18 @@ export interface SelectProps<T extends string> extends Partial<FieldText>, Named
 export declare function Select<T extends string>({ label, hint, error, required, className, ...props }: SelectProps<T>): ReactElement;
 /**
  * A search that picks one choice from a long list (a type, a place, a language): typing filters it, the arrow keys
- * move through it, Enter or Tab takes the active one, Escape closes it. The focus stays in the field.
+ * move through it, Enter or Tab takes the active one, Escape closes it. The focus stays in the field. With `onQuery`,
+ * the app searches instead (a server, a database too large to hand over) and passes what it found as `options`.
  */
-export declare function Combobox<T extends string>({ value, onChange, options, placeholder, empty, rows, name, disabled, ...field }: FieldText & {
+export declare function Combobox<T extends string>({ value, onChange, onQuery, options, placeholder, empty, rows, name, disabled, ...field }: FieldText & {
     /** The chosen value, or null when none is. */
     value: T | null;
     onChange: (value: T) => void;
+    /**
+     * The app finds the options itself: called with each new text (an empty one when the search is left), it answers
+     * by passing the matches as `options`, which are then shown as they are, unfiltered.
+     */
+    onQuery?: (text: string) => void;
     options: readonly Choice<T>[];
     placeholder?: string;
     /** Shown when nothing matches what is typed. */

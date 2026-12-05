@@ -16,20 +16,22 @@ export interface FieldProps {
 	/** The error, shown under the control and announced with it; the control turns red. */
 	error?: ReactNode;
 	required?: boolean;
+	/** The label stays for assistive technology but is not shown (another text on screen already says it). */
+	hideLabel?: boolean;
 	className?: string;
 	/** The control, given the attributes that tie it to its label, hint and error. */
 	children: (control: ControlProps) => ReactNode;
 }
 
 /** A label, a control, a hint and an error, tied together. */
-export function Field({ label, hint, error, required, className, children }: FieldProps): ReactElement {
+export function Field({ label, hint, error, required, hideLabel, className, children }: FieldProps): ReactElement {
 	const id = useId();
 	const hintId = hint ? `${id}-hint` : undefined;
 	const errorId = error ? `${id}-error` : undefined;
 	const describedBy = [errorId, hintId].filter(Boolean).join(' ') || undefined;
 	return (
 		<div className={className ? `x-field ${className}` : 'x-field'}>
-			<label className="x-label" htmlFor={id} id={`${id}-label`}>
+			<label className={hideLabel ? 'x-label x-visually-hidden' : 'x-label'} htmlFor={id} id={`${id}-label`}>
 				{label}
 			</label>
 			{children({ id, 'aria-describedby': describedBy, 'aria-invalid': error ? true : undefined, required })}

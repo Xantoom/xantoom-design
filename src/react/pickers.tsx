@@ -3,7 +3,7 @@ import { type CSSProperties, type ReactElement, type ReactNode, useEffect, useId
 import { Field, type FieldProps } from './field';
 import { Popover } from './popover';
 
-type FieldText = Pick<FieldProps, 'label' | 'hint' | 'error' | 'required' | 'className'>;
+type FieldText = Pick<FieldProps, 'label' | 'hint' | 'error' | 'required' | 'hideLabel' | 'className'>;
 
 export interface Choice<T extends string> {
 	value: T;
@@ -298,11 +298,13 @@ function SelectButton<T extends string>({
 
 /**
  * A search that picks one choice from a long list (a type, a place, a language): typing filters it, the arrow keys
- * move through it, Enter or Tab takes the active one, Escape closes it. The focus stays in the field.
+ * move through it, Enter or Tab takes the active one, Escape closes it. The focus stays in the field. With `onQuery`,
+ * the app searches instead (a server, a database too large to hand over) and passes what it found as `options`.
  */
 export function Combobox<T extends string>({
 	value,
 	onChange,
+	onQuery,
 	options,
 	placeholder,
 	empty,
@@ -314,6 +316,11 @@ export function Combobox<T extends string>({
 	/** The chosen value, or null when none is. */
 	value: T | null;
 	onChange: (value: T) => void;
+	/**
+	 * The app finds the options itself: called with each new text (an empty one when the search is left), it answers
+	 * by passing the matches as `options`, which are then shown as they are, unfiltered.
+	 */
+	onQuery?: (text: string) => void;
 	options: readonly Choice<T>[];
 	placeholder?: string;
 	/** Shown when nothing matches what is typed. */
@@ -330,7 +337,8 @@ export function Combobox<T extends string>({
 	const [open, setOpen] = useState(false);
 	const [active, setActive] = useState(0);
 	const chosen = options.find((option) => option.value === value);
-	const shown = query === null ? options : options.filter((option) => fold(option.label).includes(fold(query)));
+	const shown =
+		query === null || onQuery ? options : options.filter((option) => fold(option.label).includes(fold(query)));
 	const current = shown[Math.min(active, shown.length - 1)];
 	const optionId = (option: Choice<T>): string => `${id}-${option.value}`;
 
@@ -346,9 +354,13 @@ export function Combobox<T extends string>({
 		if (open && current) document.getElementById(optionId(current))?.scrollIntoView({ block: 'nearest' });
 	});
 
+	const search = (text: string | null): void => {
+		setQuery(text);
+		onQuery?.(text ?? '');
+	};
 	const pick = (option: Choice<T> | undefined): void => {
 		if (option && !option.disabled) onChange(option.value);
-		setQuery(null);
+		search(null);
 		setOpen(false);
 	};
 
@@ -373,13 +385,13 @@ export function Combobox<T extends string>({
 							placeholder={placeholder}
 							value={query ?? chosen?.label ?? ''}
 							onChange={(event) => {
-								setQuery(event.currentTarget.value);
+								search(event.currentTarget.value);
 								setActive(0);
 								setOpen(true);
 							}}
 							onClick={() => setOpen(true)}
 							onBlur={() => {
-								setQuery(null);
+								if (query !== null) search(null);
 								setOpen(false);
 							}}
 							onKeyDown={(event) => {
@@ -397,7 +409,7 @@ export function Combobox<T extends string>({
 								} else if (event.key === 'Escape' && (open || query !== null)) {
 									event.preventDefault();
 									event.stopPropagation();
-									setQuery(null);
+									search(null);
 									setOpen(false);
 								}
 							}}
@@ -430,6 +442,7 @@ export function Combobox<T extends string>({
 								onPointerMove={() => setActive(shown.indexOf(option))}
 								onClick={() => pick(option)}
 							>
+								{option.icon}
 								{option.detail ? (
 									<span className="x-menu-text">
 										<span>{highlight(option.label, query ?? '')}</span>

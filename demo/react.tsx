@@ -83,6 +83,20 @@ const I = {
 	compass: icon('M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M16 8l-2 6-6 2 2-6z'),
 };
 
+/** A combobox whose app does the search (here a pretend server, answering a moment later). */
+function RemotePlace({ t }: { t: (text: string) => string }): ReactElement {
+	const [place, setPlace] = useState<string | null>(null);
+	const [found, setFound] = useState<string[]>([]);
+	return (
+		<Combobox label={t('Place on the server')} value={place} onChange={setPlace} empty={t('No place matches.')} placeholder={t('Type a name')}
+			options={found.map((p) => ({ value: p.toLowerCase(), label: p, icon: I.globe }))}
+			onQuery={(text) => {
+				const fold = (s: string): string => s.normalize('NFD').replaceAll(/\p{M}/gu, '').toLowerCase();
+				setTimeout(() => setFound(text === '' ? [] : PLACE_NAMES.filter((p) => fold(p).includes(fold(text)))), 150);
+			}} />
+	);
+}
+
 const PLACE_NAMES = ['Aster', 'Brume', 'Caldera', 'Dune', 'Éclat', 'Fjord', 'Grève', 'Havre', 'Isthme', 'Jade', 'Karst', 'Lagune', 'Mistral', 'Nacre'];
 const LANGUAGES = ['fr', 'en', 'de', 'it', 'es', 'pt', 'nl', 'pl', 'sv', 'da', 'fi', 'cs', 'ja', 'ko'];
 const colourLabels = (): { plane: string; hue: string; hex: string } => ({ plane: t('Saturation and brightness'), hue: t('Hue'), hex: t('Hex code') });
@@ -126,6 +140,7 @@ function Fields({ lang }: { lang: string }): ReactElement {
 				options={LANGUAGES.map((v) => ({ value: v, label: names.of(v) ?? v }))} />
 			<Combobox label={t('Place')} value={place} onChange={setPlace} options={PLACE_NAMES.map((p) => ({ value: p.toLowerCase(), label: p, detail: t('Place') }))}
 				empty={t('No place matches.')} placeholder={t('Type a name')} rows={6} />
+			<RemotePlace t={t} />
 		</Demo>
 	);
 }

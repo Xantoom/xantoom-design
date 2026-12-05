@@ -13,12 +13,14 @@ export interface FieldProps {
     /** The error, shown under the control and announced with it; the control turns red. */
     error?: ReactNode;
     required?: boolean;
+    /** The label stays for assistive technology but is not shown (another text on screen already says it). */
+    hideLabel?: boolean;
     className?: string;
     /** The control, given the attributes that tie it to its label, hint and error. */
     children: (control: ControlProps) => ReactNode;
 }
 /** A label, a control, a hint and an error, tied together. */
-export declare function Field({ label, hint, error, required, className, children }: FieldProps): ReactElement;
+export declare function Field({ label, hint, error, required, hideLabel, className, children }: FieldProps): ReactElement;
 type FieldText = Pick<FieldProps, 'label' | 'hint' | 'error' | 'className'>;
 /** A one-line text field. */
 export declare function TextField({ label, hint, error, className, required, ref, ...input }: FieldText & InputHTMLAttributes<HTMLInputElement> & {

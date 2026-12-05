@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.0
+
+- React `Combobox`: `onQuery(text)` lets the app do the search (a server, a database too large to hand over); it is
+  called with each new text, and with an empty one when the search is left, and `options` are then shown as the app
+  passes them, unfiltered. Options show their `icon`.
+- React `Field` (and so `Combobox`): `hideLabel` keeps the label for screen readers only.
+
 ## 0.13.0
 
 - React `ErrorPage` (`title`, `text?`, `code?`, `icon?`, `retryLabel`, `onRetry`, `children?`, `as?`): a `StatusPage`
