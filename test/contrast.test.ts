@@ -2,7 +2,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { type Color, contrast, flatten, type Token } from '../scripts/tokens.ts';
+import { type Color, contrast, flatten, mix, type Token } from '../scripts/tokens.ts';
 
 const ROOT = join(import.meta.dir, '..');
 const load = async (file: string): Promise<Map<string, Token>> =>
@@ -38,6 +38,17 @@ describe('signature', () => {
 				const series = color(base, `--x-series-${n}`, mode);
 				for (const surface of SURFACES) expect(contrast(series, color(base, surface, mode))).toBeGreaterThanOrEqual(TEXT);
 				expect(contrast(color(base, '--x-on-series', mode), series)).toBeGreaterThanOrEqual(TEXT);
+			}
+		});
+		test(`badge text is legible on its own tint, for every tone and series (${mode})`, () => {
+			// .x-badge: a 14 % tint of the tone, the text 75 % tone and 25 % foreground.
+			const tones = ['--x-fg-muted', '--x-success', '--x-warning', '--x-danger', '--x-info'];
+			for (let n = 1; n <= 6; n++) tones.push(`--x-series-${n}`);
+			for (const name of tones) {
+				const tone = color(base, name, mode);
+				const text = mix(tone, color(base, '--x-fg', mode), 0.75);
+				for (const surface of SURFACES)
+					expect(contrast(text, mix(tone, color(base, surface, mode), 0.14))).toBeGreaterThanOrEqual(TEXT);
 			}
 		});
 		test(`text on a danger fill is legible (${mode})`, () => {

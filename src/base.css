@@ -190,7 +190,7 @@
 	letter-spacing: -0.018em;
 }
 
-:where(p, li, figcaption, blockquote) {
+:where(p, li, dd, figcaption, blockquote) {
 	text-wrap: pretty;
 }
 

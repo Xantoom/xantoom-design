@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.0
+
+- `.x-input` takes `data-size="sm"` (a dense toolbar or panel) and `data-size="lg"`, like a select's button.
+- Answers in a description list (`dd`) wrap like paragraphs (`text-wrap: pretty`), so no word is left alone on the
+  last line.
+- `.x-badge`: the text is now 75 % of its tone and 25 % of the foreground. The tone alone fell under 4.5:1 on the
+  badge's own tint (a series badge in dark mode reached 3.8:1). A test checks every tone and series on every surface.
+
 ## 0.14.0
 
 - React `Combobox`: `onQuery(text)` lets the app do the search (a server, a database too large to hand over); it is

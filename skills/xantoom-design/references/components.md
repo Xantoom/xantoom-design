@@ -66,6 +66,7 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
   <p class="x-hint" id="email-hint">…</p>
   <p class="x-error" id="email-error" hidden>…</p>   <!-- show it, set aria-invalid and aria-describedby -->
 </div>
+<input class="x-input" data-size="sm" …>             <!-- compact, for a dense toolbar or panel; data-size="lg" too -->
 <textarea class="x-input" …></textarea>               <!-- grows with its content (field-sizing) -->
 <select class="x-select" …><button><selectedcontent></selectedcontent></button><option>…</option></select>
 <label class="x-check"><input type="checkbox" class="x-checkbox" name="…"> Label</label>

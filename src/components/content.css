@@ -175,7 +175,8 @@
 	padding-inline: var(--x-space-2);
 	border-radius: var(--x-radius-sm);
 	background-color: color-mix(in oklab, var(--_tone) 14%, transparent);
-	color: var(--_tone);
+	/* The tone alone falls under 4.5:1 on its own tint (a series in dark mode), so the text leans to the foreground. */
+	color: color-mix(in oklab, var(--_tone) 75%, var(--x-fg));
 	font-size: var(--x-text-xs);
 	font-weight: var(--x-weight-medium);
 	font-variant-numeric: tabular-nums;

@@ -131,6 +131,17 @@
 	}
 }
 
+/* A compact field, for a dense toolbar or panel (a select's button has the same sizes). */
+.x-input[data-size="sm"] {
+	--x-control: calc(var(--x-size-control) - 0.5rem);
+	padding-block: var(--x-space-1);
+	padding-inline: var(--x-space-2);
+}
+
+.x-input[data-size="lg"] {
+	--x-control: calc(var(--x-size-control) + 0.5rem);
+}
+
 /* In a row of controls, a field takes its content's width instead of the whole row. */
 .x-cluster > :is(.x-input, .x-select) {
 	inline-size: auto;
