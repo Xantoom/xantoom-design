@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.1
+
+- Menus: an item's second line (`.x-menu-text > small`) and its end value (`[data-detail]`) are now `--x-fg-muted`, as
+  in the command palette. In faint grey they fell to 4.2:1 on the hover tint of the active or chosen item (a select's
+  current option, dark mode). A test checks muted text on that tint on every surface.
+- Command palette: the search field sets its placeholder to `--x-fg-faint`, like `.x-input`. Under Tailwind's
+  preflight it took half the foreground instead (4.4:1 in dark mode).
+
 ## 0.15.0
 
 - `.x-input` takes `data-size="sm"` (a dense toolbar or panel) and `data-size="lg"`, like a select's button.

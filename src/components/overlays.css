@@ -320,8 +320,9 @@
 			white-space: nowrap;
 		}
 
+		/* Muted, not faint: the line stays legible on the hover tint of the active or chosen item, as in x-command. */
 		& > small {
-			color: var(--x-fg-faint);
+			color: var(--x-fg-muted);
 			font-size: var(--x-text-xs);
 			font-weight: var(--x-weight-regular);
 			font-variant-numeric: tabular-nums;
@@ -344,7 +345,7 @@
 	& > [data-detail] {
 		flex: none;
 		margin-inline-start: auto;
-		color: var(--x-fg-faint);
+		color: var(--x-fg-muted);
 		font-size: var(--x-text-xs);
 		font-weight: var(--x-weight-regular);
 	}

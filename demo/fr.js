@@ -55,7 +55,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.15.0: compact and large text fields, badge text at 4.5:1 on its own tint, and answers that wrap without a lone last word. Since 0.14: a combobox whose app does the search.': `Version 0.15.0${NB}: des champs compacts et grands, le texte des badges à 4,5${NB}:1 sur leur teinte, et des réponses sans mot seul en dernière ligne. Depuis la 0.14${NB}: une liste de recherche dont l’app fait la recherche.`,
+	"Version 0.15.1: menu second lines legible on the active item, and the command palette's own placeholder colour. Since 0.15: compact and large text fields, badge text at 4.5:1 on its own tint, and answers that wrap without a lone last word.": `Version 0.15.1${NB}: la seconde ligne des menus lisible sur l’élément actif, et la couleur d’indication propre à la palette de commandes. Depuis la 0.15${NB}: des champs compacts et grands, le texte des badges à 4,5${NB}:1 sur leur teinte, et des réponses sans mot seul en dernière ligne.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

@@ -63,6 +63,12 @@
 		color: var(--x-fg-muted);
 	}
 
+	/* The same hint colour as x-input: a stylesheet underneath (Tailwind's preflight) would otherwise set its own. */
+	& > input::placeholder {
+		color: var(--x-fg-faint);
+		opacity: 1;
+	}
+
 	& > input {
 		flex: 1;
 		min-inline-size: 0;

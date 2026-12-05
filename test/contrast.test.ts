@@ -51,6 +51,13 @@ describe('signature', () => {
 					expect(contrast(text, mix(tone, color(base, surface, mode), 0.14))).toBeGreaterThanOrEqual(TEXT);
 			}
 		});
+		test(`a menu item's second line is legible on the hover tint (${mode})`, () => {
+			// .x-menu-text > small, [data-detail] and .x-command-detail: --x-fg-muted on --x-hover (6 % of the foreground).
+			for (const surface of SURFACES) {
+				const tint = mix(color(base, '--x-fg', mode), color(base, surface, mode), 0.06);
+				expect(contrast(color(base, '--x-fg-muted', mode), tint)).toBeGreaterThanOrEqual(TEXT);
+			}
+		});
 		test(`text on a danger fill is legible (${mode})`, () => {
 			expect(contrast(color(base, '--x-on-danger', mode), color(base, '--x-danger', mode))).toBeGreaterThanOrEqual(TEXT);
 		});
