@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0
+
+- Text fields: `data-variant="inline"` on `.x-input` frames the field only on hover and focus, like the inline select,
+  for rows of properties and inspectors. An invalid value still shows the danger border.
+- Spinner: `data-size="sm"` (0.875rem), beside a line of small text; React `Spinner`'s `size="sm"` now has its style.
+
 ## 0.16.0
 
 - React `LanguageMenu` (`label`, `languages`, `value`, `onChange`, `size?`): the one language switch of every app. The

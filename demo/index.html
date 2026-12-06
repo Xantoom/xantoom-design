@@ -176,7 +176,7 @@
 		</svg>
 		<div class="x-banner" data-tone="info" role="status" id="banner">
 			<svg aria-hidden="true"><use href="#i-info"/></svg>
-			<p>Version 0.16.0: one language menu for every app, the language icon on its button. Since 0.15: compact and large text fields, badge text at 4.5:1 on its own tint, legible menu second lines, and answers that wrap without a lone last word.</p>
+			<p>Version 0.17.0: an inline text field for rows of properties and a small spinner. Since 0.16: one language menu for every app, the language icon on its button.</p>
 			<button class="x-button" data-size="sm" type="button" command="show-modal" commandfor="palette">Try the palette</button>
 			<button class="x-banner-close" type="button" aria-label="Close" onclick="this.parentElement.remove()"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 		</div>
@@ -186,7 +186,7 @@
 				<div class="x-cluster" data-gap="2">
 					<span class="x-tile" aria-hidden="true"></span>
 					<strong class="bar-name" translate="no">Xantoom design system</strong>
-					<span class="x-badge" data-tone="accent" id="version">0.16.0</span>
+					<span class="x-badge" data-tone="accent" id="version">0.17.0</span>
 				</div>
 				<div class="x-cluster" data-gap="2">
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English">
@@ -629,6 +629,7 @@
 						<h3>Inspector</h3>
 						<div class="x-stack" data-gap="2">
 							<div class="x-field" data-layout="row"><label class="x-label" for="fps">Frame rate</label><input class="x-input" id="fps" value="25" inputmode="numeric" size="4"></div>
+							<div class="x-field" data-layout="row"><label class="x-label" for="take">Take name</label><input class="x-input" data-variant="inline" id="take" value="Take 12"></div>
 							<div class="x-field" data-layout="row"><label class="x-label" for="loop">Loop</label><input type="checkbox" class="x-switch" switch role="switch" id="loop" aria-describedby="loop-hint"><p class="x-hint" id="loop-hint">Starts again at the end.</p></div>
 						</div>
 					</div>
@@ -745,6 +746,7 @@
 						<label class="x-check"><input type="checkbox" class="x-switch" switch role="switch" checked> Keep audio</label>
 					</div>
 					<span class="x-spinner" role="status" aria-label="Loading…"></span>
+					<span class="x-spinner" data-size="sm" role="status" aria-label="Loading…"></span>
 				</div>
 				<progress class="x-progress" value="64" max="100" aria-label="Upload"></progress>
 				<progress class="x-progress" aria-label="Processing"></progress>

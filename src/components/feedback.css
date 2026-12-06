@@ -75,6 +75,11 @@
 		animation-duration: 2.4s;
 	}
 
+	/* Beside a line of small text (a step in a list, a status). */
+	&[data-size="sm"] {
+		--_size: 0.875rem;
+	}
+
 	&[data-size="lg"] {
 		--_size: 2rem;
 	}

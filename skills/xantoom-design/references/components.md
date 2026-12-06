@@ -67,6 +67,7 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
   <p class="x-error" id="email-error" hidden>…</p>   <!-- show it, set aria-invalid and aria-describedby -->
 </div>
 <input class="x-input" data-size="sm" …>             <!-- compact, for a dense toolbar or panel; data-size="lg" too -->
+<input class="x-input" data-variant="inline" …>      <!-- in a row of properties: framed on hover and focus only -->
 <textarea class="x-input" …></textarea>               <!-- grows with its content (field-sizing) -->
 <select class="x-select" …><button><selectedcontent></selectedcontent></button><option>…</option></select>
 <label class="x-check"><input type="checkbox" class="x-checkbox" name="…"> Label</label>
@@ -152,7 +153,7 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
 
 ```html
 <progress class="x-progress" value="40" max="100" aria-label="Upload"></progress>   <!-- no value: indeterminate -->
-<span class="x-spinner" role="status" aria-label="Loading…"></span>
+<span class="x-spinner" role="status" aria-label="Loading…"></span>   <!-- data-size="sm" beside small text -->
 <div class="x-loading" role="status" aria-label="Loading…"><span class="x-spinner" data-size="lg" aria-hidden="true"></span></div>
 <!-- a page or a panel that waits: it fills its box and shows only after 400 ms, so a quick answer never flashes it -->
 <span class="x-skeleton"></span>   <!-- size it (in the app layer) exactly like the content it stands for -->

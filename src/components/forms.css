@@ -142,6 +142,26 @@
 	--x-control: calc(var(--x-size-control) + 0.5rem);
 }
 
+/* In a row of properties: framed only on hover and focus, like the inline select beside it. */
+.x-input[data-variant="inline"] {
+	border-color: transparent;
+	background-color: transparent;
+
+	&:hover:not(:disabled, :focus-visible) {
+		border-color: transparent;
+		background-color: var(--x-hover);
+	}
+
+	&:focus-visible {
+		border-color: var(--x-accent);
+		background-color: var(--x-raised);
+	}
+
+	&:is(:user-invalid, [aria-invalid="true"]) {
+		border-color: var(--x-danger);
+	}
+}
+
 /* In a row of controls, a field takes its content's width instead of the whole row. */
 .x-cluster > :is(.x-input, .x-select) {
 	inline-size: auto;
