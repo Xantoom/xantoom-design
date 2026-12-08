@@ -1,6 +1,6 @@
 ---
 name: xantoom-design
-description: The Xantoom design system, shared by every Xantoom web app (Vixion, Vixely, Vexode, Vixeeny, xantoom.dev and later ones). Use it for any UI work in such a project, including pages, components, styles, themes, motion, logos and icons, accessibility, responsive layout and translations, and whenever a new app or site needs its own variant.
+description: The Xantoom design system, shared by every Xantoom app and site (Vixion, Vixely, Vexode, Vixeeny, xantoom.dev and later ones). Use it for any UI work in such a project, including pages, components, styles, themes, motion, logos and icons, accessibility, responsive layout and translations, and whenever a new app or site needs its own variant.
 license: MIT
 metadata:
   author: Xantoom
