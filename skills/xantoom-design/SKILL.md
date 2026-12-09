@@ -4,7 +4,7 @@ description: The Xantoom design system and art direction, shared by every Xantoo
 license: MIT
 metadata:
   author: Xantoom
-  version: 0.18.0
+  version: 0.19.0
 ---
 
 # Xantoom design system
@@ -74,7 +74,7 @@ page needs no brief: follow what is there.
 ## Adding it to a project
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.18.0
+bun add github:Xantoom/xantoom-design#v0.19.0
 ```
 
 ```css
@@ -100,7 +100,7 @@ bun add github:Xantoom/xantoom-design#v0.18.0
 ```
 
 React: `import { Button, Dialog, Menu, TextField } from 'xantoom-design/react'`. Fonts, self-hosted:
-`@fontsource-variable/inter/opsz.css` and `@fontsource-variable/jetbrains-mono/wght.css`. Add `xantoom-design lint` to the
+`@fontsource-variable/geist/wght.css` and `@fontsource-variable/geist-mono/wght.css` (OFL: free to use in what is sold). Add `xantoom-design lint` to the
 project's checks, so the rules hold without anyone remembering them. The skill stays on the machine
 (`bunx github:Xantoom/xantoom-design skill` installs or updates it): a project never holds a copy.
 

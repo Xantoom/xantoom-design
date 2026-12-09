@@ -24,8 +24,8 @@
 		--x-series-5: light-dark(#8247cd, #a56cf6);
 		--x-series-6: light-dark(#077589, #00d1f3);
 		--x-on-series: light-dark(#ffffff, #111216);
-		--x-font-sans: "Inter Variable", "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", "Roboto", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-		--x-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Menlo", "Consolas", "Noto Sans Mono", monospace;
+		--x-font-sans: "Geist Variable", "Geist", "Geist Fallback", system-ui, -apple-system, "Segoe UI", "Roboto", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+		--x-font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "Menlo", "Consolas", "Noto Sans Mono", monospace;
 		--x-weight-regular: 400;
 		--x-weight-medium: 550;
 		--x-weight-bold: 680;

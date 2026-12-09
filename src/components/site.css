@@ -55,6 +55,18 @@
 		}
 	}
 
+	/* A narrow phone with a worded action: the logo stands alone, its name kept for screen readers. */
+	@container (width < 24rem) {
+		&:has([data-end] > .x-button[data-variant="primary"]:not([data-icon])) .x-site-name > span:not(.x-tile) {
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+	}
+
 	@container (width < 64rem) {
 		&[data-fold="wide"] nav {
 			display: none;
@@ -79,7 +91,7 @@
 	color: var(--x-fg);
 	font-size: var(--x-text-md);
 	font-weight: var(--x-weight-bold);
-	letter-spacing: -0.018em;
+	letter-spacing: -0.022em;
 	text-decoration: none;
 
 	& > svg {
@@ -90,6 +102,12 @@
 
 	& > .x-tile {
 		--_size: 1.875rem;
+	}
+
+	& > span:not(.x-tile) {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 }
 

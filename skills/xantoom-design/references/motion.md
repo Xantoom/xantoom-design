@@ -50,5 +50,5 @@ light at once is a flash. Never call `applyTheme()` on a press: it is for the fi
 ## Brand motion (videos, social posts)
 
 Make them with HyperFrames (HTML compositions rendered to video, Apache 2.0) using these same tokens: the brand
-gradient, Inter, `--x-ease-out`, and short durations. Export H.264 MP4 with a still poster. On the web, use
+gradient, Geist, `--x-ease-out`, and short durations. Export H.264 MP4 with a still poster. On the web, use
 `<video autoplay muted loop playsinline>`, gated on `prefers-reduced-motion` with a pause control.

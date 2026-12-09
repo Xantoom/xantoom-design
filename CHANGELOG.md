@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.19.0
+
+- Fonts: Geist and Geist Mono replace Inter and JetBrains Mono. The Latin file of the text font goes from 73 KB to 29 KB,
+  the mono from 40 KB to 23 KB. Both are under the SIL Open Font License.
+- The fallback (Arial, scaled) is measured again on Geist, so the text does not move when the font arrives. Titles are
+  tightened by hand (`x-display` most), since Geist has no optical sizes.
+- Greek now takes the system's font: Geist covers Latin, Vietnamese and Cyrillic.
+- `x-site-header`: on a narrow phone with a worded action, the logo stands alone (its name kept for screen readers) instead
+  of running under the menu button.
+- Lint: `old-font` finds the packages of the former fonts.
+
+**In apps:**
+
+- Replace `@fontsource-variable/inter` and `@fontsource-variable/jetbrains-mono` by `@fontsource-variable/geist` and
+  `@fontsource-variable/geist-mono`, import `wght.css` from each, and update any font preload and any `"Inter"` written in
+  the app's own CSS.
+- Drop what was tuned for Inter: its `font-feature-settings`, `opsz` settings, and letter spacing on titles.
+- Look at buttons, tabs and table columns whose width was set by hand: Geist is slightly narrower in regular text.
+
 ## 0.18.0
 
 - `xantoom-design lint`: checks an app's code against the rules a command can see (colours, sizes and spaces outside the

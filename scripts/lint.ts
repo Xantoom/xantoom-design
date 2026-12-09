@@ -145,6 +145,10 @@ export const RULES: readonly Rule[] = [
 		id: 'removed', level: 'error', in: ALL, find: /--x-space-(?:5|8|12|24)\b|--x-text-(?:lg|2xl|4xl)\b|(?<![\w-])text-(?:base|lg|2xl|4xl|[6-9]xl)(?![\w-])|\bdata-gap="(?:8|12)"|\binterestfor=/g,
 		fix: 'Gone since 0.18.0. Spaces 5, 8, 12, 24 are now 4 or 6, 10, 16, 16; text base and lg are md, 2xl is xl, 4xl is 5xl; data-gap 8 and 12 are 10 and 16; interestfor is data-tip.',
 	},
+	{
+		id: 'old-font', level: 'error', in: ALL, find: /@fontsource(?:-variable)?\/(?:inter|jetbrains-mono)\b/g,
+		fix: 'The fonts before 0.19.0. Load @fontsource-variable/geist/wght.css and @fontsource-variable/geist-mono/wght.css.',
+	},
 ];
 
 const KINDS: Record<string, Kind> = { css: 'css', scss: 'css', tsx: 'markup', jsx: 'markup', astro: 'markup', html: 'markup', vue: 'markup', svelte: 'markup', mdx: 'text', ts: 'script', js: 'script', json: 'text' };

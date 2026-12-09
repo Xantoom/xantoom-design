@@ -535,9 +535,9 @@
 		"sans": {
 			"$type": "fontFamily",
 			"$value": [
-				"Inter Variable",
-				"Inter",
-				"Inter Fallback",
+				"Geist Variable",
+				"Geist",
+				"Geist Fallback",
 				"system-ui",
 				"-apple-system",
 				"Segoe UI",
@@ -551,8 +551,8 @@
 		"mono": {
 			"$type": "fontFamily",
 			"$value": [
-				"JetBrains Mono Variable",
-				"JetBrains Mono",
+				"Geist Mono Variable",
+				"Geist Mono",
 				"ui-monospace",
 				"Menlo",
 				"Consolas",

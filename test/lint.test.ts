@@ -26,6 +26,7 @@ describe('lint', () => {
 		['placeholder', 'a.tsx', '<h3>Feature 1</h3>'],
 		['removed', 'a.css', '.a { gap: var(--x-space-5); }'],
 		['removed', 'a.tsx', '<p className="sm:text-lg">a</p>'],
+		['old-font', 'main.tsx', "import '@fontsource-variable/inter/opsz.css';"],
 		['one-way', 'a.tsx', '<p className="ml-2">a</p>'],
 		['raw-space', 'a.css', '.a { padding: 14px; }'],
 		['own-component', 'a.tsx', '<dialog className="box">a</dialog>'],

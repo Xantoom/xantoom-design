@@ -5,7 +5,6 @@
 	/* Grows a little on large screens (1440 px ≈ 16.8 px, 4K ≈ 19.8 px), never below the user's setting. */
 	font-size: clamp(100%, 93.75% + 0.125vw, 137.5%);
 	font-family: var(--x-font-sans);
-	font-optical-sizing: auto;
 	line-height: var(--x-leading);
 	color: var(--x-fg);
 	background-color: var(--x-bg);
@@ -37,28 +36,28 @@
 }
 
 /*
- * Until Inter arrives, Arial (or its metric twin Liberation Sans) scaled to Inter's widths and line metrics, so the text
- * does not reflow when it swaps in. Measured against Inter Variable (Fontsource) on French and English text: regular
- * Arial for weights up to 549, Arial Bold for medium and bold. ascent and descent are Inter's (0.96875 and 0.2412 em)
+ * Until Geist arrives, Arial (or its metric twin Liberation Sans) scaled to Geist's widths and line metrics, so the text
+ * does not reflow when it swaps in. Measured against Geist Variable (Fontsource) on French and English text: regular
+ * Arial at 400, Arial Bold between the medium and bold weights. ascent and descent are Geist's (1.005 and 0.295 em)
  * divided by size-adjust.
  */
 @font-face {
-	font-family: "Inter Fallback";
+	font-family: "Geist Fallback";
 	font-weight: 100 549;
 	src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
-	size-adjust: 105.7%;
-	ascent-override: 91.65%;
-	descent-override: 22.82%;
+	size-adjust: 101.9%;
+	ascent-override: 98.63%;
+	descent-override: 28.95%;
 	line-gap-override: 0%;
 }
 
 @font-face {
-	font-family: "Inter Fallback";
+	font-family: "Geist Fallback";
 	font-weight: 550 900;
 	src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
-	size-adjust: 100.8%;
-	ascent-override: 96.11%;
-	descent-override: 23.93%;
+	size-adjust: 99.6%;
+	ascent-override: 100.9%;
+	descent-override: 29.62%;
 	line-gap-override: 0%;
 }
 
@@ -187,7 +186,7 @@
 }
 
 :where(:lang(en, fr, de, es, it, pt, nl)) :where(h1, h2, h3) {
-	letter-spacing: -0.018em;
+	letter-spacing: -0.022em;
 }
 
 :where(p, li, dd, figcaption, blockquote) {

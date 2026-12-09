@@ -84,7 +84,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.18.0: a site header and footer, ruled rows, and two commands that check an app against the rules and list what an update changes.': `Version 0.18.0${NB}: en-tête et pied de page de site, lignes filetées, et deux commandes qui vérifient une app et listent ce qu’une mise à jour change.`,
+	'Version 0.19.0: Geist and Geist Mono replace Inter and JetBrains Mono. Since 0.18: a site header and footer, ruled rows, a lint and an update audit.': `Version 0.19.0${NB}: Geist et Geist Mono remplacent Inter et JetBrains Mono. Depuis la 0.18${NB}: en-tête et pied de page de site, lignes filetées, vérification du code et audit de mise à jour.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

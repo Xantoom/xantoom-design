@@ -38,7 +38,7 @@ English, left to right and right to left.
 The CSS and the skill are installed apart; either works without the other.
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.18.0    # the CSS, script, React components and tokens, in a project
+bun add github:Xantoom/xantoom-design#v0.19.0    # the CSS, script, React components and tokens, in a project
 bunx github:Xantoom/xantoom-design skill          # the agent skill, once per machine (~/.claude/skills, ~/.agents/skills)
 ```
 
@@ -86,8 +86,8 @@ import { Button, Dialog, Menu, MenuItem, TextField, Tooltip } from 'xantoom-desi
 </script>
 ```
 
-Fonts: [Inter](https://rsms.me/inter/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/), both under the SIL
-Open Font License. Self-host them (for example `@fontsource-variable/inter/opsz.css`, Inter with its optical sizes); the stacks fall
+Fonts: [Geist and Geist Mono](https://github.com/vercel/geist-font), both under the SIL
+Open Font License. Self-host them (for example `@fontsource-variable/geist/wght.css`); the stacks fall
 back to system fonts.
 
 ## Themes
@@ -117,4 +117,4 @@ The tokens (`tokens/`, [DTCG 2025.10](https://www.designtokens.org/tr/2025.10/fo
 
 ## Licence
 
-MIT © Xantoom. Inter and JetBrains Mono are not included; they are under the SIL Open Font License 1.1.
+MIT © Xantoom. Geist and Geist Mono are not included; they are under the SIL Open Font License 1.1.
