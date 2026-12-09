@@ -1,0 +1,50 @@
+# Navigation and the frame of a site
+
+## Navigation
+
+```html
+<a class="x-skip-link" href="#main">Skip to content</a>            <!-- first element of <body> -->
+<a class="x-navlink" href="/projects" aria-current="page"><svg aria-hidden>…</svg>Projects</a>
+<nav aria-label="Breadcrumb"><ol class="x-breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">…</li></ol></nav>
+<nav aria-label="Pages"><ul class="x-pagination"><li><a href="?p=1" aria-current="page">1</a></li>…</ul></nav>
+<div class="x-tabs">
+  <div class="x-tablist" role="tablist" aria-label="…">
+    <button class="x-tab" type="button" role="tab" id="t-a" aria-selected="true">A</button>
+    <button class="x-tab" type="button" role="tab" id="t-b">B</button>
+  </div>
+  <div role="tabpanel" aria-labelledby="t-a" tabindex="0">…</div>
+  <div role="tabpanel" aria-labelledby="t-b" hidden="until-found">…</div>
+</div>
+```
+
+The current `x-navlink` gets a quiet ground and its icon in the accent, never a stripe on its edge.
+Tabs are not page navigation: use links with `aria-current` for that. Write the initial state in the HTML.
+`enhance()` adds selection, arrow keys, Home and End, find-in-page, and scrolls the selected tab into view. Put no
+padding on the panel itself: put it on a child.
+
+## Header and footer
+
+The same frame for every site, in its own family: `xantoom-design/components/site.css` (with `navigation`, and `overlays`
+for the menu). It holds no size an app would fight: the column comes from `x-container`, whose width the app may change.
+
+```html
+<header class="x-site-header"><div class="x-container">
+  <a class="x-site-name" href="/"><svg aria-hidden>…logo…</svg><span translate="no">Vixely</span></a>
+  <nav aria-label="Main"><a class="x-navlink" href="/tools" aria-current="page">Tools</a>…</nav>
+  <div data-end>…language… …theme…
+    <button class="x-button" data-variant="ghost" data-icon data-menu popovertarget="nav" aria-label="Menu">…</button>
+    <div class="x-menu" id="nav" popover>…the same links as x-menu-item…</div>
+    <a class="x-button" data-variant="primary" href="/edit">Open the editor</a></div>
+</div></header>
+
+<footer class="x-site-footer"><div class="x-container">
+  <div><strong translate="no">Vixely</strong><p>…one line…</p></div>
+  <nav aria-label="Product"><h2>Product</h2><a href="…">…</a>…</nav>…
+</div></footer>
+<footer class="x-site-footer" data-line><div class="x-container"><p>…</p><nav aria-label="…"><a href="…">…</a></nav></div></footer>
+```
+
+- The bar stays at the top, solid, with a hairline. Its links leave for the menu button when it has less than 48 rem (or
+  64 rem with `data-fold="wide"`, for more than five links): the same links go in both, `data-menu` marks the button.
+- At the end, always in this order: language, theme, menu, the one action.
+- A footer of groups puts the name first, on a row of its own under 56 rem. `data-line` is for a small site: one row.

@@ -1,14 +1,16 @@
 // The demo shows everything the design system offers, at the current version.
 import { describe, expect, test } from 'bun:test';
 import { readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 const ROOT = join(import.meta.dir, '..');
 const read = (path: string): Promise<string> => Bun.file(join(ROOT, path)).text();
 const html = await read('demo/index.html');
 const react = await read('demo/react.tsx');
 const reactSource = (await Promise.all(readdirSync(join(ROOT, 'src/react')).map((f) => read(`src/react/${f}`)))).join('\n');
-const reference = await read('skills/xantoom-design/references/components.md');
+const SKILL = 'skills/xantoom-design';
+const families = readdirSync(join(ROOT, SKILL, 'references/components')).map((f) => `${SKILL}/references/components/${f}`);
+const reference = (await Promise.all([`${SKILL}/references/components.md`, ...families].map(read))).join('\n');
 const { version } = (await Bun.file(join(ROOT, 'package.json')).json()) as { version: string };
 
 // Exports the demo does not render on their own: the page has its toast region already, and Popover and Menu
@@ -67,5 +69,46 @@ describe('demo', () => {
 			.filter((n) => n !== '' && !n.startsWith('type '));
 		const missing = names.filter((n) => !NOT_RENDERED.has(n) && !new RegExp(`\\b${n}\\b`).test(react.replace(/^import[\s\S]*?from 'xantoom-design\/react';/m, '')));
 		expect(missing).toEqual([]);
+	});
+});
+
+describe('skill', () => {
+	const files = [...new Bun.Glob('**/*.md').scanSync(join(ROOT, SKILL))];
+
+	test('every link leads to a file, and to a heading when it names one', async () => {
+		const broken: string[] = [];
+		for (const file of files)
+			for (const [, link] of (await read(`${SKILL}/${file}`)).matchAll(/\]\((?!https?:)([^)\s]+)\)/g)) {
+				const [path = '', heading] = (link ?? '').split('#');
+				const target = path === '' ? file : join(dirname(file), path);
+				const found = Bun.file(join(ROOT, SKILL, target));
+				const slugs = (await found.exists()) ? [...(await found.text()).matchAll(/^#+ (.+)$/gm)].map((m) => (m[1] ?? '').toLowerCase().replaceAll(/[^\w\s-]/g, '').replaceAll(' ', '-')) : undefined;
+				if (slugs === undefined || (heading !== undefined && !slugs.includes(heading))) broken.push(`${file}: ${link}`);
+			}
+		expect(broken).toEqual([]);
+	});
+
+	test('the entry point leads to every reference', async () => {
+		const seen = new Set<string>();
+		const follow = async (file: string): Promise<void> => {
+			if (seen.has(file)) return;
+			seen.add(file);
+			for (const [, link] of (await read(`${SKILL}/${file}`)).matchAll(/\]\((?!https?:)([^)\s#]+)/g)) await follow(join(dirname(file), link ?? ''));
+		};
+		await follow('SKILL.md');
+		expect(files.filter((file) => !seen.has(file))).toEqual([]);
+	});
+
+	test('names only classes the stylesheets have', async () => {
+		const css = (await Promise.all(['src', 'src/components'].flatMap((dir) => readdirSync(join(ROOT, dir)).filter((f) => f.endsWith('.css')).map((f) => read(`${dir}/${f}`))))).join('\n');
+		const unknown = new Set<string>();
+		for (const file of files)
+			for (const [name] of (await read(`${SKILL}/${file}`)).matchAll(/(?<![\w-])x-[a-z]+(?:-[a-z]+)*(?![\w-]*[:*])/g))
+				if (!css.includes(`.${name}`) && !['x-default', 'x-lint-ignore'].includes(name)) unknown.add(`${file}: ${name}`);
+		expect([...unknown]).toEqual([]);
+	});
+
+	test('follows its own punctuation', async () => {
+		for (const file of files) expect([file, /[^`] — /.test(await read(`${SKILL}/${file}`))]).toEqual([file, false]);
 	});
 });

@@ -186,7 +186,7 @@ function anchorFallback() {
 	addEventListener('resize', follow);
 }
 
-// --- Tooltips (popover="hint" + interestfor) ------------------------------------------------------------------------
+// --- Tooltips on [data-tip]: one shared tooltip, on mouse hover and keyboard focus, in every browser ---------------
 
 const normalize = (text) => (text ?? '').replace(/\s+/g, ' ').trim();
 
@@ -203,55 +203,6 @@ function nameOf(element) {
 	for (const img of clone.querySelectorAll('img[alt]')) img.replaceWith(img.alt);
 	return normalize(clone.textContent) || element.getAttribute('title') || '';
 }
-
-const ownedTriggers = new Set();
-let hintsWired = false;
-
-function hints(root) {
-	for (const trigger of within(root, '[interestfor]')) {
-		const hint = document.getElementById(trigger.getAttribute('interestfor'));
-		if (hint?.getAttribute('popover') !== 'hint') continue;
-		const name = normalize(nameOf(trigger));
-		if (normalize(hint.textContent) === name) continue;
-		if (!hint.hasAttribute('role')) hint.setAttribute('role', 'tooltip');
-		if (!name) {
-			if (!trigger.hasAttribute('aria-labelledby')) trigger.setAttribute('aria-labelledby', hint.id);
-		} else if ([trigger.getAttribute('popovertarget'), trigger.getAttribute('commandfor')].includes(hint.id)) {
-			if (!trigger.hasAttribute('aria-expanded')) {
-				trigger.setAttribute('aria-expanded', String(hint.matches(':popover-open')));
-				ownedTriggers.add(trigger);
-			}
-		} else if (!trigger.hasAttribute('aria-describedby')) trigger.setAttribute('aria-describedby', hint.id);
-	}
-	if (hintsWired) return;
-	hintsWired = true;
-	// `toggle` does not bubble: listen in the capture phase.
-	document.addEventListener(
-		'toggle',
-		({ target, newState }) => {
-			for (const trigger of ownedTriggers)
-				if (trigger.getAttribute('interestfor') === target.id)
-					trigger.setAttribute('aria-expanded', String(newState === 'open'));
-		},
-		true,
-	);
-	// Where `hint` is unknown it acts as `manual` and a clicked toggletip would never close: make it `auto` as it opens.
-	const probe = document.createElement('div');
-	probe.popover = 'hint';
-	if (probe.popover !== 'hint')
-		document.addEventListener(
-			'beforetoggle',
-			({ target, newState }) => {
-				const toggletip =
-					target.getAttribute('popover') === 'hint' &&
-					document.querySelector(`[popovertarget="${CSS.escape(target.id)}"]`);
-				if (newState === 'open' && toggletip) target.popover = 'auto';
-			},
-			true,
-		);
-}
-
-// --- Tooltips on [data-tip]: one shared tooltip, on mouse hover and keyboard focus, in every browser ---------------
 
 let tip;
 let tipHost = null;
@@ -662,7 +613,6 @@ export function enhance(root = document) {
 	invokerCommands();
 	anchorFallback();
 	dialogs(root);
-	hints(root);
 	tooltips(root);
 	tabs(root);
 	menus(root);

@@ -1,0 +1,73 @@
+// The app lint: what it finds, what it lets through, and how a project says why it keeps an exception.
+import { describe, expect, test } from 'bun:test';
+import { lint, report, RULES } from '../scripts/lint.ts';
+
+const ids = (file: string, text: string): string[] => lint(file, text).map((f) => f.rule);
+
+describe('lint', () => {
+	const BAD: [string, string, string][] = [
+		['raw-colour', 'a.css', '.a { color: #ff0000; }'],
+		['raw-colour', 'a.tsx', '<p className="bg-[#123456]">a</p>'],
+		['raw-colour', 'a.tsx', "<p style={{ color: 'rgb(1 2 3)' }}>a</p>"],
+		['palette', 'a.tsx', '<p className="text-zinc-500">a</p>'],
+		['type-scale', 'a.tsx', '<p className="text-[13px]">a</p>'],
+		['type-scale', 'a.css', '.a { font-size: 14px; }'],
+		['side-stripe', 'a.tsx', '<p className="border-l-4 border-red">a</p>'],
+		['side-stripe', 'a.css', '.a { border-inline-start: 3px solid var(--x-accent); }'],
+		['small-caps', 'a.tsx', '<p className="text-xs uppercase tracking-wide">a</p>'],
+		['gradient-text', 'a.css', '.a { background-clip: text; }'],
+		['transition-all', 'a.tsx', '<p className="transition-all">a</p>'],
+		['browser-dialog', 'a.ts', "if (window.confirm('Delete?')) go();"],
+		['emoji', 'fr.mdx', 'Nouveau 🚀'],
+		['dot-soup', 'a.tsx', '<p>Fast · Secure · Free</p>'],
+		['em-dash', 'messages/en.json', '{"a": "It is quick — and free."}'],
+		['buzzword', 'messages/fr.json', '{"a": "Une application révolutionnaire."}'],
+		['buzzword', 'a.tsx', '<p>Supercharge your day</p>'],
+		['placeholder', 'a.tsx', '<h3>Feature 1</h3>'],
+		['removed', 'a.css', '.a { gap: var(--x-space-5); }'],
+		['removed', 'a.tsx', '<p className="sm:text-lg">a</p>'],
+		['one-way', 'a.tsx', '<p className="ml-2">a</p>'],
+		['raw-space', 'a.css', '.a { padding: 14px; }'],
+		['own-component', 'a.tsx', '<dialog className="box">a</dialog>'],
+		['duplicate-token', 'a.css', ':root { --sunken: gray; }'],
+		['motion', 'a.css', '.a { transition: opacity 1s cubic-bezier(0, 0, 1, 1); }'],
+		['glass', 'a.tsx', '<p className="backdrop-blur-md">a</p>'],
+	];
+	for (const [rule, file, text] of BAD) test(`finds ${rule} in ${text}`, () => expect(ids(file, text)).toContain(rule));
+
+	const GOOD: [string, string][] = [
+		['a.css', ':root { --live: #e5262f; }'],
+		['a.css', '.a { mask-image: linear-gradient(#000, transparent); color: oklch(0.6 0.1 var(--hue)); }'],
+		['a.css', '/* was #ff0000, with transition: all */ .a { color: var(--x-fg); }'],
+		['a.tsx', '<p className="text-sm text-fg-muted rounded-md transition-colors ms-2">MP4, WebM · 4 GB</p>'],
+		['a.tsx', '<i className="border-l-2 border-t-2" />'],
+		['a.tsx', '<a href="#feed">a</a>'],
+		['a.tsx', '<dialog className="x-dialog">a</dialog>'],
+		['a.ts', 'const ok = await confirm({ title });'],
+		['a.css', '.a { --text-lg: initial; }'],
+		['messages/en.json', '{"range": "2010 - 2020", "word": "seamless_tile"}'],
+	];
+	for (const [file, text] of GOOD) test(`lets through ${text}`, () => expect(ids(file, text)).toEqual([]));
+
+	test('an exception needs its reason', () => {
+		expect(ids('a.css', '.a {\n\t/* x-lint-ignore raw-colour: the printer has no theme */\n\tcolor: #000;\n}')).toEqual([]);
+		expect(ids('a.css', '.a {\n\t/* x-lint-ignore raw-colour: */\n\tcolor: #000;\n}')).toEqual(['raw-colour']);
+		expect(ids('a.css', '.a {\n\t/* x-lint-ignore palette: wrong rule */\n\tcolor: #000;\n}')).toEqual(['raw-colour']);
+	});
+
+	test('gives the line, and says each fix once', () => {
+		const found = lint('a.css', '.a {\n\tcolor: #111;\n\tbackground: #222;\n}');
+		expect(found.map((f) => f.line)).toEqual([2, 3]);
+		expect(report(found).match(/A raw colour/g)).toHaveLength(1);
+	});
+
+	test('every rule of the list has a case above', () => {
+		const tried = new Set(BAD.map(([rule]) => rule));
+		expect([...new Set(RULES.map((rule) => rule.id))].filter((id) => !tried.has(id))).toEqual([]);
+	});
+
+	test('the references its messages name exist', async () => {
+		for (const [path] of RULES.flatMap((rule) => [...rule.fix.matchAll(/references\/[\w-]+\.md/g)]))
+			expect([path, await Bun.file(`${import.meta.dir}/../skills/xantoom-design/${path}`).exists()]).toEqual([path, true]);
+	});
+});

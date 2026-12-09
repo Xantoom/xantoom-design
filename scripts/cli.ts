@@ -6,6 +6,8 @@
 //   xantoom-design skill [--force]   installs the skill on this machine (~/.claude/skills and ~/.agents/skills)
 //   xantoom-design contrast …        checks a theme's contrast (scripts/contrast.ts)
 //   xantoom-design migrate …         renames an app's colour and radius classes (scripts/migrate.ts)
+//   xantoom-design lint [paths…]     checks an app's interface code against the rules (scripts/lint.ts)
+//   xantoom-design audit             lists what a project has to change to follow the latest version (scripts/audit.ts)
 import { cpSync, lstatSync, mkdirSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -22,6 +24,16 @@ if (command === 'contrast') {
 if (command === 'migrate') {
 	const { main } = await import('./migrate.ts');
 	exit(await main(args));
+}
+
+if (command === 'lint') {
+	const { main } = await import('./lint.ts');
+	exit(main(args));
+}
+
+if (command === 'audit') {
+	const { main } = await import('./audit.ts');
+	exit(main(args));
 }
 
 if (command === 'skill') {
@@ -48,5 +60,5 @@ if (command === 'skill') {
 	exit(0);
 }
 
-console.error(`Usage: ${NAME} skill [--force] | contrast … | migrate …`);
+console.error(`Usage: ${NAME} skill [--force] | contrast … | migrate … | lint [paths…] [--all] [--json] [--github] | audit [--from <version>] [--all]`);
 exit(command ? 1 : 0);

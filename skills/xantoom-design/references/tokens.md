@@ -28,10 +28,10 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 | `--x-selection`, `--x-ring` | Text selection, focus outline (`outline: var(--x-ring)`) |
 | `--x-font-sans`, `--x-font-mono` | Inter, JetBrains Mono, then system fonts |
 | `--x-weight-regular`, `--x-weight-medium`, `--x-weight-bold` | 400, 550, 680 |
-| `--x-text-xs`, `-sm`, `-md`, `-xl`, `-3xl`, `-5xl` | Six sizes: 13, 15, 17, 22, 32 and 52 px (0.8125 to 3.25 rem). `lg`, `2xl` and `4xl` are deprecated aliases of `md`, `xl` and `5xl` |
+| `--x-text-xs`, `-sm`, `-md`, `-xl`, `-3xl`, `-5xl` | Six sizes: 13, 15, 17, 22, 32 and 52 px (0.8125 to 3.25 rem) |
 | `--x-text-display` | Fluid hero size, from 3xl to 5xl |
 | `--x-leading`, `--x-leading-tight` | Line heights, raised automatically for scripts that need it |
-| `--x-space-1`, `-2`, `-3`, `-4`, `-6`, `-10`, `-16` | Seven steps: 4, 8, 12, 16, 24, 40 and 64 px. `0-5` and `1-5` only inside a control; `5`, `8`, `12` and `24` are deprecated |
+| `--x-space-1`, `-2`, `-3`, `-4`, `-6`, `-10`, `-16` | Seven steps: 4, 8, 12, 16, 24, 40 and 64 px. `0-5` and `1-5` only inside a control |
 | `--x-radius-sm`, `-md`, `-lg`, `-xl` | 6, 8, 10 and 14 px, multiplied by the theme radius (0.9 to 1.1: a theme tilts the shape, never changes it). Nest them concentrically: a child's radius is the parent's minus the gap. Shape follows the role: a word (status, label) has `sm` corners, a number that grows is a pill (`x-count`), a person is a circle, a switch keeps its round track |
 | `--x-control` | Height of buttons and fields: 2.5 rem, or 2.75 rem on touch screens |
 | `--x-size-container` | Page column (76 rem) |
@@ -80,7 +80,7 @@ checked options, links, focus rings.
 ```css
 @layer app {
   .project-card {
-    padding: var(--x-space-5);
+    padding: var(--x-space-4);
     border-radius: var(--x-radius-lg);
     background: var(--x-raised);
     color: var(--x-fg);

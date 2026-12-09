@@ -44,14 +44,21 @@
 	--font-sans: var(--x-font-sans);
 	--font-mono: var(--x-font-mono);
 
+	/* Tailwind's own steps outside the six sizes. */
+	--text-base: initial;
+	--text-lg: initial;
+	--text-2xl: initial;
+	--text-4xl: initial;
+	--text-6xl: initial;
+	--text-7xl: initial;
+	--text-8xl: initial;
+	--text-9xl: initial;
+
 	--text-xs: var(--x-text-xs);
 	--text-sm: var(--x-text-sm);
 	--text-md: var(--x-text-md);
-	--text-lg: var(--x-text-lg);
 	--text-xl: var(--x-text-xl);
-	--text-2xl: var(--x-text-2xl);
 	--text-3xl: var(--x-text-3xl);
-	--text-4xl: var(--x-text-4xl);
 	--text-5xl: var(--x-text-5xl);
 
 	--font-weight-regular: var(--x-weight-regular);

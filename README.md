@@ -7,7 +7,7 @@ One signature, one theme per app. The design language of every Xantoom web proje
 **[See every component live](https://xantoom-design.xantoom.workers.dev)**, in each app's theme, light and dark, French and
 English, left to right and right to left.
 
-- **Pure CSS**, about 9 KB brotli for every component (or the foundation plus only the families a page uses), in cascade layers that an app's own CSS always overrides.
+- **Pure CSS**, about 11.5 KB brotli for every everyday component (or the foundation plus only the families a page uses), in cascade layers that an app's own CSS always overrides.
 - **Native HTML underneath**: `<dialog>`, `popover`, `<details>`, `<select>`, invoker commands. The browser handles
   focus, top layer, Esc and form semantics.
 - **Accessible**: WCAG 2.2 AA. Every colour pair is contrast-tested in both modes, focus is always visible, targets
@@ -16,24 +16,29 @@ English, left to right and right to left.
   from 320 px to 8K, ultra-wide and square.
 - **Motion everywhere**, compositor-only, opt-in under `prefers-reduced-motion`, with entry and exit transitions on
   every overlay.
-- **Optional script** (about 4.5 KB): exit animations outside Chromium, tooltips in every browser, tab, menu and command
+- **Optional script** (about 4 KB): exit animations outside Chromium, tooltips in every browser, tab, menu and command
   palette keyboards, shortcuts written for the platform, toasts, and fallbacks for invoker commands and `closedby`.
   `theme.js` (0.4 KB) applies the system, light or dark choice before the first paint and drives the theme button.
-- **Extras** for few pages: `components/extras.css` (command palette, scrubber, error pages, key figures) and
+- **Families for few pages**, imported one by one: `site` (a site's header and footer), `data`, `media`, `prose` and
+  `extras` (command palette, scrubber, error pages, key figures), plus
   `extras.js` (contents that follow the reading, number fields without React).
-- **React and Tailwind**: `xantoom-design/react` (about 8 KB brotli for all of it; apps bundle what they import) and
+- **React and Tailwind**: `xantoom-design/react` (about 13 KB brotli for all of it; apps bundle what they import) and
   `xantoom-design/tailwind.css`.
 - **The family's logos** in [`brand/`](brand), one source for every site that shows them.
 - **Theme contrast check** for apps with their own themes: `bunx xantoom-design contrast src/themes.css --theme <app> [--prefix <app> --ground <name>]`.
+- **Lint**: `bunx xantoom-design lint` finds raw colours, off-scale sizes and the clichés of generated interfaces in an
+  app's code, and says what to write instead.
+- **Update audit**: `bunx github:Xantoom/xantoom-design audit` lists what a project has to change to follow the latest
+  version.
 - **Agent skill**: [`skills/xantoom-design`](skills/xantoom-design/SKILL.md), in the open Agent Skills format, so any
-  coding agent knows the rules. Installed on the machine, apart from the CSS.
+  coding agent knows the rules, the art direction and the voice. Installed on the machine, apart from the CSS.
 
 ## Use it
 
 The CSS and the skill are installed apart; either works without the other.
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.5.1     # the CSS, script, React components and tokens, in a project
+bun add github:Xantoom/xantoom-design#v0.18.0    # the CSS, script, React components and tokens, in a project
 bunx github:Xantoom/xantoom-design skill          # the agent skill, once per machine (~/.claude/skills, ~/.agents/skills)
 ```
 
@@ -48,7 +53,7 @@ instead (`ln -s <checkout>/skills/xantoom-design ~/.claude/skills/xantoom-design
 
 A site that uses only some components imports `xantoom-design/foundation` (tokens, reset, base, layout, motion
 and utilities) plus their families: `@import "xantoom-design/components/forms.css";` (`actions`, `forms`, `content`,
-`feedback`, `navigation`, `overlays`, and `extras` for the rare ones).
+`feedback`, `navigation`, `overlays`, and the families for few pages).
 
 React and Tailwind apps import the foundation, the families they use and `xantoom-design/tailwind.css`, which gives
 Tailwind the tokens under the design system's names and clears its palette. `xantoom-design/react` holds thin
@@ -91,7 +96,7 @@ back to system fonts.
 | --- | --- | --- |
 | `xantoom` | vermilion → amber | the default |
 | `vixion` | butter → apricot → candy pink | soft, rounder |
-| `vixely` | electric blue → violet | sharp, denser |
+| `vixely` | electric blue → violet | sharp |
 | `vexode` | night → teal | calm, rounder |
 | `vixeeny` | graphite (white in dark mode) | neutral, sharp |
 
@@ -104,7 +109,7 @@ contrast tests.
 ```sh
 bun install
 bun run demo      # http://localhost:4318/demo/
-bun run check     # build, lint, tests (contrast, sizes, source rules), and dist/ up to date
+bun run check     # build, lint, tests (contrast, source rules, demo, skill), and dist/ up to date
 ```
 
 The tokens (`tokens/`, [DTCG 2025.10](https://www.designtokens.org/tr/2025.10/format/)) are the source of truth;

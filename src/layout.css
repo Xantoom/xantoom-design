@@ -71,12 +71,11 @@
 		--x-gap: var(--x-space-6);
 	}
 
-	/* 8 and 12 are the old names of 10 and 16, kept for apps. */
-	&:is([data-gap="8"], [data-gap="10"]) {
+	&[data-gap="10"] {
 		--x-gap: var(--x-space-10);
 	}
 
-	&:is([data-gap="12"], [data-gap="16"]) {
+	&[data-gap="16"] {
 		--x-gap: var(--x-space-16);
 	}
 }

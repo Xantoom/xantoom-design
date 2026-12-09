@@ -91,7 +91,7 @@ async function firstScreen(html: string): Promise<string> {
 			`@import "${src('base.css')}" layer(x.base);`,
 			`@import "${src('layout.css')}" layer(x.layout);`,
 			`@import "${src('icons.css')}" layer(x.components);`,
-			...['actions', 'forms', 'content', 'feedback', 'navigation', 'overlays'].map((f) => `@import "${src(`components/${f}.css`)}" layer(x.components);`),
+			...['actions', 'forms', 'content', 'feedback', 'navigation', 'overlays', 'site'].map((f) => `@import "${src(`components/${f}.css`)}" layer(x.components);`),
 			`@import "${src('motion.css')}" layer(x.motion);`,
 			`@import "${src('utilities.css')}" layer(x.utilities);`,
 		].join('\n'),

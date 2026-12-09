@@ -1,8 +1,7 @@
 # A new app or site
 
-Each app keeps the signature (ground, type, shapes, motion, focus, components) and changes only its theme: a
-gradient, an accent, and two knobs. That is how it is recognisably itself and recognisably Xantoom. There are at most
-32 projects.
+Each app keeps the signature and decides what is its own. First its row in [art-direction.md](art-direction.md) (object,
+what is vivid, rhythm, material): write it with the user, before any colour. Then its theme, here.
 
 ## 1. Reserve a hue
 
@@ -63,25 +62,13 @@ All logos share one grammar, so they read as a family:
 
 In the app: `bun add github:Xantoom/xantoom-design#vX.Y.Z`, then import `xantoom-design/css` and `xantoom-design/themes/<app>.css`. Set
 `<meta name="theme-color">` to `--x-bg` in each mode (`media="(prefers-color-scheme: dark)"`), and inline
-`xantoom-design/theme-head.js` after them (see the theme switch in components.md).
+`xantoom-design/theme-head.js` after them (see the theme switch in [components.md](components.md#actions)).
 
-A site that wants to send less CSS imports `xantoom-design/foundation` and only the families it uses. What each one weighs
-(0.9.8):
+A site imports `xantoom-design/foundation` and only the families it uses; [components.md](components.md) says what each
+holds and weighs. The text font weighs more than all the CSS: preload it, one file, the subset the page needs.
 
-| File | Raw | gzip | brotli | Holds |
-| --- | --- | --- | --- | --- |
-| `foundation` | 14.1 KB | 4.5 KB | 3.9 KB | Tokens, reset, base, layout (container, stack, cluster, grid…), motion, utilities, skip link |
-| `components/actions.css` | 3.7 KB | 1.2 KB | 1.0 KB | Button, button group, cycle |
-| `components/content.css` | 10.3 KB | 2.8 KB | 2.4 KB | Card, card head, dl, badge, avatar, kbd, callout, table, accordion, empty, stats, chip, flag |
-| `components/feedback.css` | 2.9 KB | 1.0 KB | 0.9 KB | Progress, spinner, skeleton, banner |
-| `components/forms.css` | 20.3 KB | 4.4 KB | 3.9 KB | Field, input, select, checks, switch, options, number, search, drop zone |
-| `components/navigation.css` | 4.1 KB | 1.3 KB | 1.1 KB | Nav links, breadcrumb, pagination, tabs |
-| `components/overlays.css` | 8.3 KB | 2.4 KB | 2.1 KB | Dialog, sheet, alert, menu, popover, tooltip, toasts |
-| `xantoom.css` (all of the above) | 62.8 KB | 12.9 KB | 11.3 KB | Everything in the full stylesheet |
-| `components/extras.css` | 5.0 KB | 1.5 KB | 1.3 KB | Command palette, scrubber, error pages, key figures |
-| `components/data.css` | 3.9 KB | 1.3 KB | 1.1 KB | Toolbar, facets, tree, legend, chart tip, long lists |
-| `components/media.css` | 1.0 KB | 0.5 KB | 0.4 KB | Video player, its bar, time and volume |
-| `components/prose.css` | 1.7 KB | 0.8 KB | 0.7 KB | Heading anchors, external link marks, code block with copy |
+The browser keeps an icon by its address: link it with a content hash (`/favicon.svg?v=<8 hex of its SHA-256>`) and serve
+it as `image/svg+xml`, or another app's icon on the same port stays.
 
 The first screen should arrive in the first round trip: a new connection sends about 14 KB (10 packets) before it
 waits for the browser, so a page whose first screen needs more pays a round trip, or several, before it paints. Inline

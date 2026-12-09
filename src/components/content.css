@@ -1,4 +1,4 @@
-/* Content: card, card head, description list, badge, count, avatar, kbd, callout, table, accordion, empty state. */
+/* Content: card, card head, description list, ruled list, badge, count, avatar, kbd, callout, table, accordion, empty state. */
 
 .x-card {
 	container-type: inline-size;
@@ -198,6 +198,59 @@
 }
 
 /*
+ * Ruled rows, the answer to a grid of cards: a hairline over, between and under, the ground left alone.
+ * <ul class="x-list"><li><a href="…">Compress a video</a></li>…</ul>, or a <dl> with <div><dt>…</dt><dd>…</dd></div> rows,
+ * the term beside its text once the list is 32rem wide.
+ */
+.x-list {
+	margin: 0;
+	padding: 0;
+	border-block-start: 1px solid var(--x-line);
+	list-style: none;
+
+	& > * {
+		border-block-end: 1px solid var(--x-line);
+	}
+
+	& > li:not(:has(> a:only-child)),
+	& > div {
+		padding-block: var(--x-space-4);
+	}
+
+	/* A row that is one link: the whole row is its target. */
+	& > li > a:only-child {
+		display: flex;
+		align-items: center;
+		gap: var(--x-space-3);
+		padding-block: var(--x-space-3);
+		color: var(--x-fg);
+		text-decoration: none;
+		transition: color var(--x-duration-fast);
+
+		&:hover {
+			color: var(--x-accent);
+		}
+	}
+
+	/* The text wraps under its term once the two have less than 32rem. */
+	& > div {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--x-space-1) var(--x-space-6);
+	}
+
+	& dt {
+		flex: 1 1 12rem;
+		font-weight: var(--x-weight-bold);
+	}
+
+	& dd {
+		flex: 999 1 18rem;
+		color: var(--x-fg-muted);
+	}
+}
+
+/*
  * A change against the period before (React: Delta): <span class="x-delta" data-trend="up">+12.5 %</span>. Up in
  * success, down in danger (the app says which way is good: a cost going down is "up"); the sign says it too.
  */
@@ -248,6 +301,7 @@
 	font-size: calc(var(--_size, 2.5rem) * 0.4);
 	font-weight: var(--x-weight-bold);
 	line-height: 1;
+	/* x-lint-ignore small-caps: initials */
 	text-transform: uppercase;
 	user-select: none;
 
@@ -548,6 +602,7 @@
 	font-size: var(--x-text-xs);
 	font-weight: var(--x-weight-bold);
 	letter-spacing: 0.04em;
+	/* x-lint-ignore small-caps: the on-air mark */
 	text-transform: uppercase;
 
 	@media (forced-colors: active) {

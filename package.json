@@ -1,6 +1,6 @@
 {
 	"name": "xantoom-design",
-	"version": "0.17.0",
+	"version": "0.18.0",
 	"description": "The Xantoom design system: tokens, pure-CSS components, motion and an agent skill, one theme per app.",
 	"license": "MIT",
 	"author": "Xantoom",
@@ -19,10 +19,13 @@
 		"tokens",
 		"brand",
 		"skills",
+		"CHANGELOG.md",
 		"scripts/cli.ts",
 		"scripts/tokens.ts",
 		"scripts/contrast.ts",
-		"scripts/migrate.ts"
+		"scripts/migrate.ts",
+		"scripts/lint.ts",
+		"scripts/audit.ts"
 	],
 	"exports": {
 		".": "./dist/xantoom.css",
@@ -66,11 +69,17 @@
 	"scripts": {
 		"build": "bun scripts/build.ts",
 		"test": "bun test",
-		"lint": "oxlint scripts src test demo && tsrs -p tsconfig.json --noEmit && tsrs -p demo/tsconfig.json --noEmit",
+		"lint": "oxlint scripts src test demo && tsrs -p tsconfig.json --noEmit && tsrs -p demo/tsconfig.json --noEmit && bun scripts/cli.ts lint",
 		"check": "bun run build && bun run lint && bun test && git diff --exit-code -- dist src/tokens.css src/brand-data.js",
 		"demo": "bun demo/serve.ts",
 		"site": "bun scripts/site.ts",
 		"deploy": "bun run site && wrangler deploy"
+	},
+	"xantoom-design": {
+		"ignore": [
+			"src/tokens.css",
+			"src/tailwind.css"
+		]
 	},
 	"devDependencies": {
 		"@fontsource-variable/inter": "5.3.0",

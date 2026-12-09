@@ -1,0 +1,182 @@
+/*
+ * The frame of a public site: its top bar and its foot. Outside the full stylesheet; with `navigation` for the links.
+ *
+ * <header class="x-site-header"><div class="x-container">
+ *   <a class="x-site-name" href="/"><svg>…</svg>Vixely</a>
+ *   <nav aria-label="…"><a class="x-navlink" href="…">…</a>…</nav>
+ *   <div data-end>…language, theme…<button class="x-button" data-menu popovertarget="nav" …>…</button></div>
+ * </div></header>
+ */
+
+.x-site-header {
+	container-type: inline-size;
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 20;
+	border-block-end: 1px solid var(--x-line);
+	background-color: var(--x-bg);
+
+	& > .x-container {
+		display: flex;
+		align-items: center;
+		gap: var(--x-space-4);
+		min-block-size: 4rem;
+	}
+
+	& nav {
+		display: flex;
+		min-inline-size: 0;
+	}
+
+	& .x-navlink {
+		white-space: nowrap;
+	}
+
+	& [data-end] {
+		display: flex;
+		align-items: center;
+		gap: var(--x-space-1);
+		margin-inline-start: auto;
+	}
+
+	/*
+	 * The links sit in the bar when it has room for them, else behind the menu button: never on a second line. A bar
+	 * with more than four or five links folds earlier: data-fold="wide".
+	 */
+	@container (width < 48rem) {
+		& nav {
+			display: none;
+		}
+	}
+
+	@container (width >= 48rem) {
+		&:not([data-fold]) [data-menu] {
+			display: none;
+		}
+	}
+
+	@container (width < 64rem) {
+		&[data-fold="wide"] nav {
+			display: none;
+		}
+	}
+
+	@container (width >= 64rem) {
+		& [data-menu] {
+			display: none;
+		}
+	}
+}
+
+/* The logo and the app's name. A long name gives way before the buttons do. */
+.x-site-name {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--x-space-2);
+	min-inline-size: 0;
+	min-block-size: var(--x-control);
+	border-radius: var(--x-radius-md);
+	color: var(--x-fg);
+	font-size: var(--x-text-md);
+	font-weight: var(--x-weight-bold);
+	letter-spacing: -0.018em;
+	text-decoration: none;
+
+	& > svg {
+		flex: none;
+		inline-size: 1.875rem;
+		block-size: 1.875rem;
+	}
+
+	& > .x-tile {
+		--_size: 1.875rem;
+	}
+}
+
+/*
+ * The foot: the name and a line about the app, then one <nav> per group of links under its <h2>. data-line: one short
+ * line instead (a name, a few links).
+ */
+.x-site-footer {
+	container-type: inline-size;
+	margin-block-start: var(--x-space-16);
+	padding-block: var(--x-space-10);
+	border-block-start: 1px solid var(--x-line);
+	color: var(--x-fg-muted);
+	font-size: var(--x-text-sm);
+
+	& > .x-container {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--x-space-10) var(--x-space-6);
+	}
+
+	/* The groups share a row, two side by side on a phone; the name joins them once there is room for all. */
+	& > .x-container > * {
+		flex: 1 1 8.5rem;
+	}
+
+	& > .x-container > :first-child {
+		flex: 2 1 100%;
+	}
+
+	@container (width >= 56rem) {
+		& > .x-container > :first-child {
+			flex-basis: 17rem;
+		}
+	}
+
+	& strong {
+		color: var(--x-fg);
+	}
+
+	& h2 {
+		margin-block-end: var(--x-space-2);
+		color: var(--x-fg);
+		font-size: var(--x-text-sm);
+	}
+
+	& nav a {
+		display: flex;
+		align-items: center;
+		min-block-size: 2rem;
+		color: inherit;
+		text-decoration: none;
+		transition: color var(--x-duration-fast);
+
+		&:hover {
+			color: var(--x-fg);
+		}
+
+		@media (pointer: coarse) {
+			min-block-size: 2.75rem;
+		}
+	}
+
+	&[data-line] {
+		padding-block: var(--x-space-4);
+
+		& > .x-container {
+			align-items: center;
+			justify-content: space-between;
+			gap: 0 var(--x-space-6);
+		}
+
+		& > .x-container > * {
+			flex: none;
+		}
+
+		& nav {
+			display: flex;
+			flex-wrap: wrap;
+			column-gap: var(--x-space-4);
+		}
+	}
+}
+
+@media print {
+	.x-site-header,
+	.x-site-footer {
+		display: none;
+	}
+}

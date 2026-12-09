@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.18.0
+
+- `xantoom-design lint`: checks an app's code against the rules a command can see (colours, sizes and spaces outside the
+  tokens, side stripes, small capitals, gradient text, emojis, rows of dots, long dashes, slogan words, browser dialogs,
+  removed names). Each message says what to write instead; `x-lint-ignore <rule>: <reason>` keeps an exception.
+  `--json` and `--github` for tools and CI.
+- `xantoom-design audit`: what a project has to change to follow the latest version, from the one it installs: the
+  changes since, the rules it breaks, the files that redraw a component, the stylesheets it loads for nothing.
+- `components/site.css` (new family): `x-site-header`, `x-site-name` and `x-site-footer`, the frame of every site. The
+  links fold behind a menu button when the bar is short of room; the footer is in groups, or one line with `data-line`.
+- `x-list`: ruled rows, for links or for terms and their text, in place of a grid of cards.
+- Skill: rewritten around a three-line brief and a review on the rendered page. New references: the art direction and
+  what each app decides, the voice in French and English, where to start for each kind of page, the review, and how to
+  update a project. The component reference is split by family; the craft rules now sit in the lint, the art direction and
+  the review.
+- Removed: `--x-text-lg`, `-2xl`, `-4xl`, `--x-space-5`, `-8`, `-12`, `-24`, `data-gap="8"` and `"12"` on `x-stack`, and
+  tooltips through `interestfor` (Chromium only; `data-tip` works everywhere). Tailwind's own sizes outside the six steps
+  (`text-base`, `text-lg`, `text-2xl`…) no longer produce a class.
+
+**In apps:**
+
+- Add `xantoom-design lint` to the checks and fix its errors.
+- Replace the removed names: space 5 by 4 or 6, 8 by 10, 12 and 24 by 16; text `base` and `lg` by `md`, `2xl` by `xl`, `4xl`
+  by `5xl`; `interestfor` by `data-tip`.
+- A site draws its bar and its foot with `x-site-header` and `x-site-footer`, and drops its own.
+- A grid of identical cards that only holds links or facts becomes an `x-list`.
+- Reread the home page, the empty states and the errors with the skill's voice and review.
+
 ## 0.17.0
 
 - Text fields: `data-variant="inline"` on `.x-input` frames the field only on hover and focus, like the inline select,

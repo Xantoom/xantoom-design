@@ -17,10 +17,6 @@ export { toast } from 'xantoom-design/js';
 
 // HTML attributes React passes through but its types do not know yet.
 declare module 'react' {
-	interface HTMLAttributes<T> {
-		/** Interest invokers: shows the popover `id` on hover and focus. */
-		interestfor?: string;
-	}
 	interface DialogHTMLAttributes<T> {
 		/** Which user actions close the dialog: `any` adds a click outside. */
 		closedby?: 'any' | 'closerequest' | 'none';

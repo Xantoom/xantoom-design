@@ -12,7 +12,8 @@ them too.
   `src/tokens.css` is generated.
 - `dist/`: built output (committed: projects install this repository as a git dependency, with no build step).
 - `scripts/build.ts`: tokens to CSS, then the lightningcss bundle and the minified script. `scripts/cli.ts` is the
-  `xantoom-design` command (`skill`, `contrast`, `migrate`).
+  `xantoom-design` command (`skill`, `contrast`, `migrate`, `lint`, `audit`). `scripts/lint.ts` holds the rules a command can
+  see, checked here too; `scripts/audit.ts` compares a project with the latest version, from `CHANGELOG.md`.
 - `skills/xantoom-design/`: the cross-agent skill (Agent Skills format), installed on each machine by
   `xantoom-design skill`, never into projects. It ships apart from the CSS: either installs without the other.
 - `demo/`: everything the design system offers on one page (`bun run demo`): `index.html` for the CSS and scripts,
@@ -29,7 +30,9 @@ them too.
 - Types go through tsrs (the Rust port of TypeScript, pinned exactly), never `tsc`: the type checks in `lint` and
   the React declarations in `scripts/build.ts`.
 - Change a token in `tokens/`, never in `src/tokens.css` or `dist/`.
-- Every component change updates `references/components.md` and the demo. Every new rule for apps goes in the skill.
+- Every component change updates its family in `references/components/` and the demo. A new rule for apps goes in the
+  lint when a command can see it (with a case in `test/lint.test.ts`), else once in the skill: in the reference it belongs
+  to, never in two places.
   `test/demo.test.ts` fails when the demo misses a class of the reference, a React export, the current version or a
   French text for one of its English ones (add each new string to `demo/fr.js`, React strings through `t()`).
 - Keep to the tests' guards: logical properties, no `transition: all`, no raw colours in `src/`, `!important` only for
@@ -38,6 +41,8 @@ them too.
 - Before using a newer CSS or HTML feature, check its coverage against
   [references/browsers.md](skills/xantoom-design/references/browsers.md) and give it a fallback that leaves the page
   usable.
+- Every changelog entry ends with `**In apps:**`: what an app changes to follow it, and the local copies it can delete
+  ("Nothing to change." when so). The update audit reads that part, and a test holds it.
 - No text in components: every label comes from the app.
 - Rejected designs, never propose them again: an `x-options` / segmented control variant where the chosen option is a
   raised or floating "pill" bubble (the joined cells with a thin divider and an accent-tinted choice stay).

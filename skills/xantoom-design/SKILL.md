@@ -1,137 +1,97 @@
 ---
 name: xantoom-design
-description: The Xantoom design system, shared by every Xantoom app and site (Vixion, Vixely, Vexode, Vixeeny, xantoom.dev and later ones). Use it for any UI work in such a project, including pages, components, styles, themes, motion, logos and icons, accessibility, responsive layout and translations, and whenever a new app or site needs its own variant.
+description: The Xantoom design system and art direction, shared by every Xantoom app and site (Vixion, Vixely, Vexode, Vixeeny, xantoom.dev and later ones). Use it for any UI work in such a project (pages, components, styles, themes, motion, icons, logos, interface wording, accessibility, responsive layout, translations), when a new app or site needs its own variant, and when asked to update, audit or align a project with the latest design system.
 license: MIT
 metadata:
   author: Xantoom
-  version: 0.17.0
+  version: 0.18.0
 ---
 
 # Xantoom design system
 
-Every Xantoom interface shares one signature and takes one theme. A user who knows one app should recognise the
-next from its ground, type, shapes, motion and gradient fill, while its colour and a few knobs tell it apart.
+Every Xantoom interface shares one signature and is its own app: the frame, type, spacing, components and words are
+common; the object on screen, what is vivid and the theme are not. The package is `xantoom-design`
+(github.com/Xantoom/xantoom-design): pure CSS over native HTML, an optional script, React components, a Tailwind bridge.
 
-The package is `xantoom-design` (github.com/Xantoom/xantoom-design). It ships pure CSS (`dist/xantoom.css`, about
-10 KB brotli), one theme file per app (`dist/themes/<app>.css`), DTCG tokens (`tokens/`) and an optional script
-(`dist/xantoom.js`, about 4.5 KB) for what CSS cannot do alone, plus the theme head script, the apps' logos
-(`xantoom-design/brand`) and the languages' flags (`xantoom-design/flags`). What few pages need is apart:
-`components/extras.css` (command palette, scrubber, error pages, key figures) and `extras.js` (contents that follow the
-reading, number fields, drop zones and code copy without React).
+## What to do first
 
-## Before you write UI
+| Asked to | Start with |
+| --- | --- |
+| Build or change a page or a component | The brief below, then [components.md](references/components.md) and [pages.md](references/pages.md) |
+| Update a project to the latest design system, or audit it | [updating.md](references/updating.md): an audit first, changes after a yes |
+| Start an app or a site | [new-app.md](references/new-app.md), with its row in [art-direction.md](references/art-direction.md) |
+| Move an app that has its own components | [migrating.md](references/migrating.md) |
+| Work on Vixeeny (native Windows) | [art-direction.md](references/art-direction.md), its exception: no web CSS there |
 
-1. Use a component that already exists (see [references/components.md](references/components.md)). Write new CSS
-   only for what no component covers, with the tokens and no raw values.
-2. Use native HTML first: `<button>`, `<a href>`, `<dialog>`, `popover`, `<details>`, `<select>`, `<input>`. The
-   components style these elements; they do not replace them.
-3. Keep the rules below. Each reference holds the details and the reasons.
+## The brief
+
+Before a new page, or a change to how one is laid out, read [art-direction.md](references/art-direction.md) and write
+three lines in the message:
+
+1. **Object**: the one thing this screen is about, and that no other app has.
+2. **Action**: the one thing the person came to do. It gets the only primary button.
+3. **Different because**: what its content asks for that the usual page would miss.
+
+If line 3 could be said of any product, the layout is not decided yet. Layout and art direction are the user's call:
+when the three lines leave a real choice, ask, with a reference rather than a list of styles. A fix inside an existing
+page needs no brief: follow what is there.
 
 ## Rules
 
-- **Tokens only.** Colours, spaces, radii, durations and shadows come from `--x-*` custom properties
-  ([references/tokens.md](references/tokens.md)). Never write a hex value, `rgb()` or a pixel spacing in app code.
-- **The accent has three roles.** `--x-fill` (gradient, with `--x-on-fill` text) fills primary buttons and checked
-  controls. `--x-accent` colours text, links, focus rings and thin marks. `--x-brand` is the logo gradient, which is
-  decorative only and never sits under text. Do not swap them: only those pairs are contrast-tested.
-- **Layers.** The design system lives in `@layer x`. Declare `@layer x, app;` and put the app's CSS in `app` (or
-  leave it unlayered): it always wins without `!important`.
-- **Accessibility is WCAG 2.2 AA, always** ([references/accessibility.md](references/accessibility.md)). Visible
-  focus, 24 px targets (44 px on touch), colour never alone, labels on every control, names on icon buttons.
-- **Motion** ([references/motion.md](references/motion.md)). Animate only `opacity` and transforms, opt in to spatial
-  motion with `prefers-reduced-motion: no-preference`, and use the Xantoom ease and durations.
-- **Every language** ([references/i18n.md](references/i18n.md)). Use logical properties, no text in CSS or
-  components, RTL and CJK tested, and dates and numbers formatted with `Intl`.
-- **Every screen** ([references/responsive.md](references/responsive.md)): 320 px phones to 8K, ultra-wide and
-  square. Layouts adapt to their container, not to device names.
-- **Browsers** ([references/browsers.md](references/browsers.md)). Core features reach about 90 % of users, and
-  enhancements must degrade gracefully. No polyfill without a reason recorded in that file.
-- **Icons over words** when the meaning is clear, always with an accessible name.
-- **Every clickable thing shows a pointer**, with no exception: links, buttons, labels, options, rows, cards, a
-  file input's own button, anything with a click handler. The reset covers native controls, roles, `popovertarget`
-  and `commandfor`; an app's own clickable element gets `cursor: pointer` in its CSS. A disabled one shows
-  `not-allowed`, never the arrow.
-- **Performance first.** No `transition: all`, no animated layout properties (accordion height is the one
-  exception), `content-visibility` for long lists, and no blur filters on large surfaces.
-- **Native first.** Build on the platform (`<dialog>`, `popover`, `<select>`, radios) and this design
-  system's classes. Add an interface library (React Aria and the like) only where the platform still lacks the
-  behaviour (accessible drag and drop, a virtualised tree), and say why in a comment. A combobox and a select are
-  the design system's (`Combobox`, `Select`).
-- **Reorganise, do not stack.** When room runs out, a component changes its layout instead of wrapping: secondary
-  settings fold behind one button, the main action becomes an icon, the search takes the width. Key it to its
-  container (`@container`), so it also holds in a narrow panel on a wide screen. No wasted space at any width.
-- **Favicons served right.** Link the icon with a content hash (`/favicon.svg?v=<8 hex of its SHA-256>`) and serve it
-  with its type (`image/svg+xml`): without the type the browser ignores it and keeps another app's icon from the
-  same port; without the hash it keeps an old one.
-- **No local copies.** An app never keeps its own version of a component the design system has (a tooltip, a
-  dropdown, a settings row, a number field). It may wrap one to adapt its props to the app's data, never to restyle
-  or re-implement it. When the component lacks something, propose the change for the design system instead of
-  forking it; when an app already holds a copy, replace it with the design system's at the next migration.
-- **Labels read as headings.** A label over its text (a term, a field's caption, a card's section) is the text's
-  colour and bold, the text under it muted, close to it; groups stand further apart than a label from its text. Use
-  `x-dl`, and `x-card-head` for a card's title row. No small uppercase grey labels or stacked eyebrow text above
-  headings.
-- **Craft, no AI slop** ([references/craft.md](references/craft.md)). No decorative status dots on static labels, no
-  middle-dot (`·`) soup of unlabelled values or buzzwords, no raw emojis or sparkles (`✨`) as UI icons, no filler
-  subtitles that restate the heading, no glow blobs or gradient text, no hover lift on non-interactive cards, no
-  cookie-cutter three-card icon grids and no fabricated metrics or buzzword copy. Keep heading casing consistent and
-  design empty, loading and error states alongside the filled one.
-- **Restraint.** Six type sizes (`xs`, `sm`, `md`, `xl`, `3xl`, `5xl`), seven spaces (4, 8, 12, 16, 24, 40,
-  64 px), one accent. Space shows the structure: tight inside a group (a label and its text: 4 px), wider between
-  groups (24 px), widest between sections (40 to 64 px). Empty space is allowed; do not fill it.
-- **Fewer boxes.** A card holds one object the user acts on; text, settings, samples and key facts sit on the page.
-  Never a card in a card, never a coloured side stripe on a card, callout, toast or list item (a tint or an icon says
-  the tone), no gradient or shadow for decoration, no icon tile above every heading. Items in a grid keep their own
-  height (`data-stretch` only for true peers).
-- **Real content, phone first.** Design with the app's real words and numbers, never lorem ipsum or "Item 1", and
-  check the result at 360 px wide before the desktop.
-- **Charts and categories use the series.** `--x-series-1` to `-6` (or `data-series`), in order, never the accent
-  or the status colours for data. A seventh category groups the rest as "Other"; the legend names each in words.
-- **Ask, do not confirm().** A destructive or lasting choice asks through `useConfirm()` (or an alert dialog), the
-  verb on its button; never the browser's `confirm()` or `alert()`.
-- **Theme contrast.** An app with its own themes runs `bunx xantoom-design contrast <themes.css> --theme <app>` in its
-  tests or CI (`--prefix <app>` when it names some colours itself, `--ground <name>` for each ground of its own): text
-  pairs reach 4.5:1 and interface colours 3:1 in every theme. It checks the `data-x-accent` zones in the file too.
+- **Use what exists.** A component of the design system before any new CSS, native HTML before any script, and no
+  second version of either in the app. A local wrapper adapts data, never looks. When content needs something else, write
+  it in the app's own layer with the tokens: the design system is a default, not a cage.
+- **Tokens only** ([tokens.md](references/tokens.md)): six type sizes, seven spaces, one accent. `--x-fill` with
+  `--x-on-fill` for the primary action and checked controls, `--x-accent` for text, links and focus, `--x-brand` for the
+  logo alone. Only those pairs are contrast-tested.
+- **Space before lines, lines before boxes.** 4 px between a label and its text, 24 between groups, 40 to 64 between
+  sections. A card holds one object a person acts on, and never another card. A label is bold in the text's colour, its
+  text muted under it.
+- **Icons over words** when the meaning is clear (Lucide), always with an accessible name and a `data-tip`.
+- **Everything that can be pressed shows a pointer** (a disabled one `not-allowed`); everything else stays still under it.
+- **Reorganise, do not stack.** When room runs out, secondary actions fold behind one button and the main one becomes
+  an icon. Key it to the container (`@container`), from 320 px to 8K ([responsive.md](references/responsive.md)).
+- **Every state is designed**: empty, loading, error, too long, too many. A destructive choice asks through
+  `useConfirm()` or an alert dialog.
+- **Real words** ([voice.md](references/voice.md)) in French and English, through the app's translations, dates and
+  numbers through `Intl`, right-to-left safe ([i18n.md](references/i18n.md)).
+- **WCAG 2.2 AA** ([accessibility.md](references/accessibility.md)): visible focus, 24 px targets (44 on touch), never
+  colour alone.
+- **Motion** ([motion.md](references/motion.md)): only opacity and transforms, only to answer a gesture, spatial motion
+  only under `prefers-reduced-motion: no-preference`.
+- **Light.** Import only the families a page uses, no interface library for what the platform or this package does, no
+  blur on large surfaces, `x-lazy` or `VirtualRows` for long lists.
+  A newer browser feature needs a fallback ([browsers.md](references/browsers.md)).
 
-## Adding the design system to a project
+## Before saying it is done
 
-The CSS goes in the project; this skill stays on the machine (`bunx github:Xantoom/xantoom-design skill` installs or
-updates it). A project never holds a copy of the skill.
+1. `bunx xantoom-design lint` in the project: no error left. Each message says what to write instead. An exception carries
+   its reason: `x-lint-ignore <rule>: <reason>` on the line or the one above.
+2. The rendered page, looked at with [review.md](references/review.md): phone and wide, light and dark, French and English,
+   hover and focus.
+3. An app with its own themes: `bunx xantoom-design contrast <themes.css> --theme <app>`.
+
+## Adding it to a project
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.17.0
+bun add github:Xantoom/xantoom-design#v0.18.0
 ```
 
 ```css
+/* Without Tailwind. The app's layer always wins, without !important. */
 @layer x, app;
-@import "xantoom-design/css";
+@import "xantoom-design/css";                        /* or /foundation and only the families used */
 @import "xantoom-design/themes/vexode.css";
 ```
 
-A site that uses only some components imports `xantoom-design/foundation` (tokens, reset, base, layout, motion
-and utilities, about 4 KB brotli) plus their families, `xantoom-design/components/<family>.css` (`actions`, `forms`,
-`content`, `feedback`, `navigation`, `overlays`, `extras`; a toast's close button needs `actions`). Three families are
-never in the full stylesheet: `data` (toolbar, facets, tree, long rows, chart legend), `media` (a player) and `prose`
-(heading anchors, external links, code blocks). The skip link is in the
-foundation: every page has one.
-
-A React and Tailwind app uses the design system's components through `xantoom-design/react` and its tokens through
-`xantoom-design/tailwind.css`: never a second button, menu, field, tooltip or dialog of its own, and never a colour,
-radius, shadow or duration outside the tokens (Tailwind's palette is cleared; an app-only colour goes in the app's
-own `@theme`, defined from `--x-*` tokens). See [references/components.md](references/components.md#react).
-
 ```css
-/* Tailwind's preflight under the design system, its utilities over it. */
+/* With Tailwind: its preflight under the design system, its utilities over it. */
 @layer theme, base, x, components, utilities;
 @import 'tailwindcss';
 @import 'xantoom-design/foundation';
-@import 'xantoom-design/components/overlays.css';   /* and the other families the app's components use */
+@import 'xantoom-design/components/overlays.css';    /* and the other families the app uses */
 @import 'xantoom-design/themes/vexode.css';
 @import 'xantoom-design/tailwind.css';               /* bg-surface, text-fg-muted, rounded-md, duration-fast… */
-```
-
-```tsx
-import { Button, Dialog, Menu, MenuItem, TextField, Tooltip } from 'xantoom-design/react';
 ```
 
 ```html
@@ -139,35 +99,12 @@ import { Button, Dialog, Menu, MenuItem, TextField, Tooltip } from 'xantoom-desi
 <script type="module">import { enhance } from 'xantoom-design/js'; enhance();</script>
 ```
 
-Fonts: self-host Inter and JetBrains Mono (both under the OFL, so commercial use is allowed), with
-`@fontsource-variable/inter/opsz.css` and `@fontsource-variable/jetbrains-mono/wght.css`. Inter's optical-size axis
-follows the font size (`font-optical-sizing: auto`, set by the base): open text design in small sizes, tighter
-display design in titles, as Apple's SF Text and SF Display. The stacks fall back to system fonts.
+React: `import { Button, Dialog, Menu, TextField } from 'xantoom-design/react'`. Fonts, self-hosted:
+`@fontsource-variable/inter/opsz.css` and `@fontsource-variable/jetbrains-mono/wght.css`. Add `xantoom-design lint` to the
+project's checks, so the rules hold without anyone remembering them. The skill stays on the machine
+(`bunx github:Xantoom/xantoom-design skill` installs or updates it): a project never holds a copy.
 
-## A new app or site
+## Growing it
 
-Follow [references/new-app.md](references/new-app.md): reserve a hue in the registry, write
-`tokens/themes/<app>.tokens.json`, run `bun run check` (the contrast tests must pass in both modes), then draw the
-logo with the shared grammar.
-
-## Growing the design system
-
-The design system grows with the apps. When work in a project produces something useful beyond that project (a
-component, a token, a motion pattern, an accessibility or i18n rule, a browser fix), propose to the user that it be
-moved into xantoom-design, with a short description of what would change there. Do it only after they agree. Keep
-project-specific UI in the project, written with the tokens.
-
-## Where things are
-
-| Need | File |
-| --- | --- |
-| Token names and meaning | [references/tokens.md](references/tokens.md) |
-| Markup for each component | [references/components.md](references/components.md) |
-| Accessibility checklist | [references/accessibility.md](references/accessibility.md) |
-| Motion | [references/motion.md](references/motion.md) |
-| Languages, RTL, CJK | [references/i18n.md](references/i18n.md) |
-| Screen sizes | [references/responsive.md](references/responsive.md) |
-| Browser support policy | [references/browsers.md](references/browsers.md) |
-| Craft and anti-slop rules | [references/craft.md](references/craft.md) |
-| New app: theme, logo, registry, CSS weights, lint | [references/new-app.md](references/new-app.md) |
-| Moving an existing app, and its pitfalls | [references/migrating.md](references/migrating.md) |
+When a project makes something a second one could use (a component, a token, a rule, a browser fix), propose moving it
+here, and do it only once the user agrees. What belongs to one subject stays in its app.
