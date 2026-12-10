@@ -36,6 +36,7 @@ sake.
 
 Entry transitions use `@starting-style`. Exits from the top layer use `transition-behavior: allow-discrete` with
 `display` and `overlay` (Chromium). Elsewhere `closeTopLayer()` and `enhance()` play the exit through `data-closing`.
+`exited(element)` resolves when the exit ends: remove or empty a closed element only then.
 
 ## View transitions
 

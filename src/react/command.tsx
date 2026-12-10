@@ -51,8 +51,14 @@ export function CommandPalette({
 	footer,
 }: CommandPaletteProps): ReactElement {
 	const id = useId();
-	const { ref, element, shown, closed } = useModal(open, onClose);
 	const run = useRef<(() => void) | undefined>(undefined);
+	// The item runs last, so what it opens is not undone by onClose.
+	const { ref, element, shown, closed } = useModal(open, () => {
+		onClose();
+		const next = run.current;
+		run.current = undefined;
+		next?.();
+	});
 	const visible = groups.filter((group) => group.items.length > 0);
 	const keys = visible.flatMap((group) => group.items.map((item) => `${id}-${group.id}-${item.id}`));
 	const byKey = new Map<string, CommandItem>(
@@ -78,12 +84,7 @@ export function CommandPalette({
 			className="x-dialog x-command"
 			aria-label={label}
 			closedby="any"
-			onClose={() => {
-				closed();
-				const next = run.current;
-				run.current = undefined;
-				next?.();
-			}}
+			onClose={closed}
 		>
 			{shown ? (
 				<>

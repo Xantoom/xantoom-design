@@ -84,7 +84,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.21.1: in a long dialog, the title and the buttons stay in place while the rest scrolls.': `Version 0.21.1${NB}: dans une longue fenêtre, le titre et les boutons restent en place pendant que le reste défile.`,
+	'Version 0.21.2: dialogs and popovers keep their content until they have finished closing.': `Version 0.21.2${NB}: les fenêtres et les panneaux gardent leur contenu jusqu’à la fin de leur fermeture.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

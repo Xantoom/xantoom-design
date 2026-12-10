@@ -35,14 +35,20 @@ function canTransitionDisplay() {
 const nativeExit = () => CSS.supports('overlay', 'auto') && canTransitionDisplay();
 
 /** Resolves once the element's transitions end (at once when reduced motion leaves none running). */
-async function settle(element) {
-	const running = element.getAnimations({ subtree: true });
+async function settle(element, subtree = true) {
+	const running = element.getAnimations({ subtree });
 	if (running.length === 0) return;
 	await Promise.race([
 		Promise.allSettled(running.map((a) => a.finished)),
 		new Promise((resolve) => setTimeout(resolve, 2000)),
 	]);
 }
+
+/**
+ * Resolves once an element that has just closed finished its exit: what it holds stays drawn until then. Its own
+ * transitions only, so a spinner inside never holds it.
+ */
+export const exited = (element) => settle(element, false);
 
 /** Closes a dialog or hides a popover with its exit transition, in every browser. */
 export async function closeTopLayer(element, returnValue) {

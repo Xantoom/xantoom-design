@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.21.2
+
+- React `Dialog`, `CommandPalette` and `useModal()`: in Chromium, the exit now plays in full. `onClose` came as it started,
+  so the content, or the whole dialog when its parent mounts it on demand, vanished at once. It now comes once the exit
+  has played, as it already did in the other browsers; a palette's item runs right after it.
+- React `Popover`: the content stays through the exit too.
+- `exited(element)` in the script: resolves once a closed element has finished its exit.
+- A dialog, popover or menu on its way out takes no second press.
+- `x-site-name`: the logo of React's `<Brand>` keeps its size and stays on the narrowest phones, like a plain `<svg>`.
+- `x-site-footer`: two long links on two lines each no longer touch.
+
+**In apps:**
+
+- Delete what kept a dialog's content or mount alive by hand while it closed, where `onClose` alone led to the unmount.
+- Delete the utilities that kept a `<Brand>` logo visible in `x-site-name`, and the app's own padding on footer links.
+
 ## 0.21.1
 
 - Dialogs: what a long dialog holds for screen readers alone no longer makes the dialog itself scroll, its title with it.

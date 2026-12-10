@@ -1,4 +1,4 @@
-import { closeTopLayer, enhance, focusInitial } from 'xantoom-design/js';
+import { closeTopLayer, enhance, exited, focusInitial } from 'xantoom-design/js';
 import { Button } from './button';
 import { CloseProvider } from './popover';
 import {
@@ -149,8 +149,15 @@ export function useModal(
 			dropped.current = false;
 			return;
 		}
-		setShown(false);
-		onClose();
+		// Chromium says "close" as the exit starts: the content, and the parent that may unmount it all, wait for its end.
+		const dialog = node.current;
+		if (!dialog) return;
+		void exited(dialog).then(() => {
+			// Opened again, or removed by its parent, meanwhile.
+			if (dialog.open || node.current !== dialog) return;
+			setShown(false);
+			onClose();
+		});
 	}, [onClose]);
 	return { ref, element, shown, closed };
 }

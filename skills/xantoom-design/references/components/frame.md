@@ -46,6 +46,6 @@ for the menu). It holds no size an app would fight: the column comes from `x-con
 
 - The bar stays at the top, solid, with a hairline. Its links leave for the menu button when it has less than 48 rem (or
   64 rem with `data-fold="wide"`, for more than five links): the same links go in both, `data-menu` marks the button.
-- The name goes in a `<span>` after the logo: under 24 rem, beside a worded primary action, only the logo shows.
+- The logo is an `<svg>`, an `x-tile` or React's `<Brand>`, at 30 px. The name goes in a `<span>` after it: under 24 rem, beside a worded primary action, only the logo shows.
 - At the end, always in this order: language, theme, menu, the one action.
 - A footer of groups puts the name first, on a row of its own under 56 rem. `data-line` is for a small site: one row.

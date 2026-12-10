@@ -1,4 +1,4 @@
-import { closeTopLayer, enhance } from 'xantoom-design/js';
+import { closeTopLayer, enhance, exited } from 'xantoom-design/js';
 import {
 	createContext,
 	type ReactElement,
@@ -55,6 +55,8 @@ export function Popover({
 }): ReactElement {
 	const id = useId();
 	const [shown, setShown] = useState(false);
+	// The content stays through the exit.
+	const [leaving, setLeaving] = useState(false);
 	const [panel, setPanel] = useState<HTMLElement | null>(null);
 	const ref = useCallback((node: HTMLDivElement | null) => {
 		setPanel(node);
@@ -82,11 +84,13 @@ export function Popover({
 				onToggle={(event) => {
 					const now = (event.nativeEvent as ToggleEvent).newState === 'open';
 					setShown(now);
+					setLeaving(!now);
+					if (!now) void exited(event.currentTarget).then(() => setLeaving(false));
 					onOpenChange?.(now);
 				}}
 			>
 				{/* Rendered only while open, so what it holds starts fresh each time. */}
-				{shown ? <CloseProvider element={panel}>{children}</CloseProvider> : null}
+				{shown || leaving ? <CloseProvider element={panel}>{children}</CloseProvider> : null}
 			</div>
 		</>
 	);

@@ -25,6 +25,11 @@
 			opacity: 0;
 		}
 	}
+
+	/* On its way out, it takes no second press. */
+	&:is(:not([open], :popover-open), [data-closing]) {
+		pointer-events: none;
+	}
 }
 
 /*
