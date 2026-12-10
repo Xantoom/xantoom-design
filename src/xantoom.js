@@ -89,8 +89,9 @@ function dialogs(root) {
 			event.preventDefault();
 			void closeTopLayer(dialog, event.submitter?.value ?? '');
 		});
-		// closedby="any" (click outside) where the attribute is unknown: press and release both outside.
-		if (!('closedBy' in HTMLDialogElement.prototype) && dialog.getAttribute('closedby') === 'any') {
+		// closedby="any" (click outside) where the attribute is unknown: press and release both outside. Read at each
+		// click: a form turns it to "closerequest" once it has edits to lose.
+		if (!('closedBy' in HTMLDialogElement.prototype)) {
 			const outside = (e) => {
 				const r = dialog.getBoundingClientRect();
 				return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
@@ -100,7 +101,7 @@ function dialogs(root) {
 				pressedOutside = outside(e);
 			});
 			dialog.addEventListener('pointerup', (e) => {
-				if (pressedOutside && outside(e)) void closeTopLayer(dialog);
+				if (pressedOutside && outside(e) && dialog.getAttribute('closedby') === 'any') void closeTopLayer(dialog);
 			});
 		}
 	}

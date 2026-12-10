@@ -188,6 +188,8 @@
  * It reaches the dialog's edges, so its scrollbar does too, with room above and below for a field's focus ring.
  */
 .x-dialog-body {
+	/* What it holds out of sight (a label kept for screen readers) is placed in it, not down the dialog. */
+	position: relative;
 	flex: 1 1 auto;
 	min-block-size: 0;
 	margin: calc(-1 * var(--x-space-1)) calc(-1 * var(--x-space-6));

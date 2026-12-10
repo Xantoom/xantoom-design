@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.21.1
+
+- Dialogs: what a long dialog holds for screen readers alone no longer makes the dialog itself scroll, its title with it.
+- Dialogs: where the browser lacks `closedby`, a dialog that turns it to `closerequest` while open (a form with edits to
+  lose) is no longer closed by a click outside.
+
+**In apps:** Nothing to change.
+
 ## 0.21.0
 
 - Dialogs: the title and the actions stay in place while long content scrolls between them, in every dialog and no longer

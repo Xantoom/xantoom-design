@@ -21,4 +21,9 @@ describe('0.21', () => {
 		const out = renderToStaticMarkup(<Dialog open onClose={noop} title="Delete?" actions={<button>Delete</button>} />);
 		expect(out).not.toContain('x-dialog-body');
 	});
+
+	test('a click outside asks closedby each time, so a form can refuse it once edited', async () => {
+		const script = await Bun.file(`${import.meta.dir}/../src/xantoom.js`).text();
+		expect(script).toMatch(/outside\(e\) && dialog\.getAttribute\('closedby'\) === 'any'/);
+	});
 });
