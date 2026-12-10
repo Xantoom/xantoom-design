@@ -36,6 +36,7 @@ import {
 	MenuSeparator,
 	NumberField,
 	Options,
+	Radios,
 	PasswordInput,
 	Popover,
 	SearchField,
@@ -183,6 +184,7 @@ function Choices({ lang }: { lang: string }): ReactElement {
 	const [bitrate, setBitrate] = useState(6000);
 	const [q, setQ] = useState('');
 	const [plans, setPlans] = useState<string[]>(['pro']);
+	const [encoding, setEncoding] = useState<'copy' | 'encode' | 'sound'>('copy');
 	return (
 		<Demo title={t('Choices and settings')}>
 			<div className="x-cluster">
@@ -194,6 +196,12 @@ function Choices({ lang }: { lang: string }): ReactElement {
 			<Switch label={t('Notifications')} checked={notify} onChange={setNotify} />
 			<Checks legend={t('Shown to')} hint={t('None ticked: every plan.')} value={plans} onChange={setPlans}
 				options={[{ value: 'free', label: t('Free') }, { value: 'pro', label: 'Pro' }, { value: 'ultra', label: 'Ultra' }]} />
+			<Radios legend={t('Encoding')} value={encoding} onChange={setEncoding}
+				options={[
+					{ value: 'copy', label: t('Original'), detail: 'MKV', description: t('Nothing is encoded again: the picture stays intact.') },
+					{ value: 'encode', label: t('Convert'), detail: 'MP4, H.264', description: t('Applies every edit, at the size you choose.') },
+					{ value: 'sound', label: t('Sound only'), detail: 'Opus', disabled: true, reason: t('This video has no sound.') },
+				]} />
 			<SearchField label={t('Search recordings')} value={q} onChange={setQ} shortcut="/" clearLabel={t('Clear')} />
 			<Settings title={t('Recording')}>
 				<SettingRow label={t('Save the chat')} description={t('Keeps the messages next to the video.')}>

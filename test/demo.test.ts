@@ -36,7 +36,7 @@ describe('demo', () => {
 	test('has a French text for every English one of the page', async () => {
 		const { fr } = (await import('../demo/fr.js')) as { fr: Record<string, string> };
 		// Names, codes and token names stay as they are in every language.
-		const KEEP = /^(x-|sunken$|stage$|xantoom\.dev$|Vixion$|Vixely$|Vexode$|Vixeeny$|LTR$|RTL$|fill$|brand$|accent$|bg$|surface$|raised$|success$|warning$|danger$|info$|Aster$|Nyx$|Orin$|Vale$|Ilse$|Teo$|Mira$|Kai$|ASS$|SRT$|VTT$|FR$|MA$|YB$|LF$|HM$|Deutsch$|Italiano$|Español$|English$|Français$|Mila Arnaud$|Yanis Benali$|Léa Fontaine$|Hugo Marchal$|[\w-]+\.(mp4|webm|srt|css)$)/;
+		const KEEP = /^(x-|sunken$|stage$|xantoom\.dev$|Vixion$|Vixely$|Vexode$|Vixeeny$|LTR$|RTL$|fill$|brand$|accent$|bg$|surface$|raised$|success$|warning$|danger$|info$|Aster$|Nyx$|Orin$|Vale$|Ilse$|Teo$|Mira$|Kai$|ASS$|SRT$|VTT$|MKV$|Opus$|FR$|MA$|YB$|LF$|HM$|Deutsch$|Italiano$|Español$|English$|Français$|Mila Arnaud$|Yanis Benali$|Léa Fontaine$|Hugo Marchal$|[\w-]+\.(mp4|webm|srt|css)$)/;
 		const ATTRS = ['aria-label', 'placeholder', 'data-tip', 'data-tip-sub', 'data-label-system', 'data-label-light', 'data-label-dark', 'data-close-label', 'title', 'alt'];
 		const found = new Set<string>();
 		let skip = 0;

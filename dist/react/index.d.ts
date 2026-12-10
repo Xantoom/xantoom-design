@@ -1,7 +1,7 @@
 export { Button, IconButton, buttonProps, type ButtonProps, type ButtonSize, type ButtonVariant, type IconButtonProps } from './button';
 export { Avatar, AvatarStack, Card, Delta, ErrorPage, Flag, Loading, StatusPage, Options, Spinner, LanguagesIcon, SystemIcon, ThemeCycle, Toaster, hueOf, type ErrorPageProps, type FlagCode, type Option } from './content';
 export { Brand } from './brand';
-export { Checks, DropZone, DurationField, FilePicker, NumberField, PasswordInput, SearchField, Slider, Switch, type NumberFieldProps } from './controls';
+export { Checks, DropZone, DurationField, FilePicker, NumberField, PasswordInput, Radios, SearchField, Slider, Switch, type NumberFieldProps, type RadioChoice } from './controls';
 export { ColorField, ColorPicker, Combobox, Select, SettingRow, Settings, type Choice, type SelectProps } from './pickers';
 export { CommandPalette, type CommandGroup, type CommandItem, type CommandPaletteProps } from './command';
 export { Dialog, useConfirm, useModal, type ConfirmOptions, type DialogProps } from './dialog';

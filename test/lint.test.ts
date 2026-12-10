@@ -12,6 +12,8 @@ describe('lint', () => {
 		['palette', 'a.tsx', '<p className="text-zinc-500">a</p>'],
 		['type-scale', 'a.tsx', '<p className="text-[13px]">a</p>'],
 		['type-scale', 'a.css', '.a { font-size: 14px; }'],
+		['own-scale', 'app.css', '@theme { --text-caption: 0.875rem; }'],
+		['own-scale', 'app.css', '@theme { --text-sm: 14px; }'],
 		['side-stripe', 'a.tsx', '<p className="border-l-4 border-red">a</p>'],
 		['side-stripe', 'a.css', '.a { border-inline-start: 3px solid var(--x-accent); }'],
 		['small-caps', 'a.tsx', '<p className="text-xs uppercase tracking-wide">a</p>'],
@@ -27,6 +29,9 @@ describe('lint', () => {
 		['removed', 'a.css', '.a { gap: var(--x-space-5); }'],
 		['removed', 'a.tsx', '<p className="sm:text-lg">a</p>'],
 		['old-font', 'main.tsx', "import '@fontsource-variable/inter/opsz.css';"],
+		['old-font', 'vite.config.ts', "preloadFonts: ['inter-latin-opsz-normal.woff2'],"],
+		['old-font', 'sw.ts', 'const FONT = /(inter|jetbrains-mono)-cyrillic/;'],
+		['old-font', 'astro.config.mjs', 'name: "Inter",'],
 		['one-way', 'a.tsx', '<p className="ml-2">a</p>'],
 		['raw-space', 'a.css', '.a { padding: 14px; }'],
 		['own-component', 'a.tsx', '<dialog className="box">a</dialog>'],
@@ -46,6 +51,8 @@ describe('lint', () => {
 		['a.tsx', '<dialog className="x-dialog">a</dialog>'],
 		['a.ts', 'const ok = await confirm({ title });'],
 		['a.css', '.a { --text-lg: initial; }'],
+		['a.css', '@theme { --text-muted: var(--x-fg-muted); --text-sm--line-height: 1.5rem; }'],
+		['a.ts', "import { inter } from './inter-language';"],
 		['messages/en.json', '{"range": "2010 - 2020", "word": "seamless_tile"}'],
 	];
 	for (const [file, text] of GOOD) test(`lets through ${text}`, () => expect(ids(file, text)).toEqual([]));

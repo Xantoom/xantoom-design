@@ -605,3 +605,72 @@ export function Checks<T extends string>({
 		</fieldset>
 	);
 }
+
+export interface RadioChoice<T extends string> {
+	value: T;
+	label: string;
+	/** What the choice does, on a line of its own under the label. */
+	description?: ReactNode;
+	/** A short fact at the end of the row: a format, a size, a level. */
+	detail?: ReactNode;
+	disabled?: boolean;
+	/** Why it is disabled: a lock by its label, and this in place of the description. */
+	reason?: ReactNode;
+}
+
+/**
+ * One choice among a few that need a word each (`x-radios`): a row per choice, with what it does and a short fact at its
+ * end. Each radio is named by its label alone; the rest is its description. `Options` is for short labels side by side.
+ */
+export function Radios<T extends string>({
+	legend,
+	hideLegend = false,
+	value,
+	onChange,
+	options,
+	className,
+}: {
+	legend: ReactNode;
+	/** Under a title that already says it: the legend is left to assistive technology. */
+	hideLegend?: boolean;
+	/** The chosen one, or null while nothing is. */
+	value: T | null;
+	onChange: (value: T) => void;
+	options: readonly RadioChoice<T>[];
+	className?: string;
+}): ReactElement {
+	const name = useId();
+	return (
+		<fieldset className={className ? `x-radios ${className}` : 'x-radios'}>
+			<legend className={hideLegend ? 'x-visually-hidden' : undefined}>{legend}</legend>
+			{options.map((option) => {
+				const id = `${name}-${option.value}`;
+				const locked = Boolean(option.disabled && option.reason);
+				const line = locked ? option.reason : option.description;
+				const about = [option.detail ? `${id}-detail` : '', line ? `${id}-line` : ''].filter(Boolean).join(' ');
+				return (
+					<label key={option.value} data-locked={locked ? '' : undefined}>
+						<input
+							type="radio"
+							className="x-radio"
+							name={name}
+							value={option.value}
+							checked={option.value === value}
+							disabled={option.disabled}
+							aria-labelledby={`${id}-label`}
+							aria-describedby={about || undefined}
+							onChange={() => onChange(option.value)}
+						/>
+						<span id={`${id}-label`}>{option.label}</span>
+						{option.detail ? (
+							<small data-detail="" id={`${id}-detail`}>
+								{option.detail}
+							</small>
+						) : null}
+						{line ? <small id={`${id}-line`}>{line}</small> : null}
+					</label>
+				);
+			})}
+		</fieldset>
+	);
+}

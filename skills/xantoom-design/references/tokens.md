@@ -12,8 +12,8 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 | `--x-surface` | A band or panel on the ground |
 | `--x-raised` | Cards, fields, menus, dialogs |
 | `--x-line` | Decorative separators. Never the only edge of a control |
-| `--x-sunken`, `--x-sunken-strong` | A well below the ground: code blocks, an inspector's inset, a track. Derived from `--x-bg`, so a theme's ground follows |
-| `--x-stage` | Behind a picture or a video: near black in dark mode, a deep grey in light, so the frame reads as a frame |
+| `--x-sunken`, `--x-sunken-strong` | A well below the ground: code blocks, an inspector's inset, a track. Derived from `--x-bg`, so a theme's ground follows. Tailwind: `bg-sunken`, `bg-sunken-strong` |
+| `--x-stage` | Behind a picture or a video: near black in dark mode, a deep grey in light, so the frame reads as a frame. Tailwind: `bg-stage` |
 | `--x-line-strong` | Lines that must show: outlined tags, scrollbars, emphasised dividers |
 | `--x-control-border` | Edge of fields, checkboxes and switches (3:1 on every surface) |
 | `--x-fg`, `--x-fg-muted`, `--x-fg-faint` | Text: body, secondary, metadata and placeholders (all 4.5:1) |

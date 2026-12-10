@@ -180,7 +180,7 @@
 		</svg>
 		<div class="x-banner" data-tone="info" role="status" id="banner">
 			<svg aria-hidden="true"><use href="#i-info"/></svg>
-			<p>Version 0.19.0: Geist and Geist Mono replace Inter and JetBrains Mono. Since 0.18: a site header and footer, ruled rows, a lint and an update audit.</p>
+			<p>Version 0.20.0: a list of choices with what each one does, the stage and sunken colours in Tailwind, and a lint that finds an app’s own text scale.</p>
 			<button class="x-button" data-size="sm" type="button" command="show-modal" commandfor="palette">Try the palette</button>
 			<button class="x-banner-close" type="button" aria-label="Close" onclick="this.parentElement.remove()"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 		</div>
@@ -188,7 +188,7 @@
 		<header class="x-site-header">
 			<div class="x-container">
 				<a class="x-site-name" href="#main" aria-label="Xantoom design system"><span class="x-tile" aria-hidden="true"></span><span class="bar-name" translate="no">Xantoom design system</span></a>
-				<span class="x-badge" data-tone="accent" id="version">0.19.0</span>
+				<span class="x-badge" data-tone="accent" id="version">0.20.0</span>
 				<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English">
 						<svg aria-hidden="true"><use href="#i-languages"/></svg>
@@ -332,6 +332,12 @@
 							<legend>Plan</legend>
 							<label class="x-check"><input type="radio" class="x-radio" name="plan" value="free" checked> Free</label>
 							<label class="x-check"><input type="radio" class="x-radio" name="plan" value="pro"> Pro</label>
+						</fieldset>
+						<fieldset class="x-radios">
+							<legend>Encoding</legend>
+							<label><input type="radio" class="x-radio" name="encoding" checked><span>Original</span><small data-detail>MKV</small><small>Nothing is encoded again: the picture stays intact.</small></label>
+							<label><input type="radio" class="x-radio" name="encoding"><span>Convert</span><small data-detail>MP4, H.264</small><small>Applies every edit, at the size you choose.</small></label>
+							<label data-locked><input type="radio" class="x-radio" name="encoding" disabled><span>Sound only</span><small data-detail>Opus</small><small>This video has no sound.</small></label>
 						</fieldset>
 						<div class="x-field">
 							<label class="x-label" for="volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Volume</label>

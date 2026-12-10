@@ -74,6 +74,12 @@ export const RULES: readonly Rule[] = [
 		fix: 'A size outside the six steps. Use --x-text-xs, -sm, -md, -xl, -3xl or -5xl (--x-text-display for a hero).',
 	},
 	{
+		id: 'own-scale', level: 'error', in: ['css'], find: /(?<![\w-])--text-[a-z0-9]+(?:-[a-z0-9]+)*\s*:\s*(?:clamp\(|calc\(|\d*\.?\d+(?:px|rem|em)\b)/g,
+		fix: 'A text scale of the app’s own. Delete it and use the six steps: text-xs, -sm, -md, -xl, -3xl, -5xl, or x-display for a page title.',
+		// The line height or spacing of a step is not a size.
+		unless: (m) => /^--text-[\w-]+?--/.test(m[0]),
+	},
+	{
 		id: 'side-stripe', level: 'error', in: VIEW, find: /\bborder-[lrse]-(?:[2-9]|\[[2-9]px\])(?=[\s"'`])|border-(?:left|right|inline-start|inline-end)(?:-width)?:\s*[2-9]px\s+solid(?!\s+transparent)|inset\s+-?[2-9]px\s+0\s+0/g,
 		fix: 'A coloured stripe down one side of a box. Say the tone with a tint (x-callout, data-tone) or an icon.',
 		// Two sides make a corner (a crop handle, a chevron): not a stripe.
@@ -139,19 +145,20 @@ export const RULES: readonly Rule[] = [
 	},
 	{
 		id: 'duplicate-token', level: 'advice', in: ['css'], find: /--(?:canvas|stage|sunken(?:-2)?|shadow-(?:sm|md|lg)|ease-spring|radius-(?:sm|md|lg))\s*:/g,
-		fix: 'A token of the app’s own for what the design system names: --x-stage, --x-sunken, --x-sunken-strong, --x-shadow-*, --x-ease-out, --x-radius-*.',
+		fix: 'A token of the app’s own for what the design system names: --x-stage, --x-sunken, --x-sunken-strong (bg-stage, bg-sunken, bg-sunken-strong in Tailwind), --x-shadow-*, --x-ease-out, --x-radius-*.',
 	},
 	{
 		id: 'removed', level: 'error', in: ALL, find: /--x-space-(?:5|8|12|24)\b|--x-text-(?:lg|2xl|4xl)\b|(?<![\w-])text-(?:base|lg|2xl|4xl|[6-9]xl)(?![\w-])|\bdata-gap="(?:8|12)"|\binterestfor=/g,
 		fix: 'Gone since 0.18.0. Spaces 5, 8, 12, 24 are now 4 or 6, 10, 16, 16; text base and lg are md, 2xl is xl, 4xl is 5xl; data-gap 8 and 12 are 10 and 16; interestfor is data-tip.',
 	},
 	{
-		id: 'old-font', level: 'error', in: ALL, find: /@fontsource(?:-variable)?\/(?:inter|jetbrains-mono)\b/g,
-		fix: 'The fonts before 0.19.0. Load @fontsource-variable/geist/wght.css and @fontsource-variable/geist-mono/wght.css.',
+		// x-lint-ignore old-font: the rule itself
+		id: 'old-font', level: 'error', in: ALL, find: /@fontsource(?:-variable)?\/(?:inter|jetbrains-mono)\b|(?<![\w-])inter-(?:latin|cyrillic|greek|vietnamese)\b|--font-(?:inter|jetbrains)\b|(["'])Inter(?: Variable)?\1|\bjetbrains[- ]mono\b/gi,
+		fix: 'The fonts before 0.19.0. Load @fontsource-variable/geist/wght.css and @fontsource-variable/geist-mono/wght.css; a preload, a build script or a service worker names their files, geist-latin-wght-normal and geist-mono-latin-wght-normal.',
 	},
 ];
 
-const KINDS: Record<string, Kind> = { css: 'css', scss: 'css', tsx: 'markup', jsx: 'markup', astro: 'markup', html: 'markup', vue: 'markup', svelte: 'markup', mdx: 'text', ts: 'script', js: 'script', json: 'text' };
+const KINDS: Record<string, Kind> = { css: 'css', scss: 'css', tsx: 'markup', jsx: 'markup', astro: 'markup', html: 'markup', vue: 'markup', svelte: 'markup', mdx: 'text', ts: 'script', js: 'script', mts: 'script', mjs: 'script', cjs: 'script', json: 'text' };
 const SKIP = /(?:^|\/)(?:dist|build|node_modules|vendor|generated|paraglide|coverage|public|fixtures|__tests__|tests?|e2e)\/|\.(?:test|spec|min|gen)\.|(?:^|\/)(?:package|tsconfig|wrangler|manifest|bun|components)[\w.-]*\.jsonc?$|(?:^|\/)\.|(?:^|\/)e?mails?\//i;
 /** JSON holds an app's words only in its messages. */
 const MESSAGES = /(?:^|\/)(?:messages|locales?|i18n|lang|translations)\//i;

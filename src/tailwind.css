@@ -20,6 +20,9 @@
 	--color-bg: var(--x-bg);
 	--color-surface: var(--x-surface);
 	--color-raised: var(--x-raised);
+	--color-stage: var(--x-stage);
+	--color-sunken: var(--x-sunken);
+	--color-sunken-strong: var(--x-sunken-strong);
 	--color-fg: var(--x-fg);
 	--color-fg-muted: var(--x-fg-muted);
 	--color-fg-faint: var(--x-fg-faint);

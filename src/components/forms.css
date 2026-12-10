@@ -989,6 +989,94 @@ textarea.x-input {
 }
 
 /*
+ * Radios: one choice among a few that need a word each, a line per choice: what it is, a short fact at its end (a
+ * format, a size) and what it does under both. The rows reach into the margins by --x-space-2, so the radios line up
+ * with the text around them.
+ * <fieldset class="x-radios"><legend>Encoding</legend>
+ *   <label><input type="radio" class="x-radio" name="e" checked><span>Original</span><small data-detail>MKV</small>
+ *     <small>Nothing is encoded again.</small></label>…
+ * </fieldset>
+ * data-locked on a label whose choice is disabled: a lock by its name, and its line says why.
+ */
+.x-radios {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--x-space-0-5);
+	min-inline-size: 0;
+	margin: 0 calc(-1 * var(--x-space-2));
+	padding: 0;
+	border: 0;
+
+	& > legend {
+		margin-block-end: var(--x-space-1);
+		padding: 0 var(--x-space-2);
+		font-weight: var(--x-weight-bold);
+	}
+
+	& > label {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: baseline;
+		gap: var(--x-space-0-5) var(--x-space-3);
+		padding: var(--x-space-2);
+		border-radius: var(--x-radius-sm);
+		font-size: var(--x-text-sm);
+		transition: background-color var(--x-duration-fast) var(--x-ease-out);
+
+		@media (pointer: coarse) {
+			min-block-size: 2.75rem;
+			align-content: center;
+		}
+
+		&:hover:not(:has(> input:disabled)) {
+			background-color: var(--x-hover);
+		}
+
+		/* Centred on the first line, whatever follows it. */
+		& > input {
+			align-self: start;
+			margin-block-start: calc((1lh - 1.125em) / 2);
+		}
+
+		& > small {
+			grid-column: 2 / -1;
+			color: var(--x-fg-muted);
+			font-size: var(--x-text-xs);
+			line-height: var(--x-leading);
+			text-wrap: pretty;
+		}
+
+		& > [data-detail] {
+			grid-column: 3;
+			grid-row: 1;
+		}
+
+		/* It stays in place, faded, but the line that says why reads in full. */
+		&:has(> input:disabled) {
+			cursor: not-allowed;
+
+			& > :is(input, span, [data-detail]) {
+				opacity: 0.55;
+			}
+		}
+
+		&[data-locked] > span::after {
+			content: "";
+			display: inline-block;
+			inline-size: 0.8em;
+			block-size: 0.8em;
+			margin-inline-start: var(--x-space-1-5);
+			background-color: currentcolor;
+			mask: var(--x-icon-lock) no-repeat center / contain;
+
+			@media (forced-colors: active) {
+				background-color: GrayText;
+			}
+		}
+	}
+}
+
+/*
  * Settings: rows in one frame, each a label (and a line saying what it does) with its control at the end. When the
  * frame is narrow, a wide control (a select, a number) moves under its label; a switch stays beside it.
  * <section class="x-settings" aria-labelledby="h"><h3 id="h">Recording</h3><ul>

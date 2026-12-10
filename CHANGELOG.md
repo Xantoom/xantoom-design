@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.20.0
+
+- `x-radios` and React `Radios`: one choice among a few that need a word each, a row per choice with what it does under
+  its name and a short fact (a format, a size) at its end. A choice that cannot be picked shows a lock, and its line says
+  why. `hideLegend` leaves the legend to assistive technology, under a title that already says it.
+- Tailwind: `stage`, `sunken` and `sunken-strong` (`bg-stage`, `bg-sunken`…).
+- Lint: `own-scale` finds an app's own text sizes (`--text-caption: 0.875rem`). `old-font` now finds the former fonts
+  wherever they are named: a preload, a build script, a service worker, a config. `.mjs`, `.cjs` and `.mts` files are read.
+
+**In apps:**
+
+- Replace a hand-made list of radios with descriptions by `Radios` (`x-radios`), and delete it.
+- Delete `--color-stage`, `--color-sunken` and `--color-sunken-strong` from the app's own `@theme`.
+- Delete the app's own text scale and use the six steps; a page title takes `x-display`.
+- Rename the former fonts in build scripts and service workers: a preload that names a missing file fails silently.
+
 ## 0.19.0
 
 - Fonts: Geist and Geist Mono replace Inter and JetBrains Mono. The Latin file of the text font goes from 73 KB to 29 KB,

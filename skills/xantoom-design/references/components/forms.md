@@ -20,6 +20,12 @@
 <fieldset class="x-options"><legend>View</legend>
   <label><input type="radio" name="view" checked> List</label><label><input type="radio" name="view"> Grid</label>
 </fieldset>                                           <!-- data-icons: icon-only, aria-label on each input -->
+<fieldset class="x-radios"><legend>Encoding</legend>   <!-- a row per choice: its name, a fact at the end, what it does -->
+  <label><input type="radio" class="x-radio" name="enc" checked><span>Original</span><small data-detail>MKV</small>
+    <small>Nothing is encoded again.</small></label>
+  <label data-locked><input type="radio" class="x-radio" name="enc" disabled><span>Sound only</span>
+    <small>This video has no sound.</small></label>   <!-- data-locked: a lock, and the line says why -->
+</fieldset>
 <div class="x-search"><svg aria-hidden>…</svg><input class="x-input" type="search" placeholder=" " aria-label="…">
   <kbd class="x-kbd">/</kbd><button type="button" aria-label="Clear"><svg aria-hidden>…</svg></button></div>
 <label class="x-dropzone"><svg aria-hidden>…</svg><strong>Drop files here</strong><span>or choose</span>
@@ -47,6 +53,9 @@
   the first error.
 - `x-options` is for one choice among a few that stay visible (a view, an alignment). More than five, or a
   setting seldom changed: a select.
+- `x-radios` is for choices that need a word each: what it does under the name, a format or a size at the end. The rows
+  reach into the margins by `--x-space-2` so the radios line up with the text around them: leave that much at the sides.
+  Plain names only: `x-options` side by side, or `x-check` radios.
 - The search shows its shortcut while empty and its clear button once it is not: give it a placeholder (even `" "`).
 - An option that cannot be picked now gets `disabled` on its radio: it stays in place, faded, and the arrow keys
   skip it. Say why next to the control, never only in a tooltip.

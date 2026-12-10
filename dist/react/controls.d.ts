@@ -123,4 +123,29 @@ export declare function Checks<T extends string>({ legend, hint, value, onChange
         disabled?: boolean;
     }[];
 }): ReactElement;
+export interface RadioChoice<T extends string> {
+    value: T;
+    label: string;
+    /** What the choice does, on a line of its own under the label. */
+    description?: ReactNode;
+    /** A short fact at the end of the row: a format, a size, a level. */
+    detail?: ReactNode;
+    disabled?: boolean;
+    /** Why it is disabled: a lock by its label, and this in place of the description. */
+    reason?: ReactNode;
+}
+/**
+ * One choice among a few that need a word each (`x-radios`): a row per choice, with what it does and a short fact at its
+ * end. Each radio is named by its label alone; the rest is its description. `Options` is for short labels side by side.
+ */
+export declare function Radios<T extends string>({ legend, hideLegend, value, onChange, options, className, }: {
+    legend: ReactNode;
+    /** Under a title that already says it: the legend is left to assistive technology. */
+    hideLegend?: boolean;
+    /** The chosen one, or null while nothing is. */
+    value: T | null;
+    onChange: (value: T) => void;
+    options: readonly RadioChoice<T>[];
+    className?: string;
+}): ReactElement;
 export {};
