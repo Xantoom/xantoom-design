@@ -187,6 +187,8 @@
 		& nav {
 			display: flex;
 			flex-wrap: wrap;
+			/* On the narrowest phones its links wrap instead of running past the edge. */
+			flex-shrink: 1;
 			column-gap: var(--x-space-4);
 		}
 	}

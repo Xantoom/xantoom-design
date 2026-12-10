@@ -32,6 +32,7 @@
  * <dialog class="x-dialog" id="d" aria-labelledby="d-title" closedby="any">
  *   <h1 id="d-title">…</h1> … <form method="dialog" class="x-dialog-actions"><button autofocus>…</button></form>
  * </dialog>
+ * Content that may outgrow the screen goes in <div class="x-dialog-body">: it scrolls, the title and actions stay.
  */
 .x-dialog {
 	inline-size: min(100% - 2 * var(--x-space-4), var(--_width, 32rem));
@@ -44,8 +45,32 @@
 	box-shadow: var(--x-shadow-lg);
 
 	& > :is(h1, h2):first-child {
-		margin-block-end: var(--x-space-2);
+		margin-block-end: var(--x-space-4);
 		font-size: var(--x-text-xl);
+
+		/* A sentence sits closer to the title it explains. */
+		&:has(+ p) {
+			margin-block-end: var(--x-space-2);
+		}
+	}
+
+	/* A long title stops before the close button. */
+	&:has(> .x-dialog-close, > form > .x-dialog-close) > :is(h1, h2, .x-dialog-head):first-child {
+		padding-inline-end: var(--x-space-10);
+	}
+
+	/* The title and the actions stay in place while the body scrolls between them. */
+	&:has(> .x-dialog-body) {
+		flex-direction: column;
+		overflow: hidden;
+
+		&[open] {
+			display: flex;
+		}
+
+		& > :not(.x-dialog-body) {
+			flex: none;
+		}
 	}
 
 	&[data-size="lg"] {
@@ -134,23 +159,6 @@
 			--_dir: -1;
 		}
 
-		/* Its title and actions stay in place while its body (.x-dialog-body) scrolls. */
-		&[open] {
-			display: flex;
-			flex-direction: column;
-			overflow: hidden;
-
-			/* Everything but the body keeps its height; the body takes the rest and scrolls. */
-			& > :not(.x-dialog-body) {
-				flex: none;
-			}
-
-			& > .x-dialog-actions {
-				margin-block-start: auto;
-				padding-block-start: var(--x-space-4);
-			}
-		}
-
 		@media (prefers-reduced-motion: no-preference) {
 			translate: calc(var(--_dir) * 100%) 0;
 			scale: 1;
@@ -175,12 +183,15 @@
 	margin-block-start: var(--x-space-6);
 }
 
-/* A sheet's scrolling part, between its title and its actions: <div class="x-dialog-body">…</div> */
+/*
+ * A dialog's scrolling part, between its title and its actions: <div class="x-dialog-body">…</div>
+ * It reaches the dialog's edges, so its scrollbar does too, with room above and below for a field's focus ring.
+ */
 .x-dialog-body {
 	flex: 1 1 auto;
 	min-block-size: 0;
-	margin-inline: calc(-1 * var(--x-space-2));
-	padding-inline: var(--x-space-2);
+	margin: calc(-1 * var(--x-space-1)) calc(-1 * var(--x-space-6));
+	padding: var(--x-space-1) var(--x-space-6);
 	overflow-y: auto;
 	overscroll-behavior: contain;
 }

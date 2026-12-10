@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.21.0
+
+- Dialogs: the title and the actions stay in place while long content scrolls between them, in every dialog and no longer
+  in side sheets alone (`.x-dialog-body`, which React `Dialog` puts around its children).
+- Dialogs: 16 px between a title and the content under it (8 px when a sentence follows), and a long title stops before
+  the close button.
+- `x-site-footer` in one line (`data-line`): its links wrap on the narrowest phones instead of running past the edge.
+
+**In apps:**
+
+- Move the submit button of a form in a `Dialog` from the form to `actions`, with `form={id}`: it stays in sight.
+- In plain HTML, wrap what may outgrow the screen in `<div class="x-dialog-body">`.
+- Pass `closedby="closerequest"` to a form dialog once something changed, so a click outside never loses the edits.
+- Delete the app's own margins under a dialog's title, its own sticky dialog footers, and any `flex-shrink` added to the
+  footer's links.
+
 ## 0.20.0
 
 - `x-radios` and React `Radios`: one choice among a few that need a word each, a row per choice with what it does under

@@ -39,7 +39,8 @@ export interface DialogProps extends Passed {
 /**
  * A modal on the native <dialog>: the browser traps focus, closes on Escape and on a click outside (`closedby`), and
  * returns focus to what opened it. A bottom sheet on phones. The content is rendered only while it is open (and
- * during its exit). A side sheet (`variant="sheet"`) keeps its title and actions in place and scrolls its children.
+ * during its exit). The title and actions stay in place while long children scroll between them: a form's submit
+ * button goes in `actions` too, tied to it by `form={id}`.
  */
 export function Dialog({
 	open,
@@ -94,7 +95,7 @@ export function Dialog({
 							</button>
 						</form>
 					) : null}
-					{variant === 'sheet' ? <div className="x-dialog-body">{children}</div> : children}
+					{children ? <div className="x-dialog-body">{children}</div> : null}
 					{actions ? <div className="x-dialog-actions">{actions}</div> : null}
 				</CloseProvider>
 			) : null}

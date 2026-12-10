@@ -84,7 +84,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.20.0: a list of choices with what each one does, the stage and sunken colours in Tailwind, and a lint that finds an app’s own text scale.': `Version 0.20.0${NB}: une liste de choix où chacun dit ce qu’il fait, les couleurs stage et sunken dans Tailwind, et un contrôle du code qui trouve l’échelle de textes propre à une app.`,
+	'Version 0.21.0: in a long dialog, the title and the buttons stay in place while the rest scrolls.': `Version 0.21.0${NB}: dans une longue fenêtre, le titre et les boutons restent en place pendant que le reste défile.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

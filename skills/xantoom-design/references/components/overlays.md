@@ -66,10 +66,13 @@ enhance();
 toast(t('saved'), { tone: 'success', timeout: 6000 });   // persistent without timeout
 ```
 
+- Content that may outgrow a phone's screen (a form, a list) goes in `<div class="x-dialog-body">`, between the title and
+  `.x-dialog-actions`: it scrolls, they stay in sight. The submit button sits in the actions, tied by `form="<form id>"`.
 - Dialogs: name them (`aria-labelledby`); `enhance()` puts focus on `[autofocus]`, else the first field, else the
   first action (the safe one: the main action is last). Close with
   `<form method="dialog">` or `command="close"`. No `role="dialog"`, `aria-modal`, focus trap or scroll lock: the
-  browser does all of it. Use `command="request-close"` and a `cancel` handler for unsaved changes.
+  browser does all of it. A form whose edits would be lost does not close on a click outside: `closedby="closerequest"` once something changed
+  (Cancel, the close button and Escape still do). Use `command="request-close"` and a `cancel` handler to ask first.
 - Menus and popovers anchor to their invoker where CSS anchor positioning exists, and flip at screen edges. Elsewhere
   `enhance()` places them under their button (above it when there is no room), keeps them there as the page or a box
   scrolls, and closes them once the button is out of sight.
