@@ -41,20 +41,46 @@ export declare function VirtualRows({ count, rowHeight, render, label, onAction,
 export interface TreeNode {
     id: string;
     label: ReactNode;
+    /** The label as plain text when it is not: what typing finds, and what renaming starts from. */
+    text?: string;
     icon?: ReactNode;
     /** A folder: its children, even an empty list. */
     children?: readonly TreeNode[];
+    /** A folder whose children are not loaded yet: load them in `onExpandedChange`. */
+    folder?: boolean;
+    /** At the end of the row, on hover and focus (always on touch): one small button, usually a Menu. */
+    actions?: ReactNode;
+}
+/** Where a node goes: its new parent (null at the root), and the sibling it follows (null: first). */
+export interface TreeMove {
+    parent: string | null;
+    after: string | null;
 }
 /**
  * A tree (pages, folders, channels) with the ARIA tree keys: Up and Down move, Right opens or goes in, Left closes
- * or goes up, Home and End, Enter or Space selects. A click selects, and opens or closes a folder.
+ * or goes up, Home and End, letters go to a name, Enter or Space selects. A click selects, and opens or closes a folder.
+ *
+ * `onRename` lets F2 or a double click edit a name in place (`renaming` starts it from a menu). `onMove` lets a row be
+ * dragged before, after or into another, and Alt with the arrows do the same from the keyboard: Up and Down among its
+ * siblings, Right into the folder above it, Left out of its folder. The app applies both and passes the new `nodes`.
+ * A long list draws only the rows near the screen.
  */
-export declare function Tree({ nodes, label, selected, onSelect, defaultExpanded, }: {
+export declare function Tree({ nodes, label, selected, onSelect, defaultExpanded, expanded, onExpandedChange, onRename, renameLabel, renaming, onRenamingChange, onMove, }: {
     nodes: readonly TreeNode[];
     label: string;
     selected?: string;
     onSelect?: (id: string) => void;
     defaultExpanded?: readonly string[];
+    /** The open folders, kept by the app (saved, or loaded one by one); otherwise the tree keeps them. */
+    expanded?: readonly string[];
+    onExpandedChange?: (expanded: string[]) => void;
+    onRename?: (id: string, name: string) => void;
+    /** The name of the field a node is renamed in. */
+    renameLabel?: string;
+    /** The node being renamed, when the app starts it; `onRenamingChange(null)` says it ended. */
+    renaming?: string | null;
+    onRenamingChange?: (id: string | null) => void;
+    onMove?: (id: string, to: TreeMove) => void;
 }): ReactElement;
 /**
  * A filter above a table: a button with the facet's name and how many values are on, opening its values to check,

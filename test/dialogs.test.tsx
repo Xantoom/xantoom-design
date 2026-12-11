@@ -6,7 +6,7 @@ import { exited } from '../src/xantoom.js';
 
 const noop = (): void => undefined;
 
-describe('0.21', () => {
+describe('dialogs', () => {
 	test('the children scroll between the title and the actions, in every dialog', () => {
 		for (const variant of [undefined, 'sheet', 'alert'] as const) {
 			const out = renderToStaticMarkup(

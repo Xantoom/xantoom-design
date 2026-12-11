@@ -92,6 +92,17 @@
 	&[data-size="sm"] {
 		--x-control: calc(var(--x-size-control) - 0.5rem);
 		padding-inline: var(--x-space-3);
+
+		/* As small on a touch screen, but pressed as easily: 44 px around it. */
+		@media (pointer: coarse) {
+			position: relative;
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset: min(0px, calc((100% - var(--x-size-control-touch)) / 2));
+			}
+		}
 	}
 
 	&[data-size="lg"] {

@@ -281,6 +281,7 @@ textarea.x-input {
 	align-items: center;
 	gap: var(--x-space-2);
 	min-block-size: 1.5rem;
+	font-size: var(--x-text-sm);
 
 	@media (pointer: coarse) {
 		min-block-size: 2.75rem;
@@ -983,6 +984,7 @@ textarea.x-input {
 	& > legend {
 		margin-block-end: var(--x-space-2);
 		padding: 0;
+		font-size: var(--x-text-sm);
 		font-weight: var(--x-weight-bold);
 	}
 }
@@ -1221,6 +1223,15 @@ button.x-select {
 		}
 	}
 
+	&:has(+ .x-select-check:user-invalid) {
+		border-color: var(--x-danger);
+	}
+
+	/* Nothing chosen yet: its placeholder. */
+	& > .x-select-value[data-empty] {
+		color: var(--x-fg-faint);
+	}
+
 	&[data-size="sm"] {
 		--x-control: calc(var(--x-size-control) - 0.5rem);
 		padding-inline-start: var(--x-space-2);
@@ -1273,6 +1284,15 @@ button.x-select {
 			margin: 0;
 		}
 	}
+}
+
+/* What a required Select (React) is checked through: never seen, never reached by Tab. */
+.x-select-check {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	opacity: 0;
+	pointer-events: none;
 }
 
 .x-select-value {

@@ -173,6 +173,11 @@
 	background: none;
 	color: var(--x-fg-muted);
 
+	@media (pointer: coarse) {
+		inline-size: var(--x-size-control-touch);
+		block-size: var(--x-size-control-touch);
+	}
+
 	&:hover {
 		background-color: var(--x-hover);
 		color: var(--x-fg);

@@ -5,7 +5,7 @@ import { Combobox } from '../src/react';
 
 const noop = (): void => undefined;
 
-describe('0.14', () => {
+describe('combobox', () => {
 	test('combobox: a hidden label stays in the markup for assistive technology', () => {
 		const out = renderToStaticMarkup(
 			<Combobox label="Link a page" hideLabel value={null} onChange={noop} onQuery={noop} options={[]} empty="None" />,

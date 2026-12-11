@@ -172,10 +172,50 @@
 		block-size: 1.125em;
 	}
 
-	& > span {
+	& > span:not(.x-tree-actions) {
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	& > input {
+		flex: 1;
+		min-inline-size: 0;
+	}
+
+	/* Being dragged, and where it would land: a line before or after, the whole row to go into it. */
+	&[data-dragged] {
+		opacity: 0.5;
+	}
+
+	&[data-drop="into"] {
+		outline: var(--x-ring);
+		outline-offset: -2px;
+	}
+
+	&[data-drop="before"] {
+		box-shadow: inset 0 2px 0 0 var(--x-accent);
+	}
+
+	&[data-drop="after"] {
+		box-shadow: inset 0 -2px 0 0 var(--x-accent);
+	}
+
+	/* Thousands of rows: those far from the screen are not drawn. */
+	content-visibility: auto;
+	contain-intrinsic-block-size: auto calc(var(--x-control) - 0.25rem);
+}
+
+/* A row's button, at its end: there on hover and for the focused row alone, so Tab does not stop on every row. */
+.x-tree-actions {
+	display: flex;
+	flex: none;
+	margin-inline-start: auto;
+
+	@media (hover: hover) {
+		.x-tree-row:not(:hover, :focus-within, :has([aria-expanded="true"]), [role="treeitem"]:focus > *) > & {
+			visibility: hidden;
+		}
 	}
 }
 

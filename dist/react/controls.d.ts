@@ -21,8 +21,12 @@ export interface NumberFieldProps extends Partial<Pick<FieldProps, 'label' | 'hi
     step?: number;
     /** Shown after the value (GB, %, px), and read with it. */
     unit?: string;
-    /** How the value shows when the field is not being typed in (Intl.NumberFormat options). */
+    /**
+     * How the value shows when the field is not being typed in (Intl.NumberFormat options). With `style: 'percent'`,
+     * 0.6 shows as 60 % and typing 60 gives 0.6.
+     */
     format?: Intl.NumberFormatOptions;
+    /** The page's language by default. */
     locale?: string;
     disabled?: boolean;
     name?: string;
@@ -76,7 +80,7 @@ export declare function DropZone({ title, hint, detail, icon, className, ...opti
 /**
  * A setting on a range: its label, the value (`format`), and the range filled from the neutral value to the thumb, or
  * `track` in its place (a gradient showing what the setting does). `onChange` follows the drag, `onCommit` comes once
- * it is released or the keyboard leaves, so a drag can be previewed live and kept as one undo step. With `neutral`, a
+ * per change, when it is released or the keyboard leaves, so a drag can be previewed live and kept as one undo step. With `neutral`, a
  * double click goes back to it, and `reset` names a button beside the value that does the same.
  */
 export declare function Slider({ label, value, onChange, onCommit, min, max, step, neutral, format, track, reset, hint, hideLabel, disabled, className, }: {

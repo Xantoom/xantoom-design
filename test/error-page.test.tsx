@@ -6,7 +6,7 @@ import { ErrorPage } from '../src/react';
 const html = (node: React.ReactElement): string => renderToStaticMarkup(node);
 const noop = (): void => undefined;
 
-describe('0.13', () => {
+describe('error page', () => {
 	test('error page: status layout, default warning icon, primary retry button and optional secondary actions', () => {
 		const out = html(
 			<ErrorPage

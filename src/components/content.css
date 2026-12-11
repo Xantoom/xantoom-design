@@ -264,6 +264,11 @@
 	&[data-trend="down"] {
 		color: var(--x-danger);
 	}
+
+	/* The change, after the line it belongs to. */
+	& > span {
+		margin-inline-start: 0.35em;
+	}
 }
 
 /* A number that grows (unread, results): a pill, so 1 and 999 keep one shape. <span class="x-count">12</span> */

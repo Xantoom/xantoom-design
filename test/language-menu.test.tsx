@@ -8,7 +8,7 @@ const languages = [
 	{ code: 'fr', name: 'Français', flag: 'fr' },
 ] as const;
 
-describe('0.16', () => {
+describe('language menu', () => {
 	test('the language menu opens from the language icon, named by the app and naming the current language', () => {
 		const out = renderToStaticMarkup(<LanguageMenu label="Langue" languages={languages} value="fr" onChange={() => undefined} />);
 		expect(out).toContain('aria-label="Langue"');

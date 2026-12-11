@@ -8,6 +8,7 @@ import {
 	Card,
 	Checks,
 	ChoiceMenu,
+	ContextMenu,
 	LanguageMenu,
 	LanguagesIcon,
 	Brand,
@@ -55,6 +56,7 @@ import {
 	toast,
 	Tooltip,
 	Tree,
+	type TreeNode,
 	useClose,
 	useConfirm,
 	useModal,
@@ -87,6 +89,79 @@ const I = {
 };
 
 /** A combobox whose app does the search (here a pretend server, answering a moment later). */
+interface Page {
+	id: string;
+	name: string;
+	folder?: boolean;
+	children?: Page[];
+}
+
+/** `pages` without `id`, and `id` alone. */
+function pull(pages: Page[], id: string): [Page[], Page | undefined] {
+	let found: Page | undefined;
+	const rest = pages
+		.filter((page) => (page.id === id ? ((found = page), false) : true))
+		.map((page) => {
+			if (!page.children || found) return page;
+			const [children, inside] = pull(page.children, id);
+			found ??= inside;
+			return { ...page, children };
+		});
+	return [rest, found];
+}
+
+/** `page` put under `parent` (null: the root), after `after` (null: first). */
+function put(pages: Page[], page: Page, parent: string | null, after: string | null): Page[] {
+	if (parent === null) {
+		const at = after === null ? 0 : pages.findIndex((p) => p.id === after) + 1;
+		return [...pages.slice(0, at), page, ...pages.slice(at)];
+	}
+	return pages.map((p) => (p.id === parent ? { ...p, children: put(p.children ?? [], page, null, after) } : p.children ? { ...p, children: put(p.children, page, parent, after) } : p));
+}
+
+/** The tree with what a world's pages need: rename in place, drag or Alt and the arrows to move, a menu per page, undo. */
+function Pages({ selected, onSelect }: { selected: string; onSelect: (id: string) => void }): ReactElement {
+	const [pages, setPages] = useState<Page[]>(() => [
+		{ id: 'aster', name: 'Aster', folder: true, children: [{ id: 'cities', name: t('Cities') }, { id: 'coast', name: t('Northern coast') }] },
+		{ id: 'timeline', name: t('Timeline'), folder: true, children: [{ id: 'first', name: t('First age') }] },
+	]);
+	const [renaming, setRenaming] = useState<string | null>(null);
+	const map = (list: Page[], change: (page: Page) => Page): Page[] => list.map((page) => change({ ...page, children: page.children && map(page.children, change) }));
+	const remove = (page: Page): void => {
+		const before = pages;
+		setPages(pull(pages, page.id)[0]);
+		toast(t('“{name}” moved to the trash.', { name: page.name }), { timeout: 8000, action: { label: t('Undo'), onSelect: () => setPages(before) } });
+	};
+	const actions = (page: Page): ReactNode => (
+		<>
+			<MenuItem icon={I.edit} shortcut={<kbd className="x-kbd">F2</kbd>} onSelect={() => setRenaming(page.id)}>{t('Rename…')}</MenuItem>
+			<MenuItem icon={I.trash} tone="danger" onSelect={() => remove(page)}>{t('Move to the trash')}</MenuItem>
+		</>
+	);
+	const nodes = (list: Page[]): TreeNode[] =>
+		list.map((page) => ({
+			id: page.id,
+			label: <ContextMenu label={t('Page actions')} items={actions(page)}><span>{page.name}</span></ContextMenu>,
+			text: page.name,
+			icon: page.folder ? I.folder : I.file,
+			children: page.children && nodes(page.children),
+			actions: (
+				<Menu label={t('Page actions')} trigger={(props) => <IconButton {...props} size="sm" label={t('Page actions')}>{I.more}</IconButton>}>
+					{actions(page)}
+				</Menu>
+			),
+		}));
+	return (
+		<Tree label={t('Pages')} nodes={nodes(pages)} selected={selected} onSelect={onSelect} defaultExpanded={['aster']}
+			renameLabel={t('Name')} renaming={renaming} onRenamingChange={setRenaming}
+			onRename={(id, name) => setPages(map(pages, (page) => (page.id === id ? { ...page, name } : page)))}
+			onMove={(id, to) => {
+				const [rest, page] = pull(pages, id);
+				if (page) setPages(put(rest, page, to.parent, to.after));
+			}} />
+	);
+}
+
 function RemotePlace({ t }: { t: (text: string) => string }): ReactElement {
 	const [place, setPlace] = useState<string | null>(null);
 	const [found, setFound] = useState<string[]>([]);
@@ -284,6 +359,10 @@ function Overlays(): ReactElement {
 						<MenuItem description={t('298 lines')} detail="SRT" checked>{t('English')}</MenuItem>
 						<MenuItem description={t('301 lines')} detail="VTT">Français</MenuItem>
 					</MenuGroup>
+					<MenuItem items={<>
+						<MenuItem onSelect={() => toast(t('Exported as PDF.'), { timeout: 3000 })}>PDF</MenuItem>
+						<MenuItem onSelect={() => toast(t('Exported as text.'), { timeout: 3000 })}>{t('Plain text')}</MenuItem>
+					</>}>{t('Export')}</MenuItem>
 					<MenuItem href="https://github.com/Xantoom/xantoom-design" target="_blank">{t('Source')}</MenuItem>
 					<MenuSeparator />
 					<MenuItem icon={I.trash} tone="danger" onSelect={() => setDialog('alert')}>{t('Delete…')}</MenuItem>
@@ -373,11 +452,7 @@ function Data({ lang }: { lang: string }): ReactElement {
 				<AvatarStack people={people} label={t('{count} people here', { count: String(people.length) })} />
 			</div>
 			{confirm}
-			<Tree label={t('Pages')} selected={page} onSelect={setPage} defaultExpanded={['aster']}
-				nodes={[
-					{ id: 'aster', label: 'Aster', icon: I.folder, children: [{ id: 'cities', label: t('Cities'), icon: I.file }, { id: 'coast', label: t('Northern coast'), icon: I.file }] },
-					{ id: 'timeline', label: t('Timeline'), icon: I.folder, children: [{ id: 'first', label: t('First age'), icon: I.file }] },
-				]} />
+			<Pages selected={page} onSelect={setPage} />
 			<Tabs label={t('Recordings')} tabs={[
 				{ id: 'week', label: t('This week'), panel: (
 					<dl className="x-stats">

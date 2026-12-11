@@ -6,15 +6,15 @@ name and message comes from the app's translations. `demo/index.html` shows each
 
 | Read | Holds | Stylesheet (brotli) |
 | --- | --- | --- |
-| This file | Layout, buttons, utilities | `foundation` (3.9 KB), `actions` (1.0) |
-| [components/forms.md](components/forms.md) | Fields, selects, choices, switches, sliders, numbers, search, drop zone, settings rows | `forms` (4.1) |
+| This file | Layout, buttons, utilities | `foundation` (3.8 KB), `actions` (1.1) |
+| [components/forms.md](components/forms.md) | Fields, selects, choices, switches, sliders, numbers, search, drop zone, settings rows | `forms` (4.3) |
 | [components/content.md](components/content.md) | Cards, ruled lists, descriptions, badges, avatars, tables, accordions, callouts, empty and error pages, progress, loading, banner | `content` (2.6), `feedback` (0.9), `extras` (1.3) for key figures and error pages |
-| [components/frame.md](components/frame.md) | Links, breadcrumb, tabs, pagination, a site's header and footer | `navigation` (1.1), `site` (0.7) |
-| [components/overlays.md](components/overlays.md) | Dialogs, sheets, menus, popovers, tooltips, toasts, language menu, command palette | `overlays` (2.1), `extras` for the palette |
-| [components/data.md](components/data.md) | Toolbar, facets, tree, long rows, legends, player, code blocks, heading anchors | `data` (1.1), `media` (0.4), `prose` (0.7) |
+| [components/frame.md](components/frame.md) | Links, breadcrumb, tabs, pagination, a site's header and footer | `navigation` (1.2), `site` (0.8) |
+| [components/overlays.md](components/overlays.md) | Dialogs, sheets, menus, popovers, tooltips, toasts, language menu, command palette | `overlays` (2.4), `extras` for the palette |
+| [components/data.md](components/data.md) | Toolbar, facets, tree, long rows, legends, player, code blocks, heading anchors | `data` (1.5), `media` (0.4), `prose` (0.9) |
 | [components/react.md](components/react.md) | Every React component and its props | |
 
-`xantoom-design/css` (11.5 KB) is the foundation with `actions`, `forms`, `content`, `feedback`, `navigation` and
+`xantoom-design/css` (11.9 KB) is the foundation with `actions`, `forms`, `content`, `feedback`, `navigation` and
 `overlays`. The others are always imported one by one, where a page needs them. A site that uses a few components imports
 the foundation and their families instead.
 
@@ -29,7 +29,6 @@ the foundation and their families instead.
 | `x-split` | Side and main columns. They stack once the main one would drop under 60 % |
 | `x-shell` | App frame with `<header>`, `<nav>` and `<main>` children. The nav moves above main under 48 rem |
 | `x-prose` | 68ch text column |
-| `x-cq` | Makes the element a size container (`cqi` units, `@container`) |
 
 ## Actions
 
@@ -72,8 +71,8 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
 
 `x-visually-hidden`, `x-tabular` (tabular numbers), `x-mono`, `x-muted`, `x-truncate`, `x-display` (hero size),
 `x-flip-rtl` (directional icons), `x-tile` (the brand tile; `style="--x-tile: <the brand's colour>"` for another brand,
-`data-ink="dark"` on a light one, `data-series` for a category), `x-surface`, `x-raised`, `x-reveal` (rises in on scroll),
-`x-pressable`, `x-enter` and `x-stagger` (see motion), and:
+`data-ink="dark"` on a light one, `data-series` for a category), `x-surface`, `x-raised`,
+`x-enter` and `x-stagger` (see motion), and:
 
 | Utility | Use |
 | --- | --- |

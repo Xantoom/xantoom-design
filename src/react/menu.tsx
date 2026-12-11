@@ -2,7 +2,7 @@ import { closeTopLayer, enhance } from 'xantoom-design/js';
 import { type ButtonSize, IconButton } from './button';
 import { Flag, type FlagCode, LanguagesIcon } from './content';
 import { CloseProvider } from './popover';
-import { createContext, type ReactElement, type ReactNode, useCallback, useContext, useId, useState } from 'react';
+import { cloneElement, createContext, type ReactElement, type ReactNode, useCallback, useContext, useId, useState } from 'react';
 
 /** What the menu's button must carry: it opens the menu, and says so. */
 export interface MenuTriggerProps {
@@ -53,11 +53,44 @@ export function Menu({
 				aria-label={label}
 				style={rows ? ({ '--rows': rows } as React.CSSProperties) : undefined}
 				onToggle={(event) => {
-					setOpen((event.nativeEvent as ToggleEvent).newState === 'open');
+					if (event.target === event.currentTarget) setOpen((event.nativeEvent as ToggleEvent).newState === 'open');
 				}}
 			>
 				<MenuContext value={panel}>
 					<CloseProvider element={panel}>{children}</CloseProvider>
+				</MenuContext>
+			</div>
+		</>
+	);
+}
+
+/**
+ * A menu opened at the pointer by a right click on `children` (one element), a long press on Android, Shift F10 or the
+ * Menu key. It cannot be seen and does not exist on iOS: give the same `items` a visible button too (a Menu).
+ */
+export function ContextMenu({
+	label,
+	items,
+	children,
+}: {
+	/** The menu's accessible name. */
+	label: string;
+	items: ReactNode;
+	/** The element the menu is about: it receives `data-context-menu`. */
+	children: ReactElement<Record<string, unknown>>;
+}): ReactElement {
+	const id = useId();
+	const [panel, setPanel] = useState<HTMLElement | null>(null);
+	const ref = useCallback((node: HTMLDivElement | null) => {
+		setPanel(node);
+		if (node) enhance(node);
+	}, []);
+	return (
+		<>
+			{cloneElement(children, { 'data-context-menu': id })}
+			<div ref={ref} id={id} className="x-menu" popover="auto" role="menu" aria-label={label}>
+				<MenuContext value={panel}>
+					<CloseProvider element={panel}>{items}</CloseProvider>
 				</MenuContext>
 			</div>
 		</>
@@ -77,6 +110,8 @@ export interface MenuItemProps {
 	tone?: 'danger';
 	/** A shortcut shown at the end (not wired). */
 	shortcut?: ReactNode;
+	/** A submenu: the items it opens to the side, on hover, a press or the right arrow. */
+	items?: ReactNode;
 	/** A link instead of an action. */
 	href?: string;
 	/** Where the link opens (`_blank`: a new tab, with `rel="noopener"`). */
@@ -94,12 +129,18 @@ export function MenuItem({
 	checked,
 	tone,
 	shortcut,
+	items,
 	href,
 	target,
 	download,
 	disabled,
 }: MenuItemProps): ReactElement {
 	const menu = useContext(MenuContext);
+	const id = useId();
+	const [open, setOpen] = useState(false);
+	const wire = useCallback((node: HTMLDivElement | null) => {
+		if (node) enhance(node);
+	}, []);
 	const choose = () => {
 		if (menu) void closeTopLayer(menu);
 		onSelect?.();
@@ -119,6 +160,27 @@ export function MenuItem({
 			{shortcut ? <kbd className="x-kbd">{shortcut}</kbd> : null}
 		</>
 	);
+	if (items !== undefined)
+		return (
+			<>
+				<button className="x-menu-item" type="button" role="menuitem" aria-haspopup="menu" aria-expanded={open} popoverTarget={id} tabIndex={-1} disabled={disabled} id={`${id}-item`}>
+					{content}
+				</button>
+				<div
+					ref={wire}
+					id={id}
+					className="x-menu"
+					popover="auto"
+					role="menu"
+					aria-labelledby={`${id}-item`}
+					onToggle={(event) => {
+						if (event.target === event.currentTarget) setOpen((event.nativeEvent as ToggleEvent).newState === 'open');
+					}}
+				>
+					{items}
+				</div>
+			</>
+		);
 	if (href)
 		return (
 			<a

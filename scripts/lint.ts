@@ -158,6 +158,14 @@ export const RULES: readonly Rule[] = [
 		fix: 'Gone since 0.18.0. Spaces 5, 8, 12, 24 are now 4 or 6, 10, 16, 16; text base and lg are md, 2xl is xl, 4xl is 5xl; data-gap 8 and 12 are 10 and 16; interestfor is data-tip.',
 	},
 	{
+		id: 'removed', level: 'error', in: VIEW, find: /(?<![\w-])x-(?:reveal|pressable|cq)(?![\w-])/g,
+		fix: 'Gone since 0.23.0. x-reveal is the theatre references/motion.md rules out: show the content. Buttons already answer a press, so x-pressable goes. x-cq is `container-type: inline-size` (Tailwind: @container).',
+	},
+	{
+		id: 'stat-trend', level: 'error', in: VIEW, find: /<\/dd>\s*<span\b[^>]*\bdata-trend\b/g,
+		fix: 'A key figure’s trend is a second <dd data-trend>: a <dl> holds only <dt> and <dd>, so screen readers skip a <span> there (0.23.0).',
+	},
+	{
 		// x-lint-ignore old-font: the rule itself
 		id: 'old-font', level: 'error', in: ALL, find: /@fontsource(?:-variable)?\/(?:inter|jetbrains-mono)\b|(?<![\w-])inter-(?:latin|cyrillic|greek|vietnamese)\b|--font-(?:inter|jetbrains)\b|(["'])Inter(?: Variable)?\1|\bjetbrains[- ]mono\b/gi,
 		fix: 'The fonts before 0.19.0. Load @fontsource-variable/geist/wght.css and @fontsource-variable/geist-mono/wght.css; a preload, a build script or a service worker names their files, geist-latin-wght-normal and geist-mono-latin-wght-normal.',

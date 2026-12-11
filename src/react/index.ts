@@ -7,9 +7,9 @@ export { Checks, DropZone, DurationField, FilePicker, NumberField, PasswordInput
 export { ColorField, ColorPicker, Combobox, Select, SettingRow, Settings, type Choice, type SelectProps } from './pickers';
 export { CommandPalette, type CommandGroup, type CommandItem, type CommandPaletteProps } from './command';
 export { Dialog, useConfirm, useModal, type ConfirmOptions, type DialogProps } from './dialog';
-export { FacetFilter, Tree, VirtualRows, type TreeNode } from './data';
+export { FacetFilter, Tree, VirtualRows, type TreeMove, type TreeNode } from './data';
 export { Field, TextArea, TextField, type ControlProps, type FieldProps } from './field';
-export { ChoiceMenu, LanguageMenu, Menu, MenuGroup, MenuItem, MenuLabel, MenuSeparator, type Language, type MenuItemProps, type MenuTriggerProps } from './menu';
+export { ChoiceMenu, ContextMenu, LanguageMenu, Menu, MenuGroup, MenuItem, MenuLabel, MenuSeparator, type Language, type MenuItemProps, type MenuTriggerProps } from './menu';
 export { CloseProvider, Popover, useClose, type PopoverTriggerProps } from './popover';
 export { Tabs, type Tab } from './tabs';
 export { Tooltip } from './tooltip';

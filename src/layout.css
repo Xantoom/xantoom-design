@@ -140,8 +140,3 @@
 		min-inline-size: 0;
 	}
 }
-
-/* Lets children size against this box (cqi units, @container). */
-.x-cq {
-	container-type: inline-size;
-}

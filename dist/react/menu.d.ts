@@ -22,6 +22,17 @@ export declare function Menu({ trigger, label, children, rows, className, }: {
     /** Size only. Never a display (flex, grid): it would show the closed menu. */
     className?: string;
 }): ReactElement;
+/**
+ * A menu opened at the pointer by a right click on `children` (one element), a long press on Android, Shift F10 or the
+ * Menu key. It cannot be seen and does not exist on iOS: give the same `items` a visible button too (a Menu).
+ */
+export declare function ContextMenu({ label, items, children, }: {
+    /** The menu's accessible name. */
+    label: string;
+    items: ReactNode;
+    /** The element the menu is about: it receives `data-context-menu`. */
+    children: ReactElement<Record<string, unknown>>;
+}): ReactElement;
 export interface MenuItemProps {
     icon?: ReactNode;
     children: ReactNode;
@@ -35,6 +46,8 @@ export interface MenuItemProps {
     tone?: 'danger';
     /** A shortcut shown at the end (not wired). */
     shortcut?: ReactNode;
+    /** A submenu: the items it opens to the side, on hover, a press or the right arrow. */
+    items?: ReactNode;
     /** A link instead of an action. */
     href?: string;
     /** Where the link opens (`_blank`: a new tab, with `rel="noopener"`). */
@@ -42,7 +55,7 @@ export interface MenuItemProps {
     download?: boolean | string;
     disabled?: boolean;
 }
-export declare function MenuItem({ icon, children, description, detail, onSelect, checked, tone, shortcut, href, target, download, disabled, }: MenuItemProps): ReactElement;
+export declare function MenuItem({ icon, children, description, detail, onSelect, checked, tone, shortcut, items, href, target, download, disabled, }: MenuItemProps): ReactElement;
 export declare function MenuLabel({ children }: {
     children: ReactNode;
 }): ReactElement;

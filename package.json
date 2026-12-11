@@ -1,6 +1,6 @@
 {
 	"name": "xantoom-design",
-	"version": "0.22.0",
+	"version": "0.23.0",
 	"description": "The Xantoom design system: tokens, pure-CSS components, motion and an agent skill, one theme per app.",
 	"license": "MIT",
 	"author": "Xantoom",
@@ -84,10 +84,13 @@
 	"devDependencies": {
 		"@fontsource-variable/geist": "5.3.1",
 		"@fontsource-variable/geist-mono": "5.3.1",
+		"@testing-library/dom": "10.4.2",
+		"@testing-library/user-event": "14.6.15",
 		"@types/bun": "1.4.5",
 		"@types/node": "26.6.11",
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
+		"happy-dom": "21.0.4",
 		"lightningcss": "1.33.0",
 		"oxlint": "1.95.0",
 		"react": "19.3.1",

@@ -180,7 +180,7 @@
 		</svg>
 		<div class="x-banner" data-tone="info" role="status" id="banner">
 			<svg aria-hidden="true"><use href="#i-info"/></svg>
-			<p>Version 0.22.0: lighter text, three weights and six sizes further apart.</p>
+			<p>Version 0.23.0: submenus, context menus, a tree you rename and reorder, and toasts you undo.</p>
 			<button class="x-button" data-size="sm" type="button" command="show-modal" commandfor="palette">Try the palette</button>
 			<button class="x-banner-close" type="button" aria-label="Close" onclick="this.parentElement.remove()"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 		</div>
@@ -188,7 +188,7 @@
 		<header class="x-site-header">
 			<div class="x-container">
 				<a class="x-site-name" href="#main" aria-label="Xantoom design system"><span class="x-tile" aria-hidden="true"></span><span class="bar-name" translate="no">Xantoom design system</span></a>
-				<span class="x-badge" data-tone="accent" id="version">0.22.0</span>
+				<span class="x-badge" data-tone="accent" id="version">0.23.0</span>
 				<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English">
 						<svg aria-hidden="true"><use href="#i-languages"/></svg>
@@ -555,9 +555,9 @@
 					<div class="x-stack" data-gap="4">
 						<h3>Media</h3>
 						<dl class="x-stats">
-							<div class="x-stat"><dt>Recordings</dt><dd>1,284</dd><span data-trend="up">+38 this week</span></div>
-							<div class="x-stat"><dt>Space used</dt><dd>412 GB</dd><span data-trend="down">6 % left</span></div>
-							<div class="x-stat"><dt>Channels</dt><dd>27</dd><span data-trend>steady</span></div>
+							<div class="x-stat"><dt>Recordings</dt><dd>1,284</dd><dd data-trend="up">+38 this week</dd></div>
+							<div class="x-stat"><dt>Space used</dt><dd>412 GB</dd><dd data-trend="down">6 % left</dd></div>
+							<div class="x-stat"><dt>Channels</dt><dd>27</dd><dd data-trend>steady</dd></div>
 						</dl>
 						<label class="x-dropzone">
 							<svg aria-hidden="true"><use href="#i-upload"/></svg>
@@ -823,7 +823,7 @@
 			<section class="x-stack" data-gap="6">
 				<h2>Lists and scrollbars</h2>
 				<div class="x-grid">
-					<ul class="x-stack x-stagger x-scrollbar-stable demo-scroll" style="max-block-size: 12rem; overflow: auto; list-style: none" aria-label="Chat">
+					<ul tabindex="0" class="x-stack x-stagger x-scrollbar-stable demo-scroll" style="max-block-size: 12rem; overflow: auto; list-style: none" aria-label="Chat">
 						<li><b class="x-readable" style="--x-color: #ffd400">Aster</b> First light over the ridge.</li>
 						<li><b class="x-readable" style="--x-color: #1e90ff">Nyx</b> The map is finally done.</li>
 						<li><b class="x-readable" style="--x-color: #ff69b4">Orin</b> Who drew the northern coast?</li>
@@ -847,8 +847,8 @@
 							<a class="x-navlink" href="#layout" aria-current="page"><svg aria-hidden="true"><use href="#i-grid"/></svg>Projects</a>
 							<a class="x-navlink" href="#layout"><svg aria-hidden="true"><use href="#i-list"/></svg>Recordings</a>
 						</nav>
-						<main class="x-stack x-cq" style="padding: var(--x-space-4)">
-							<p class="x-muted">The nav moves above main under 48 rem. This main is an <code>x-cq</code> size container.</p>
+						<main class="x-stack" style="padding: var(--x-space-4); container-type: inline-size">
+							<p class="x-muted">The nav moves above main under 48 rem. This main is a size container.</p>
 							<div class="x-split">
 								<aside class="x-muted">x-split: side</aside>
 								<div>x-split: main, the side stacks once main would drop under 60 %</div>
@@ -870,7 +870,6 @@
 					</div>
 					<div class="x-stack" data-gap="3">
 						<h3>Motion and touch</h3>
-						<button class="x-button x-pressable" type="button">x-pressable</button>
 						<button class="x-button x-enter" type="button" onclick="const n=this.cloneNode(true);this.replaceWith(n)">x-enter (press to replay)</button>
 						<span style="position: relative; display: inline-block; inline-size: fit-content">
 							<button class="x-button x-touch-target" data-size="sm" data-variant="ghost" data-icon type="button" aria-label="Close" data-tip="44 px hit area on touch screens"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -898,10 +897,6 @@
 				<div id="react"></div>
 			</section>
 
-			<section class="x-reveal x-stack" data-gap="2">
-				<h2>Scroll reveal</h2>
-				<p class="x-muted">This section rises in as it scrolls into view (not under reduced motion).</p>
-			</section>
 		</main>
 
 		<footer class="x-site-footer" data-line>

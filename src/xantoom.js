@@ -2,9 +2,11 @@
 // The CSS works without it; this adds what HTML and CSS cannot do alone, or not yet in every browser:
 // animated exits outside Chromium, invoker commands and light dismiss where missing, a dialog's first focus, menus
 // placed under their button without anchor positioning, tooltips in every browser, tab, menu and command palette
-// keyboards, shortcuts written for the platform, and toasts (shown over an open modal too). What few pages need is
+// keyboards, submenus and context menus, shortcuts written for the platform, and toasts (shown over an open modal too). What few pages need is
 // in extras.js. Call `enhance()` once the page is parsed,
 // and again on content inserted later.
+
+import { fold } from './shared.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
@@ -149,12 +151,20 @@ function anchorFallback() {
 		const gap = 4;
 		const edge = 8;
 		const below = a.bottom + gap + r.height <= innerHeight - edge || a.top - gap - r.height < edge;
-		const start = getComputedStyle(source).direction === 'rtl' ? a.right - r.width : a.left;
+		const rtl = getComputedStyle(source).direction === 'rtl';
+		let top = below ? a.bottom + gap : a.top - gap - r.height;
+		let left = rtl ? a.right - r.width : a.left;
+		// A submenu opens beside its item, on the side that has room.
+		if (source.closest('.x-menu')) {
+			const [after, before] = [a.right, a.left - r.width];
+			top = a.top;
+			left = rtl ? (before >= edge ? before : after) : after + r.width <= innerWidth - edge ? after : before;
+		}
 		Object.assign(panel.style, {
 			inset: 'auto',
 			margin: '0',
-			top: `${Math.max(edge, below ? a.bottom + gap : a.top - gap - r.height)}px`,
-			left: `${Math.min(Math.max(edge, start), innerWidth - r.width - edge)}px`,
+			top: `${Math.max(edge, Math.min(top, innerHeight - r.height - edge))}px`,
+			left: `${Math.min(Math.max(edge, left), innerWidth - r.width - edge)}px`,
 		});
 	};
 	const open = new Map();
@@ -214,6 +224,7 @@ function nameOf(element) {
 let tip;
 let tipHost = null;
 let tipTimer = 0;
+let tipLeaving = 0;
 let tipLeft = 0;
 
 /** Names an unnamed trigger by its tooltip, or adds the tooltip as its description when it says something else. */
@@ -229,6 +240,7 @@ const TAP = 'a[href], button, input, select, textarea, label, [role=button], [ro
 
 function showTip(host) {
 	clearTimeout(tipTimer);
+	clearTimeout(tipLeaving);
 	const { tip: text, tipSub, tipImg, tipPoster } = host.dataset;
 	// Its words are on screen already (a label hidden only when narrow): the tooltip would repeat them.
 	if (!tipSub && !tipImg && !tipPoster && normalize(host.innerText) === normalize(text)) return hideTip();
@@ -264,6 +276,7 @@ function placeTip() {
 
 function hideTip() {
 	clearTimeout(tipTimer);
+	clearTimeout(tipLeaving);
 	tipTimer = 0;
 	if (tipHost) tipLeft = Date.now();
 	tipHost = null;
@@ -287,13 +300,20 @@ export function tooltips(root = document) {
 	// The first waits; a neighbour hovered right after shows at once.
 	document.addEventListener('pointerover', (event) => {
 		const host = hostOf(event);
-		if (!host || host === tipHost || event.pointerType !== 'mouse') return;
+		// Over the tooltip itself, or back on its trigger: it stays, to be read (WCAG 1.4.13).
+		if (tipHost && (host === tipHost || tip.contains(event.target))) return clearTimeout(tipLeaving);
+		if (!host || event.pointerType !== 'mouse') return;
 		clearTimeout(tipTimer);
-		tipTimer = setTimeout(() => showTip(host), Date.now() - tipLeft < 600 ? 0 : 450);
+		tipTimer = setTimeout(() => showTip(host), tipHost || Date.now() - tipLeft < 600 ? 0 : 450);
 	});
 	document.addEventListener('pointerout', (event) => {
-		const host = hostOf(event);
-		if (host && event.pointerType === 'mouse' && !host.contains(event.relatedTarget)) hideTip();
+		const from = tipHost && tip.contains(event.target) ? tip : hostOf(event);
+		if (!from || event.pointerType !== 'mouse' || from.contains(event.relatedTarget)) return;
+		if (!tipHost) return hideTip();
+		// Time to cross the gap between the two.
+		clearTimeout(tipTimer);
+		clearTimeout(tipLeaving);
+		tipLeaving = setTimeout(hideTip, 160);
 	});
 	// After the frame: focus that lands while a popover is being shown must not show another in the same operation.
 	document.addEventListener('focusin', (event) => {
@@ -304,6 +324,7 @@ export function tooltips(root = document) {
 	document.addEventListener(
 		'pointerdown',
 		(event) => {
+			if (tipHost && tip.contains(event.target)) return;
 			const host = hostOf(event);
 			const tap = host && host !== tipHost && event.pointerType !== 'mouse' && !event.target.closest(TAP);
 			hideTip();
@@ -375,22 +396,119 @@ function tabs(root) {
 
 // --- Menus (role="menu" only: a plain group of buttons in a popover needs nothing) ----------------------------------
 
+const ITEM = '[role^="menuitem"]';
+const rightToLeft = (element) => getComputedStyle(element).direction === 'rtl';
+const shows = (panel) => panel.matches(':popover-open');
+/** The submenu an item opens: the menu right after it. */
+const submenuOf = (item) => (item?.getAttribute('aria-haspopup') === 'menu' ? item.nextElementSibling : null);
+
 function menus(root) {
 	for (const menu of within(root, '.x-menu[role="menu"]:not([data-x-ready])')) {
 		menu.setAttribute('data-x-ready', '');
-		const items = () => [...menu.querySelectorAll('[role^="menuitem"]:not([aria-disabled="true"], :disabled)')];
+		const parent = menu.parentElement?.closest('.x-menu[role="menu"]');
+		const opener = parent && menu.previousElementSibling;
+		// Its own items, not those of its submenus.
+		const items = () => [...menu.querySelectorAll(`${ITEM}:not([aria-disabled="true"], :disabled)`)].filter((item) => item.closest('[role="menu"]') === menu);
+		let typed = '';
+		let typedAt = 0;
+		let hover = 0;
+		const enter = (item) => {
+			const sub = submenuOf(item);
+			if (!sub) return;
+			if (!shows(sub)) sub.showPopover({ source: item });
+			sub.querySelector(`${ITEM}:not([aria-disabled="true"], :disabled)`)?.focus();
+		};
 		menu.addEventListener('toggle', (event) => {
-			if (event.newState === 'open') items()[0]?.focus();
+			if (event.target !== menu) return;
+			if (event.newState === 'open') {
+				// A submenu shown under the pointer leaves the focus where it is; a key goes in.
+				if (!parent || opener.matches(':focus-visible')) items()[0]?.focus();
+			} else if (parent && shows(parent) && (menu.contains(document.activeElement) || document.activeElement === document.body)) opener.focus();
 		});
 		menu.addEventListener('keydown', (event) => {
+			if (event.target.closest('[role="menu"]') !== menu) return;
+			if (event.key === 'Tab') {
+				// Back to the button, from which Tab then moves on.
+				let top = menu;
+				while (top.parentElement?.closest('.x-menu[role="menu"]')) top = top.parentElement.closest('.x-menu[role="menu"]');
+				return top.hidePopover();
+			}
 			const list = items();
 			const index = list.indexOf(document.activeElement);
+			const forward = rightToLeft(menu) ? 'ArrowLeft' : 'ArrowRight';
+			const back = rightToLeft(menu) ? 'ArrowRight' : 'ArrowLeft';
 			const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: list.length - 1 }[event.key];
-			if (next === undefined) return;
+			if (next !== undefined) list.at(next % list.length)?.focus();
+			else if (event.key === forward && submenuOf(list[index])) enter(list[index]);
+			else if (event.key === back && parent) {
+				opener.focus();
+				menu.hidePopover();
+			} else if (event.key.length === 1 && event.key !== ' ' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+				// Typing a name's first letters goes to it; the same letter again goes to the next one.
+				typed = (event.timeStamp - typedAt > 700 ? '' : typed) + fold(event.key);
+				typedAt = event.timeStamp;
+				const from = typed.length === 1 ? index + 1 : Math.max(index, 0);
+				[...list.slice(from), ...list.slice(0, from)].find((item) => fold(item.textContent.trim()).startsWith(typed))?.focus();
+			} else return;
 			event.preventDefault();
-			list.at(next % list.length)?.focus();
+		});
+		// The pointer resting on an item opens its submenu and closes another one's; crossing one on the way does not.
+		menu.addEventListener('pointerover', (event) => {
+			if (event.pointerType !== 'mouse') return;
+			// First: reaching the submenu keeps it, whatever was crossed on the way.
+			clearTimeout(hover);
+			const item = event.target.closest(ITEM);
+			if (item?.closest('[role="menu"]') !== menu) return;
+			hover = setTimeout(() => {
+				if (!shows(menu)) return;
+				for (const other of items()) if (other !== item && submenuOf(other) && shows(submenuOf(other))) submenuOf(other).hidePopover();
+				const sub = submenuOf(item);
+				if (sub && !shows(sub)) sub.showPopover({ source: item });
+			}, 180);
+		});
+		// Pressed while it shows under the pointer: it stays open.
+		menu.addEventListener('click', (event) => {
+			const sub = submenuOf(event.target.closest(ITEM));
+			if (sub && shows(sub) && event.pointerType === 'mouse') event.preventDefault();
 		});
 	}
+}
+
+/**
+ * A right click (a long press on Android, Shift F10 or the Menu key) on `[data-context-menu="id"]` opens that menu at
+ * the pointer. Nothing opens it on iOS, and nobody can see it is there: the same actions must have a visible button.
+ */
+let point;
+function contextMenus() {
+	if (point) return;
+	point = document.createElement('span');
+	point.style.cssText = 'position:fixed;inline-size:0;block-size:0';
+	document.addEventListener('contextmenu', (event) => {
+		const host = event.target.closest?.('[data-context-menu]');
+		const menu = host && document.getElementById(host.dataset.contextMenu);
+		// A field keeps the browser's own menu (paste, spelling).
+		if (!menu || event.target.closest('input, textarea, [contenteditable]:not([contenteditable="false"])')) return;
+		event.preventDefault();
+		// From the keyboard, some browsers give no place: under the element, then.
+		const box = event.clientX || event.clientY ? { left: event.clientX, bottom: event.clientY } : event.target.getBoundingClientRect();
+		const open = () => {
+			if (!point.isConnected) document.body.prepend(point);
+			point.style.left = `${box.left}px`;
+			point.style.top = `${box.bottom}px`;
+			if (shows(menu)) menu.hidePopover();
+			menu.showPopover({ source: point });
+		};
+		// macOS and Linux send this as the button goes down: shown now, its release outside the menu would close it.
+		if (event.buttons || event.pointerType === 'touch') {
+			const released = () => {
+				removeEventListener('pointerup', released, true);
+				removeEventListener('pointercancel', released, true);
+				setTimeout(open);
+			};
+			addEventListener('pointerup', released, true);
+			addEventListener('pointercancel', released, true);
+		} else open();
+	});
 }
 
 // --- Command palette (focus stays in the search; the active option is aria-activedescendant) --------------------------
@@ -532,10 +650,11 @@ async function remove(item, region) {
 
 /**
  * Shows a toast in the page's `.x-toaster` region and announces it. Persistent unless `timeout` (ms) is given; the
- * timer pauses while the toast is hovered or focused. The close button's name comes from `closeLabel` or the
+ * timer pauses while the toast is hovered or focused. `action` adds one button (Undo) that closes the toast as it runs;
+ * what it does must stay possible elsewhere, as a toast leaves. The close button's name comes from `closeLabel` or the
  * region's `data-close-label` (the design system holds no text of its own). Shows over an open modal too.
  */
-export function toast(message, { tone, timeout = 0, closeLabel } = {}) {
+export function toast(message, { tone, timeout = 0, closeLabel, action } = {}) {
 	const region = document.querySelector('.x-toaster');
 	if (!region) throw new Error('xantoom: add a .x-toaster region to the page');
 	let dismissed = false;
@@ -561,7 +680,17 @@ export function toast(message, { tone, timeout = 0, closeLabel } = {}) {
 		close.setAttribute('aria-label', closeLabel ?? region.dataset.closeLabel ?? '');
 		close.append(closeIcon());
 		close.addEventListener('click', handle.dismiss);
-		item.append(text, close);
+		item.append(text);
+		if (action) {
+			const button = Object.assign(document.createElement('button'), { type: 'button', className: 'x-button', textContent: action.label });
+			button.dataset.size = 'sm';
+			button.addEventListener('click', () => {
+				handle.dismiss();
+				action.onSelect();
+			});
+			item.append(button);
+		}
+		item.append(close);
 		region.append(item);
 		if (!region.matches(':popover-open')) region.showPopover();
 		announce(message);
@@ -623,6 +752,7 @@ export function enhance(root = document) {
 	tooltips(root);
 	tabs(root);
 	menus(root);
+	contextMenus();
 	commands(root);
 	shortcuts(root);
 }

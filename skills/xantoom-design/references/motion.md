@@ -21,14 +21,13 @@ sake.
 
 | Where | Motion |
 | --- | --- |
-| Buttons, `x-pressable` | Tint on hover, `scale: 0.97` on press |
+| Buttons | Tint on hover, `scale: 0.97` on press |
 | Checkbox, radio, switch | The mark scales in; the thumb slides (and flips direction in RTL) |
 | Dialog | Fades and rises by 0.75 rem from 0.97 scale; a bottom sheet on phones, a side sheet with `data-variant="sheet"` |
 | Popover, menu, select picker | Fade with a slight scale from the anchor side |
 | Tooltip | Fade, after a 0.45 s delay (neighbours open at once) |
 | Toast | Rises in, sinks out (`data-closing`) |
 | Accordion | Height and chevron |
-| `x-reveal` | Rises in as it scrolls into view (scroll-driven, no script) |
 | `x-enter` | Content coming in (a page, a panel): rises by 0.5 rem and fades; only fades under reduced motion |
 | `x-stagger` | On a list or grid: its items enter one after the other, 28 ms apart, capped at 12 beats (`sibling-index()`, or `--x-index` where it is missing) |
 | Tabs | Edge fades follow the scroll position |

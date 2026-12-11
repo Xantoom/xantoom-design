@@ -52,9 +52,14 @@
 /* A colour chosen by someone else (a chat name, a label): set --x-color; it stays readable in both themes. */
 .x-readable {
 	color: light-dark(
-		color-mix(in oklab, var(--x-color) 70%, black),
-		color-mix(in oklab, var(--x-color) 75%, white)
+		color-mix(in oklab, var(--x-color) 45%, black),
+		color-mix(in oklab, var(--x-color) 60%, white)
 	);
+
+	/* Its hue and strength kept, its lightness held where every colour passes 4.5:1 on the page and on a card. */
+	@supports (color: oklch(from red l c h)) {
+		color: light-dark(oklch(from var(--x-color) min(l, 0.47) c h), oklch(from var(--x-color) max(l, 0.75) c h));
+	}
 }
 
 .x-mono {

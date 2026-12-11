@@ -36,7 +36,8 @@ export function Button({ variant, size, block, busy = false, type = 'button', cl
 			className={className ? `${look.className} ${className}` : look.className}
 			aria-busy={busy || undefined}
 			aria-disabled={busy || props['aria-disabled'] || undefined}
-			onClick={busy ? undefined : onClick}
+			// Prevented, so a busy submit button sends nothing, even by Enter in a field.
+			onClick={busy ? (event) => event.preventDefault() : onClick}
 			{...props}
 		/>
 	);

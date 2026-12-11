@@ -5,7 +5,7 @@ import { Radios } from '../src/react';
 
 const noop = (): void => undefined;
 
-describe('0.20', () => {
+describe('radios', () => {
 	const out = renderToStaticMarkup(
 		<Radios
 			legend="Encoding"

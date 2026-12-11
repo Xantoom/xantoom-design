@@ -30,12 +30,11 @@ describe('select', () => {
 		{ value: 'note', label: 'Note', disabled: true, reason: 'Needs a plan' },
 	] as const;
 
-	test('a button with a listbox popup, read as "label, choice"', () => {
+	test('a select-only combobox: named by its label, its value is what it shows', () => {
 		const out = html(<Select label="Kind" value="event" onChange={noop} options={options} />);
 		const id = /<label class="x-label" for="([^"]+)" id="\1-label">Kind<\/label>/.exec(out)?.[1];
 		expect(id).toBeDefined();
-		const value = /<span class="x-select-value" id="([^"]+)">/.exec(out)?.[1];
-		expect(out).toContain(`id="${id}" class="x-select" aria-labelledby="${id}-label ${value}" aria-haspopup="listbox" aria-expanded="false"`);
+		expect(out).toMatch(new RegExp(`id="${id}" class="x-select" role="combobox" aria-labelledby="${id}-label" aria-haspopup="listbox" aria-controls="[^"]+-list" aria-expanded="false"`));
 		expect(out).toContain('<span class="x-select-value"');
 		expect(out).toMatch(/class="x-menu" popover="auto"/);
 		expect(out).toMatch(/role="listbox" tabindex="-1" aria-labelledby="[^"]+-label"/);
@@ -51,11 +50,12 @@ describe('select', () => {
 	test('without a label it takes its name from aria-label, or from the SettingRow label by its id', () => {
 		const alone = html(<Select aria-label="Sort" value="place" onChange={noop} options={options} variant="ghost" size="sm" bare />);
 		const self = /<button type="button" id="([^"]+)"/.exec(alone)?.[1];
-		expect(alone).toMatch(new RegExp(`aria-label="Sort" aria-labelledby="${self} [^"]+"`));
+		expect(alone).toContain(`id="${self}" class="x-select" aria-label="Sort" role="combobox"`);
+		expect(/<button[^>]*>/.exec(alone)?.[0]).not.toContain('aria-labelledby');
 		expect(alone).toContain('data-variant="ghost" data-size="sm" data-bare=""');
 		const row = html(<SettingRow label="Kind">{(control) => <Select {...control} value="place" onChange={noop} options={options} />}</SettingRow>);
 		const id = /<label for="([^"]+)"/.exec(row)?.[1];
-		expect(row).toContain(`id="${id}" class="x-select" aria-labelledby="${id}-label `);
+		expect(row).toContain(`id="${id}" class="x-select" role="combobox" aria-labelledby="${id}-label"`);
 	});
 
 	test('a long list gets its search only with a label for it', () => {
@@ -92,7 +92,7 @@ describe('bare controls', () => {
 	});
 });
 
-describe('0.7.4 fixes', () => {
+describe('dialogs and tooltips', () => {
 	test('a dialog closed by its own cleanup (StrictMode) does not report a close', () => {
 		const dialog = source('src/react/dialog.tsx');
 		expect(dialog).toContain('dropped.current = true;');
@@ -104,7 +104,7 @@ describe('0.7.4 fixes', () => {
 	});
 });
 
-describe('0.7.5', () => {
+describe('tooltips, pickers and search', () => {
 	test('a tooltip that would repeat the words on screen does not show', () => {
 		expect(source('src/xantoom.js')).toContain('normalize(host.innerText) === normalize(text)) return hideTip();');
 	});
@@ -120,7 +120,7 @@ describe('0.7.5', () => {
 	});
 });
 
-describe('0.7.6', () => {
+describe('slider and password', () => {
 	test('a Slider fills from its neutral value and names its value', () => {
 		const out = html(<Slider label="Warmth" value={20} min={-100} max={100} neutral={0} format={(v) => `+${v}`} onChange={noop} />);
 		expect(out).toContain('class="x-slider"');
@@ -136,7 +136,7 @@ describe('0.7.6', () => {
 	});
 });
 
-describe('0.7.8', () => {
+describe('closed dialog', () => {
 	test('a closed Dialog names no missing title or description', async () => {
 		const { Dialog } = await import('../src/react');
 		const closed = renderToStaticMarkup(<Dialog open={false} onClose={() => {}} title="Rename" description="Why" variant="alert" />);

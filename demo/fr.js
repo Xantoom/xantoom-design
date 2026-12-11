@@ -6,6 +6,13 @@ const NNB = '\u202f';
 
 /** @type {Record<string, string>} */
 export const fr = {
+	'Exported as PDF.': 'Exporté en PDF.',
+	'Exported as text.': 'Exporté en texte.',
+	'Plain text': 'Texte brut',
+	'“{name}” moved to the trash.': '« {name} » est dans la corbeille.',
+	'Undo': 'Annuler',
+	'Move to the trash': 'Mettre à la corbeille',
+	'Page actions': 'Actions de la page',
 	'Site header and footer': 'En-tête et pied de page d’un site',
 	'Site sample': 'Exemple de site',
 	'Features': 'Fonctionnalités',
@@ -84,7 +91,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.22.0: lighter text, three weights and six sizes further apart.': `Version 0.22.0${NB}: des textes plus légers, trois graisses et six tailles mieux séparées.`,
+	'Version 0.23.0: submenus, context menus, a tree you rename and reorder, and toasts you undo.': `Version 0.23.0${NB}: sous-menus, menus contextuels, une arborescence qu’on renomme et réorganise, et des notifications qu’on annule.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',
@@ -294,8 +301,7 @@ export const fr = {
 	'Layout and utilities': 'Mise en page et utilitaires',
 	header: 'en-tête',
 	'Shell sample': 'Exemple de cadre',
-	'The nav moves above main under 48 rem. This main is an': 'La navigation passe au-dessus du contenu sous 48 rem. Ce contenu est un conteneur de taille',
-	'size container.': '.',
+	'The nav moves above main under 48 rem. This main is a size container.': 'La navigation passe au-dessus du contenu sous 48 rem. Ce contenu est un conteneur de taille.',
 	'x-split: side': `x-split${NB}: côté`,
 	'x-split: main, the side stacks once main would drop under 60 %': `x-split${NB}: principal, le côté passe dessous quand le principal descendrait sous 60${NB}%`,
 	'Text utilities': 'Utilitaires de texte',

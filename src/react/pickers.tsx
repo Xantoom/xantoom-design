@@ -1,3 +1,4 @@
+import { fold, pageLocale } from '../shared.js';
 import { closeTopLayer, tooltips } from 'xantoom-design/js';
 import { type CSSProperties, type ReactElement, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Field, type FieldProps } from './field';
@@ -20,9 +21,6 @@ export interface Choice<T extends string> {
 	/** The label's own style, e.g. a font shown in that font. */
 	style?: CSSProperties;
 }
-
-/** Lower case without accents, so "eve" finds "Événement". */
-const fold = (text: string): string => text.normalize('NFD').replaceAll(/\p{M}/gu, '').toLowerCase();
 
 /** The label with the typed part in <mark> (folding keeps the indices: one letter, one mark dropped). */
 function highlight(label: string, query: string): ReactNode {
@@ -68,7 +66,9 @@ export interface SelectProps<T extends string> extends Partial<FieldText>, Named
 	search?: { label: string; empty: ReactNode };
 	/** How many options show before the list scrolls. */
 	rows?: number;
-	/** Submitted with a form, in a hidden input. */
+	/** Shown muted while no option has `value` (an empty string): "Choose a country". */
+	placeholder?: string;
+	/** Submitted with a form. */
 	name?: string;
 	disabled?: boolean;
 }
@@ -78,13 +78,14 @@ export interface SelectProps<T extends string> extends Partial<FieldText>, Named
  * top layer, so over a modal too). Options take an icon or a picture, a second line, a group heading, a disabled
  * state with its reason. The arrow keys, Home, End and typing move through the list; Enter, Space or Tab take the
  * active option; Escape closes it. From 12 options, with `search`, a field filters the list.
+ * `required` holds the form back while `value` is empty.
  * With `label`, it is a field (label, hint, error); without, `aria-label`, `aria-labelledby` or `id` names it.
  */
 export function Select<T extends string>({ label, hint, error, required, className, ...props }: SelectProps<T>): ReactElement {
-	if (label === undefined) return <SelectButton {...props} className={className} />;
+	if (label === undefined) return <SelectButton {...props} required={required} className={className} />;
 	return (
 		<Field label={label} hint={hint} error={error} required={required} className={className}>
-			{({ required: _required, ...control }) => <SelectButton {...props} {...control} />}
+			{(control) => <SelectButton {...props} {...control} />}
 		</Field>
 	);
 }
@@ -99,11 +100,13 @@ function SelectButton<T extends string>({
 	bare,
 	search,
 	rows = 8,
+	placeholder,
 	name,
+	required,
 	disabled,
 	className,
 	...named
-}: Omit<SelectProps<T>, keyof FieldText | 'required'> & { className?: string }): ReactElement {
+}: Omit<SelectProps<T>, Exclude<keyof FieldText, 'required' | 'className'>>): ReactElement {
 	const id = useId();
 	const button = useRef<HTMLButtonElement>(null);
 	const panel = useRef<HTMLDivElement>(null);
@@ -120,7 +123,7 @@ function SelectButton<T extends string>({
 	const current = active && enabled.includes(active) ? active : enabled[0];
 	const optionId = (option: Choice<T>): string => `${id}-${options.indexOf(option)}`;
 	const self = named.id ?? `${id}-button`;
-	// The button reads "label, choice": its label (or its own aria-label), then the value.
+	// Named by its label (or its own aria-label); what it shows is its value, as for a native select.
 	const labelledBy = named['aria-labelledby'] ?? (named['aria-label'] ? self : `${self}-label`);
 
 	useEffect(() => tooltips(), []);
@@ -195,10 +198,13 @@ function SelectButton<T extends string>({
 				id={self}
 				className={className ? `x-select ${className}` : 'x-select'}
 				aria-label={named['aria-label']}
-				aria-labelledby={`${labelledBy} ${id}-value`}
+				role="combobox"
+				aria-labelledby={named['aria-label'] ? undefined : labelledBy}
 				aria-describedby={named['aria-describedby']}
 				aria-invalid={named['aria-invalid']}
+				aria-required={required || undefined}
 				aria-haspopup="listbox"
+				aria-controls={`${id}-list`}
 				aria-expanded={open}
 				popoverTarget={`${id}-panel`}
 				data-variant={variant === 'field' ? undefined : variant}
@@ -215,12 +221,17 @@ function SelectButton<T extends string>({
 				}}
 			>
 				{icon}
-				<span className="x-select-value" id={`${id}-value`}>
+				<span className="x-select-value" data-empty={chosen ? undefined : ''}>
 					{chosen?.icon}
-					<span style={chosen?.style}>{chosen?.label}</span>
+					<span style={chosen?.style}>{chosen?.label ?? placeholder}</span>
 				</span>
 			</button>
-			{name ? <input type="hidden" name={name} value={value} /> : null}
+			{required ? (
+				// A hidden input is never checked: this one is, under the button, and hands over the focus the form gives it.
+				<input className="x-select-check" tabIndex={-1} aria-hidden="true" required name={name} disabled={disabled} value={value} onChange={() => undefined} onFocus={() => button.current?.focus()} />
+			) : name ? (
+				<input type="hidden" name={name} disabled={disabled} value={value} />
+			) : null}
 			<div
 				ref={panel}
 				id={`${id}-panel`}
@@ -299,11 +310,13 @@ function SelectButton<T extends string>({
 /**
  * A search that picks one choice from a long list (a type, a place, a language): typing filters it, the arrow keys
  * move through it, Enter or Tab takes the active one, Escape closes it. The focus stays in the field. With `onQuery`,
- * the app searches instead (a server, a database too large to hand over) and passes what it found as `options`.
+ * the app searches instead (a server, a database too large to hand over) and passes what it found as `options`; the
+ * field keeps the name of what was chosen once they change. A form receives the value.
  */
 export function Combobox<T extends string>({
 	value,
 	onChange,
+	onClear,
 	onQuery,
 	options,
 	placeholder,
@@ -316,6 +329,8 @@ export function Combobox<T extends string>({
 	/** The chosen value, or null when none is. */
 	value: T | null;
 	onChange: (value: T) => void;
+	/** The field was emptied, then left: no choice any more. Without it, the choice comes back. */
+	onClear?: () => void;
 	/**
 	 * The app finds the options itself: called with each new text (an empty one when the search is left), it answers
 	 * by passing the matches as `options`, which are then shown as they are, unfiltered.
@@ -336,10 +351,15 @@ export function Combobox<T extends string>({
 	const [query, setQuery] = useState<string | null>(null);
 	const [open, setOpen] = useState(false);
 	const [active, setActive] = useState(0);
-	const chosen = options.find((option) => option.value === value);
+	// The last option known for the value: a remote search replaces `options` by what matches something else.
+	const [kept, setKept] = useState<Choice<T>>();
+	const found = options.find((option) => option.value === value);
+	if (found && (found.value !== kept?.value || found.label !== kept.label)) setKept(found);
+	const chosen = found ?? (kept?.value === value ? kept : undefined);
 	const shown =
 		query === null || onQuery ? options : options.filter((option) => fold(option.label).includes(fold(query)));
-	const current = shown[Math.min(active, shown.length - 1)];
+	const enabled = shown.filter((option) => !option.disabled);
+	const current = enabled[Math.min(active, enabled.length - 1)];
 	const optionId = (option: Choice<T>): string => `${id}-${option.value}`;
 
 	useLayoutEffect(() => {
@@ -359,8 +379,16 @@ export function Combobox<T extends string>({
 		onQuery?.(text ?? '');
 	};
 	const pick = (option: Choice<T> | undefined): void => {
-		if (option && !option.disabled) onChange(option.value);
+		if (option && !option.disabled) {
+			setKept(option);
+			onChange(option.value);
+		}
 		search(null);
+		setOpen(false);
+	};
+	const leave = (): void => {
+		if (query === '' && value !== null) onClear?.();
+		if (query !== null) search(null);
 		setOpen(false);
 	};
 
@@ -374,7 +402,6 @@ export function Combobox<T extends string>({
 							ref={input}
 							className="x-input"
 							role="combobox"
-							name={name}
 							disabled={disabled}
 							aria-expanded={open}
 							aria-controls={`${id}-list`}
@@ -390,20 +417,17 @@ export function Combobox<T extends string>({
 								setOpen(true);
 							}}
 							onClick={() => setOpen(true)}
-							onBlur={() => {
-								if (query !== null) search(null);
-								setOpen(false);
-							}}
+							onBlur={leave}
 							onKeyDown={(event) => {
 								if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
 									event.preventDefault();
 									if (!open) return setOpen(true);
 									const by = event.key === 'ArrowDown' ? 1 : -1;
-									setActive((shown.indexOf(current as Choice<T>) + by + shown.length) % Math.max(1, shown.length));
+									setActive((enabled.indexOf(current as Choice<T>) + by + enabled.length) % Math.max(1, enabled.length));
 								} else if (event.key === 'Enter' && open) {
 									event.preventDefault();
 									pick(current);
-								} else if (event.key === 'Tab' && open && query !== null) {
+								} else if (event.key === 'Tab' && open && query) {
 									// Tab takes the active option too, then moves on as usual.
 									pick(current);
 								} else if (event.key === 'Escape' && (open || query !== null)) {
@@ -418,6 +442,7 @@ export function Combobox<T extends string>({
 							<path d="m6 9 6 6 6-6" />
 						</svg>
 					</div>
+					{name ? <input type="hidden" name={name} disabled={disabled} value={value ?? ''} /> : null}
 					<div
 						ref={list}
 						id={`${id}-list`}
@@ -439,7 +464,7 @@ export function Combobox<T extends string>({
 								aria-disabled={option.disabled || undefined}
 								// Pressing an option must not take the focus from the field (which would close the list).
 								onPointerDown={(event) => event.preventDefault()}
-								onPointerMove={() => setActive(shown.indexOf(option))}
+								onPointerMove={() => !option.disabled && setActive(enabled.indexOf(option))}
 								onClick={() => pick(option)}
 							>
 								{option.icon}
@@ -512,7 +537,7 @@ export function ColorPicker({
 		update([hsv[0], s, 1 - Math.min(1, Math.max(0, (event.clientY - box.top) / box.height))]);
 	};
 	const [h, s, v] = hsv;
-	const percent = (n: number): string => `${Math.round(n * 100)} %`;
+	const percent = (n: number): string => new Intl.NumberFormat(pageLocale(), { style: 'percent' }).format(n);
 
 	return (
 		<div className="x-color" style={{ '--_hue': h } as React.CSSProperties}>

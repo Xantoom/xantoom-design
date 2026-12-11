@@ -25,10 +25,15 @@
   <p class="x-menu-label">…</p>
   <button class="x-menu-item" type="button"><svg aria-hidden>…</svg>Rename…<kbd class="x-kbd">F2</kbd></button>
   <button class="x-menu-item" type="button"><span class="x-menu-text"><span>English</span><small>298 lines</small></span><span data-detail>SRT</span></button>
+  <button class="x-menu-item" type="button" aria-haspopup="menu" popovertarget="export">Export</button>
+  <div class="x-menu" id="export" popover>…</div>
   <hr class="x-menu-separator">
   <button class="x-menu-item" type="button" data-tone="danger">Delete…</button>
 </div>
 <div class="x-popover" id="details" popover>…</div>
+<!-- Context menu: a right click (or a long press) on the element opens the menu at the pointer -->
+<li data-context-menu="page-menu">…</li>
+<div class="x-menu" id="page-menu" popover>…</div>
 <!-- Three kinds of text, three looks: a group's label is small, bold and muted, with more room above it than between
      items; an item is plain text; its second line is small and muted, tight under it. The chosen item is marked by its
      check alone, never bold (bold would read as a heading). A disabled item fades whole, so it never passes for a label. -->
@@ -64,6 +69,7 @@
 import { enhance, toast, closeTopLayer } from 'xantoom-design/js';
 enhance();
 toast(t('saved'), { tone: 'success', timeout: 6000 });   // persistent without timeout
+toast(t('trashed'), { tone: 'success', action: { label: t('undo'), onSelect: restore } });
 ```
 
 - Content that may outgrow a phone's screen (a form, a list) goes in `<div class="x-dialog-body">`, between the title and
@@ -78,16 +84,27 @@ toast(t('saved'), { tone: 'success', timeout: 6000 });   // persistent without t
   scrolls, and closes them once the button is out of sight.
 - A long menu: `style="--rows: 6"` shows six items and half the seventh, then scrolls.
 - A menu item with `aria-current` (a language, a sort order) gets a check at its end.
+- With `enhance()`, typing in a menu moves to the next item starting with those letters (accents and case aside).
+- A submenu is an item with `aria-haspopup="menu"` and `popovertarget` followed by its own `.x-menu`: a chevron at
+  its end, opened by a click, a short hover, Enter or the right arrow (the left one goes back; both flip right to
+  left). It sits beside its item, or under it when there is no room. One level only: deeper menus are a dialog.
+- A context menu repeats actions found elsewhere (a row's menu button, a toolbar): never the only way to reach them.
+  `data-context-menu="<menu id>"` on an element opens that menu at the pointer on a right click, a long press or the
+  menu key; fields keep the browser's own. React: `ContextMenu`.
 - The command palette keeps focus in its search; arrow keys, Home and End move the active option
   (`aria-activedescendant`), Enter clicks it, and the first visible option becomes active after each input.
 - Tooltips: `data-tip` (and `data-tip-sub`, a quieter second line) on any element; `data-tip-img` puts a picture
   above the text (an icon, a flag: whole, 3.5 rem high) and `data-tip-poster` a 3:4 cover (10 rem high). One shared
   tooltip shows on mouse hover (after 450 ms; at once on a neighbour) and keyboard focus, above its trigger or under
-  it, and hides on Escape, a press, a scroll or when the window loses focus. It names a trigger that has none and
+  it, and hides on Escape, a press, a scroll or when the window loses focus. The pointer can move onto it to read it
+  (WCAG 1.4.13): it stays while the pointer is on it. It names a trigger that has none and
   describes one whose name says something else (`aria-description`). On touch, a tap on anything but a control (a
   link, a button, a field, a label, a switch, a slider, a tab) shows it, and a second tap or a tap elsewhere hides
   it; a control does what it does instead, so never put needed information only there.
-- A toast sits on a faint tint of its tone, with no side stripe. Toasts are for supplemental news; keep their actions available elsewhere. During a modal, `toast()` moves the
+- A toast sits on a faint tint of its tone, with no side stripe, its tone's icon first. Toasts are for supplemental
+  news; keep their actions available elsewhere. One action at most (`action: { label, onSelect }`), the way back from
+  what just happened ("Undo"): it closes the toast, and a toast with an action stays until it is used or dismissed
+  unless `timeout` says otherwise. During a modal, `toast()` moves the
   region into the modal (the page behind is inert), so a toast shows over it, clickable, and moves back when it
   closes.
 - An alert (`role="alertdialog"`) asks one question that needs an answer: no click outside

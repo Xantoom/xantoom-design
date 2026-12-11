@@ -1,5 +1,59 @@
 # Changelog
 
+## 0.23.0
+
+Fixes:
+
+- React `Combobox`: a form received the label typed in the field instead of the chosen value; the hidden input now
+  carries `name` and the value. A remote search (`onQuery`) no longer loses the chosen label when its options change.
+  The arrow keys skip disabled options, Tab takes the active option only after something was typed, and `onClear` says
+  the field was emptied and left.
+- React `Select`: `required` now holds the form back with the browser's own message, and the field turns red once
+  touched, like a native one. `placeholder` shows, muted, while nothing is chosen. The button is a `combobox` named by its
+  label alone, with `aria-required` and `aria-controls`.
+- React `NumberField` and `numbers()`: a percentage, a currency or a unit typed back (`12 %`, `1 284,50 €`) reads as its
+  number again; it gave nothing. Every field, `Delta`, `FacetFilter` and `ColorPicker` now format in the page's language
+  (`<html lang>`), not the browser's.
+- React `Slider`: `onCommit` runs once, and only when the value moved.
+- React `Button`: a busy button no longer runs its `onClick` a second time.
+- React `Tabs` and the script no longer both wire the same tab list.
+- Tooltips stay while the pointer is on them, so their text can be read and selected (WCAG 1.4.13).
+- `x-readable`: at least 4.5:1 on every ground, light and dark (it fell to 2.9:1 in light).
+- Small buttons (`data-size="sm"`) and the banner's close button get a 44 px target on touch screens.
+- `.x-check` and a fieldset's legend take the `sm` step, like every other label.
+- A menu with many items never runs off the screen.
+- `x-stats`: the trend is a second `<dd data-trend>`; a `<span>` there broke the list for screen readers.
+
+Added:
+
+- Submenus: a `MenuItem` with `items` in React, or an item with `aria-haspopup="menu"` and `popovertarget` followed by
+  its own `.x-menu`. A click, a short hover, Enter or the right arrow opens it beside its item; the left arrow goes back.
+- Context menus: `data-context-menu="<menu id>"` opens that menu at the pointer on a right click or a long press;
+  React `ContextMenu`.
+- Typing in a menu moves to the item that starts with those letters; Tab closes the menu.
+- `toast()` takes one `action` (`{ label, onSelect }`), such as "Undo". Toasts show their tone's icon.
+- React `Tree`: renaming in place (F2, a double click, or `renaming` from a menu), moving rows by dragging or with Alt
+  and the arrows (`onMove`), letters going to a name, open folders kept by the app (`expanded`), buttons at a row's end
+  (`actions`), and only the rows near the screen drawn.
+- Tailwind: `on-accent`, `series-1` to `series-6` and `on-series` colours.
+- Lint: `stat-trend` finds a trend in a `<span>`; `removed` finds `x-reveal`, `x-pressable` and `x-cq`.
+
+Removed:
+
+- `x-reveal` (the arrival animation that `references/motion.md` already ruled out), `x-pressable` (buttons already answer a
+  press) and `x-cq` (one declaration).
+
+**In apps:**
+
+- Replace `class="x-cq"` with `container-type: inline-size` (Tailwind: `@container`), and remove `x-reveal` and
+  `x-pressable`. `bunx xantoom-design lint` finds them.
+- In `x-stats`, turn `<span data-trend>` into `<dd data-trend>`.
+- A `Combobox` inside a form: the server now receives the value, not the label. A `Select` that must be filled takes
+  `required` (and `placeholder`), and loses the app's own check.
+- Delete a local "undo" toast, submenu, context menu or tree renaming: use `toast({ action })`, `MenuItem items`,
+  `ContextMenu` and `Tree onRename / onMove`.
+- A number shown with `toLocaleString()` without a locale: pass the page's language.
+
 ## 0.22.0
 
 - Weights: medium is 500 (it was 550, as thick as another font's semibold) and bold 600 (it was 680). The browser's own

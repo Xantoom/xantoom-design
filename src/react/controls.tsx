@@ -1,3 +1,4 @@
+import { accepts, numberReader, pageLocale, separators } from '../shared.js';
 import { IconButton } from './button';
 import { Field, type ControlProps, type FieldProps } from './field';
 import {
@@ -52,15 +53,6 @@ export function Switch({
 	);
 }
 
-/** The decimal and grouping characters of a locale, to read back what it writes. */
-function separators(locale?: string): { decimal: string; group: string } {
-	const parts = new Intl.NumberFormat(locale).formatToParts(12345.6);
-	return {
-		decimal: parts.find((p) => p.type === 'decimal')?.value ?? '.',
-		group: parts.find((p) => p.type === 'group')?.value ?? ',',
-	};
-}
-
 const decimalsOf = (step: number): number => (String(step).split('.')[1] ?? '').length;
 
 export interface NumberFieldProps extends Partial<Pick<FieldProps, 'label' | 'hint' | 'error' | 'required' | 'className'>> {
@@ -77,8 +69,12 @@ export interface NumberFieldProps extends Partial<Pick<FieldProps, 'label' | 'hi
 	step?: number;
 	/** Shown after the value (GB, %, px), and read with it. */
 	unit?: string;
-	/** How the value shows when the field is not being typed in (Intl.NumberFormat options). */
+	/**
+	 * How the value shows when the field is not being typed in (Intl.NumberFormat options). With `style: 'percent'`,
+	 * 0.6 shows as 60 % and typing 60 gives 0.6.
+	 */
 	format?: Intl.NumberFormatOptions;
+	/** The page's language by default. */
 	locale?: string;
 	disabled?: boolean;
 	name?: string;
@@ -215,10 +211,12 @@ function Spin({
  * grip, stepped with the arrow keys, Page Up and Down (ten steps), Home and End, or the two small arrows.
  */
 export function NumberField({ format, locale, step = 1, ...props }: NumberFieldProps): ReactElement {
-	const formatter = useMemo(() => new Intl.NumberFormat(locale, { maximumFractionDigits: decimalsOf(step), ...format }), [locale, format, step]);
-	const { decimal, group } = useMemo(() => separators(locale), [locale]);
-	const read = (text: string): number =>
-		Number(text.replaceAll(group, '').replaceAll(/\s/g, '').replace(decimal, '.').replace(',', '.'));
+	const language = pageLocale(locale);
+	const formatter = useMemo(() => {
+		const digits = Math.max(0, decimalsOf(step) - (format?.style === 'percent' ? 2 : 0));
+		return new Intl.NumberFormat(language, { minimumFractionDigits: 0, maximumFractionDigits: digits, ...format });
+	}, [language, format, step]);
+	const read = useMemo(() => numberReader(language, format), [language, format]);
 	return <Spin {...props} step={step} show={(n) => formatter.format(n)} read={read} decimal={decimalsOf(step) > 0} />;
 }
 
@@ -245,7 +243,8 @@ function seconds(text: string): number {
  * Shift ten times that), and free typing ("2:30", "150.5" or "150,5").
  */
 export function DurationField({ locale, step = 0.1, min = 0, ...props }: Omit<NumberFieldProps, 'format' | 'unit'>): ReactElement {
-	const { decimal } = useMemo(() => separators(locale), [locale]);
+	const language = pageLocale(locale);
+	const { decimal } = useMemo(() => separators(language), [language]);
 	const digits = Math.max(2, decimalsOf(step));
 	return <Spin {...props} step={step} min={min} show={(n) => clock(n, decimal, digits)} read={seconds} decimal digits={digits} />;
 }
@@ -367,14 +366,6 @@ function FileInput({ onFiles, ...props }: FileOptions & Omit<InputHTMLAttributes
 	);
 }
 
-/** Whether an accept list (".srt", "video/*", "image/png") takes `file`. */
-function takes(accept: string | undefined, file: File): boolean {
-	const types = (accept ?? '').toLowerCase().split(',').map((a) => a.trim()).filter(Boolean);
-	const name = file.name.toLowerCase();
-	const type = file.type.toLowerCase();
-	return types.length === 0 || types.some((a) => (a.startsWith('.') ? name.endsWith(a) : a.endsWith('/*') ? type.startsWith(a.slice(0, -1)) : type === a));
-}
-
 const carriesFiles = (event: DragEvent): boolean => event.dataTransfer.types.includes('Files');
 
 /**
@@ -421,7 +412,7 @@ export function DropZone({
 				if (!carriesFiles(event)) return;
 				event.preventDefault();
 				end();
-				const files = [...event.dataTransfer.files].filter((file) => takes(options.accept, file));
+				const files = [...event.dataTransfer.files].filter((file) => accepts(options.accept, file));
 				if (files.length > 0) options.onFiles(options.multiple === true ? files : files.slice(0, 1));
 			}}
 		>
@@ -437,7 +428,7 @@ export function DropZone({
 /**
  * A setting on a range: its label, the value (`format`), and the range filled from the neutral value to the thumb, or
  * `track` in its place (a gradient showing what the setting does). `onChange` follows the drag, `onCommit` comes once
- * it is released or the keyboard leaves, so a drag can be previewed live and kept as one undo step. With `neutral`, a
+ * per change, when it is released or the keyboard leaves, so a drag can be previewed live and kept as one undo step. With `neutral`, a
  * double click goes back to it, and `reset` names a button beside the value that does the same.
  */
 export function Slider({
@@ -480,10 +471,18 @@ export function Slider({
 	const id = useId();
 	const at = (n: number): number => ((Math.min(max, Math.max(min, n)) - min) / (max - min || 1)) * 100;
 	const from = at(neutral ?? min);
-	const back = (): void => {
-		if (neutral === undefined) return;
-		onChange(neutral);
+	// A change waits for its commit: a press that moves nothing, or a blur after the release, commits nothing.
+	const moved = useRef(false);
+	const commit = (): void => {
+		if (!moved.current) return;
+		moved.current = false;
 		onCommit?.();
+	};
+	const back = (): void => {
+		if (neutral === undefined || value === neutral) return;
+		onChange(neutral);
+		moved.current = true;
+		commit();
 	};
 	const style = {
 		'--_low': `${Math.min(from, at(value))}%`,
@@ -520,10 +519,13 @@ export function Slider({
 				aria-valuetext={format(value)}
 				aria-describedby={hint ? `${id}-hint` : undefined}
 				style={style}
-				onChange={(event) => onChange(Number(event.currentTarget.value))}
+				onChange={(event) => {
+					moved.current = true;
+					onChange(Number(event.currentTarget.value));
+				}}
 				// Keyboard steps stay one commit until the range loses focus.
-				onPointerUp={onCommit}
-				onBlur={onCommit}
+				onPointerUp={commit}
+				onBlur={commit}
 				onDoubleClick={back}
 			/>
 			{hint ? <small id={`${id}-hint`}>{hint}</small> : null}

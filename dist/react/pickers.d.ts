@@ -42,7 +42,9 @@ export interface SelectProps<T extends string> extends Partial<FieldText>, Named
     };
     /** How many options show before the list scrolls. */
     rows?: number;
-    /** Submitted with a form, in a hidden input. */
+    /** Shown muted while no option has `value` (an empty string): "Choose a country". */
+    placeholder?: string;
+    /** Submitted with a form. */
     name?: string;
     disabled?: boolean;
 }
@@ -51,18 +53,22 @@ export interface SelectProps<T extends string> extends Partial<FieldText>, Named
  * top layer, so over a modal too). Options take an icon or a picture, a second line, a group heading, a disabled
  * state with its reason. The arrow keys, Home, End and typing move through the list; Enter, Space or Tab take the
  * active option; Escape closes it. From 12 options, with `search`, a field filters the list.
+ * `required` holds the form back while `value` is empty.
  * With `label`, it is a field (label, hint, error); without, `aria-label`, `aria-labelledby` or `id` names it.
  */
 export declare function Select<T extends string>({ label, hint, error, required, className, ...props }: SelectProps<T>): ReactElement;
 /**
  * A search that picks one choice from a long list (a type, a place, a language): typing filters it, the arrow keys
  * move through it, Enter or Tab takes the active one, Escape closes it. The focus stays in the field. With `onQuery`,
- * the app searches instead (a server, a database too large to hand over) and passes what it found as `options`.
+ * the app searches instead (a server, a database too large to hand over) and passes what it found as `options`; the
+ * field keeps the name of what was chosen once they change. A form receives the value.
  */
-export declare function Combobox<T extends string>({ value, onChange, onQuery, options, placeholder, empty, rows, name, disabled, ...field }: FieldText & {
+export declare function Combobox<T extends string>({ value, onChange, onClear, onQuery, options, placeholder, empty, rows, name, disabled, ...field }: FieldText & {
     /** The chosen value, or null when none is. */
     value: T | null;
     onChange: (value: T) => void;
+    /** The field was emptied, then left: no choice any more. Without it, the choice comes back. */
+    onClear?: () => void;
     /**
      * The app finds the options itself: called with each new text (an empty one when the search is left), it answers
      * by passing the matches as `options`, which are then shown as they are, unfiltered.

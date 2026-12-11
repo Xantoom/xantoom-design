@@ -8,7 +8,7 @@ import { TextField } from '../src/react';
 const ROOT = join(import.meta.dir, '..');
 const read = (path: string): Promise<string> => Bun.file(join(ROOT, path)).text();
 
-describe('0.15', () => {
+describe('sizes', () => {
 	test('a text field takes a compact or large size', async () => {
 		const forms = await read('src/components/forms.css');
 		expect(forms).toContain('.x-input[data-size="sm"] {');

@@ -50,7 +50,8 @@ export function Tabs({
 	};
 	return (
 		<div className="x-tabs">
-			<div ref={list} className="x-tablist" role="tablist" aria-label={label}>
+			{/* data-x-ready: React drives it, xantoom.js leaves it alone. */}
+			<div ref={list} data-x-ready="" className="x-tablist" role="tablist" aria-label={label}>
 				{tabs.map((tab) => (
 					<button
 						key={tab.id}

@@ -40,6 +40,14 @@
 	--color-warning: var(--x-warning);
 	--color-success: var(--x-success);
 	--color-info: var(--x-info);
+	--color-on-accent: var(--x-on-accent);
+	--color-series-1: var(--x-series-1);
+	--color-series-2: var(--x-series-2);
+	--color-series-3: var(--x-series-3);
+	--color-series-4: var(--x-series-4);
+	--color-series-5: var(--x-series-5);
+	--color-series-6: var(--x-series-6);
+	--color-on-series: var(--x-on-series);
 	--color-hover: var(--x-hover);
 	--color-press: var(--x-press);
 	--color-overlay: var(--x-overlay);

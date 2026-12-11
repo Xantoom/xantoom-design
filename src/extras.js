@@ -4,6 +4,8 @@
 // button of each .x-code block and the anchors that copy their section's address. Call them once the page is parsed,
 // and again on content inserted later.
 
+import { accepts, numberReader, pageLocale } from './shared.js';
+
 const within = (root, selector) => [
 	...(root instanceof Element && root.matches(selector) ? [root] : []),
 	...root.querySelectorAll(selector),
@@ -56,11 +58,9 @@ export function numbers(root = document) {
 		const min = limit('aria-valuemin', -Infinity);
 		const max = limit('aria-valuemax', Infinity);
 		const digits = (String(step).split('.')[1] ?? '').length;
-		const format = new Intl.NumberFormat(document.documentElement.lang || undefined, { maximumFractionDigits: digits });
-		// The separators come from a format that has both (a whole-number one writes no decimal mark).
-		const parts = new Intl.NumberFormat(document.documentElement.lang || undefined).formatToParts(1000.5);
-		const [group = ',', decimal = '.'] = ['group', 'decimal'].map((type) => parts.find((p) => p.type === type)?.value);
-		const read = () => Number(input.value.replaceAll(group, '').replaceAll(/\s/g, '').replace(decimal, '.').replace(',', '.'));
+		const format = new Intl.NumberFormat(pageLocale(), { maximumFractionDigits: digits });
+		const parse = numberReader(pageLocale());
+		const read = () => parse(input.value);
 		let value = read();
 		const set = (next) => {
 			if (Number.isFinite(next)) value = Math.min(max, Math.max(min, Number(next.toFixed(digits))));
@@ -111,14 +111,6 @@ export function numbers(root = document) {
 
 // --- Drop zones: a dropped file goes to the zone's file input, which fires input and change as if it was picked -----
 
-/** Whether `input`'s accept list (".srt", "video/*", "image/png") takes `file`. */
-const takes = (input, file) => {
-	const accept = input.accept.toLowerCase().split(',').map((a) => a.trim()).filter(Boolean);
-	const name = file.name.toLowerCase();
-	const type = file.type.toLowerCase();
-	return accept.length === 0 || accept.some((a) => (a.startsWith('.') ? name.endsWith(a) : a.endsWith('/*') ? type.startsWith(a.slice(0, -1)) : type === a));
-};
-
 export function dropzones(root = document) {
 	for (const zone of within(root, '.x-dropzone:not([data-x-ready])')) {
 		const input = zone.querySelector('input[type="file"]');
@@ -150,7 +142,7 @@ export function dropzones(root = document) {
 			if (!files(event)) return;
 			event.preventDefault();
 			end();
-			const taken = [...event.dataTransfer.files].filter((file) => takes(input, file)).slice(0, input.multiple ? undefined : 1);
+			const taken = [...event.dataTransfer.files].filter((file) => accepts(input.accept, file)).slice(0, input.multiple ? undefined : 1);
 			if (taken.length === 0) return;
 			const list = new DataTransfer();
 			for (const file of taken) list.items.add(file);

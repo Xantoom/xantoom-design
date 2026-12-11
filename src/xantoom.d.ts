@@ -7,7 +7,13 @@ export function focusInitial(dialog: HTMLDialogElement): void;
 /** Shows a toast in the page's `.x-toaster` region (over an open modal too) and announces it; persistent unless `timeout` (ms) is given. */
 export function toast(
 	message: string,
-	options?: { tone?: 'success' | 'warning' | 'danger' | 'info'; timeout?: number; closeLabel?: string },
+	options?: {
+		tone?: 'success' | 'warning' | 'danger' | 'info';
+		timeout?: number;
+		closeLabel?: string;
+		/** One button (Undo), which closes the toast as it runs. What it does must stay possible elsewhere. */
+		action?: { label: string; onSelect: () => void };
+	},
 ): { dismiss(): void };
 /** Wires every component under `root`, and `root` itself (idempotent: call it again after inserting content). */
 export function enhance(root?: ParentNode): void;

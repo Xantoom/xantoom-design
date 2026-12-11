@@ -1,3 +1,4 @@
+import { pageLocale } from '../shared.js';
 import { themeCycle } from 'xantoom-design/theme.js';
 import { flag, type FlagCode } from 'xantoom-design/flags';
 import { cloneElement, type ReactElement, type ReactNode, type SVGProps, useCallback, useState } from 'react';
@@ -395,7 +396,7 @@ export function Options<T extends string>({
  * `.x-delta`: a value against the period before, as a signed percentage ("+12.5 %"), up in success and down in
  * danger; `invert` when less is better (a cost, a load time). `label` puts the change in the app's words ("{change}
  * vs last month"), `fresh` says something started from nothing, `children` come first (a key figure's own line,
- * then " · " and the change). From 0 to 0 it shows only `children`, or nothing.
+ * then the change, set apart by a space). From 0 to 0 it shows only `children`, or nothing.
  */
 export function Delta({
 	now,
@@ -420,7 +421,7 @@ export function Delta({
 		change === undefined
 			? now === 0 ? null : (fresh ?? null)
 			: (() => {
-					const formatted = new Intl.NumberFormat(locale ?? (typeof document === 'undefined' ? undefined : document.documentElement.lang || undefined), {
+					const formatted = new Intl.NumberFormat(pageLocale(locale), {
 						style: 'percent',
 						signDisplay: 'exceptZero',
 						maximumFractionDigits: 1,
@@ -432,8 +433,8 @@ export function Delta({
 	return (
 		<span className="x-delta" data-trend={change === undefined || change === 0 ? undefined : good ? 'up' : 'down'}>
 			{children}
-			{children !== undefined && text !== null ? ' · ' : null}
-			{text}
+			{children !== undefined && text !== null ? ' ' : null}
+			{children !== undefined && text !== null ? <span>{text}</span> : text}
 		</span>
 	);
 }

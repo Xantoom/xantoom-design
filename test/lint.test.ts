@@ -31,6 +31,8 @@ describe('lint', () => {
 		['placeholder', 'a.tsx', '<h3>Feature 1</h3>'],
 		['removed', 'a.css', '.a { gap: var(--x-space-5); }'],
 		['removed', 'a.tsx', '<p className="sm:text-lg">a</p>'],
+		['removed', 'a.html', '<section class="x-reveal x-stack">'],
+		['stat-trend', 'a.html', '<dd>27</dd><span data-trend>steady</span>'],
 		['old-font', 'main.tsx', "import '@fontsource-variable/inter/opsz.css';"],
 		['old-font', 'vite.config.ts', "preloadFonts: ['inter-latin-opsz-normal.woff2'],"],
 		['old-font', 'sw.ts', 'const FONT = /(inter|jetbrains-mono)-cyrillic/;'],
