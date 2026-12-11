@@ -84,7 +84,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.21.2: dialogs and popovers keep their content until they have finished closing.': `Version 0.21.2${NB}: les fenêtres et les panneaux gardent leur contenu jusqu’à la fin de leur fermeture.`,
+	'Version 0.21.3: logos and flags in React work on pages whose security policy requires Trusted Types.': `Version 0.21.3${NB}: les logos et les drapeaux en React fonctionnent sur les pages dont la politique de sécurité exige Trusted Types.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

@@ -19,6 +19,11 @@ const offenders = (pattern: RegExp, allow: (line: string) => boolean = () => fal
 	);
 
 describe('sources', () => {
+	test('React components never write HTML strings (a page that requires Trusted Types refuses them)', () => {
+		const files = readdirSync(join(SRC, 'react'));
+		expect(files.filter((f) => /dangerouslySetInnerHTML=|\.(inner|outer)HTML|insertAdjacentHTML/.test(readFileSync(join(SRC, 'react', f), 'utf8')))).toEqual([]);
+	});
+
 	test('use logical properties (physical ones only where they must not flip)', () => {
 		const physical = /^\s*(margin|padding|border)-(left|right|top|bottom)\b|^\s*(left|right|top|bottom):|text-align:\s*(left|right)/;
 		// Safe-area insets are physical: the notch does not move in right-to-left.

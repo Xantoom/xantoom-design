@@ -1,7 +1,8 @@
 import { themeCycle } from 'xantoom-design/theme.js';
-import { flagDrawing, type FlagCode } from 'xantoom-design/flags';
+import { flag, type FlagCode } from 'xantoom-design/flags';
 import { cloneElement, type ReactElement, type ReactNode, type SVGProps, useCallback, useState } from 'react';
 import { Button } from './button';
+import { svgElement } from './svg';
 
 /** Initials from a name: the first letter of its first two words. */
 const initials = (name: string): string =>
@@ -72,17 +73,7 @@ export type { FlagCode };
 
 /** A country's flag, drawn (Windows shows flag emojis as two letters). It always sits next to the language's name. */
 export function Flag({ code, className }: { code: FlagCode; className?: string }): ReactElement {
-	const { viewBox, body } = flagDrawing(code);
-	return (
-		<svg
-			className={className ? `x-flag ${className}` : 'x-flag'}
-			viewBox={viewBox}
-			preserveAspectRatio="xMidYMid slice"
-			aria-hidden="true"
-			// The markup is the design system's own drawings (xantoom-design/flags), not user input.
-			dangerouslySetInnerHTML={{ __html: body }}
-		/>
-	);
+	return svgElement(flag(code, { className }));
 }
 
 /** A spinner, named for screen readers. Show it after about 200 ms, for at least about 400 ms. */

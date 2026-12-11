@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.21.3
+
+- React `Brand`, `Flag` and what draws them (`LanguageMenu`): real elements instead of `dangerouslySetInnerHTML`. On a page
+  whose Content-Security-Policy has `require-trusted-types-for 'script'`, the browser refused them and the whole app
+  failed with them. The drawing is the same.
+
+**In apps:** Nothing to change. An app with that policy needs this version.
+
 ## 0.21.2
 
 - React `Dialog`, `CommandPalette` and `useModal()`: in Chromium, the exit now plays in full. `onClose` came as it started,
