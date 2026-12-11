@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.22.0
+
+- Weights: medium is 500 (it was 550, as thick as another font's semibold) and bold 600 (it was 680). The browser's own
+  bold (`<b>`, `<strong>`) is the bold of the interface, no longer a fourth weight.
+- Sizes: 12, 14, 16, 20, 30 and 52 px (they were 13, 15, 17, 22, 32 and 52). `md` is now exactly the size of text without
+  a class, so no page shows two sizes a pixel apart.
+- The root size is the user's own up to a 1600 px window, then grows as before (it already grew at 800 px).
+- Lighter by default: navigation links other than the current one, column headings, trends and field errors are regular.
+- `x-count`: its number takes the `xs` step.
+- Tailwind: the weights outside the three are cleared (`font-semibold`, `font-normal`…); `font-regular`, `font-medium` and
+  `font-bold` remain.
+- Lint: `type-scale` also sees a size under 1 rem (`font-size: 0.875rem`), which it let through.
+- Lint: `type-weight` refuses a weight outside the three, in classes and in CSS.
+
+**In apps:**
+
+- Replace `font-semibold` with `font-bold` on titles and key figures, with `font-medium` elsewhere, and `font-normal` with
+  `font-regular`; a `font-weight` of its own takes a `--x-weight-*`.
+- An app's interface sets `body { font-size: var(--x-text-sm) }`, and `md` on what is there to read.
+- Delete the app's own root `font-size`.
+- Look at every screen: text is about 6 % smaller, and what was bold everywhere may now be regular.
+
 ## 0.21.3
 
 - React `Brand`, `Flag` and what draws them (`LanguageMenu`): real elements instead of `dangerouslySetInnerHTML`. On a page

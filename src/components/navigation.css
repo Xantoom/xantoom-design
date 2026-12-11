@@ -10,7 +10,6 @@
 	border-radius: var(--x-radius-md);
 	color: var(--x-fg-muted);
 	font-size: var(--x-text-sm);
-	font-weight: var(--x-weight-medium);
 	text-decoration: none;
 	transition-property: background-color, color;
 	transition-duration: var(--x-duration-fast);
@@ -25,10 +24,11 @@
 		color: var(--x-fg);
 	}
 
-	/* The current page: a quiet ground and full-strength text, its icon in the accent. No stripe on its edge. */
+	/* The current page: a quiet ground and heavier, full-strength text, its icon in the accent. No stripe on its edge. */
 	&[aria-current="page"] {
 		background-color: var(--x-press);
 		color: var(--x-fg);
+		font-weight: var(--x-weight-medium);
 
 		& > svg {
 			color: var(--x-accent);

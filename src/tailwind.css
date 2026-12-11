@@ -64,6 +64,15 @@
 	--text-3xl: var(--x-text-3xl);
 	--text-5xl: var(--x-text-5xl);
 
+	/* Tailwind's own weights outside the three. */
+	--font-weight-thin: initial;
+	--font-weight-extralight: initial;
+	--font-weight-light: initial;
+	--font-weight-normal: initial;
+	--font-weight-semibold: initial;
+	--font-weight-extrabold: initial;
+	--font-weight-black: initial;
+
 	--font-weight-regular: var(--x-weight-regular);
 	--font-weight-medium: var(--x-weight-medium);
 	--font-weight-bold: var(--x-weight-bold);

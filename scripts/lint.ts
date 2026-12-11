@@ -70,8 +70,14 @@ export const RULES: readonly Rule[] = [
 		fix: 'Tailwind’s palette is cleared, so this class draws nothing. Use bg-raised, text-fg-muted, border-line, text-danger…',
 	},
 	{
-		id: 'type-scale', level: 'error', in: VIEW, find: /\btext-\[(?:clamp\(|\d*\.?\d+(?:px|rem))[^\]]*\]|font-size:\s*(?!0\b)\d*\.?\d+(?:px|rem)/g,
+		id: 'type-scale', level: 'error', in: VIEW, find: /\btext-\[(?:clamp\(|\d*\.?\d+(?:px|rem))[^\]]*\]|font-size:\s*(?!0(?![.\d]))\d*\.?\d+(?:px|rem)/g,
 		fix: 'A size outside the six steps. Use --x-text-xs, -sm, -md, -xl, -3xl or -5xl (--x-text-display for a hero).',
+	},
+	{
+		id: 'type-weight', level: 'error', in: VIEW, find: /(?<![\w-])font-(?:thin|extralight|light|normal|semibold|extrabold|black|\[(?:weight:)?\d{3}\])(?![\w-])|(?<![\w-])font-weight:\s*(?:\d{1,4}\b|normal\b|bold(?:er)?\b|lighter\b)/g,
+		fix: 'A weight outside the three. Text is regular, a control, a label or the current item medium, a title or a key figure bold: font-regular, -medium, -bold, or --x-weight-*.',
+		// A font file says which weights it holds.
+		unless: (m, text) => /@font-face\s*$/.test(text.slice(0, Math.max(0, text.lastIndexOf('{', m.index)))),
 	},
 	{
 		id: 'own-scale', level: 'error', in: ['css'], find: /(?<![\w-])--text-[a-z0-9]+(?:-[a-z0-9]+)*\s*:\s*(?:clamp\(|calc\(|\d*\.?\d+(?:px|rem|em)\b)/g,

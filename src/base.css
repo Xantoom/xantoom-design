@@ -2,8 +2,9 @@
 
 :root {
 	color-scheme: light dark;
-	/* Grows a little on large screens (1440 px ≈ 16.8 px, 4K ≈ 19.8 px), never below the user's setting. */
-	font-size: clamp(100%, 93.75% + 0.125vw, 137.5%);
+	/* The sizes as named up to a 1600 px window, then a little more (2560 px ≈ 17.2 px, 4K ≈ 18.8 px), never below the
+	   user's setting. */
+	font-size: clamp(100%, 87.5% + 0.125vw, 137.5%);
 	font-family: var(--x-font-sans);
 	line-height: var(--x-leading);
 	color: var(--x-fg);
@@ -38,7 +39,7 @@
 /*
  * Until Geist arrives, Arial (or its metric twin Liberation Sans) scaled to Geist's widths and line metrics, so the text
  * does not reflow when it swaps in. Measured against Geist Variable (Fontsource) on French and English text: regular
- * Arial at 400, Arial Bold between the medium and bold weights. ascent and descent are Geist's (1.005 and 0.295 em)
+ * Arial at 400, Arial Bold at the bold weight. ascent and descent are Geist's (1.005 and 0.295 em)
  * divided by size-adjust.
  */
 @font-face {
@@ -55,9 +56,9 @@
 	font-family: "Geist Fallback";
 	font-weight: 550 900;
 	src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
-	size-adjust: 99.6%;
-	ascent-override: 100.9%;
-	descent-override: 29.62%;
+	size-adjust: 99.5%;
+	ascent-override: 101%;
+	descent-override: 29.65%;
 	line-gap-override: 0%;
 }
 
@@ -183,6 +184,11 @@
 	line-height: var(--x-leading-tight);
 	font-weight: var(--x-weight-bold);
 	text-wrap: balance;
+}
+
+/* The browser's own bold (700) is a fourth weight: the bold of the interface instead. */
+:where(b, strong) {
+	font-weight: var(--x-weight-bold);
 }
 
 :where(:lang(en, fr, de, es, it, pt, nl)) :where(h1, h2, h3) {

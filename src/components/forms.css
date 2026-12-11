@@ -73,7 +73,6 @@
 	align-items: start;
 	color: var(--x-danger);
 	font-size: var(--x-text-xs);
-	font-weight: var(--x-weight-medium);
 
 	/* An icon as well as the colour (WCAG 1.4.1). */
 	&::before {

@@ -277,7 +277,7 @@
 	/* The fill, not the accent: on-fill is tested against every fill stop, in both modes. */
 	background-color: var(--x-fill-2);
 	color: var(--x-on-fill);
-	font-size: 0.6875rem;
+	font-size: var(--x-text-xs);
 	font-weight: var(--x-weight-bold);
 	font-variant-numeric: tabular-nums;
 	line-height: 1;
@@ -443,7 +443,7 @@
 		background-color: var(--x-surface);
 		color: var(--x-fg-muted);
 		font-size: var(--x-text-xs);
-		font-weight: var(--x-weight-medium);
+		font-weight: var(--x-weight-regular);
 		white-space: nowrap;
 	}
 

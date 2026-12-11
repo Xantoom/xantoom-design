@@ -567,41 +567,41 @@
 			"$value": 400
 		},
 		"medium": {
-			"$value": 550
+			"$value": 500
 		},
 		"bold": {
-			"$value": 680
+			"$value": 600
 		}
 	},
 	"text": {
 		"$type": "dimension",
 		"xs": {
 			"$value": {
-				"value": 0.8125,
+				"value": 0.75,
 				"unit": "rem"
 			}
 		},
 		"sm": {
 			"$value": {
-				"value": 0.9375,
+				"value": 0.875,
 				"unit": "rem"
 			}
 		},
 		"md": {
 			"$value": {
-				"value": 1.0625,
+				"value": 1,
 				"unit": "rem"
 			}
 		},
 		"xl": {
 			"$value": {
-				"value": 1.375,
+				"value": 1.25,
 				"unit": "rem"
 			}
 		},
 		"3xl": {
 			"$value": {
-				"value": 2,
+				"value": 1.875,
 				"unit": "rem"
 			}
 		},
@@ -611,7 +611,7 @@
 				"unit": "rem"
 			}
 		},
-		"$description": "Six sizes: xs 13 px (captions, hints), sm 15 px (controls, secondary text), md 17 px (body), xl 22 px (titles), 3xl 32 px (page headings), 5xl 52 px (display)."
+		"$description": "Six sizes: xs 12 px (captions, hints), sm 14 px (an app's own text: controls, lists, tables), md 16 px (text to read), xl 20 px (titles), 3xl 30 px (page headings), 5xl 52 px (display)."
 	},
 	"space": {
 		"1": {

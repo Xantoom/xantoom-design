@@ -84,7 +84,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.21.3: logos and flags in React work on pages whose security policy requires Trusted Types.': `Version 0.21.3${NB}: les logos et les drapeaux en React fonctionnent sur les pages dont la politique de sécurité exige Trusted Types.`,
+	'Version 0.22.0: lighter text, three weights and six sizes further apart.': `Version 0.22.0${NB}: des textes plus légers, trois graisses et six tailles mieux séparées.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

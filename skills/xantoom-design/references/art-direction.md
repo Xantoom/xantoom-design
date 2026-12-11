@@ -12,7 +12,7 @@ half; the second half is decided for each app, and is where a generic result com
    streams being watched. A title names the thing; the object proves it.
 3. **Lines and space, not boxes.** A hairline between rows (`x-list`, `x-settings`, `x-table`), space between groups.
    A card only for an object someone opens, moves or deletes.
-4. **Type does the hierarchy.** Few sizes, far apart, bold and tight titles, aligned to the start. Text stops at about
+4. **Type does the hierarchy.** Few sizes, far apart, most of the text regular, bold and tight titles, aligned to the start. Text stops at about
    65 characters (`x-prose`).
 5. **Dense where one works, open where one reads.** An editor fills its window, edge to edge, with compact controls. A
    site breathes: 40 to 64 px between sections.

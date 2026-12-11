@@ -354,7 +354,6 @@
 	& > [data-trend] {
 		color: var(--x-fg-muted);
 		font-size: var(--x-text-xs);
-		font-weight: var(--x-weight-medium);
 	}
 
 	& > [data-trend="up"] {
