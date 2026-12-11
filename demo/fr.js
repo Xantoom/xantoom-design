@@ -91,7 +91,7 @@ export const fr = {
 	'Frame {n} written': 'Image {n} écrite',
 	'Xantoom design system': 'Design system Xantoom',
 	'Skip to content': 'Aller au contenu',
-	'Version 0.23.0: submenus, context menus, a tree you rename and reorder, and toasts you undo.': `Version 0.23.0${NB}: sous-menus, menus contextuels, une arborescence qu’on renomme et réorganise, et des notifications qu’on annule.`,
+	'Version 0.23.1: submenus, context menus, a tree you rename and reorder, and toasts you undo.': `Version 0.23.1${NB}: sous-menus, menus contextuels, une arborescence qu’on renomme et réorganise, et des notifications qu’on annule.`,
 	'Try the palette': 'Essayer la palette',
 	Close: 'Fermer',
 	Theme: 'Thème',

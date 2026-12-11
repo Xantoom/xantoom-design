@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.23.1
+
+- `xantoom-design lint <path>` lints every interface file under the path, even one git ignores (a scratch page, an
+  excluded folder). It checked none of them and said `0 files`.
+
+**In apps:** Nothing to change.
+
 ## 0.23.0
 
 Fixes:

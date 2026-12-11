@@ -218,7 +218,7 @@ interface Config {
 	readonly off?: Readonly<Record<string, string>>;
 }
 
-/** Every finding in `root`'s tracked interface files (under `paths` when given). */
+/** Every finding in `root`'s tracked interface files, or in every interface file under `paths` when given. */
 export function lintProject(root: string, paths: readonly string[] = []): { findings: Finding[]; files: number } {
 	const manifest = join(root, 'package.json');
 	const config = existsSync(manifest) ? ((JSON.parse(readFileSync(manifest, 'utf8')) as Record<string, unknown>)['xantoom-design'] as Config | undefined) : undefined;
@@ -226,7 +226,9 @@ export function lintProject(root: string, paths: readonly string[] = []): { find
 	const off = new Set(Object.entries(config?.off ?? {}).filter(([, why]) => why.trim() !== '').map(([id]) => id));
 	const git = Bun.spawnSync(['git', '-C', root, 'ls-files', '--cached', '--others', '--exclude-standard', '--', ...paths]);
 	if (git.exitCode !== 0) throw new Error(`${root} is not in a git repository`);
-	const files = git.stdout.toString().split('\n').filter((file) => {
+	// A path named on the command line is linted even when git ignores it (a scratch page, an excluded folder).
+	const named = paths.length === 0 ? '' : Bun.spawnSync(['git', '-C', root, 'ls-files', '--others', '--ignored', '--exclude-standard', '--', ...paths]).stdout.toString();
+	const files = [...new Set(`${git.stdout.toString()}\n${named}`.split('\n'))].filter((file) => {
 		return kindOf(file) !== undefined && !SKIP.test(file) && (!file.endsWith('.json') || MESSAGES.test(file)) && !ignore.some((glob) => glob.match(file)) && existsSync(join(root, file));
 	});
 	return { findings: files.flatMap((file) => lint(file, readFileSync(join(root, file), 'utf8'), off)), files: files.length };
