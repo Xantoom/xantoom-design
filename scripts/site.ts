@@ -69,10 +69,14 @@ const modules: Record<string, () => Promise<string>> = {
 			const fr = await modules['./fr.js']!();
 			return (await minified(join(DEMO, 'i18n.js'), ['./fr.js'])).replace(/(["'])\.\/fr\.js\1/g, `"${fr}"`);
 		}),
-	// What every page type shares (the theme switch, the language menu, the logo), its imports pointed at their assets.
+	// The demo's font switch, shared by the index and the page types.
+	'./font.js': () =>
+		asset(join(DEMO, 'font.js'), async () => (await minified(join(DEMO, 'font.js'), ['./i18n.js'])).replace(/(["'])\.\/i18n\.js\1/g, `"${await modules['./i18n.js']!()}"`)),
+	// What every page type shares (the theme switch, the language menu, the font switch, the logo), its imports pointed
+	// at their assets.
 	'./pages.js': () =>
 		asset(join(DEMO, 'pages.js'), async () => {
-			const shared = ['../dist/xantoom.js', '../dist/brand.js', '../dist/theme.js', './i18n.js'];
+			const shared = ['../dist/xantoom.js', '../dist/brand.js', '../dist/theme.js', './i18n.js', './font.js'];
 			let js = await minified(join(DEMO, 'pages.js'), shared);
 			for (const specifier of shared) js = js.replace(new RegExp(`(["'])${specifier.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\1`, 'g'), `"${await modules[specifier]!()}"`);
 			return js;

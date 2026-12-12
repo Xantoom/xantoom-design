@@ -1,11 +1,14 @@
-// What every page type shares: the design system's script, the theme switch, the language menu and the app's logo.
+// What every page type shares: the design system's script, the theme switch, the language menu, the font switch and
+// the app's logo.
 // Each page is an app's screen in that app's theme (data-x-theme on <html>); this file stands for the app's own shell.
 
 import { enhance } from '../dist/xantoom.js';
 import { brand } from '../dist/brand.js';
 import { themeCycle } from '../dist/theme.js';
 import { initialLang, setLang, t } from './i18n.js';
+import { fontSwitch } from './font.js';
 
+fontSwitch();
 enhance();
 
 for (const slot of document.querySelectorAll('[data-brand]')) slot.outerHTML = brand(slot.dataset.brand, { size: 30 });

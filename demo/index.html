@@ -1103,7 +1103,9 @@
 			import { copies, dropzones, numbers } from '../dist/extras.js';
 			import { themeCycle } from '../dist/theme.js';
 			import { initialLang, setLang, t } from './i18n.js';
+			import { fontSwitch } from './font.js';
 
+			fontSwitch();
 			enhance();
 			// The page's language: French or English, from the stored choice or the browser.
 			const langButton = document.getElementById('ui-lang-button');

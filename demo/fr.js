@@ -646,4 +646,6 @@ export const fr = {
 	'Subscriber, 14 months': 'Abonné depuis 14 mois',
 	'Subscriber, 2 months': 'Abonné depuis 2 mois',
 	'Subscriber, 30 months': 'Abonné depuis 30 mois',
+	'Font': 'Police',
+	'The system’s own': 'Celle du système',
 };
