@@ -290,7 +290,9 @@
 	:not(:root):focus-within,
 	[data-x-scrolling]
 )::-webkit-scrollbar-thumb,
-::-webkit-scrollbar-thumb:is(:hover, :active) {
+/* Each state on its own: Chromium parses :is() after a scrollbar pseudo-element but never matches it. */
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
 	background-color: var(--x-scrollbar-thumb);
 }
 

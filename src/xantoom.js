@@ -692,36 +692,51 @@ export function toast(message, { tone, timeout = 0, closeLabel, action } = {}) {
 
 const scrollTimers = new WeakMap();
 let scrollWatched = false;
+/** While the mouse is at the page's edge, its bar stays: over the bar itself the page receives no more moves. */
+let atEdge = false;
 /** Shows an area's bar for a moment: base.css draws the thumb of an area marked data-x-scrolling. */
 function showBar(area) {
 	if (!area.hasAttribute('data-x-scrolling')) area.setAttribute('data-x-scrolling', '');
 	clearTimeout(scrollTimers.get(area));
-	scrollTimers.set(area, setTimeout(() => area.removeAttribute('data-x-scrolling'), 900));
+	scrollTimers.set(
+		area,
+		setTimeout(() => {
+			if (!(atEdge && area === document.documentElement)) area.removeAttribute('data-x-scrolling');
+		}, 900),
+	);
 }
-/** Marks an area while it scrolls and a moment after, and the page's own bar while the mouse is near it (it has no
- * hover of its own to show by), so base.css shows a bar only then. */
+/** Marks an area while it scrolls and a moment after, and the page's own bar while the mouse is near it or on it (it
+ * has no hover of its own to show by), so base.css shows a bar only then. */
 function scrollbars() {
 	if (scrollWatched) return;
 	scrollWatched = true;
-	document.documentElement.setAttribute('data-x-scroll', '');
+	const page = document.documentElement;
+	page.setAttribute('data-x-scroll', '');
 	document.addEventListener(
 		'scroll',
 		(event) => {
-			const area = event.target === document ? document.documentElement : event.target;
+			const area = event.target === document ? page : event.target;
 			if (area instanceof Element) showBar(area);
 		},
 		{ capture: true, passive: true },
 	);
+	const edge = (near) => {
+		if (near === atEdge) return;
+		atEdge = near;
+		// Arriving shows it; leaving lets it fade a moment later.
+		showBar(page);
+	};
 	document.addEventListener(
 		'pointermove',
 		(event) => {
-			const page = document.documentElement;
-			if (event.pointerType !== 'mouse' || page.scrollHeight <= page.clientHeight) return;
+			if (event.pointerType !== 'mouse') return;
 			// Browsers draw the page's bar on the right whatever the direction.
-			if (event.clientX >= page.clientWidth - 24) showBar(page);
+			edge(page.scrollHeight > page.clientHeight && event.clientX >= page.clientWidth - 24);
 		},
 		{ passive: true },
 	);
+	// Out of the window (past the bar, or to another app): the edge is left too.
+	page.addEventListener('mouseleave', () => edge(false));
 }
 
 // --- Back to the top ---------------------------------------------------------------------------------------------

@@ -67,6 +67,10 @@ describe('sources', () => {
 		expect(raw).toEqual([]);
 	});
 
+	test('never put :is() or :where() after a scrollbar pseudo-element (Chromium parses it but never matches)', () => {
+		expect(offenders(/::-webkit-scrollbar[\w-]*:(is|where)\(/)).toEqual([]);
+	});
+
 	test('keep !important for `hidden` alone', () => {
 		expect(offenders(/!important/, (line) => line.includes('display: none !important'))).toEqual([]);
 	});
