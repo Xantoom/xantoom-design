@@ -42,7 +42,9 @@ for the menu). It holds no size an app would fight: the column comes from `x-con
 <footer class="x-site-footer" data-line><div class="x-container"><p>…</p><nav aria-label="…"><a href="…">…</a></nav></div></footer>
 ```
 
-- The bar stays at the top, solid, with a hairline. Its links leave for the menu button when it has less than 48 rem (or
+- The bar stays at the top, solid, with a hairline. A link target elsewhere lands 64 px below the top so the bar does
+  not cover it; inside the bar that margin is off. An app's own sticky or fixed bar takes `data-x-pinned` for the same
+  reason, or each press on a control in it scrolls the page. Its links leave for the menu button when it has less than 48 rem (or
   64 rem with `data-fold="wide"`, for more than five links): the same links go in both, `data-menu` marks the button.
 - The logo is an `<svg>`, an `x-tile` or React's `<Brand>`, at 30 px. The name goes in a `<span>` after it: under 24 rem, beside a worded primary action, only the logo shows.
 - At the end, always in this order: language, theme, menu, the one action.

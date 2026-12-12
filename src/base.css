@@ -228,8 +228,15 @@
 	background-color: var(--x-selection);
 }
 
+/* A linked target lands clear of a sticky bar. */
 :where([id]) {
 	scroll-margin-block-start: var(--x-space-16);
+}
+
+/* Except what stays in view by itself (the sticky bar, a panel, a dialog): focus coming back to a control there would
+   otherwise scroll the page by that margin, again at every press. An app's own sticky bar takes data-x-pinned. */
+:where(.x-site-header, [data-x-pinned], dialog, [popover]) :where([id]) {
+	scroll-margin-block-start: 0;
 }
 
 :where(hr) {

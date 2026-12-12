@@ -388,7 +388,7 @@ export const fr = {
 	'{n} GB': `{n}${NB}Go`,
 	'Files': 'Fichiers',
 	'Page actions': 'Actions de la page',
-	'Version 0.26.0: a chat, read line after line beside a video.': 'Version 0.26.0 : un tchat, qui se lit ligne après ligne à côté d’une vidéo.',
+	'Version 0.26.1: a control in a sticky bar no longer scrolls the page each time it is pressed.': 'Version 0.26.1 : un contrôle dans une barre collante ne fait plus défiler la page à chaque pression.',
 	'Every component, live': 'Tous les composants, en direct',
 	'Page types': 'Pages types',
 	'Whole screens built from these components, each in the theme of the app it belongs to.': 'Des écrans entiers faits de ces composants, chacun dans le thème de l’app à laquelle il appartient.',

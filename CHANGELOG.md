@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.26.1
+
+Fixed:
+
+- A control with an `id` in the sticky bar (a select, a menu button) scrolled the page up a little every time it was
+  pressed: focus coming back to it honoured the 64 px scroll margin every `[id]` has so a linked target lands clear of
+  the bar. That margin is now off inside `x-site-header`, dialogs, popovers and anything marked `data-x-pinned`.
+
+**In apps:** An app with its own sticky or fixed bar (not `x-site-header`) adds `data-x-pinned` to it.
+
 ## 0.26.0
 
 Added:
