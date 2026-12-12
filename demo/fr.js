@@ -388,7 +388,7 @@ export const fr = {
 	'{n} GB': `{n}${NB}Go`,
 	'Files': 'Fichiers',
 	'Page actions': 'Actions de la page',
-	'Version 0.27.0: Geist and Geist Mono are the fonts again, and a scrollbar stays while the mouse is on it.': 'Version 0.27.0 : Geist et Geist Mono redeviennent les polices, et une barre de défilement reste affichée tant que la souris est dessus.',
+	'Version 0.28.0: Vixeeny leaves the design system, as it never used it.': 'Version 0.28.0 : Vixeeny quitte le design system, qu’il n’a jamais utilisé.',
 	'Every component, live': 'Tous les composants, en direct',
 	'Page types': 'Pages types',
 	'Whole screens built from these components, each in the theme of the app it belongs to.': 'Des écrans entiers faits de ces composants, chacun dans le thème de l’app à laquelle il appartient.',

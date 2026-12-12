@@ -15,9 +15,8 @@ registry below in the same change.
 | Vixion | Screen monitor (Vix + vision) | `#ffd36e → #ffa574 → #ff94bf` | pink `#ea76cb` / `#f5bde6` | `#994b84` / `#f5bde6` | dark | 1.15 |
 | Vexode | Worldbuilding codex (V, X, codex) | `#0b2a4a → #0f6478 → #1aa38f` | teal `#179299` / `#8bd5ca` | `#0f7277` / `#8bd5ca` | dark | 0.85 |
 | Vixely | Media and subtitle editor (Vix + pixel) | `#2f6bff → #5a4dff → #9b4dff` | blue `#1e66f5` / `#8aadf4` | `#1b5ee2` / `#8aadf4` | white in light | 0.85 |
-| Vixeeny | Screen capture (Vix + screen) | `#43464f → #1c1d23` graphite | lavender `#7287fd` / `#b7bdf8` | `#5160b7` / `#b7bdf8` | dark | 0.9 |
 
-Free hues: mauve, sky, sapphire, flamingo, rosewater. Red, yellow and green are danger, warning and success: never an
+Free hues: lavender, mauve, sky, sapphire, flamingo, rosewater. Red, yellow and green are danger, warning and success: never an
 app's hue.
 
 ## 2. Write the theme
@@ -50,7 +49,6 @@ All logos share one grammar, so they read as a family:
   - Vixion: a ring with a red live dot (`#e5322d`).
   - Vixely: a transform box with four square handles.
   - Vexode: a compass ring with a gold north diamond (`#ffc861`).
-  - Vixeeny: the four corners of a capture zone.
 - **Test it** at 16, 32 and 48 px, on light and dark grounds, and in one colour. Under 32 px, drop the element and
   enlarge the V if the element turns to mush. Ask what it evokes to someone who does not know the app.
 - **The family's logos** live in `xantoom-design/brand/<app>.svg`: copy an app's logo there when it changes, and

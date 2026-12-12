@@ -316,7 +316,7 @@ function People(): ReactElement {
 	return (
 		<Demo title={t('Brands, people and flags')}>
 			<div className="x-cluster">
-				{(['vixion', 'vixely', 'vexode', 'vixeeny'] as const).map((n) => <Brand key={n} name={n} size={40} label={n} />)}
+				{(['vixion', 'vixely', 'vexode'] as const).map((n) => <Brand key={n} name={n} size={40} label={n} />)}
 			</div>
 			<div className="x-cluster" data-gap="2">
 				<Avatar name="Mila Arnaud" seed="mila.arnaud" />

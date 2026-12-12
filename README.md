@@ -1,7 +1,7 @@
 # Xantoom design system
 
 One signature, one theme per app. The design language of every Xantoom web project
-(Vixion, [Vixely](https://vixely.app), Vexode, Vixeeny,
+(Vixion, [Vixely](https://vixely.app), Vexode,
 [xantoom.dev](https://xantoom.dev)): tokens, pure-CSS components, motion and an agent skill.
 
 **[See every component live](https://xantoom-design.xantoom.workers.dev)**, in each app's theme, light and dark, French and
@@ -38,7 +38,7 @@ English, left to right and right to left.
 The CSS and the skill are installed apart; either works without the other.
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.27.0    # the CSS, script, React components and tokens, in a project
+bun add github:Xantoom/xantoom-design#v0.28.0    # the CSS, script, React components and tokens, in a project
 bunx github:Xantoom/xantoom-design skill          # the agent skill, once per machine (~/.claude/skills, ~/.agents/skills)
 ```
 
@@ -99,7 +99,6 @@ start from [Catppuccin](https://catppuccin.com) (MIT): Latte in light, Macchiato
 | `vixion` | pink | the softest (1.15) | soft |
 | `vixely` | blue | sharp (0.85) | precise |
 | `vexode` | teal | sharp (0.85) | calm |
-| `vixeeny` | lavender | a little sharp (0.9) | neutral |
 
 A new app takes a free hue from the registry in
 [`new-app.md`](skills/xantoom-design/references/new-app.md), adds `tokens/themes/<app>.tokens.json`, and passes the

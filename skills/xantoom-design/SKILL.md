@@ -1,10 +1,10 @@
 ---
 name: xantoom-design
-description: The Xantoom design system and art direction, shared by every Xantoom app and site (Vixion, Vixely, Vexode, Vixeeny, xantoom.dev and later ones). Use it for any UI work in such a project (pages, components, styles, themes, motion, icons, logos, interface wording, accessibility, responsive layout, translations), when a new app or site needs its own variant, and when asked to update, audit or align a project with the latest design system.
+description: The Xantoom design system and art direction, shared by every Xantoom app and site (Vixion, Vixely, Vexode, xantoom.dev and later ones). Use it for any UI work in such a project (pages, components, styles, themes, motion, icons, logos, interface wording, accessibility, responsive layout, translations), when a new app or site needs its own variant, and when asked to update, audit or align a project with the latest design system.
 license: MIT
 metadata:
   author: Xantoom
-  version: 0.27.0
+  version: 0.28.0
 ---
 
 # Xantoom design system
@@ -21,7 +21,6 @@ common; the object on screen, what is vivid and the theme are not. The package i
 | Update a project to the latest design system, or audit it | [updating.md](references/updating.md): an audit first, changes after a yes |
 | Start an app or a site | [new-app.md](references/new-app.md), with its row in [art-direction.md](references/art-direction.md) |
 | Move an app that has its own components | [migrating.md](references/migrating.md) |
-| Work on Vixeeny (native Windows) | [art-direction.md](references/art-direction.md), its exception: no web CSS there |
 
 ## The brief
 
@@ -74,7 +73,7 @@ page needs no brief: follow what is there.
 ## Adding it to a project
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.27.0
+bun add github:Xantoom/xantoom-design#v0.28.0
 ```
 
 ```css

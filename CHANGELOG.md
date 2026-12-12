@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.28.0
+
+Removed:
+
+- Vixeeny: a native Windows program that never used the design system. Its theme (`themes/vixeeny.css`,
+  `data-x-theme="vixeeny"`), its logo (`brand/vixeeny.svg`, `vixeeny` in `brands` and React `Brand`), its row in the
+  app registry and art direction, and its native exception in the skill are gone. Lavender is a free hue again.
+
+**In apps:** Nothing to change: no app used the Vixeeny theme or logo from here.
+
 ## 0.27.0
 
 Changed:

@@ -44,16 +44,8 @@ Five things, written down before the first page. Two apps that share more than o
 | Vixely | The drop zone, then the file | The media, and one colour per kind of media | A tool: full window, compact | A blurred copy of the picture behind it |
 | Vixion | The wall of live streams | The streams. Red is live and nothing else, amber is about to expire | A wall, then rows of recordings | A dark stage around each picture |
 | Vexode | The map of the world, with its relief | The map and the covers the author chose | A book: calm pages, a tree at the side | An atlas: contour lines, a compass |
-| Vixeeny | The capture itself | The capture | Small native windows | Windows 11 Mica (below) |
 
 A new app adds its row here, in the same change as its theme.
-
-### Vixeeny, the native exception
-
-Vixeeny is a Windows program written in Rust, without web CSS. It follows Windows 11: Mica behind the window, the
-system's font, controls, corners and dark mode, the user's own accent where Windows uses it. From this design system it
-takes the logo, the words ([voice.md](voice.md)), signature rules 1, 5, 6 and 7, and nothing else. Never draw a web
-component there, and never imitate Mica in a web app.
 
 ## Pictures
 
