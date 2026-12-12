@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.26.0
+
+Added:
+
+- `x-chat` (data.css): a chat as people read one beside a video, newest last and one line per message. The time is
+  quiet with figures that line up, badges (`x-chat-badge`) sit before the name, the name is bold in its person's colour
+  through `x-readable`, and the words wrap under the time. Emotes are images in the words, a line and a half tall. No
+  bubbles and no avatars. The app writes the colon after the name, as its language does.
+- The demo's chat example uses it, with times, badges and real-looking messages.
+
+**In apps:** Nothing to change. An app that shows a chat (Vixion's recordings) can replace its own list with
+`<ol class="x-chat">` and delete the local styles for it.
+
 ## 0.25.1
 
 Fixed:

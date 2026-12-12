@@ -246,6 +246,9 @@
 			<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect width="12" height="12" x="9" y="9" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
 			<symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></symbol>
 			<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+			<symbol id="b-mod" viewBox="0 0 18 18"><rect width="18" height="18" rx="3" fill="#00ad03"/><path d="M5 13l6.5-6.5M11.5 4.5h2v2M4.5 11.5l2 2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/></symbol>
+			<symbol id="b-sub" viewBox="0 0 18 18"><rect width="18" height="18" rx="3" fill="#8a5cf6"/><path d="M9 3.5l1.6 3.4 3.7.4-2.8 2.5.8 3.7L9 11.6l-3.3 1.9.8-3.7-2.8-2.5 3.7-.4z" fill="#fff"/></symbol>
+			<symbol id="b-vip" viewBox="0 0 18 18"><rect width="18" height="18" rx="3" fill="#e0058a"/><path d="M9 4l4.5 4.5L9 14 4.5 8.5z" fill="#fff"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-de" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
@@ -255,7 +258,7 @@
 		<header class="x-site-header">
 			<div class="x-container">
 				<a class="x-site-name" href="#main" aria-label="Xantoom design system"><span class="x-tile" aria-hidden="true"></span><span class="bar-name" translate="no">Xantoom design system</span></a>
-				<span class="x-badge" data-tone="accent" id="version">0.25.1</span>
+				<span class="x-badge" data-tone="accent" id="version">0.26.0</span>
 				<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English">
 						<svg aria-hidden="true"><use href="#i-languages"/></svg>
@@ -301,7 +304,7 @@
 						Pure CSS components with tokens, motion and accessibility built in. Switch the theme, the colour scheme and the
 						direction above; resize the window from a phone to an ultra-wide screen.
 					</p>
-					<p class="x-muted">Version 0.25.1: one look for what is chosen and for what is disabled, chips as tall as small buttons, and wide tables that show they scroll.</p>
+					<p class="x-muted">Version 0.26.0: a chat, read line after line beside a video.</p>
 				</div>
 				<div class="x-callout" data-tone="info" id="rtl-note" hidden>
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>
@@ -813,18 +816,20 @@
 							<div><dt>Audio</dt><dd>MP3, FLAC, Opus and AAC</dd></div>
 						</dl>
 					</div>
-					<div class="demo-cell">
-						<h3>A chat: names in any colour stay readable</h3>
-						<ul tabindex="0" class="x-stack x-scrollbar-stable demo-scroll" style="max-block-size: 12rem; overflow: auto; list-style: none" aria-label="Chat">
-							<li><b class="x-readable" style="--x-color: #ffd400">Aster</b> First light over the ridge.</li>
-							<li><b class="x-readable" style="--x-color: #1e90ff">Nyx</b> The map is finally done.</li>
-							<li><b class="x-readable" style="--x-color: #ff69b4">Orin</b> Who drew the northern coast?</li>
-							<li><b class="x-readable" style="--x-color: #00ff7f">Vale</b> Me, from the old charts.</li>
-							<li><b class="x-readable" style="--x-color: #9acd32">Ilse</b> It matches the timeline.</li>
-							<li><b class="x-readable" style="--x-color: #ff4500">Teo</b> Adding the river next.</li>
-							<li><b class="x-readable" style="--x-color: #8a2be2">Mira</b> Keep the old names.</li>
-							<li><b class="x-readable" style="--x-color: #daa520">Kai</b> Done, saved as a draft.</li>
-						</ul>
+					<div class="demo-cell" data-span="2">
+						<h3>A chat beside a video</h3>
+						<ol class="x-chat x-scrollbar-stable demo-scroll" style="max-block-size: 16rem; overflow: auto" aria-label="Chat" tabindex="0">
+							<li><time datetime="2026-12-12T17:42">17:42</time><svg class="x-chat-badge" role="img" aria-label="Moderator"><use href="#b-mod"/></svg><b class="x-readable" style="--x-color: #ff7f00" translate="no">Shouw_fluwr</b>: pov the boss fight starts now</li>
+							<li><time datetime="2026-12-12T17:42">17:42</time><b class="x-readable" style="--x-color: #ff4040" translate="no">haricover6319</b>: I like this route too</li>
+							<li><time datetime="2026-12-12T17:43">17:43</time><svg class="x-chat-badge" role="img" aria-label="Subscriber, 14 months"><use href="#b-sub"/></svg><b class="x-readable" style="--x-color: #c85dff" translate="no">Jey_lll</b>: Is M8 playing again today?</li>
+							<li><time datetime="2026-12-12T17:43">17:43</time><b class="x-readable" style="--x-color: #7fdb00" translate="no">biluux_</b>: wowowowowo what a dodge</li>
+							<li><time datetime="2026-12-12T17:43">17:43</time><svg class="x-chat-badge" role="img" aria-label="VIP"><use href="#b-vip"/></svg><b class="x-readable" style="--x-color: #1e90ff" translate="no">nyx.maps</b>: The map on the left is the old one, the new one is in the panel</li>
+							<li><time datetime="2026-12-12T17:44">17:44</time><svg class="x-chat-badge" role="img" aria-label="Subscriber, 2 months"><use href="#b-sub"/></svg><b class="x-readable" style="--x-color: #ff69b4" translate="no">orin_</b>: clip it clip it</li>
+							<li><time datetime="2026-12-12T17:44">17:44</time><b class="x-readable" style="--x-color: #00c878" translate="no">Vale</b>: first time here, the sound is perfect</li>
+							<li><time datetime="2026-12-12T17:44">17:44</time><svg class="x-chat-badge" role="img" aria-label="Moderator"><use href="#b-mod"/></svg><b class="x-readable" style="--x-color: #daa520" translate="no">Kai_42</b>: Reminder: no spoilers for the last chapter</li>
+							<li><time datetime="2026-12-12T17:45">17:45</time><b class="x-readable" style="--x-color: #8a2be2" translate="no">Mira</b>: gg</li>
+							<li><time datetime="2026-12-12T17:45">17:45</time><svg class="x-chat-badge" role="img" aria-label="Subscriber, 30 months"><use href="#b-sub"/></svg><b class="x-readable" style="--x-color: #ff4500" translate="no">Teo</b>: see you tomorrow at the same time</li>
+						</ol>
 					</div>
 					<div class="demo-cell">
 						<h3>2,000 rows, drawn as they come near</h3>

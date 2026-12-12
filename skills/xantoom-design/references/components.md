@@ -11,7 +11,7 @@ name and message comes from the app's translations. `demo/index.html` shows each
 | [components/content.md](components/content.md) | Cards, ruled lists, descriptions, badges, avatars, tables, accordions, callouts, empty and error pages, progress, loading, banner | `content` (2.6), `feedback` (0.9), `extras` (1.3) for key figures and error pages |
 | [components/frame.md](components/frame.md) | Links, tabs, a site's header and footer, the way back to the top | `navigation` (1.2), `site` (0.8) |
 | [components/overlays.md](components/overlays.md) | Dialogs, sheets, menus, popovers, tooltips, toasts, language menu, command palette | `overlays` (2.4), `extras` for the palette |
-| [components/data.md](components/data.md) | Toolbar, facets, tree, long rows, legends, player, code blocks, heading anchors | `data` (1.5), `media` (0.4), `prose` (0.9) |
+| [components/data.md](components/data.md) | Toolbar, long rows, a chat, legends, code blocks, heading anchors | `data` (1.5), `media` (0.4), `prose` (0.9) |
 | [components/react.md](components/react.md) | Every React component and its props | |
 
 `xantoom-design/css` (11.9 KB) is the foundation with `actions`, `forms`, `content`, `feedback`, `navigation` and
@@ -76,7 +76,7 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
 | --- | --- |
 | `x-touch-target` | A small control (an icon in a dense row) gets a 44 px hit area on touch screens. Needs a positioned box |
 | `x-lazy` | An item of a long list, rendered only near the screen. Set `--x-lazy-size` to its usual height |
-| `x-readable` | A colour someone else chose (a chat name, a label): set `--x-color`, it stays legible in both themes |
+| `x-readable` | A colour someone else chose (a name in `x-chat`, a label): set `--x-color`, it stays legible in both themes |
 | `x-scrollbar-none`, `x-scrollbar-stable` | Hide a scrollbar (the box still scrolls), or keep its room so content never shifts |
 | `data-x-scheme="dark"` or `"light"` | A zone that keeps one scheme in both themes (a player, a code preview, a photo editor): every token inside follows it |
 

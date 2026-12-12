@@ -136,3 +136,61 @@
 		}
 	}
 }
+
+/*
+ * A chat, newest last, one line per message as people read one:
+ * <ol class="x-chat" aria-label="Chat">
+ *   <li><time datetime="2026-12-12T17:44">17:44</time><img class="x-chat-badge" src="…" alt="Moderator"><b
+ *     class="x-readable" style="--x-color: #ff4500">Teo</b>: Adding the river next.</li>
+ * </ol>
+ * The time is quiet and its figures line up; badges sit on the line before the name; the name is bold in the colour its
+ * person chose (x-readable keeps it legible); the words wrap under the time. The app writes the colon after the name
+ * the way its language does. An emote is an <img> in the words, as tall as a line and a half. No bubbles, no avatars:
+ * a chat beside a video is read fast, line after line.
+ */
+.x-chat {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--x-text-md);
+	line-height: var(--x-leading);
+	overflow-wrap: anywhere;
+
+	& > li {
+		padding: var(--x-space-1-5) var(--x-space-2);
+		border-radius: var(--x-radius-xs);
+
+		&:hover {
+			background-color: var(--x-hover);
+		}
+	}
+
+	& time {
+		margin-inline-end: var(--x-space-2);
+		color: var(--x-fg-muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	& b {
+		font-weight: var(--x-weight-bold);
+	}
+
+	& img {
+		block-size: 1.75em;
+		inline-size: auto;
+		margin-block: -0.25em;
+		vertical-align: middle;
+	}
+
+	& .x-chat-badge {
+		inline-size: 1.25em;
+		block-size: 1.25em;
+		margin-block: 0;
+		margin-inline-end: var(--x-space-1);
+		border-radius: var(--x-radius-xs);
+		vertical-align: -0.25em;
+		object-fit: contain;
+	}
+}
