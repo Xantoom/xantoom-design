@@ -181,8 +181,9 @@ export const RULES: readonly Rule[] = [
 	},
 	{
 		// x-lint-ignore old-font: the rule itself
-		id: 'old-font', level: 'error', in: ALL, find: /@fontsource(?:-variable)?\/(?:inter|jetbrains-mono|geist(?:-mono)?)\b|(?<![\w-])(?:inter|geist(?:-mono)?)-(?:latin|cyrillic|greek|vietnamese)\b|--font-(?:inter|jetbrains|geist)\b|(["'])(?:Inter|Geist(?: Mono)?)(?: Variable| Fallback)?\1|\bjetbrains[- ]mono\b/gi,
-		fix: 'The fonts before 0.24.0. Load @fontsource-variable/google-sans-flex/rond.css and @fontsource-variable/google-sans-code/wght.css; a preload, a build script or a service worker names their files, google-sans-flex-latin-rond-normal and google-sans-code-latin-wght-normal.',
+		id: 'old-font', level: 'error', in: ALL, find: /@fontsource(?:-variable)?\/(?:inter|jetbrains-mono|google-sans-(?:flex|code))\b|(?<![\w-])(?:inter|google-sans-(?:flex|code))-(?:latin|cyrillic|greek|vietnamese)\b|--font-(?:inter|jetbrains|google-sans)\b|(["'])(?:Inter|Google Sans (?:Flex|Code))(?: Variable| Fallback)?\1|\bjetbrains[- ]mono\b|--x-round\b|["']ROND["']/gi,
+		// x-lint-ignore old-font: the rule's own advice
+		fix: 'Not the signature\'s fonts: Geist and Geist Mono are (again since 0.27.0, which drops Google Sans Flex and its per-app --x-round). Load @fontsource-variable/geist/wght.css and @fontsource-variable/geist-mono/wght.css; a preload, a build script or a service worker names their files, geist-latin-wght-normal and geist-mono-latin-wght-normal.',
 	},
 ];
 

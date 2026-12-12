@@ -6,8 +6,6 @@
 	   user's setting. */
 	font-size: clamp(100%, 87.5% + 0.125vw, 137.5%);
 	font-family: var(--x-font-sans);
-	/* Each app's own roundness of the letters (--x-round, 0 to 100, from its theme): one family, five voices. */
-	font-variation-settings: "ROND" var(--x-round, 0);
 	line-height: var(--x-leading);
 	color: var(--x-fg);
 	background-color: var(--x-bg);
@@ -45,28 +43,26 @@
 }
 
 /*
- * Until Google Sans Flex arrives, Arial (or its metric twin Liberation Sans) scaled to its widths and line metrics, so
- * the text does not reflow when it swaps in. Measured against Google Sans Flex Variable (Fontsource) on French and
- * English text: regular Arial at 400, Arial Bold at the bold weight. ascent and descent are Google Sans Flex's (0.970
- * and 0.290 em) divided by size-adjust.
+ * Until Geist arrives, Arial (or its metric twin Liberation Sans) scaled to its widths and line metrics, so the text
+ * does not reflow when it swaps in. Regular Arial at 400, Arial Bold at the bold weight.
  */
 @font-face {
-	font-family: "Google Sans Flex Fallback";
+	font-family: "Geist Fallback";
 	font-weight: 100 549;
 	src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
-	size-adjust: 100.3%;
-	ascent-override: 96.71%;
-	descent-override: 28.91%;
+	size-adjust: 101.9%;
+	ascent-override: 98.63%;
+	descent-override: 28.95%;
 	line-gap-override: 0%;
 }
 
 @font-face {
-	font-family: "Google Sans Flex Fallback";
+	font-family: "Geist Fallback";
 	font-weight: 550 900;
 	src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
-	size-adjust: 98.9%;
-	ascent-override: 98.11%;
-	descent-override: 29.33%;
+	size-adjust: 99.5%;
+	ascent-override: 101%;
+	descent-override: 29.65%;
 	line-gap-override: 0%;
 }
 

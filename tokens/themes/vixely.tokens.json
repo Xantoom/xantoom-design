@@ -163,10 +163,6 @@
 		"density": {
 			"$value": 1,
 			"$description": "Multiplies every space."
-		},
-		"round": {
-			"$value": 20,
-			"$description": "Roundness of the letters (Google Sans Flex ROND axis, 0 to 100)."
 		}
 	}
 }

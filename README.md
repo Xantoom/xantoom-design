@@ -38,7 +38,7 @@ English, left to right and right to left.
 The CSS and the skill are installed apart; either works without the other.
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.26.1    # the CSS, script, React components and tokens, in a project
+bun add github:Xantoom/xantoom-design#v0.27.0    # the CSS, script, React components and tokens, in a project
 bunx github:Xantoom/xantoom-design skill          # the agent skill, once per machine (~/.claude/skills, ~/.agents/skills)
 ```
 
@@ -86,20 +86,20 @@ import { Button, Dialog, Menu, MenuItem, TextField, Tooltip } from 'xantoom-desi
 </script>
 ```
 
-Fonts: [Google Sans Flex and Google Sans Code](https://fonts.google.com/specimen/Google+Sans+Flex), both under the SIL
-Open Font License. Self-host them (`@fontsource-variable/google-sans-flex/rond.css` and
-`@fontsource-variable/google-sans-code/wght.css`); the stacks fall back to system fonts. The grounds, text and hues
+Fonts: [Geist and Geist Mono](https://vercel.com/font), both under the SIL Open Font License. Self-host them
+(`@fontsource-variable/geist/wght.css` and `@fontsource-variable/geist-mono/wght.css`); the stacks fall back to system
+fonts. The grounds, text and hues
 start from [Catppuccin](https://catppuccin.com) (MIT): Latte in light, Macchiato in dark.
 
 ## Themes
 
-| Theme | Hue | Letters | Character |
+| Theme | Hue | Corners | Character |
 | --- | --- | --- | --- |
-| `xantoom` | peach | the roundest | the default |
-| `vixion` | pink | round | soft, the roundest corners |
-| `vixely` | blue | nearly sharp | precise |
-| `vexode` | teal | sharp | calm, the sharpest corners |
-| `vixeeny` | lavender | half round | neutral |
+| `xantoom` | peach | as drawn (1) | the default |
+| `vixion` | pink | the softest (1.15) | soft |
+| `vixely` | blue | sharp (0.85) | precise |
+| `vexode` | teal | sharp (0.85) | calm |
+| `vixeeny` | lavender | a little sharp (0.9) | neutral |
 
 A new app takes a free hue from the registry in
 [`new-app.md`](skills/xantoom-design/references/new-app.md), adds `tokens/themes/<app>.tokens.json`, and passes the
@@ -118,5 +118,5 @@ The tokens (`tokens/`, [DTCG 2025.10](https://www.designtokens.org/tr/2025.10/fo
 
 ## Licence
 
-MIT © Xantoom. Google Sans Flex and Google Sans Code are not included; they are under the SIL Open Font License 1.1.
+MIT © Xantoom. Geist and Geist Mono are not included; they are under the SIL Open Font License 1.1.
 The palette starts from Catppuccin, MIT © Catppuccin.

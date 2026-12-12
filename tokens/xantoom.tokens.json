@@ -535,9 +535,9 @@
 		"sans": {
 			"$type": "fontFamily",
 			"$value": [
-				"Google Sans Flex Variable",
-				"Google Sans Flex",
-				"Google Sans Flex Fallback",
+				"Geist Variable",
+				"Geist",
+				"Geist Fallback",
 				"system-ui",
 				"-apple-system",
 				"Segoe UI",
@@ -551,8 +551,8 @@
 		"mono": {
 			"$type": "fontFamily",
 			"$value": [
-				"Google Sans Code Variable",
-				"Google Sans Code",
+				"Geist Mono Variable",
+				"Geist Mono",
 				"ui-monospace",
 				"Menlo",
 				"Consolas",

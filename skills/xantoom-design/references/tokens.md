@@ -28,7 +28,7 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 | `--x-disabled` | The one fade of whatever cannot be used now (0.5), with `cursor: not-allowed` |
 | `--x-scrollbar-thumb`, `--x-scrollbar-track` | Scrollbar colours (thumb 3:1 on every surface); set them on a box to restyle its scrollbar |
 | `--x-selection`, `--x-ring` | Text selection, focus outline (`outline: var(--x-ring)`) |
-| `--x-font-sans`, `--x-font-mono` | Google Sans Flex (weight and roundness axes) and Google Sans Code, then system fonts |
+| `--x-font-sans`, `--x-font-mono` | Geist and Geist Mono (variable weight), then system fonts |
 | `--x-weight-regular`, `--x-weight-medium`, `--x-weight-bold` | 400, 500, 600, and no other. Regular: everything else. Medium: what is pressed, a label, the current item. Bold: titles and key figures. When more than a third of a screen is heavier than regular, nothing stands out |
 | `--x-text-xs`, `-sm`, `-md`, `-xl`, `-3xl`, `-5xl` | Six sizes: 12, 14, 16, 20, 30 and 52 px (0.75 to 3.25 rem). An app's interface is `sm` (`body { font-size: var(--x-text-sm) }`); `md` is for text to read: a page of a site, an editor, a note |
 | `--x-text-display` | Fluid hero size, from 3xl to 5xl |
@@ -50,7 +50,6 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 | `--x-accent` | Accent text, links, focus ring, selected tab, thin marks (4.5:1 on every surface) |
 | `--x-brand` (`--x-brand-1..3`) | The logo gradient. Decorative only |
 | `--x-radius`, `--x-density` | Knobs multiplying radii and spaces. Density is 1 in every theme |
-| `--x-round` | The roundness of the letters (Google Sans Flex `ROND`, 0 to 100): the same family, each app's own voice |
 
 The default stylesheet carries the `xantoom` theme. An app loads its own after it. To show several themes on one page
 (a picker, a preview), load `dist/themes/all.css` and set `data-x-theme="<app>"` on a container.

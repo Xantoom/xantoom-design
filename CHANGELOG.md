@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.27.0
+
+Changed:
+
+- Geist and Geist Mono are the signature's fonts again, in place of Google Sans Flex and Google Sans Code: compared
+  side by side in the demo with Google Sans Flex, Inter, IBM Plex Sans, Figtree, Manrope, Atkinson Hyperlegible Next,
+  the system's font and the browser's, Geist read best. Arial waits in its place, scaled to its metrics (`Geist
+  Fallback`), so the text does not reflow when it arrives.
+- Each app's own roundness of the letters goes with Google Sans Flex: `--x-round` and the themes' `shape.round` are
+  removed. An app's theme is its hue and its radius.
+- Lint `old-font` now finds Google Sans Flex and Google Sans Code (packages, file names, family names), `--x-round`
+  and the `ROND` axis, as well as Inter and JetBrains Mono.
+
+Fixed:
+
+- A scrollbar's thumb vanished under the mouse: Chromium parses `::-webkit-scrollbar-thumb:is(:hover, :active)` but
+  never matches it. Each state is its own selector, and a test forbids `:is()` and `:where()` after a scrollbar
+  pseudo-element. The page's own bar stays while the mouse is on it or at the edge, and fades once it leaves.
+
+Added:
+
+- The demo's "Aa" menu compares fonts on every page: Geist, Google Sans Flex, Inter, IBM Plex Sans, Figtree, Manrope,
+  Atkinson Hyperlegible Next, the system's font and the browser's.
+
+**In apps:** Replace `@fontsource-variable/google-sans-flex` and `@fontsource-variable/google-sans-code` with
+`@fontsource-variable/geist` and `@fontsource-variable/geist-mono` (`bun add -d --exact`), import
+`@fontsource-variable/geist/wght.css` and `@fontsource-variable/geist-mono/wght.css`, and rename any preloaded or cached
+file to `geist-latin-wght-normal` and `geist-mono-latin-wght-normal`. Delete any use of `--x-round` or the `ROND` axis.
+`bunx xantoom-design lint` lists each place.
+
 ## 0.26.1
 
 Fixed:

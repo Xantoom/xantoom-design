@@ -10,7 +10,6 @@
 		--x-accent: light-dark(#994b84, #f5bde6);
 		--x-radius: 1.15;
 		--x-density: 1;
-		--x-round: 60;
 		--x-fill: linear-gradient(115deg, var(--x-fill-1), var(--x-fill-2) 48%, var(--x-fill-3));
 		--x-brand: linear-gradient(115deg, var(--x-brand-1), var(--x-brand-2) 48%, var(--x-brand-3));
 	}

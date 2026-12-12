@@ -83,7 +83,7 @@ for (const file of themes) {
 			});
 		}
 		test('sets every theme token', () => {
-			for (const name of ['--x-brand-1', '--x-brand-2', '--x-brand-3', '--x-on-fill', '--x-accent', '--x-shape-radius', '--x-shape-density', '--x-shape-round'])
+			for (const name of ['--x-brand-1', '--x-brand-2', '--x-brand-3', '--x-on-fill', '--x-accent', '--x-shape-radius', '--x-shape-density'])
 				expect(theme.has(name)).toBe(true);
 		});
 		test('fills with one solid colour: the gradient is the logo\'s alone', () => {
@@ -96,9 +96,3 @@ for (const file of themes) {
 		});
 	});
 }
-
-test('each app has its own roundness of the letters, 20 apart at least', async () => {
-	const rounds = await Promise.all(themes.map(async (file) => (await load(`tokens/themes/${file}`)).get('--x-shape-round')?.value as number));
-	const sorted = rounds.toSorted((a, b) => a - b);
-	for (let i = 1; i < sorted.length; i++) expect(sorted[i]! - sorted[i - 1]!).toBeGreaterThanOrEqual(20);
-});

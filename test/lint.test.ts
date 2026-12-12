@@ -43,7 +43,9 @@ describe('lint', () => {
 		['old-font', 'vite.config.ts', "preloadFonts: ['inter-latin-opsz-normal.woff2'],"],
 		['old-font', 'sw.ts', 'const FONT = /(inter|jetbrains-mono)-cyrillic/;'],
 		['old-font', 'astro.config.mjs', 'name: "Inter",'],
-		['old-font', 'main.tsx', "import '@fontsource-variable/geist/wght.css';"],
+		['old-font', 'main.tsx', "import '@fontsource-variable/google-sans-flex/rond.css';"],
+		['old-font', 'vite.config.ts', "preloadFonts: ['google-sans-flex-latin-rond-normal.woff2'],"],
+		['old-font', 'a.css', 'h1 { font-variation-settings: "ROND" var(--x-round); }'],
 		['old-radius', 'a.css', '.sheet { border-radius: var(--x-radius-xl); }'],
 		['old-radius', 'a.tsx', '<div className="rounded-2xl border">'],
 		['one-way', 'a.tsx', '<p className="ml-2">a</p>'],
@@ -56,6 +58,7 @@ describe('lint', () => {
 	for (const [rule, file, text] of BAD) test(`finds ${rule} in ${text}`, () => expect(ids(file, text)).toContain(rule));
 
 	const GOOD: [string, string][] = [
+		['main.tsx', "import '@fontsource-variable/geist/wght.css';"],
 		['a.tsx', '<div className="rounded-lg border">'],
 		['a.css', ':root { --live: #e5262f; }'],
 		['a.css', '.a { mask-image: linear-gradient(#000, transparent); color: oklch(0.6 0.1 var(--hue)); }'],

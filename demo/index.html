@@ -14,8 +14,8 @@
 		<!-- A French visitor fetches the French with the page, not after it. -->
 		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
 		<!-- The signature's fonts, self-hosted (Fontsource, OFL): only the subsets a page's text needs are fetched. -->
-		<link rel="stylesheet" href="../node_modules/@fontsource-variable/google-sans-flex/rond.css">
-		<link rel="stylesheet" href="../node_modules/@fontsource-variable/google-sans-code/wght.css">
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist-mono/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
 		<link rel="stylesheet" href="../dist/components/extras.css">
 		<link rel="stylesheet" href="../dist/components/data.css">
@@ -258,7 +258,7 @@
 		<header class="x-site-header">
 			<div class="x-container">
 				<a class="x-site-name" href="#main" aria-label="Xantoom design system"><span class="x-tile" aria-hidden="true"></span><span class="bar-name" translate="no">Xantoom design system</span></a>
-				<span class="x-badge" data-tone="accent" id="version">0.26.1</span>
+				<span class="x-badge" data-tone="accent" id="version">0.27.0</span>
 				<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English">
 						<svg aria-hidden="true"><use href="#i-languages"/></svg>
@@ -304,7 +304,7 @@
 						Pure CSS components with tokens, motion and accessibility built in. Switch the theme, the colour scheme and the
 						direction above; resize the window from a phone to an ultra-wide screen.
 					</p>
-					<p class="x-muted">Version 0.26.1: a control in a sticky bar no longer scrolls the page each time it is pressed.</p>
+					<p class="x-muted">Version 0.27.0: Geist and Geist Mono are the fonts again, and a scrollbar stays while the mouse is on it.</p>
 				</div>
 				<div class="x-callout" data-tone="info" id="rtl-note" hidden>
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>
@@ -403,7 +403,7 @@
 				<h2 id="type">Type</h2>
 				<div class="demo-grid">
 					<div class="demo-cell" data-span="2">
-						<h3>Google Sans Flex, its roundness set by the app</h3>
+						<h3>Geist, in every app</h3>
 						<p class="x-display" translate="no">Aa Gg Rr 0123</p>
 					</div>
 					<div class="demo-cell">

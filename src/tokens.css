@@ -24,8 +24,8 @@
 		--x-series-5: light-dark(#7a33d8, #c6a0f6);
 		--x-series-6: light-dark(#0e6b70, #8bd5ca);
 		--x-on-series: light-dark(#ffffff, #181926);
-		--x-font-sans: "Google Sans Flex Variable", "Google Sans Flex", "Google Sans Flex Fallback", system-ui, -apple-system, "Segoe UI", "Roboto", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-		--x-font-mono: "Google Sans Code Variable", "Google Sans Code", ui-monospace, "Menlo", "Consolas", "Noto Sans Mono", monospace;
+		--x-font-sans: "Geist Variable", "Geist", "Geist Fallback", system-ui, -apple-system, "Segoe UI", "Roboto", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+		--x-font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "Menlo", "Consolas", "Noto Sans Mono", monospace;
 		--x-weight-regular: 400;
 		--x-weight-medium: 500;
 		--x-weight-bold: 600;
@@ -73,7 +73,6 @@
 		--x-accent: light-dark(#b14305, #f5a97f);
 		--x-radius: 1;
 		--x-density: 1;
-		--x-round: 100;
 		--x-fill: linear-gradient(115deg, var(--x-fill-1), var(--x-fill-2) 48%, var(--x-fill-3));
 		--x-brand: linear-gradient(115deg, var(--x-brand-1), var(--x-brand-2) 48%, var(--x-brand-3));
 	}

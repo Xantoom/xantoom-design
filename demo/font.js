@@ -1,4 +1,4 @@
-// The demo's font menu, in the bar of every page: Google Sans Flex (the design system's), a few other free fonts, the
+// The demo's font menu, in the bar of every page: Geist (the design system's), a few other free fonts, the
 // operating system's interface font (system-ui) or the browser's own sans-serif (the one set in its settings), to
 // compare them on any screen. Not part of the design system: an app keeps one font.
 
@@ -9,9 +9,9 @@ const ui = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-seri
 // Free for commercial use (SIL Open Font License), self-hosted from Fontsource, each loaded only once chosen. The
 // paths are written out whole: the public site's build swaps each for its asset.
 const FONTS = {
-	flex: { name: () => 'Google Sans Flex' },
+	geist: { name: () => 'Geist' },
 	// x-lint-ignore old-font: one of the fonts the menu compares
-	geist: { name: () => 'Geist', family: `"Geist Variable", ${ui}`, css: '../node_modules/@fontsource-variable/geist/wght.css' },
+	flex: { name: () => 'Google Sans Flex', family: `"Google Sans Flex Variable", ${ui}`, css: '../node_modules/@fontsource-variable/google-sans-flex/rond.css' },
 	// x-lint-ignore old-font: one of the fonts the menu compares
 	inter: { name: () => 'Inter', family: `"Inter Variable", ${ui}`, css: '../node_modules/@fontsource-variable/inter/wght.css' },
 	plex: { name: () => 'IBM Plex Sans', family: `"IBM Plex Sans Variable", ${ui}`, css: '../node_modules/@fontsource-variable/ibm-plex-sans/wght.css' },
@@ -25,9 +25,9 @@ const FONTS = {
 const stored = () => {
 	try {
 		const value = localStorage.getItem(KEY);
-		return value in FONTS ? value : 'flex';
+		return value in FONTS ? value : 'geist';
 	} catch {
-		return 'flex'; // Private window: the choice lasts for this visit.
+		return 'geist'; // Private window: the choice lasts for this visit.
 	}
 };
 
@@ -71,7 +71,7 @@ export function fontSwitch() {
 			font = value;
 			apply(font);
 			try {
-				if (font === 'flex') localStorage.removeItem(KEY);
+				if (font === 'geist') localStorage.removeItem(KEY);
 				else localStorage.setItem(KEY, font);
 			} catch {
 				// Private window.
