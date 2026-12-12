@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-x-theme="vexode">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
+		<title>Beta overview · Vexode</title>
+		<meta name="description" content="An admin page: what needs an answer first, then the tables; the figures said in sentences.">
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
+		<script src="../dist/theme-head.js"></script>
+		<!-- A French visitor fetches the French with the page, not after it. -->
+		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/google-sans-flex/rond.css">
+		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/components/data.css">
+		<link rel="stylesheet" href="../dist/themes/all.css">
+		<style>
+			@layer x, demo;
+
+			@layer demo {
+
+				.admin {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					gap: var(--x-space-10);
+					padding-block: var(--x-space-6) var(--x-space-16);
+
+					@media (width >= 56rem) {
+						grid-template-columns: 13rem minmax(0, 1fr);
+						align-items: start;
+					}
+				}
+
+				.admin-nav {
+					display: flex;
+					flex-wrap: wrap;
+					gap: var(--x-space-1);
+
+					@media (width >= 56rem) {
+						position: sticky;
+						inset-block-start: calc(4rem + var(--x-space-6));
+						flex-direction: column;
+					}
+				}
+
+				.admin-main {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					gap: var(--x-space-10);
+					min-inline-size: 0;
+				}
+
+				.admin-two {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					gap: var(--x-space-10);
+
+					@media (width >= 80rem) {
+						grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+					}
+				}
+
+				.chart {
+					inline-size: 100%;
+					block-size: auto;
+
+					& .grid {
+						stroke: var(--x-line);
+					}
+
+					& .s1 {
+						fill: var(--x-series-1);
+					}
+
+					& .s2 {
+						fill: var(--x-series-6);
+					}
+
+					& text {
+						fill: var(--x-fg-muted);
+						/* x-lint-ignore type-scale: in the chart's own units, which scale with it (about 14 px on a wide screen). */
+						font-size: 9px;
+					}
+				}
+
+				.authors {
+					& > li {
+						display: flex;
+						align-items: center;
+						gap: var(--x-space-3);
+					}
+
+					& .author {
+						display: grid;
+						flex: 1;
+						min-inline-size: 0;
+
+						& > span {
+							color: var(--x-fg-muted);
+							font-size: var(--x-text-sm);
+						}
+					}
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a class="x-skip-link" href="#main">Skip to content</a>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4"/></symbol>
+			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3ZM12 9v4M12 17h.01"/></symbol>
+			<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+			<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+			<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+			<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+			<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+			<symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.1 6 9.9 4 3 7v13l6.9-3 4.2 2L21 16V3Z"/><path d="M9.9 4v13M14.1 6v13"/></symbol>
+			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
+			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
+		</svg>
+		<header class="x-site-header">
+			<div class="x-container" data-width="wide">
+				<a class="x-site-name" href="#main"><span data-brand="vexode"></span><span translate="no">Vexode</span></a>
+				<div data-end>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
+					<div class="x-menu" id="ui-lang" popover>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+					</div>
+					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
+						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
+						<svg data-v="system" aria-hidden="true"><use href="#i-system"/></svg>
+						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
+						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
+					</button>
+				</div>
+			</div>
+		</header>
+		<main class="x-container" data-width="wide" id="main">
+			<div class="admin">
+				<nav class="admin-nav" aria-label="Admin">
+					<a class="x-navlink" href="#main" aria-current="page"><svg aria-hidden="true"><use href="#i-gauge"/></svg>Overview</a>
+					<a class="x-navlink" href="#reports"><svg aria-hidden="true"><use href="#i-flag"/></svg>Reports</a>
+					<a class="x-navlink" href="#authors"><svg aria-hidden="true"><use href="#i-users"/></svg>Authors</a>
+					<a class="x-navlink" href="#main"><svg aria-hidden="true"><use href="#i-book"/></svg>Books</a>
+					<a class="x-navlink" href="#main"><svg aria-hidden="true"><use href="#i-settings"/></svg>Settings</a>
+				</nav>
+				<div class="admin-main">
+					<div class="x-stack" data-gap="2">
+						<h1>Beta overview</h1>
+						<p class="x-muted">Week of 7 December</p>
+					</div>
+					<div class="x-callout" data-tone="warning" role="status"><svg aria-hidden="true"><use href="#i-alert"/></svg><p><strong>3 reports wait for an answer.</strong> The oldest is 2 days old; authors expect one within 3.</p></div>
+					<p class="x-prose">This week, <strong>38 authors</strong> joined the beta, 12 more than last week, and <strong>9 books</strong> were published. 214 books are now open to readers; 6 of them took a map.</p>
+					<section class="x-stack" data-gap="3" id="reports" aria-labelledby="reports-title">
+						<header class="x-card-head"><h2 id="reports-title">Reports <span class="x-count">3</span></h2></header>
+						<div class="x-table-scroll" role="region" aria-labelledby="reports-title" tabindex="0">
+							<table class="x-table">
+								<thead><tr><th scope="col">Book</th><th scope="col">Reason</th><th scope="col">Reported</th><th scope="col" data-numeric><span class="x-visually-hidden">Action</span></th></tr></thead>
+								<tbody>
+								<tr><td><strong>The Salt Kingdoms</strong></td><td>Copied from another author</td><td>2 days ago</td><td data-numeric><button class="x-button" data-size="sm" type="button">Review</button></td></tr>
+								<tr><td><strong>Ashfall</strong></td><td>Violent content without a warning</td><td>1 day ago</td><td data-numeric><button class="x-button" data-size="sm" type="button">Review</button></td></tr>
+								<tr><td><strong>Under Two Moons</strong></td><td>Spam in the comments</td><td>3 hours ago</td><td data-numeric><button class="x-button" data-size="sm" type="button">Review</button></td></tr>
+								</tbody>
+							</table>
+						</div>
+					</section>
+					<div class="admin-two">
+						<section class="x-stack" data-gap="3" aria-labelledby="chart-title">
+							<h2 id="chart-title">New authors and readers each week</h2>
+							<ul class="x-legend"><li data-series="1">Authors</li><li data-series="6">Readers</li></ul>
+							<svg class="chart" viewBox="0 0 370 176" role="img" aria-labelledby="chart-title chart-desc"><desc id="chart-desc">Authors went from 12 to 38 a week since October, readers from 40 to 90.</desc><path class="grid" d="M0 150H370M0 100H370M0 50H370"/><rect class="s2" x="18" y="110" width="16" height="40" rx="3"/><rect class="s1" x="36" y="138" width="16" height="12" rx="3"/><rect class="s2" x="62" y="106" width="16" height="44" rx="3"/><rect class="s1" x="80" y="135" width="16" height="15" rx="3"/><rect class="s2" x="106" y="111" width="16" height="39" rx="3"/><rect class="s1" x="124" y="139" width="16" height="11" rx="3"/><rect class="s2" x="150" y="98" width="16" height="52" rx="3"/><rect class="s1" x="168" y="132" width="16" height="18" rx="3"/><rect class="s2" x="194" y="90" width="16" height="60" rx="3"/><rect class="s1" x="212" y="129" width="16" height="21" rx="3"/><rect class="s2" x="238" y="92" width="16" height="58" rx="3"/><rect class="s1" x="256" y="131" width="16" height="19" rx="3"/><rect class="s2" x="282" y="79" width="16" height="71" rx="3"/><rect class="s1" x="300" y="124" width="16" height="26" rx="3"/><rect class="s2" x="326" y="60" width="16" height="90" rx="3"/><rect class="s1" x="344" y="112" width="16" height="38" rx="3"/><text x="35" y="168" text-anchor="middle">19 Oct</text><text x="79" y="168" text-anchor="middle">26 Oct</text><text x="123" y="168" text-anchor="middle">2 Nov</text><text x="167" y="168" text-anchor="middle">9 Nov</text><text x="211" y="168" text-anchor="middle">16 Nov</text><text x="255" y="168" text-anchor="middle">23 Nov</text><text x="299" y="168" text-anchor="middle">30 Nov</text><text x="343" y="168" text-anchor="middle">7 Dec</text></svg>
+						</section>
+						<section class="x-stack" data-gap="3" id="authors" aria-labelledby="authors-title">
+							<h2 id="authors-title">Newest authors</h2>
+							<ul class="x-list authors">
+						<li><span class="x-avatar" data-size="sm" data-hue style="--x-hue: 145" aria-hidden="true">LF</span><span class="author"><strong>Léa Fontaine</strong><span>The Salt Kingdoms</span></span><span class="x-muted">3 worlds</span></li>
+						<li><span class="x-avatar" data-size="sm" data-hue style="--x-hue: 300" aria-hidden="true">HM</span><span class="author"><strong>Hugo Marchal</strong><span>Ashfall</span></span><span class="x-muted">1 world</span></li>
+						<li><span class="x-avatar" data-size="sm" data-hue style="--x-hue: 28" aria-hidden="true">YB</span><span class="author"><strong>Yanis Benali</strong><span>Glass Rivers</span></span><span class="x-muted">2 worlds</span></li>
+							</ul>
+						</section>
+					</div>
+				</div>
+			</div>
+		</main>
+		<footer class="x-site-footer" data-line>
+			<div class="x-container">
+				<p>Each page in the theme of its app.</p>
+				<nav aria-label="Page types">
+					<a href="./">Every component</a>
+					<a href="./list.html">List and detail</a>
+					<a href="./settings.html">Settings</a>
+					<a href="./admin.html" aria-current="page">Admin</a>
+					<a href="./sign-in.html">Sign in</a>
+					<a href="./changelog.html">Text: a changelog</a>
+					<a href="./pricing.html">Pricing</a>
+					<a href="./offline.html">Offline</a>
+					<a href="./404.html">Page not found</a>
+				</nav>
+			</div>
+		</footer>
+		<script type="module" src="./pages.js"></script>
+	</body>
+</html>

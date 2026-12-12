@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-x-theme="xantoom">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
+		<title>Changelog · xantoom.dev</title>
+		<meta name="description" content="A page to read: the design system's changelog, one section per version, newest first.">
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
+		<script src="../dist/theme-head.js"></script>
+		<!-- A French visitor fetches the French with the page, not after it. -->
+		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/google-sans-flex/rond.css">
+		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/components/prose.css">
+		<link rel="stylesheet" href="../dist/themes/all.css">
+		<style>
+			@layer x, demo;
+
+			@layer demo {
+
+				.reading {
+					padding-block: var(--x-space-10) var(--x-space-16);
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a class="x-skip-link" href="#main">Skip to content</a>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4"/></symbol>
+			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
+			<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
+			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
+		</svg>
+		<header class="x-site-header">
+			<div class="x-container">
+				<a class="x-site-name" href="#main"><span class="x-tile" aria-hidden="true"></span><span translate="no">xantoom.dev</span></a>
+				<div data-end>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
+					<div class="x-menu" id="ui-lang" popover>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+					</div>
+					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
+						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
+						<svg data-v="system" aria-hidden="true"><use href="#i-system"/></svg>
+						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
+						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
+					</button>
+				</div>
+			</div>
+		</header>
+		<main class="x-container" data-width="narrow" id="main">
+			<article class="x-prose x-stack reading" data-gap="10">
+				<div class="x-stack" data-gap="2"><h1>Changelog</h1>
+				<p class="x-muted">What changed in the design system, newest first. Each version says what an app does to follow it.</p></div>
+				<section class="x-stack" data-gap="3" aria-labelledby="v0-24-0">
+				<div class="x-stack" data-gap="1"><h2 id="v0-24-0">0.24.0 <a class="x-anchor" href="#v0-24-0" aria-label="Link to this section" data-copied="Link copied">#</a></h2>
+				<p class="x-muted"><time datetime="2026-12-12">12 December 2026</time></p></div>
+				<p>A new signature, drawn from what the apps are, and fewer components.</p>
+				<ul>
+					<li>The grounds, the text and the hues start from Catppuccin: Latte in light, Macchiato in dark.</li>
+					<li>Google Sans Flex replaces Geist; each app sets how round its letters are.</li>
+					<li>Every button is a pill. The gradient belongs to the logo alone.</li>
+					<li>Twenty parts no app used, or one alone, are gone.</li>
+				</ul>
+				<div class="x-code"><pre><code>bun add github:Xantoom/xantoom-design#v0.24.0</code></pre><button class="x-button x-code-copy" data-variant="ghost" data-size="sm" data-icon type="button" aria-label="Copy" data-copied="Copied"><svg aria-hidden="true"><use href="#i-copy"/></svg><svg aria-hidden="true"><use href="#i-check"/></svg></button></div>
+				</section>
+				<section class="x-stack" data-gap="3" aria-labelledby="v0-23-1">
+				<div class="x-stack" data-gap="1"><h2 id="v0-23-1">0.23.1 <a class="x-anchor" href="#v0-23-1" aria-label="Link to this section" data-copied="Link copied">#</a></h2>
+				<p class="x-muted"><time datetime="2026-12-11">11 December 2026</time></p></div>
+				<p>A fix for the lint.</p>
+				<ul>
+					<li>A path named on the command line is linted even when git ignores it.</li>
+				</ul>
+				</section>
+				<section class="x-stack" data-gap="3" aria-labelledby="v0-23-0">
+				<div class="x-stack" data-gap="1"><h2 id="v0-23-0">0.23.0 <a class="x-anchor" href="#v0-23-0" aria-label="Link to this section" data-copied="Link copied">#</a></h2>
+				<p class="x-muted"><time datetime="2026-12-11">11 December 2026</time></p></div>
+				<p>Submenus, and many fixes to forms.</p>
+				<ul>
+					<li>A menu item can open its own menu, by a click, a short hover or the arrow keys.</li>
+					<li>Typing in a menu goes to the item that starts with those letters.</li>
+					<li>A required select holds the form back with the browser's own message.</li>
+				</ul>
+				</section>
+			</article>
+		</main>
+		<footer class="x-site-footer" data-line>
+			<div class="x-container">
+				<p>Each page in the theme of its app.</p>
+				<nav aria-label="Page types">
+					<a href="./">Every component</a>
+					<a href="./list.html">List and detail</a>
+					<a href="./settings.html">Settings</a>
+					<a href="./admin.html">Admin</a>
+					<a href="./sign-in.html">Sign in</a>
+					<a href="./changelog.html" aria-current="page">Text: a changelog</a>
+					<a href="./pricing.html">Pricing</a>
+					<a href="./offline.html">Offline</a>
+					<a href="./404.html">Page not found</a>
+				</nav>
+			</div>
+		</footer>
+		<script type="module" src="./pages.js"></script>
+		<script type="module">
+			import { copies } from '../dist/extras.js';
+			copies();
+		</script>
+	</body>
+</html>

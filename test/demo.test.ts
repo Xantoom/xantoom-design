@@ -10,6 +10,8 @@ const react = await read('demo/react.tsx');
 const reactSource = (await Promise.all(readdirSync(join(ROOT, 'src/react')).map((f) => read(`src/react/${f}`)))).join('\n');
 const SKILL = 'skills/xantoom-design';
 const families = readdirSync(join(ROOT, SKILL, 'references/components')).map((f) => `${SKILL}/references/components/${f}`);
+// Every page of the demo: the catalogue's page types, each a whole screen of one app.
+const PAGE_TYPES = readdirSync(join(ROOT, 'demo')).filter((f) => f.endsWith('.html') && f !== 'index.html');
 const reference = (await Promise.all([`${SKILL}/references/components.md`, ...families].map(read))).join('\n');
 const { version } = (await Bun.file(join(ROOT, 'package.json')).json()) as { version: string };
 
@@ -33,7 +35,7 @@ describe('demo', () => {
 		for (const [en, text] of Object.entries(fr)) expect([en, [...text.matchAll(/\{\w+\}/g)].join()]).toEqual([en, [...en.matchAll(/\{\w+\}/g)].join()]);
 	});
 
-	test('has a French text for every English one of the page', async () => {
+	test('has a French text for every English one of the pages', async () => {
 		const { fr } = (await import('../demo/fr.js')) as { fr: Record<string, string> };
 		// Names, codes and token names stay as they are in every language.
 		const KEEP = /^(x-|sunken$|stage$|xantoom\.dev$|Vixion$|Vixely$|Vexode$|Vixeeny$|LTR$|RTL$|fill$|brand$|accent$|bg$|surface$|raised$|success$|warning$|danger$|info$|Aster$|Nyx$|Orin$|Vale$|Ilse$|Teo$|Mira$|Kai$|ASS$|SRT$|VTT$|MKV$|Opus$|FR$|MA$|YB$|LF$|HM$|Deutsch$|Italiano$|Español$|English$|Français$|Mila Arnaud$|Yanis Benali$|Léa Fontaine$|Hugo Marchal$|[\w-]+\.(mp4|webm|srt|css)$)/;
@@ -46,7 +48,7 @@ describe('demo', () => {
 				element: (e) => { if (!skip) for (const a of ATTRS) { const v = e.getAttribute(a); if (v) found.add(v.replace(/\s+/g, ' ').trim()); } },
 				text: (t) => { const v = t.text.replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); if (!skip && v) found.add(v); },
 			})
-			.transform(new Response(html + (await read('demo/404.html'))))
+			.transform(new Response(html + (await Promise.all(PAGE_TYPES.map((name) => read(`demo/${name}`)))).join('')))
 			.text();
 		const missing = [...found].filter((v) => /[a-z]{2}/i.test(v) && !KEEP.test(v) && !(v in fr));
 		expect(missing).toEqual([]);

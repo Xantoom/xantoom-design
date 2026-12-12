@@ -1,7 +1,7 @@
 // `bun run site`: the demo as a static site in site/, served by Cloudflare Workers (wrangler.jsonc).
 // Every page gets one stylesheet, its theme script inline and module preloads; every asset a content hash in its
 // name, so _headers can cache it for a year. React is fetched only when its section nears the screen.
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { basename, dirname, extname, join } from 'node:path';
 import { bundle, transform } from 'lightningcss';
 import { bundleReact } from '../demo/bundle.ts';
@@ -61,12 +61,21 @@ const modules: Record<string, () => Promise<string>> = {
 	'../dist/xantoom.js': () => asset(join(ROOT, 'dist/xantoom.js'), () => Bun.file(join(ROOT, 'dist/xantoom.js')).text()),
 	'../dist/extras.js': () => asset(join(ROOT, 'dist/extras.js'), () => Bun.file(join(ROOT, 'dist/extras.js')).text()),
 	'../dist/theme.js': () => asset(join(ROOT, 'dist/theme.js'), () => Bun.file(join(ROOT, 'dist/theme.js')).text()),
+	'../dist/brand.js': () => asset(join(ROOT, 'dist/brand.js'), () => Bun.file(join(ROOT, 'dist/brand.js')).text()),
 	// The French, fetched by i18n.js only for a French page (and early by the page's head for a French visitor).
 	'./fr.js': () => asset(join(DEMO, 'fr.js'), () => minified(join(DEMO, 'fr.js'))),
 	'./i18n.js': () =>
 		asset(join(DEMO, 'i18n.js'), async () => {
 			const fr = await modules['./fr.js']!();
 			return (await minified(join(DEMO, 'i18n.js'), ['./fr.js'])).replace(/(["'])\.\/fr\.js\1/g, `"${fr}"`);
+		}),
+	// What every page type shares (the theme switch, the language menu, the logo), its imports pointed at their assets.
+	'./pages.js': () =>
+		asset(join(DEMO, 'pages.js'), async () => {
+			const shared = ['../dist/xantoom.js', '../dist/brand.js', '../dist/theme.js', './i18n.js'];
+			let js = await minified(join(DEMO, 'pages.js'), shared);
+			for (const specifier of shared) js = js.replace(new RegExp(`(["'])${specifier.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\1`, 'g'), `"${await modules[specifier]!()}"`);
+			return js;
 		}),
 	'./react.js': async () => {
 		const shared = { js: await modules['../dist/xantoom.js']!(), theme: await modules['../dist/theme.js']!(), i18n: await modules['./i18n.js']!() };
@@ -161,10 +170,10 @@ async function page(name: string, split = false): Promise<void> {
 	// Modules by their hashed URLs; the ones the page imports at once are preloaded.
 	const preload: string[] = [];
 	for (const [specifier, url] of Object.entries(modules)) {
-		const quoted = new RegExp(`'${specifier.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}'`, 'g');
+		const quoted = new RegExp(`(['"])${specifier.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\1`, 'g');
 		if (!quoted.test(html)) continue;
 		const target = await url();
-		html = html.replace(quoted, `'${target}'`);
+		html = html.replace(quoted, `$1${target}$1`);
 		// React and the French load on demand: never preloaded for every visitor.
 		if (specifier !== './react.js' && specifier !== './fr.js') preload.push(`<link rel="modulepreload" href="${target}">`);
 	}
@@ -175,12 +184,14 @@ async function page(name: string, split = false): Promise<void> {
 
 	// Root-relative links, so the 404 page works at any path; comments and indentation go.
 	html = html.replaceAll('href="favicon.svg', 'href="/favicon.svg');
+	html = html.replace(/href="\.\/([\w-]*\.html)?"/g, (_, file: string | undefined) => `href="/${file ?? ''}"`);
 	html = html.replace(/<!--[\s\S]*?-->/g, '').replace(/^\s+/gm, '').replace(/\n{2,}/g, '\n');
 	await Bun.write(join(OUT, name), html);
 }
 
 await page('index.html', true);
-await page('404.html');
+// The page types: every other page of the demo, 404.html among them.
+for (const name of readdirSync(DEMO).filter((f) => f.endsWith('.html') && f !== 'index.html')) await page(name);
 await Bun.write(join(OUT, 'favicon.svg'), Bun.file(join(DEMO, 'favicon.svg')));
 await Bun.write(
 	join(OUT, '_headers'),

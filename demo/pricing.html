@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-x-theme="vexode">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
+		<title>Plans · Vexode</title>
+		<meta name="description" content="A pricing page: the plans side by side, the same rows in the same order, the differences first.">
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
+		<script src="../dist/theme-head.js"></script>
+		<!-- A French visitor fetches the French with the page, not after it. -->
+		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/google-sans-flex/rond.css">
+		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/themes/all.css">
+		<style>
+			@layer x, demo;
+
+			@layer demo {
+
+				.pricing {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					gap: var(--x-space-16);
+					padding-block: var(--x-space-10) var(--x-space-16);
+				}
+
+				/* Columns under a rule, not boxes. */
+				.plans {
+					display: grid;
+					grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+					gap: var(--x-space-10) var(--x-space-6);
+				}
+
+				.plan {
+					display: grid;
+					align-content: start;
+					gap: var(--x-space-4);
+					padding-block-start: var(--x-space-4);
+					border-block-start: 1px solid var(--x-line);
+
+					/* The plan most people need: its rule takes the app's colour. */
+					&[data-main] {
+						border-block-start: 2px solid var(--x-accent);
+					}
+
+					& > .x-dl {
+						margin-block-start: var(--x-space-2);
+					}
+				}
+
+				.price {
+					display: flex;
+					align-items: baseline;
+					gap: var(--x-space-2);
+
+					& > strong {
+						font-size: var(--x-text-3xl);
+					}
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a class="x-skip-link" href="#main">Skip to content</a>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4"/></symbol>
+			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.1 6 9.9 4 3 7v13l6.9-3 4.2 2L21 16V3Z"/><path d="M9.9 4v13M14.1 6v13"/></symbol>
+			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
+			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
+		</svg>
+		<header class="x-site-header">
+			<div class="x-container">
+				<a class="x-site-name" href="#main"><span data-brand="vexode"></span><span translate="no">Vexode</span></a>
+				<nav aria-label="Main">
+					<a class="x-navlink" href="#main">Worlds</a>
+					<a class="x-navlink" href="#main" aria-current="page">Plans</a>
+					<a class="x-navlink" href="#main">Help</a>
+				</nav>
+				<div data-end>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
+					<div class="x-menu" id="ui-lang" popover>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+					</div>
+					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
+						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
+						<svg data-v="system" aria-hidden="true"><use href="#i-system"/></svg>
+						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
+						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
+					</button>
+					<button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="nav" aria-label="Menu" data-tip="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+					<div class="x-menu" id="nav" popover>
+						<a class="x-menu-item" href="#main">Worlds</a>
+						<a class="x-menu-item" href="#main" aria-current="page">Plans</a>
+						<a class="x-menu-item" href="#main">Help</a>
+					</div>
+				</div>
+			</div>
+		</header>
+		<main class="x-container" id="main">
+			<div class="pricing">
+				<div class="x-stack" data-gap="2" style="max-inline-size: 40rem">
+					<h1>Plans</h1>
+					<p class="x-muted">Write for free. Pay when your world needs more maps, private pages or a team.</p>
+				</div>
+				<div class="plans">
+					<section class="plan" aria-labelledby="p-reader">
+						<h2 id="p-reader">Reader</h2>
+						<p class="price"><strong class="x-tabular">0 €</strong></p>
+						<p class="x-muted">Read every public world, and write one of your own.</p>
+						<button class="x-button" data-block type="button">Choose Reader</button>
+						<dl class="x-dl"><div><dt>Worlds</dt><dd>1 world</dd></div><div><dt>Maps</dt><dd>1 map, up to 20 MB</dd></div><div><dt>Co-authors</dt><dd>Alone</dd></div><div><dt>Pages</dt><dd>Public only</dd></div><div><dt>Export</dt><dd>Markdown</dd></div></dl>
+					</section>
+					<section class="plan" aria-labelledby="p-author" data-main>
+						<h2 id="p-author">Author</h2>
+						<p class="price"><strong class="x-tabular">6 €</strong><span class="x-muted">a month</span></p>
+						<p class="x-muted">For a world that grows: maps, timelines, private pages.</p>
+						<button class="x-button" data-variant="primary" data-block type="button">Choose Author</button>
+						<dl class="x-dl"><div><dt>Worlds</dt><dd>10 worlds</dd></div><div><dt>Maps</dt><dd>20 maps, up to 200 MB each</dd></div><div><dt>Co-authors</dt><dd>Alone</dd></div><div><dt>Pages</dt><dd>Public and private</dd></div><div><dt>Export</dt><dd>Markdown, EPUB and PDF</dd></div></dl>
+					</section>
+					<section class="plan" aria-labelledby="p-studio">
+						<h2 id="p-studio">Studio</h2>
+						<p class="price"><strong class="x-tabular">15 €</strong><span class="x-muted">a month</span></p>
+						<p class="x-muted">For a team writing one world together.</p>
+						<button class="x-button" data-block type="button">Choose Studio</button>
+						<dl class="x-dl"><div><dt>Worlds</dt><dd>Unlimited</dd></div><div><dt>Maps</dt><dd>100 maps, up to 500 MB each</dd></div><div><dt>Co-authors</dt><dd>Up to 8 co-authors</dd></div><div><dt>Pages</dt><dd>Public and private</dd></div><div><dt>Export</dt><dd>Markdown, EPUB and PDF</dd></div></dl>
+					</section>
+				</div>
+				<div class="x-grid" style="--x-min: 18rem">
+					<section class="x-stack" data-gap="3" aria-labelledby="same">
+						<h2 id="same">In every plan</h2>
+						<ul class="x-list"><li>Your worlds stay yours: export them whole, at any time.</li><li>No advertising, and nothing sold about you.</li><li>The editor works offline and syncs when you are back.</li></ul>
+					</section>
+					<section class="x-stack" data-gap="3" aria-labelledby="leave">
+						<h2 id="leave">Leaving</h2>
+						<p class="x-muted">Cancel from your account in two clicks. The plan runs to the end of the month you paid for, then your worlds become read-only. Nothing is deleted for a year.</p>
+					</section>
+				</div>
+				<section class="x-stack" data-gap="3" aria-labelledby="faq" style="max-inline-size: 44rem">
+					<h2 id="faq">Money questions</h2>
+					<details class="x-accordion" name="faq"><summary>Can I change plans later?</summary><div><p>Yes, at any time. Going up costs the difference for the days left; going down applies at the end of the month.</p></div></details>
+					<details class="x-accordion" name="faq"><summary>What happens to my maps if I go back to Reader?</summary><div><p>Nothing is deleted. Worlds beyond the first become read-only until you choose a plan again or export them.</p></div></details>
+					<details class="x-accordion" name="faq"><summary>Do you take VAT?</summary><div><p>Prices include French VAT. A company in the EU with a VAT number pays without it.</p></div></details>
+				</section>
+			</div>
+		</main>
+		<footer class="x-site-footer" data-line>
+			<div class="x-container">
+				<p>Each page in the theme of its app.</p>
+				<nav aria-label="Page types">
+					<a href="./">Every component</a>
+					<a href="./list.html">List and detail</a>
+					<a href="./settings.html">Settings</a>
+					<a href="./admin.html">Admin</a>
+					<a href="./sign-in.html">Sign in</a>
+					<a href="./changelog.html">Text: a changelog</a>
+					<a href="./pricing.html" aria-current="page">Pricing</a>
+					<a href="./offline.html">Offline</a>
+					<a href="./404.html">Page not found</a>
+				</nav>
+			</div>
+		</footer>
+		<script type="module" src="./pages.js"></script>
+	</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-x-theme="vixely">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
+		<title>Export settings · Vixely</title>
+		<meta name="description" content="A settings page: Vixely's export settings, each applied at once, the result's size said as they change.">
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
+		<script src="../dist/theme-head.js"></script>
+		<!-- A French visitor fetches the French with the page, not after it. -->
+		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/google-sans-flex/rond.css">
+		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/themes/all.css">
+		<style>
+			@layer x, demo;
+
+			@layer demo {
+
+				.settings {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					gap: var(--x-space-10);
+					padding-block: var(--x-space-6) var(--x-space-16);
+				}
+
+				/* The consequence of the choices, kept in view while they change. */
+				.estimate {
+					position: sticky;
+					inset-block-start: calc(4rem + var(--x-space-2));
+					z-index: 1;
+					display: flex;
+					align-items: center;
+					gap: var(--x-space-3);
+					padding: var(--x-space-3) var(--x-space-4);
+					border-radius: var(--x-radius-lg);
+					background-color: color-mix(in oklab, var(--x-accent) 12%, var(--x-bg));
+
+					& > svg {
+						flex: none;
+						inline-size: 1.25rem;
+						block-size: 1.25rem;
+						color: var(--x-accent);
+					}
+
+					& strong {
+						font-variant-numeric: tabular-nums;
+					}
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a class="x-skip-link" href="#main">Skip to content</a>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4"/></symbol>
+			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+			<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3ZM12 9v4M12 17h.01"/></symbol>
+			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
+			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
+		</svg>
+		<header class="x-site-header">
+			<div class="x-container">
+				<a class="x-site-name" href="#main"><span data-brand="vixely"></span><span translate="no">Vixely</span></a>
+				<nav aria-label="Main">
+					<a class="x-navlink" href="#main">Editor</a>
+					<a class="x-navlink" href="#main">Presets</a>
+					<a class="x-navlink" href="#main" aria-current="page">Settings</a>
+				</nav>
+				<div data-end>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
+					<div class="x-menu" id="ui-lang" popover>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+					</div>
+					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
+						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
+						<svg data-v="system" aria-hidden="true"><use href="#i-system"/></svg>
+						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
+						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
+					</button>
+					<button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="nav" aria-label="Menu" data-tip="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+					<div class="x-menu" id="nav" popover>
+						<a class="x-menu-item" href="#main">Editor</a>
+						<a class="x-menu-item" href="#main">Presets</a>
+						<a class="x-menu-item" href="#main" aria-current="page">Settings</a>
+					</div>
+				</div>
+			</div>
+		</header>
+		<main class="x-container" data-width="narrow" id="main">
+			<div class="settings">
+				<div class="x-stack" data-gap="2">
+					<h1>Export settings</h1>
+					<p class="x-muted">Each change applies to the next export at once. Nothing to save.</p>
+				</div>
+				<p class="estimate" aria-live="polite"><svg aria-hidden="true"><use href="#i-gauge"/></svg><span>A 10-minute video comes out at about <strong id="estimate">410 MB</strong>.</span></p>
+				<section class="x-settings" aria-labelledby="g-video">
+					<h2 id="g-video">Video</h2>
+					<ul>
+						<li>
+							<span class="x-setting-text"><label for="format">Format</label><small id="format-d">MP4 plays everywhere; MKV is smaller and keeps every track.</small></span>
+							<select class="x-select" id="format" aria-describedby="format-d"><option value="mp4" selected>MP4 (H.264)</option><option value="webm">WebM (VP9)</option><option value="mkv">MKV (H.265)</option></select>
+						</li>
+						<li>
+							<span class="x-setting-text"><label for="quality">Quality</label><small id="quality-d">Balanced is hard to tell from the source.</small></span>
+							<select class="x-select" id="quality" aria-describedby="quality-d"><option value="high">High</option><option value="balanced" selected>Balanced</option><option value="small">Small</option></select>
+						</li>
+						<li>
+							<span class="x-setting-text"><label for="size">Size</label></span>
+							<select class="x-select" id="size"><option value="source">As the source</option><option value="1080" selected>1080p</option><option value="720">720p</option></select>
+						</li>
+					</ul>
+				</section>
+				<section class="x-settings" aria-labelledby="g-audio">
+					<h2 id="g-audio">Sound</h2>
+					<ul>
+						<li>
+							<span class="x-setting-text"><label for="audio">Codec</label><small id="audio-d">Opus sounds better at the same size, in WebM and MKV only.</small></span>
+							<select class="x-select" id="audio" aria-describedby="audio-d"><option value="aac" selected>AAC</option><option value="opus">Opus</option></select>
+						</li>
+						<li>
+							<span class="x-setting-text"><label for="normalize">Even out the volume</label><small id="normalize-d">Quiet and loud parts come closer, like on a streaming site.</small></span>
+							<input type="checkbox" class="x-switch" switch role="switch" id="normalize" aria-describedby="normalize-d" checked>
+						</li>
+					</ul>
+				</section>
+				<section class="x-settings" aria-labelledby="g-subs">
+					<h2 id="g-subs">Subtitles</h2>
+					<ul>
+						<li>
+							<span class="x-setting-text"><label for="burn">Burn into the picture</label><small id="burn-d">Every player shows them, and nobody can turn them off.</small></span>
+							<input type="checkbox" class="x-switch" switch role="switch" id="burn" aria-describedby="burn-d">
+						</li>
+						<li>
+							<span class="x-setting-text"><label for="subformat">File beside the video</label></span>
+							<select class="x-select" id="subformat"><option value="srt" selected>SRT</option><option value="vtt">WebVTT</option><option value="ass">ASS, with its styles</option></select>
+						</li>
+					</ul>
+				</section>
+				<section class="x-settings" aria-labelledby="g-files">
+					<h2 id="g-files">Files</h2>
+					<ul>
+						<li>
+							<span class="x-setting-text"><label for="name">File name</label><small id="name-d">Words in braces are filled in: {title}, {date}, {size}.</small></span>
+							<input class="x-input" data-size="sm" id="name" aria-describedby="name-d" value="{title} {date}" spellcheck="false" style="inline-size: 13rem">
+						</li>
+						<li>
+							<span class="x-setting-text"><label for="open">Show the file when done</label></span>
+							<input type="checkbox" class="x-switch" switch role="switch" id="open" checked>
+						</li>
+					</ul>
+				</section>
+				<section class="x-settings" aria-labelledby="g-reset">
+					<h2 id="g-reset">Start over</h2>
+					<ul>
+						<li>
+							<span class="x-setting-text"><span>Reset every setting</span><small>Your presets and projects stay.</small></span>
+							<button class="x-button" data-variant="danger" type="button" command="show-modal" commandfor="reset">Reset…</button>
+						</li>
+					</ul>
+				</section>
+			</div>
+			<dialog class="x-dialog" id="reset" role="alertdialog" aria-labelledby="reset-title" aria-describedby="reset-text" closedby="any">
+				<div class="x-dialog-head"><h2 id="reset-title">Reset every setting?</h2></div>
+				<div class="x-dialog-body"><p id="reset-text">Exports go back to MP4, balanced quality and 1080p. Your presets and projects stay.</p></div>
+				<div class="x-dialog-actions">
+					<button class="x-button" type="button" command="close" commandfor="reset">Cancel</button>
+					<button class="x-button" data-variant="danger" type="button" command="close" commandfor="reset" id="reset-confirm">Reset</button>
+				</div>
+			</dialog>
+		</main>
+		<footer class="x-site-footer" data-line>
+			<div class="x-container">
+				<p>Each page in the theme of its app.</p>
+				<nav aria-label="Page types">
+					<a href="./">Every component</a>
+					<a href="./list.html">List and detail</a>
+					<a href="./settings.html" aria-current="page">Settings</a>
+					<a href="./admin.html">Admin</a>
+					<a href="./sign-in.html">Sign in</a>
+					<a href="./changelog.html">Text: a changelog</a>
+					<a href="./pricing.html">Pricing</a>
+					<a href="./offline.html">Offline</a>
+					<a href="./404.html">Page not found</a>
+				</nav>
+			</div>
+		</footer>
+		<script type="module" src="./pages.js"></script>
+		<script type="module">
+			import { toast } from '../dist/xantoom.js';
+			import { currentLang, t } from './i18n.js';
+
+			// What a 10-minute video weighs with these settings: the bit rate of each choice, in megabits a second.
+			const RATE = { high: 9, balanced: 5.4, small: 2.8 };
+			const FORMAT = { mp4: 1, webm: 0.82, mkv: 0.7 };
+			const SIZE = { source: 1.6, '1080': 1, '720': 0.5 };
+			const value = (id) => document.getElementById(id).value;
+			const update = () => {
+				const mb = (RATE[value('quality')] * FORMAT[value('format')] * SIZE[value('size')] + 0.16) * 600 / 8;
+				const unit = currentLang() === 'fr' ? 'Mo' : 'MB';
+				document.getElementById('estimate').textContent = `${new Intl.NumberFormat(currentLang()).format(Math.round(mb / 10) * 10)}\u00a0${unit}`;
+			};
+			for (const id of ['quality', 'format', 'size']) document.getElementById(id).addEventListener('change', update);
+			document.addEventListener('demo:lang', update);
+			update();
+			document.getElementById('reset-confirm').addEventListener('click', () => toast(t('Settings reset.'), { timeout: 4000 }));
+		</script>
+	</body>
+</html>

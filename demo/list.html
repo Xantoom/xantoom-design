@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en" data-x-theme="vixion">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
+		<title>Recordings · Vixion</title>
+		<meta name="description" content="A list and its detail: the recordings of Vixion, each known by its picture.">
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
+		<script src="../dist/theme-head.js"></script>
+		<!-- A French visitor fetches the French with the page, not after it. -->
+		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/google-sans-flex/rond.css">
+		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/components/data.css">
+		<link rel="stylesheet" href="../dist/themes/all.css">
+		<style>
+			@layer x, demo;
+
+			@layer demo {
+
+				.rec-page {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					gap: var(--x-space-10);
+					padding-block: var(--x-space-6) var(--x-space-16);
+
+					@media (width >= 64rem) {
+						grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr);
+						align-items: start;
+					}
+				}
+
+				.rec-list {
+					display: grid;
+					gap: var(--x-space-4);
+					container-type: inline-size;
+
+					& > ul {
+						display: grid;
+						margin: 0;
+						padding: 0;
+						list-style: none;
+					}
+				}
+
+				.rec-row {
+					display: grid;
+					grid-template-columns: 9rem minmax(0, 1fr) auto;
+					align-items: center;
+					gap: var(--x-space-4);
+					padding: var(--x-space-2);
+					border-radius: var(--x-radius-lg);
+					color: inherit;
+					text-decoration: none;
+					transition-property: background-color;
+					transition-duration: var(--x-duration-fast);
+
+					&:hover {
+						background-color: var(--x-hover);
+					}
+
+					&[aria-current] {
+						background-color: color-mix(in oklab, var(--x-accent) 12%, transparent);
+					}
+
+					&:focus-visible {
+						outline: var(--x-ring);
+					}
+
+					@container (width < 34rem) {
+						grid-template-columns: 7rem minmax(0, 1fr);
+
+						& > .rec-end {
+							grid-column: 2;
+							justify-items: start;
+							grid-auto-flow: column;
+							justify-content: start;
+						}
+					}
+				}
+
+				/* Vixion's material: a dark stage around each picture. */
+				.rec-thumb,
+				.rec-stage {
+					position: relative;
+					display: block;
+					aspect-ratio: 16 / 9;
+					overflow: hidden;
+					border-radius: var(--x-radius-md);
+					background-color: var(--x-stage);
+
+					& > svg {
+						display: block;
+						inline-size: 100%;
+						block-size: 100%;
+					}
+				}
+
+				.rec-thumb > span {
+					position: absolute;
+					inset-block-end: var(--x-space-1);
+					inset-inline-end: var(--x-space-1);
+					padding-inline: var(--x-space-1);
+					border-radius: var(--x-radius-sm);
+					background-color: color-mix(in oklab, black 72%, transparent);
+					color: white;
+					font-size: var(--x-text-xs);
+				}
+
+				.rec-text {
+					display: grid;
+					gap: 0.125rem;
+					min-inline-size: 0;
+					font-size: var(--x-text-sm);
+
+					& > strong {
+						font-size: var(--x-text-md);
+						font-weight: var(--x-weight-medium);
+					}
+
+					& > span {
+						color: var(--x-fg-muted);
+					}
+				}
+
+				.rec-end {
+					display: grid;
+					justify-items: end;
+					gap: var(--x-space-2);
+					color: var(--x-fg-muted);
+					font-size: var(--x-text-sm);
+				}
+
+				.rec-detail {
+					display: grid;
+					gap: var(--x-space-6);
+
+					@media (width >= 64rem) {
+						position: sticky;
+						inset-block-start: calc(4rem + var(--x-space-6));
+					}
+				}
+
+				.rec-stage {
+					border-radius: var(--x-radius-xl);
+					padding: var(--x-space-3);
+
+					& > svg {
+						border-radius: var(--x-radius-lg);
+					}
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a class="x-skip-link" href="#main">Skip to content</a>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4"/></symbol>
+			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+			<symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l14 9-14 9Z"/></symbol>
+			<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+			<symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+			<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></symbol>
+			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
+			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
+		</svg>
+		<header class="x-site-header">
+			<div class="x-container">
+				<a class="x-site-name" href="#main"><span data-brand="vixion"></span><span translate="no">Vixion</span></a>
+				<nav aria-label="Main">
+					<a class="x-navlink" href="#main">Live</a>
+					<a class="x-navlink" href="#main" aria-current="page">Recordings</a>
+					<a class="x-navlink" href="#main">Channels</a>
+				</nav>
+				<div data-end>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
+					<div class="x-menu" id="ui-lang" popover>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+					</div>
+					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
+						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
+						<svg data-v="system" aria-hidden="true"><use href="#i-system"/></svg>
+						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
+						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
+					</button>
+					<button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="nav" aria-label="Menu" data-tip="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+					<div class="x-menu" id="nav" popover>
+						<a class="x-menu-item" href="#main">Live</a>
+						<a class="x-menu-item" href="#main" aria-current="page">Recordings</a>
+						<a class="x-menu-item" href="#main">Channels</a>
+					</div>
+				</div>
+			</div>
+		</header>
+		<main class="x-container" id="main">
+			<div class="rec-page">
+				<section class="rec-list" aria-labelledby="rec-title">
+					<header class="x-card-head"><h1 id="rec-title">Recordings <span class="x-count">128</span></h1></header>
+					<div class="x-toolbar">
+						<div class="x-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input class="x-input" type="search" placeholder="Search recordings" aria-label="Search recordings"></div>
+						<button class="x-chip" type="button" aria-pressed="false">Expiring soon</button>
+						<button class="x-chip" type="button" aria-pressed="false">Starred</button>
+					</div>
+					<p class="x-muted">41.2 GB of 60 GB used. Two recordings leave the disk this week unless you star them.</p>
+					<ul>
+						<li>
+							<a class="rec-row" href="#r1" aria-current="true">
+								<span class="rec-thumb"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="#1e2a4a"/><circle cx="118" cy="26" r="11" fill="#f5c46b"/><path d="M0 62 28 44l22 12 30-22 34 24 22-10 24 14v28H0Z" fill="#2c3b63"/><path d="M0 74c30-6 58 2 86 0s50-8 74-4v20H0Z" fill="#11182e"/></svg><span class="x-tabular">3:12:40</span></span>
+								<span class="rec-text"><strong>Speedrun practice, any %</strong><span>Nyx</span><span>11 December</span></span>
+								<span class="rec-end"><span class="x-tabular">4.1 GB</span><span class="x-badge" data-tone="warning">Expires in 2 days</span></span>
+							</a>
+						</li>
+						<li>
+							<a class="rec-row" href="#r2">
+								<span class="rec-thumb"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="#3b1f5c"/><circle cx="118" cy="26" r="11" fill="#ff9bd2"/><path d="M0 62 28 44l22 12 30-22 34 24 22-10 24 14v28H0Z" fill="#7a3a8f"/><path d="M0 74c30-6 58 2 86 0s50-8 74-4v20H0Z" fill="#1a0f2b"/></svg><span class="x-tabular">1:48:05</span></span>
+								<span class="rec-text"><strong>Late-night chat</strong><span>Orin</span><span>10 December</span></span>
+								<span class="rec-end"><span class="x-tabular">2.2 GB</span></span>
+							</a>
+						</li>
+						<li>
+							<a class="rec-row" href="#r3">
+								<span class="rec-thumb"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="#9fd3e6"/><circle cx="118" cy="26" r="11" fill="#ffffff"/><path d="M0 62 28 44l22 12 30-22 34 24 22-10 24 14v28H0Z" fill="#2f6f9f"/><path d="M0 74c30-6 58 2 86 0s50-8 74-4v20H0Z" fill="#18405f"/></svg><span class="x-tabular">2:30:12</span></span>
+								<span class="rec-text"><strong>Building the harbour</strong><span>Mila Arnaud</span><span>9 December</span></span>
+								<span class="rec-end"><span class="x-tabular">3.4 GB</span></span>
+							</a>
+						</li>
+						<li>
+							<a class="rec-row" href="#r4">
+								<span class="rec-thumb"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="#9cc9a8"/><circle cx="118" cy="26" r="11" fill="#f4efc9"/><path d="M0 62 28 44l22 12 30-22 34 24 22-10 24 14v28H0Z" fill="#3c6e57"/><path d="M0 74c30-6 58 2 86 0s50-8 74-4v20H0Z" fill="#1f3b2d"/></svg><span class="x-tabular">4:05:51</span></span>
+								<span class="rec-text"><strong>Ranked games</strong><span>Kai</span><span>8 December</span></span>
+								<span class="rec-end"><span class="x-tabular">5.6 GB</span><span class="x-badge" data-tone="warning">Expires tomorrow</span></span>
+							</a>
+						</li>
+						<li>
+							<a class="rec-row" href="#r5">
+								<span class="rec-thumb"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="#c9d6e8"/><circle cx="118" cy="26" r="11" fill="#ffffff"/><path d="M0 62 28 44l22 12 30-22 34 24 22-10 24 14v28H0Z" fill="#8fa2bf"/><path d="M0 74c30-6 58 2 86 0s50-8 74-4v20H0Z" fill="#eef3fa"/></svg><span class="x-tabular">1:15:20</span></span>
+								<span class="rec-text"><strong>Painting the coast</strong><span>Ilse</span><span>7 December</span></span>
+								<span class="rec-end"><span class="x-tabular">1.3 GB</span></span>
+							</a>
+						</li>
+						<li>
+							<a class="rec-row" href="#r6">
+								<span class="rec-thumb"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="#f0c79a"/><circle cx="118" cy="26" r="11" fill="#fff3d6"/><path d="M0 62 28 44l22 12 30-22 34 24 22-10 24 14v28H0Z" fill="#c98552"/><path d="M0 74c30-6 58 2 86 0s50-8 74-4v20H0Z" fill="#8a4b2a"/></svg><span class="x-tabular">2:02:44</span></span>
+								<span class="rec-text"><strong>Desert run, part 3</strong><span>Teo</span><span>6 December</span></span>
+								<span class="rec-end"><span class="x-tabular">2.7 GB</span></span>
+							</a>
+						</li>
+					</ul>
+				</section>
+				<aside class="rec-detail" aria-labelledby="detail-title">
+					<div class="rec-stage"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Speedrun practice, any %"><rect width="160" height="90" fill="#1e2a4a"/><circle cx="118" cy="26" r="11" fill="#f5c46b"/><path d="M0 62 28 44l22 12 30-22 34 24 22-10 24 14v28H0Z" fill="#2c3b63"/><path d="M0 74c30-6 58 2 86 0s50-8 74-4v20H0Z" fill="#11182e"/></svg></div>
+					<div class="x-stack" data-gap="2">
+						<h2 id="detail-title">Speedrun practice, any %</h2>
+						<p class="x-muted">Nyx, 11 December at 21:04</p>
+					</div>
+					<div class="x-cluster" data-gap="2">
+						<button class="x-button" data-variant="primary" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg>Play</button>
+						<button class="x-button" type="button"><svg aria-hidden="true"><use href="#i-download"/></svg>Download</button>
+						<button class="x-button" data-variant="ghost" data-icon type="button" aria-pressed="false" aria-label="Star" data-tip="Star" data-tip-sub="Kept until you remove the star"><svg aria-hidden="true"><use href="#i-star"/></svg></button>
+						<button class="x-button" data-variant="ghost" data-icon type="button" aria-label="Delete" data-tip="Delete"><svg aria-hidden="true"><use href="#i-trash"/></svg></button>
+					</div>
+					<div class="x-callout" data-tone="warning" role="status"><svg aria-hidden="true"><use href="#i-star"/></svg><p>Leaves the disk on 14 December. Star it to keep it.</p></div>
+					<dl class="x-dl" data-layout="row">
+						<div><dt>Length</dt><dd class="x-tabular">3:12:40</dd></div>
+						<div><dt>Size</dt><dd class="x-tabular">4.1 GB</dd></div>
+						<div><dt>Picture</dt><dd>1080p, 60 frames a second</dd></div>
+						<div><dt>Chat</dt><dd>4,218 messages, kept beside the video</dd></div>
+					</dl>
+				</aside>
+			</div>
+		</main>
+		<footer class="x-site-footer" data-line>
+			<div class="x-container">
+				<p>Each page in the theme of its app.</p>
+				<nav aria-label="Page types">
+					<a href="./">Every component</a>
+					<a href="./list.html" aria-current="page">List and detail</a>
+					<a href="./settings.html">Settings</a>
+					<a href="./admin.html">Admin</a>
+					<a href="./sign-in.html">Sign in</a>
+					<a href="./changelog.html">Text: a changelog</a>
+					<a href="./pricing.html">Pricing</a>
+					<a href="./offline.html">Offline</a>
+					<a href="./404.html">Page not found</a>
+				</nav>
+			</div>
+		</footer>
+		<script type="module" src="./pages.js"></script>
+		<script type="module">
+			// The chosen row: the one the address names.
+			for (const row of document.querySelectorAll('.rec-row'))
+				row.addEventListener('click', () => {
+					for (const other of document.querySelectorAll('.rec-row')) other.removeAttribute('aria-current');
+					row.setAttribute('aria-current', 'true');
+				});
+			for (const chip of document.querySelectorAll('.x-chip, [aria-pressed]'))
+				if (chip.matches('button')) chip.addEventListener('click', () => chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true')));
+		</script>
+	</body>
+</html>

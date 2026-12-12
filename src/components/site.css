@@ -193,11 +193,12 @@
 			flex: none;
 		}
 
-		& nav {
+		/* Its links wrap instead of running past the edge, however many there are. */
+		& > .x-container > nav {
 			display: flex;
+			flex: 0 1 auto;
 			flex-wrap: wrap;
-			/* On the narrowest phones its links wrap instead of running past the edge. */
-			flex-shrink: 1;
+			min-inline-size: 0;
 			column-gap: var(--x-space-4);
 		}
 	}

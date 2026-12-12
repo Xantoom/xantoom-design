@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.24.1
+
+Fixed:
+
+- `x-site-footer[data-line]`: a row of many links wraps instead of running past the edge of a phone.
+
+Added:
+
+- The demo has a page for each kind of screen, each in the theme of the app it belongs to: a list and its detail
+  (Vixion), settings (Vixely), an admin (Vexode), sign-in (Vixely), a changelog (xantoom.dev), pricing (Vexode),
+  offline (Vixion) and page not found (xantoom.dev). The catalogue links to them.
+
+**In apps:** Nothing to change.
+
 ## 0.24.0
 
 A new signature, drawn from what the apps are and from fewer, quieter defaults.

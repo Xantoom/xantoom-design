@@ -4,8 +4,8 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="color-scheme" content="light dark">
-		<meta name="theme-color" content="#ebebee" media="(prefers-color-scheme: light)">
-		<meta name="theme-color" content="#15161c" media="(prefers-color-scheme: dark)">
+		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
 		<title>Xantoom design system</title>
 		<meta name="description" content="Every component of the Xantoom design system, live: pure CSS, React, every theme, light and dark, French and English, right to left.">
 		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
@@ -31,6 +31,24 @@
 					--x-scope: light-dark(#2f5bff, #5c86ff);
 					--x-scope-ink: light-dark(#fff, #0a0d16);
 					--x-scope-text: light-dark(#2448e6, #8eabff);
+				}
+
+				/* The page types: a name and the app beside it, two columns where there is room. */
+				.page-types {
+					display: grid;
+					grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+					column-gap: var(--x-space-10);
+
+					& > div {
+						display: flex;
+						justify-content: space-between;
+						gap: var(--x-space-4);
+					}
+
+					& dd {
+						margin: 0;
+						color: var(--x-fg-muted);
+					}
 				}
 
 				/* Never sideways, even while the content below the first screen waits for its stylesheet. */
@@ -181,7 +199,7 @@
 		<header class="x-site-header">
 			<div class="x-container">
 				<a class="x-site-name" href="#main" aria-label="Xantoom design system"><span class="x-tile" aria-hidden="true"></span><span class="bar-name" translate="no">Xantoom design system</span></a>
-				<span class="x-badge" data-tone="accent" id="version">0.24.0</span>
+				<span class="x-badge" data-tone="accent" id="version">0.24.1</span>
 				<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English">
 						<svg aria-hidden="true"><use href="#i-languages"/></svg>
@@ -221,18 +239,28 @@
 
 		<main id="main" class="x-container x-stack" data-gap="16">
 			<section class="x-stack" data-gap="6">
-				<h1 class="x-display">One signature, one theme per app.</h1>
-				<p class="x-prose x-muted">
-					Pure CSS components with tokens, motion and accessibility built in. Switch the theme, the colour scheme and the
-					direction above; resize the window from a phone to an ultra-wide screen.
-				</p>
-				<p class="x-muted">Version 0.24.0: the Catppuccin grounds, Google Sans Flex with each app’s own roundness, pill buttons, and fewer components.</p>
-				<div class="x-cluster">
-					<button class="x-button" data-variant="primary" data-size="lg" type="button" command="show-modal" commandfor="confirm">
-						Open a dialog
-					</button>
-					<button class="x-button" data-size="lg" type="button" id="toast-button">Show a toast</button>
+				<div class="x-stack" data-gap="2">
+					<h1>Every component, live</h1>
+					<p class="x-prose x-muted">
+						Pure CSS components with tokens, motion and accessibility built in. Switch the theme, the colour scheme and the
+						direction above; resize the window from a phone to an ultra-wide screen.
+					</p>
+					<p class="x-muted">Version 0.24.1: a page for each kind of screen, and a footer whose links wrap however many there are.</p>
 				</div>
+				<section class="x-stack" data-gap="3" aria-labelledby="types">
+					<h2 id="types">Page types</h2>
+					<p class="x-prose x-muted">Whole screens built from these components, each in the theme of the app it belongs to.</p>
+					<dl class="x-list page-types">
+						<div><dt><a href="./list.html">List and detail</a></dt><dd translate="no">Vixion</dd></div>
+						<div><dt><a href="./settings.html">Settings</a></dt><dd translate="no">Vixely</dd></div>
+						<div><dt><a href="./admin.html">Admin</a></dt><dd translate="no">Vexode</dd></div>
+						<div><dt><a href="./sign-in.html">Sign in</a></dt><dd translate="no">Vixely</dd></div>
+						<div><dt><a href="./changelog.html">Text: a changelog</a></dt><dd translate="no">xantoom.dev</dd></div>
+						<div><dt><a href="./pricing.html">Pricing</a></dt><dd translate="no">Vexode</dd></div>
+						<div><dt><a href="./offline.html">Offline</a></dt><dd translate="no">Vixion</dd></div>
+						<div><dt><a href="./404.html">Page not found</a></dt><dd translate="no">xantoom.dev</dd></div>
+					</dl>
+				</section>
 			</section>
 
 			<section class="x-stack" data-gap="6">
@@ -685,6 +713,8 @@
 			<section class="x-stack" data-gap="6">
 				<h2>Overlays and feedback</h2>
 				<div class="x-cluster">
+					<button class="x-button" data-variant="primary" type="button" command="show-modal" commandfor="confirm">Open a dialog</button>
+					<button class="x-button" type="button" id="toast-button">Show a toast</button>
 					<button class="x-button" type="button" popovertarget="menu">Actions</button>
 					<div class="x-menu" id="menu" popover role="menu" aria-label="Actions">
 						<p class="x-menu-label">Project</p>
@@ -751,6 +781,7 @@
 
 			<section class="x-stack" data-gap="6" id="layout">
 				<h2>Layout and utilities</h2>
+				<p class="x-display" translate="no">Aa Gg Rr 0123</p>
 				<div style="overflow: hidden; border: 1px solid var(--x-line); border-radius: var(--x-radius-lg)">
 					<div class="x-shell" style="min-block-size: 16rem">
 						<header class="x-cluster" data-justify="between" style="padding: var(--x-space-3) var(--x-space-4); border-block-end: 1px solid var(--x-line)">
@@ -879,7 +910,7 @@
 
 		<script type="module">
 			import { enhance, toast } from '../dist/xantoom.js';
-			import { contents, copies, dropzones, numbers } from '../dist/extras.js';
+			import { copies, dropzones, numbers } from '../dist/extras.js';
 			import { themeCycle } from '../dist/theme.js';
 			import { initialLang, setLang, t } from './i18n.js';
 
@@ -937,9 +968,8 @@
 			document.getElementById('sheet-save').addEventListener('click', () => {
 				toast(t('Filters saved.'), { tone: 'success', timeout: 6000 });
 			});
-			// Plain number fields and the contents list (extras.js: pages without React).
+			// Plain number fields, code blocks and drop zones (extras.js: pages without React).
 			numbers();
-			contents();
 			copies();
 			dropzones();
 			for (const input of document.querySelectorAll('.x-dropzone > input'))
