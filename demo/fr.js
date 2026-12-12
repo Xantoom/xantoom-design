@@ -388,7 +388,7 @@ export const fr = {
 	'{n} GB': `{n}${NB}Go`,
 	'Files': 'Fichiers',
 	'Page actions': 'Actions de la page',
-	'Version 0.28.1: the Vixeeny logo is back, for xantoom.dev; its theme stays out.': 'Version 0.28.1 : le logo de Vixeeny revient, pour xantoom.dev ; son thème reste retiré.',
+	'Version 0.29.0: long reading is 18 px, and every size follows the browser’s zoom alone.': 'Version 0.29.0 : la lecture longue passe à 18 px, et chaque taille suit le zoom du navigateur, et lui seul.',
 	'Every component, live': 'Tous les composants, en direct',
 	'Page types': 'Pages types',
 	'Whole screens built from these components, each in the theme of the app it belongs to.': 'Des écrans entiers faits de ces composants, chacun dans le thème de l’app à laquelle il appartient.',

@@ -11,9 +11,9 @@ touch, mouse or keyboard.
 - Components adapt to the space they get (container queries, `auto-fill` grids, wrapping flex), not to device
   names. Media queries are for the page frame (`x-shell`, dialog to bottom sheet) and for capabilities
   (`pointer: coarse`, `hover`, `prefers-*`).
-- Size text in `rem` and use unitless line heights. The root size is the user's own up to a 1600 px window, then grows
-  slowly (`clamp(100%, 87.5% + 0.125vw, 137.5%)`): about 17.2 px at 2560 px and 18.8 px on a 4K-wide viewport. So 8K
-  screens get proportionate UI without zooming. An app sets no root size of its own.
+- Size text in `rem` and use unitless line heights. The root size is the user's own (`100%`): every size follows the
+  browser's zoom and text setting, and nothing else, so a 4K or 8K screen gets its size from the system's scale and the
+  zoom the person chose. An app sets no root size of its own.
 - Ultra-wide: content stays in an `x-container` (76 rem, or 120 rem with `data-width="wide"`), and text stays in 68ch
   columns (`x-prose`). Use the extra width for side panels, not for longer lines. Test it at 50 % zoom.
 - Square and short screens: never assume a height. Use `dvh` and `lh`, and let dialogs scroll (`max-block-size` is

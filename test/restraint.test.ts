@@ -35,8 +35,8 @@ describe('restraint', () => {
 		expect(seams).toEqual([]);
 	});
 
-	test('type sizes come from the six steps', () => {
-		expect(find(/--x-text-(lg|2xl|4xl)\b/)).toEqual([]);
+	test('type sizes come from the seven steps', () => {
+		expect(find(/--x-text-(2xl|4xl)\b/)).toEqual([]);
 	});
 
 	test('spaces between elements come from the seven steps', () => {

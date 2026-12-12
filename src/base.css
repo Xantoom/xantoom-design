@@ -2,9 +2,9 @@
 
 :root {
 	color-scheme: light dark;
-	/* The sizes as named up to a 1600 px window, then a little more (2560 px ≈ 17.2 px, 4K ≈ 18.8 px), never below the
-	   user's setting. */
-	font-size: clamp(100%, 87.5% + 0.125vw, 137.5%);
+	/* The user's own size: every size is its rem, so it follows the browser's zoom and text setting alone, whole pixels
+	   at 100 %. */
+	font-size: 100%;
 	font-family: var(--x-font-sans);
 	line-height: var(--x-leading);
 	color: var(--x-fg);

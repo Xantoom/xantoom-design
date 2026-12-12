@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.29.0
+
+Changed:
+
+- Long reading is larger: `--x-text-lg` (18 px, Tailwind `text-lg`) is back, and `x-prose` sets it, so an article,
+  docs or a changelog read at 18 px. Interfaces stay at 14 px (`sm`) and text to read in them at 16 px (`md`).
+- The root size is the user's own (`100%`): it no longer grows with the window past 1600 px. Every size follows the
+  browser's zoom and text setting alone, in whole pixels at 100 % (12, 14, 16, 18, 20, 30, 52).
+- Lint `removed` no longer flags `--x-text-lg` or `text-lg`.
+
+**In apps:** Nothing to change. A text column in `x-prose` grows from 16 to 18 px: delete any local font size set on it
+to make it larger. On a screen wider than 1600 px, every size is a little smaller than before (up to 7 % at 2560 px).
+
 ## 0.28.1
 
 Fixed:

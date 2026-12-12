@@ -158,8 +158,8 @@ export const RULES: readonly Rule[] = [
 		fix: 'A token of the app’s own for what the design system names: --x-stage, --x-sunken, --x-sunken-strong (bg-stage, bg-sunken, bg-sunken-strong in Tailwind), --x-shadow-*, --x-ease-out, --x-radius-*.',
 	},
 	{
-		id: 'removed', level: 'error', in: ALL, find: /--x-space-(?:5|8|12|24)\b|--x-text-(?:lg|2xl|4xl)\b|(?<![\w-])text-(?:base|lg|2xl|4xl|[6-9]xl)(?![\w-])|\bdata-gap="(?:8|12)"|\binterestfor=/g,
-		fix: 'Gone since 0.18.0. Spaces 5, 8, 12, 24 are now 4 or 6, 10, 16, 16; text base and lg are md, 2xl is xl, 4xl is 5xl; data-gap 8 and 12 are 10 and 16; interestfor is data-tip.',
+		id: 'removed', level: 'error', in: ALL, find: /--x-space-(?:5|8|12|24)\b|--x-text-(?:2xl|4xl)\b|(?<![\w-])text-(?:base|2xl|4xl|[6-9]xl)(?![\w-])|\bdata-gap="(?:8|12)"|\binterestfor=/g,
+		fix: 'Gone since 0.18.0. Spaces 5, 8, 12, 24 are now 4 or 6, 10, 16, 16; text base is md (lg is back since 0.29.0, for long reading), 2xl is xl, 4xl is 5xl; data-gap 8 and 12 are 10 and 16; interestfor is data-tip.',
 	},
 	{
 		id: 'removed', level: 'error', in: VIEW, find: /(?<![\w-])x-(?:reveal|pressable|cq)(?![\w-])/g,

@@ -32,9 +32,10 @@
 	}
 }
 
-/* A readable text column. */
+/* A readable text column, at the size of long reading. */
 .x-prose {
 	max-inline-size: 68ch;
+	font-size: var(--x-text-lg);
 }
 
 .x-stack {

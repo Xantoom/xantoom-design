@@ -593,6 +593,12 @@
 				"unit": "rem"
 			}
 		},
+		"lg": {
+			"$value": {
+				"value": 1.125,
+				"unit": "rem"
+			}
+		},
 		"xl": {
 			"$value": {
 				"value": 1.25,
@@ -611,7 +617,7 @@
 				"unit": "rem"
 			}
 		},
-		"$description": "Six sizes: xs 12 px (captions, hints), sm 14 px (an app's own text: controls, lists, tables), md 16 px (text to read), xl 20 px (titles), 3xl 30 px (page headings), 5xl 52 px (display)."
+		"$description": "Seven sizes: xs 12 px (captions, hints), sm 14 px (an app's own text: controls, lists, tables), md 16 px (text to read in an interface: a note, an editor, a page of a site), lg 18 px (long reading in x-prose: an article, docs), xl 20 px (titles), 3xl 30 px (page headings), 5xl 52 px (display)."
 	},
 	"space": {
 		"1": {
