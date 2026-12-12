@@ -20,7 +20,7 @@ them too.
   `react.tsx` for every React component (bundled by `bundle.ts`), `i18n.js` for the language switch and `fr.js` for
   the French, loaded only for French readers. The other pages are page types, one whole screen each in its app's theme,
   sharing `pages.js` (theme switch, language menu, logo). `font.js` adds a menu to every page's bar to compare
-  Google Sans Flex with the system's and the browser's fonts. A new page joins the footer of every other one and the
+  Google Sans Flex with other free fonts (devDependencies, loaded once chosen) and the system's and the browser's fonts. A new page joins the footer of every other one and the
   catalogue's list.
 - Public demo: `bun run site` (`scripts/site.ts`) builds `site/` (ignored): every page of `demo/`
   with one hashed stylesheet each, the fonts and modules hashed under `/assets/` (cached a year by `_headers`), the

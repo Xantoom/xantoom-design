@@ -69,9 +69,18 @@ const modules: Record<string, () => Promise<string>> = {
 			const fr = await modules['./fr.js']!();
 			return (await minified(join(DEMO, 'i18n.js'), ['./fr.js'])).replace(/(["'])\.\/fr\.js\1/g, `"${fr}"`);
 		}),
-	// The demo's font switch, shared by the index and the page types.
+	// The demo's font menu, shared by the index and the page types: each font's stylesheet (and its files) as an asset.
 	'./font.js': () =>
-		asset(join(DEMO, 'font.js'), async () => (await minified(join(DEMO, 'font.js'), ['./i18n.js'])).replace(/(["'])\.\/i18n\.js\1/g, `"${await modules['./i18n.js']!()}"`)),
+		asset(join(DEMO, 'font.js'), async () => {
+			let js = (await minified(join(DEMO, 'font.js'), ['./i18n.js'])).replace(/(["'])\.\/i18n\.js\1/g, `"${await modules['./i18n.js']!()}"`);
+			const sheets = new Set([...js.matchAll(/\.\.\/node_modules\/(@fontsource-variable\/[\w-]+\/[\w-]+\.css)/g)].map(([, sheet]) => sheet ?? ''));
+			if (sheets.size === 0) throw new Error('font.js: no font stylesheet found');
+			for (const sheet of sheets) {
+				const path = join(ROOT, 'node_modules', sheet);
+				js = js.replaceAll(`../node_modules/${sheet}`, await asset(path, () => stylesheet(path), sheet.split('/').slice(1).join('-')));
+			}
+			return js;
+		}),
 	// What every page type shares (the theme switch, the language menu, the font switch, the logo), its imports pointed
 	// at their assets.
 	'./pages.js': () =>
