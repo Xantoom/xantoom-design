@@ -1,5 +1,57 @@
 # Changelog
 
+## 0.24.0
+
+A new signature, drawn from what the apps are and from fewer, quieter defaults.
+
+Changed:
+
+- Grounds, text and hues start from Catppuccin: Latte in light (`#e6e9ef`, text `#474a62`), Macchiato in dark
+  (`#181926`, text `#cad3f5`). Dark stays a blue-grey and the text is never pure white, so reading leaves no glow in
+  the eyes. Status colours and chart series take the Catppuccin hues, nudged to 4.5:1.
+- Google Sans Flex and Google Sans Code replace Geist and Geist Mono. Each theme sets the roundness of the letters
+  (`--x-round`, the font's `ROND` axis): xantoom.dev 100, Vixion 60, Vixeeny 40, Vixely 20, Vexode 0.
+- Each theme takes one Catppuccin hue: peach (xantoom.dev), pink (Vixion), teal (Vexode), blue (Vixely), lavender
+  (Vixeeny). The fill is that solid colour under the ink that reads on it; the gradient is the logo's alone.
+- Every button is a pill. Secondary buttons are a tint of the text colour, without an edge; a pressed toggle takes a
+  tint of the accent. Radii are 8, 12, 16 and 24 px, times the theme's radius (0.7 to 1.2).
+- `x-empty` and `x-status-page` (React `StatusPage`, `ErrorPage`) align to the start, with a small icon; the error code
+  is a quiet line, no longer spaced capitals in the accent.
+
+Removed (no app used them, or one alone):
+
+- `x-enter`, `x-stagger`: content no longer fades or rises in by itself.
+- `x-stats`, `x-stat`, `x-delta` and React `Delta`: a figure is said in a sentence, a column or a chart's title.
+- `x-card[data-flush]` and `Card`'s `flush`: a table is a section with an `x-card-head`, not a box with a title bar.
+- React `Tree`, `ContextMenu`, `AvatarStack`, `DropZone`, `DurationField`, `FacetFilter`; `data-context-menu`;
+  `x-tree`, `x-facet`, `x-avatars`, `x-chart-tip`, `x-banner`, `x-breadcrumb`, `x-pagination`, `x-button-group`,
+  `x-scrubber`, `x-toc` and `contents()`, `x-lightbox`, and the media family (`components/media.css`: `x-player`,
+  `x-volume`).
+
+Added:
+
+- Lint: `entrance` finds content that enters by itself (`staggerChildren`, `whileInView`, `slide-in-from-*`, delays
+  counted per item); `retired` finds what this version removed; `old-font` now finds Geist too.
+
+**In apps:**
+
+- Fonts: remove `@fontsource-variable/geist` and `@fontsource-variable/geist-mono`, add
+  `@fontsource-variable/google-sans-flex` and `@fontsource-variable/google-sans-code`, import `google-sans-flex/rond.css`
+  and `google-sans-code/wght.css`, and rename any preload or service worker entry to `google-sans-flex-latin-rond-normal`
+  and `google-sans-code-latin-wght-normal`.
+- Delete `x-enter`, `x-stagger` and any entrance of the app's own (the lint's `entrance` rule lists them).
+- Replace `<Card … flush>` and `x-card data-flush` with `<section>`, its `<header class="x-card-head">` and the table.
+- Replace `x-stats` tiles with a sentence above the table or a column (Vexode's admin). A trend becomes words in it.
+- An app that used a removed part copies it from `v0.23.1` into its own layer, under its own prefix: React parts from
+  `src/react/` (`data.tsx`: `Tree`, `FacetFilter`; `content.tsx`: `Delta`, `AvatarStack`; `controls.tsx`: `DropZone`,
+  `DurationField`; `menu.tsx`: `ContextMenu`), classes from `src/components/` (`content.css`: `x-toc`, `x-lightbox`,
+  `x-delta`, `x-avatars`; `data.css`: `x-tree`, `x-facet`, `x-chart-tip`; `extras.css`: `x-stats`, `x-scrubber`;
+  `feedback.css`: `x-banner`; `navigation.css`: `x-breadcrumb`, `x-pagination`; `media.css`), `contents()` from
+  `src/extras.js`. Vixely: `DurationField`. Vexode: `FacetFilter`, `Delta`. xantoom.dev: `x-toc`, `contents()`,
+  `x-lightbox`.
+- Delete colours, radii or outlines the app set to look like the old buttons, and check its own colours on the new
+  grounds: `bunx xantoom-design contrast <themes.css> --theme <app>`.
+
 ## 0.23.1
 
 - `xantoom-design lint <path>` lints every interface file under the path, even one git ignores (a scratch page, an

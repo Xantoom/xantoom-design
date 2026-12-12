@@ -1,6 +1,6 @@
 {
 	"$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
-	"$description": "Vexode: night to teal, a compass over a world.",
+	"$description": "Vexode: teal like an atlas sea, the sharpest letters.",
 	"color": {
 		"$type": "color",
 		"brand": {
@@ -44,46 +44,90 @@
 				"$value": {
 					"colorSpace": "srgb",
 					"components": [
-						0.0431,
-						0.1647,
-						0.2902
+						0.0902,
+						0.5725,
+						0.6
 					],
-					"hex": "#0b2a4a"
+					"hex": "#179299"
+				},
+				"$extensions": {
+					"app.xantoom.dark": {
+						"colorSpace": "srgb",
+						"components": [
+							0.5451,
+							0.8353,
+							0.7922
+						],
+						"hex": "#8bd5ca"
+					}
 				}
 			},
 			"2": {
 				"$value": {
 					"colorSpace": "srgb",
 					"components": [
-						0.0588,
-						0.3922,
-						0.4706
+						0.0902,
+						0.5725,
+						0.6
 					],
-					"hex": "#0f6478"
+					"hex": "#179299"
+				},
+				"$extensions": {
+					"app.xantoom.dark": {
+						"colorSpace": "srgb",
+						"components": [
+							0.5451,
+							0.8353,
+							0.7922
+						],
+						"hex": "#8bd5ca"
+					}
 				}
 			},
 			"3": {
 				"$value": {
 					"colorSpace": "srgb",
 					"components": [
-						0.0706,
-						0.502,
-						0.4353
+						0.0902,
+						0.5725,
+						0.6
 					],
-					"hex": "#12806f"
+					"hex": "#179299"
+				},
+				"$extensions": {
+					"app.xantoom.dark": {
+						"colorSpace": "srgb",
+						"components": [
+							0.5451,
+							0.8353,
+							0.7922
+						],
+						"hex": "#8bd5ca"
+					}
 				}
 			},
-			"$description": "The accent fill gradient for buttons, checked controls, bars. on-fill reads on every stop."
+			"$description": "The primary action and checked controls: one solid colour (the gradient is the logo's alone). on-fill reads on it."
 		},
 		"on-fill": {
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					1,
-					1,
-					1
+					0.0941,
+					0.098,
+					0.149
 				],
-				"hex": "#ffffff"
+				"hex": "#181926"
+			},
+			"$extensions": {
+				"app.xantoom.dark": {
+					"colorSpace": "srgb",
+					"components": [
+						0.0941,
+						0.098,
+						0.149
+					],
+					"hex": "#181926"
+				}
 			}
 		},
 		"accent": {
@@ -91,20 +135,20 @@
 				"colorSpace": "srgb",
 				"components": [
 					0.0588,
-					0.3922,
-					0.4706
+					0.4471,
+					0.4667
 				],
-				"hex": "#0f6478"
+				"hex": "#0f7277"
 			},
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.3098,
-						0.8196,
-						0.7373
+						0.5451,
+						0.8353,
+						0.7922
 					],
-					"hex": "#4fd1bc"
+					"hex": "#8bd5ca"
 				}
 			},
 			"$description": "Accent text, links, focus rings, thin marks: 4.5:1 on every surface."
@@ -113,12 +157,16 @@
 	"shape": {
 		"$type": "number",
 		"radius": {
-			"$value": 1.1,
+			"$value": 0.7,
 			"$description": "Multiplies every radius."
 		},
 		"density": {
 			"$value": 1,
 			"$description": "Multiplies every space."
+		},
+		"round": {
+			"$value": 0,
+			"$description": "Roundness of the letters (Google Sans Flex ROND axis, 0 to 100)."
 		}
 	}
 }

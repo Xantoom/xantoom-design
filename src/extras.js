@@ -1,5 +1,5 @@
 // Xantoom design system: behaviour few pages need, apart from xantoom.js so that one stays small.
-// `contents()` marks the link of the section being read in an .x-toc; `numbers()` gives a plain .x-number field (no
+// `numbers()` gives a plain .x-number field (no
 // React) its keys, steps and grip; `dropzones()` lets a plain .x-dropzone take dropped files; `copies()` wires the copy
 // button of each .x-code block and the anchors that copy their section's address. Call them once the page is parsed,
 // and again on content inserted later.
@@ -10,41 +10,6 @@ const within = (root, selector) => [
 	...(root instanceof Element && root.matches(selector) ? [root] : []),
 	...root.querySelectorAll(selector),
 ];
-
-// --- Contents that follow the reading: the link of the last heading past the top fifth of its scroller -------------
-
-export function contents(root = document) {
-	for (const nav of within(root, '.x-toc:not([data-x-ready])')) {
-		nav.setAttribute('data-x-ready', '');
-		const links = [...nav.querySelectorAll('a[href^="#"]')]
-			.map((link) => [link, document.getElementById(decodeURIComponent(link.hash.slice(1)))])
-			.filter(([, target]) => target);
-		if (links.length === 0) continue;
-		let frame = 0;
-		let shown;
-		const update = (scroller) => {
-			frame = 0;
-			const box = scroller instanceof Element ? scroller.getBoundingClientRect() : { top: 0, height: innerHeight };
-			const end = scroller instanceof Element ? scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2 : innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-			let current = links[0];
-			for (const pair of links) if (pair[1].getBoundingClientRect().top - box.top <= box.height / 5) current = pair;
-			if (end) current = links.at(-1);
-			// Written only when the section changes: a write each frame would restyle the list each frame.
-			if (current === shown) return;
-			shown = current;
-			for (const [link] of links) link.setAttribute('aria-current', String(link === current[0]));
-		};
-		addEventListener(
-			'scroll',
-			(event) => {
-				const scroller = event.target === document ? document : event.target;
-				if (!frame && (scroller === document || scroller.contains(links[0][1]))) frame = requestAnimationFrame(() => update(scroller));
-			},
-			{ capture: true, passive: true },
-		);
-		update(document);
-	}
-}
 
 // --- Number fields: <div class="x-number" data-step="1"><span class="x-number-scrub">…</span><input role="spinbutton"
 // aria-valuemin aria-valuemax …>…<span class="x-number-steps"><button data-step="up">…</div> ----------------------

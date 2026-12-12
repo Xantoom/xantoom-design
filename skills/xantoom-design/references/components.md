@@ -38,7 +38,6 @@ the foundation and their families instead.
 <button class="x-button" data-variant="ghost" data-icon aria-label="Settings"><svg aria-hidden="true">…</svg></button>
 <button class="x-button" data-variant="danger">Delete…</button>
 <button class="x-button" data-variant="primary" aria-busy="true">Saving…</button>   <!-- progress cursor; enhance() swallows a second press -->
-<div class="x-button-group">…buttons…</div>
 <button class="x-cycle" type="button" aria-label="…"><svg data-v="system" data-current>…</svg><svg data-v="light">…</svg><svg data-v="dark">…</svg></button>
 ```
 
@@ -71,8 +70,7 @@ with unique ids (`label` to name it, `id` for a stable suffix when rendering on 
 
 `x-visually-hidden`, `x-tabular` (tabular numbers), `x-mono`, `x-muted`, `x-truncate`, `x-display` (hero size),
 `x-flip-rtl` (directional icons), `x-tile` (the brand tile; `style="--x-tile: <the brand's colour>"` for another brand,
-`data-ink="dark"` on a light one, `data-series` for a category), `x-surface`, `x-raised`,
-`x-enter` and `x-stagger` (see motion), and:
+`data-ink="dark"` on a light one, `data-series` for a category), `x-surface`, `x-raised`, and:
 
 | Utility | Use |
 | --- | --- |

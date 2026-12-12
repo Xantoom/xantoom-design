@@ -2,7 +2,7 @@
 // The CSS works without it; this adds what HTML and CSS cannot do alone, or not yet in every browser:
 // animated exits outside Chromium, invoker commands and light dismiss where missing, a dialog's first focus, menus
 // placed under their button without anchor positioning, tooltips in every browser, tab, menu and command palette
-// keyboards, submenus and context menus, shortcuts written for the platform, and toasts (shown over an open modal too). What few pages need is
+// keyboards, submenus, shortcuts written for the platform, and toasts (shown over an open modal too). What few pages need is
 // in extras.js. Call `enhance()` once the page is parsed,
 // and again on content inserted later.
 
@@ -474,43 +474,6 @@ function menus(root) {
 	}
 }
 
-/**
- * A right click (a long press on Android, Shift F10 or the Menu key) on `[data-context-menu="id"]` opens that menu at
- * the pointer. Nothing opens it on iOS, and nobody can see it is there: the same actions must have a visible button.
- */
-let point;
-function contextMenus() {
-	if (point) return;
-	point = document.createElement('span');
-	point.style.cssText = 'position:fixed;inline-size:0;block-size:0';
-	document.addEventListener('contextmenu', (event) => {
-		const host = event.target.closest?.('[data-context-menu]');
-		const menu = host && document.getElementById(host.dataset.contextMenu);
-		// A field keeps the browser's own menu (paste, spelling).
-		if (!menu || event.target.closest('input, textarea, [contenteditable]:not([contenteditable="false"])')) return;
-		event.preventDefault();
-		// From the keyboard, some browsers give no place: under the element, then.
-		const box = event.clientX || event.clientY ? { left: event.clientX, bottom: event.clientY } : event.target.getBoundingClientRect();
-		const open = () => {
-			if (!point.isConnected) document.body.prepend(point);
-			point.style.left = `${box.left}px`;
-			point.style.top = `${box.bottom}px`;
-			if (shows(menu)) menu.hidePopover();
-			menu.showPopover({ source: point });
-		};
-		// macOS and Linux send this as the button goes down: shown now, its release outside the menu would close it.
-		if (event.buttons || event.pointerType === 'touch') {
-			const released = () => {
-				removeEventListener('pointerup', released, true);
-				removeEventListener('pointercancel', released, true);
-				setTimeout(open);
-			};
-			addEventListener('pointerup', released, true);
-			addEventListener('pointercancel', released, true);
-		} else open();
-	});
-}
-
 // --- Command palette (focus stays in the search; the active option is aria-activedescendant) --------------------------
 
 function commands(root) {
@@ -752,7 +715,6 @@ export function enhance(root = document) {
 	tooltips(root);
 	tabs(root);
 	menus(root);
-	contextMenus();
 	commands(root);
 	shortcuts(root);
 }

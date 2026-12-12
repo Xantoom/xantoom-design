@@ -3,13 +3,14 @@
 		--x-brand-1: #2f6bff;
 		--x-brand-2: #5a4dff;
 		--x-brand-3: #9b4dff;
-		--x-fill-1: #2b62f0;
-		--x-fill-2: #5a4dff;
-		--x-fill-3: #8a45f5;
-		--x-on-fill: #ffffff;
-		--x-accent: light-dark(#3d4fe6, #a3a9ff);
-		--x-radius: 0.9;
+		--x-fill-1: light-dark(#1e66f5, #8aadf4);
+		--x-fill-2: light-dark(#1e66f5, #8aadf4);
+		--x-fill-3: light-dark(#1e66f5, #8aadf4);
+		--x-on-fill: light-dark(#ffffff, #181926);
+		--x-accent: light-dark(#1b5ee2, #8aadf4);
+		--x-radius: 0.85;
 		--x-density: 1;
+		--x-round: 20;
 		--x-fill: linear-gradient(115deg, var(--x-fill-1), var(--x-fill-2) 48%, var(--x-fill-3));
 		--x-brand: linear-gradient(115deg, var(--x-brand-1), var(--x-brand-2) 48%, var(--x-brand-3));
 	}

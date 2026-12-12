@@ -5,23 +5,25 @@ half; the second half is decided for each app, and is where a generic result com
 
 ## The signature (the same in every app)
 
-1. **The content is the only vivid thing.** The frame is neutral, flat and quiet: the grounds `#ebebee` and `#15161c`,
-   text, hairlines. Colour means something or is not there. A video, a map, a photo, a live stream is what the eye
+1. **The content is the only vivid thing.** The frame is neutral, flat and quiet: blue-grey grounds and soft text from
+   Catppuccin (Latte in light, Macchiato in dark), hairlines. Never black, never pure white text. Colour means something or is not there. A video, a map, a photo, a live stream is what the eye
    lands on.
 2. **The first screen shows the product, not a claim about it.** A drop zone that works, the map that moves, the
    streams being watched. A title names the thing; the object proves it.
 3. **Lines and space, not boxes.** A hairline between rows (`x-list`, `x-settings`, `x-table`), space between groups.
    A card only for an object someone opens, moves or deletes.
-4. **Type does the hierarchy.** Few sizes, far apart, most of the text regular, bold and tight titles, aligned to the start. Text stops at about
+4. **Type does the hierarchy.** Google Sans Flex in every app, each with its own roundness of the letters. Few sizes, far apart, most of the text regular, bold and tight titles, aligned to the start. Text stops at about
    65 characters (`x-prose`).
 5. **Dense where one works, open where one reads.** An editor fills its window, edge to edge, with compact controls. A
    site breathes: 40 to 64 px between sections.
-6. **One gradient, spent once.** The theme's fill is for the main action of the screen. If two things wear it, one of
-   them is not the main action.
+6. **One colour for the main action.** The theme's fill is solid and marks the main action of the screen; if two
+   things wear it, one of them is not the main action. The gradient belongs to the logo alone.
 7. **Motion answers a gesture.** Something opened, moved, saved. Nothing floats, pulses or shimmers by itself, except
    a state that is live right now.
 8. **The same frame.** The tile with the V and the app's name at the start of a 4 rem bar; language, theme, then the
    action at its end (`x-site-header`). Lucide icons, 2 px strokes, never two icon sets.
+9. **Shapes by role.** Every action is a pill; fields and menus have 12 px corners, cards 16, dialogs 24, tilted by
+   the theme's radius. A secondary button is a tint, never an outline.
 
 ## What each app decides
 
@@ -33,7 +35,7 @@ Five things, written down before the first page. Two apps that share more than o
 - **Its density and rhythm**: a tool, a library, a page to read.
 - **Its material**: what surrounds the object (a blurred copy of the picture, relief lines, the dark of a stage).
   Drawn from the app's subject, never from a trend.
-- **Its theme**: gradient, accent, radius ([new-app.md](new-app.md)).
+- **Its theme**: its hue, the roundness of its letters, its radius ([new-app.md](new-app.md)).
 
 | App | Object | Vivid | Rhythm | Material |
 | --- | --- | --- | --- | --- |

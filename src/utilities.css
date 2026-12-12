@@ -80,9 +80,9 @@
 	font-size: var(--x-text-display);
 	line-height: 1.05;
 
-	/* Geist has one drawing for every size: large titles are tightened by hand, in Latin only. */
+	/* Large titles are drawn a little tighter, in Latin only. */
 	&:lang(en, fr, de, es, it, pt, nl) {
-		letter-spacing: -0.035em;
+		letter-spacing: -0.02em;
 	}
 }
 

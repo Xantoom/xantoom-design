@@ -14,12 +14,11 @@
 		<!-- A French visitor fetches the French with the page, not after it. -->
 		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
 		<!-- The signature's fonts, self-hosted (Fontsource, OFL): only the subsets a page's text needs are fetched. -->
-		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
-		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist-mono/wght.css">
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/google-sans-flex/rond.css">
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/google-sans-code/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
 		<link rel="stylesheet" href="../dist/components/extras.css">
 		<link rel="stylesheet" href="../dist/components/data.css">
-		<link rel="stylesheet" href="../dist/components/media.css">
 		<link rel="stylesheet" href="../dist/components/prose.css">
 		<link rel="stylesheet" href="../dist/components/site.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
@@ -178,17 +177,11 @@
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
 			<symbol id="flag-it" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></symbol>
 		</svg>
-		<div class="x-banner" data-tone="info" role="status" id="banner">
-			<svg aria-hidden="true"><use href="#i-info"/></svg>
-			<p>Version 0.23.1: submenus, context menus, a tree you rename and reorder, and toasts you undo.</p>
-			<button class="x-button" data-size="sm" type="button" command="show-modal" commandfor="palette">Try the palette</button>
-			<button class="x-banner-close" type="button" aria-label="Close" onclick="this.parentElement.remove()"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-		</div>
 
 		<header class="x-site-header">
 			<div class="x-container">
 				<a class="x-site-name" href="#main" aria-label="Xantoom design system"><span class="x-tile" aria-hidden="true"></span><span class="bar-name" translate="no">Xantoom design system</span></a>
-				<span class="x-badge" data-tone="accent" id="version">0.23.1</span>
+				<span class="x-badge" data-tone="accent" id="version">0.24.0</span>
 				<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English">
 						<svg aria-hidden="true"><use href="#i-languages"/></svg>
@@ -233,6 +226,7 @@
 					Pure CSS components with tokens, motion and accessibility built in. Switch the theme, the colour scheme and the
 					direction above; resize the window from a phone to an ultra-wide screen.
 				</p>
+				<p class="x-muted">Version 0.24.0: the Catppuccin grounds, Google Sans Flex with each app’s own roundness, pill buttons, and fewer components.</p>
 				<div class="x-cluster">
 					<button class="x-button" data-variant="primary" data-size="lg" type="button" command="show-modal" commandfor="confirm">
 						Open a dialog
@@ -284,11 +278,6 @@
 					<button class="x-button" data-icon type="button" aria-label="Next" data-tip="Next" data-tip-sub="→">
 						<svg class="x-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
 					</button>
-					<div class="x-button-group">
-						<button class="x-button" type="button">Day</button>
-						<button class="x-button" type="button">Week</button>
-						<button class="x-button" type="button">Month</button>
-					</div>
 				</div>
 			</section>
 
@@ -387,7 +376,7 @@
 				<div class="demo-pair">
 					<article class="x-card">
 						<header class="x-card-head">
-							<span class="x-card-mark">12</span>
+							<span class="x-card-mark"><svg aria-hidden="true"><use href="#i-file"/></svg></span>
 							<h3>The northern reaches</h3>
 							<span class="x-badge" data-tone="accent">Draft</span>
 						</header>
@@ -448,7 +437,7 @@
 							</li>
 						</ul>
 					</section>
-					<section class="x-card" data-flush>
+					<section class="x-stack" data-gap="3">
 						<header class="x-card-head">
 							<h3>Recordings <span class="x-count">24</span></h3>
 							<div class="x-card-actions">
@@ -476,30 +465,19 @@
 					<span class="x-avatar" role="img" aria-label="Hugo Marchal" data-hue style="--x-hue: 300" data-tip="Hugo Marchal"><span aria-hidden="true">HM</span></span>
 					<span class="x-badge" tabindex="0" data-tip="Français" data-tip-sub="Picture above the text: data-tip-img" data-tip-img="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='1' height='2' fill='%23002654'/%3E%3Crect x='1' width='1' height='2' fill='white'/%3E%3Crect x='2' width='1' height='2' fill='%23ce1126'/%3E%3C/svg%3E">FR</span>
 				</div>
-				<div class="x-grid" style="grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr)">
-					<nav class="x-toc" aria-label="Contents">
-						<a href="#toc-coasts">Coasts</a>
-						<a href="#toc-tides">Tides</a>
-						<a href="#toc-light" data-level="2">The lighthouse</a>
-					</nav>
+				<div class="x-stack" data-gap="3" style="max-inline-size: 40rem">
 					<div class="x-stack" data-gap="3">
-						<h3 id="toc-coasts">Coasts</h3>
+						<h3>Coasts</h3>
 						<p class="x-muted">The northern coast loses a few steps of cliff every winter; the atlas maps are three seasons old.</p>
-						<h3 id="toc-tides">Tides</h3>
+						<h3>Tides</h3>
 						<p class="x-muted">Two moons pull at the sea: the spring tides come back every eleven days and uncover the fords.</p>
-						<h3 id="toc-light">The lighthouse</h3>
+						<h3>The lighthouse</h3>
 						<figure class="x-figure" style="max-inline-size: 24rem">
-							<button type="button" command="show-modal" commandfor="figure-big" aria-label="Enlarge: the bay at low tide">
-								<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#9cc3e6"/><path d="M0 92 60 60l40 22 50-34 60 40 40-18 70 30v60H0Z" fill="#5f7d8c"/><path d="M0 128c50-6 100 2 150 4s110-6 170-2v30H0Z" fill="#3e6e8e"/></svg>
-							</button>
+							<svg viewBox="0 0 320 160" role="img" aria-label="The bay at low tide"><rect width="320" height="160" fill="#9cc3e6"/><path d="M0 92 60 60l40 22 50-34 60 40 40-18 70 30v60H0Z" fill="#5f7d8c"/><path d="M0 128c50-6 100 2 150 4s110-6 170-2v30H0Z" fill="#3e6e8e"/></svg>
 							<figcaption>The bay at low tide.</figcaption>
 						</figure>
 					</div>
 				</div>
-				<dialog class="x-dialog x-lightbox" id="figure-big" aria-label="The bay at low tide" closedby="any">
-					<button class="x-button x-dialog-close" data-variant="ghost" data-icon type="button" command="close" commandfor="figure-big" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-					<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#9cc3e6"/><path d="M0 92 60 60l40 22 50-34 60 40 40-18 70 30v60H0Z" fill="#5f7d8c"/><path d="M0 128c50-6 100 2 150 4s110-6 170-2v30H0Z" fill="#3e6e8e"/></svg>
-				</dialog>
 			</section>
 
 			<section class="x-stack" data-gap="6">
@@ -547,18 +525,10 @@
 							</div>
 							<button class="x-button" type="button" command="show-modal" commandfor="palette">Command palette</button>
 						</div>
-						<div class="x-scrubber" id="scrub" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="7458" aria-valuenow="2610" aria-valuetext="0:43:30" style="--value: 35%; --buffered: 62%">
-							<div class="x-scrubber-track"></div><div class="x-scrubber-thumb"></div><output aria-hidden="true">0:00:00</output>
-						</div>
 					</div>
 					</div>
 					<div class="x-stack" data-gap="4">
-						<h3>Media</h3>
-						<dl class="x-stats">
-							<div class="x-stat"><dt>Recordings</dt><dd>1,284</dd><dd data-trend="up">+38 this week</dd></div>
-							<div class="x-stat"><dt>Space used</dt><dd>412 GB</dd><dd data-trend="down">6 % left</dd></div>
-							<div class="x-stat"><dt>Channels</dt><dd>27</dd><dd data-trend>steady</dd></div>
-						</dl>
+						<h3>Files</h3>
 						<label class="x-dropzone">
 							<svg aria-hidden="true"><use href="#i-upload"/></svg>
 							<strong>Drop files here</strong><span>or click to choose</span><small>MP4, MKV, WebM · 4 GB max.</small>
@@ -600,39 +570,11 @@
 						<svg aria-hidden="true"><use href="#i-search"/></svg>
 						<input class="x-input" type="search" placeholder="Search recordings" aria-label="Search recordings">
 					</div>
-					<button class="x-button" type="button" popovertarget="f-status" aria-haspopup="true">Status <span class="x-count">2</span></button>
-					<div class="x-popover" id="f-status" popover aria-label="Status">
-						<div class="x-facet">
-							<label><input type="checkbox" class="x-checkbox" checked>Done<small>128</small></label>
-							<label><input type="checkbox" class="x-checkbox" checked>Queued<small>12</small></label>
-							<label><input type="checkbox" class="x-checkbox">Failed<small>3</small></label>
-						</div>
-					</div>
+					<button class="x-button" type="button">Status <span class="x-count">2</span></button>
 					<div data-end><button class="x-button" data-variant="primary" type="button">New recording</button></div>
 				</div>
 				<div class="demo-pair">
 					<div class="x-stack" data-gap="4">
-						<h3>Tree</h3>
-						<ul class="x-tree" role="tree" aria-label="Pages">
-							<li role="treeitem" aria-expanded="true" aria-selected="false" tabindex="0" onclick="if(event.target.closest('[role=treeitem]')===this)this.ariaExpanded=String(this.ariaExpanded!=='true')">
-								<span class="x-tree-row"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Aster</span></span>
-								<ul role="group">
-									<li role="treeitem" aria-selected="true" tabindex="-1"><span class="x-tree-row"><svg aria-hidden="true"><use href="#i-file"/></svg><span>Cities</span></span></li>
-									<li role="treeitem" aria-selected="false" tabindex="-1"><span class="x-tree-row"><svg aria-hidden="true"><use href="#i-file"/></svg><span>Northern coast</span></span></li>
-								</ul>
-							</li>
-							<li role="treeitem" aria-expanded="false" aria-selected="false" tabindex="-1" onclick="this.ariaExpanded=String(this.ariaExpanded!=='true')">
-								<span class="x-tree-row"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Timeline</span></span>
-								<ul role="group"><li role="treeitem" aria-selected="false" tabindex="-1"><span class="x-tree-row"><svg aria-hidden="true"><use href="#i-file"/></svg><span>First age</span></span></li></ul>
-							</li>
-						</ul>
-						<h3>People here</h3>
-						<div class="x-avatars" role="group" aria-label="7 people here">
-							<span class="x-avatar" data-hue style="--x-hue: 212">MA</span>
-							<span class="x-avatar" data-hue style="--x-hue: 28">YB</span>
-							<span class="x-avatar" data-hue style="--x-hue: 152">LF</span>
-							<span class="x-avatar" aria-hidden="true">+4</span>
-						</div>
 						<h3>Inspector</h3>
 						<div class="x-stack" data-gap="2">
 							<div class="x-field" data-layout="row"><label class="x-label" for="fps">Frame rate</label><input class="x-input" id="fps" value="25" inputmode="numeric" size="4"></div>
@@ -641,29 +583,6 @@
 						</div>
 					</div>
 					<div class="x-stack" data-gap="4">
-						<h3>Chart readout</h3>
-						<div class="x-chart-tip" style="pointer-events: auto">
-							<p>Nov 28</p>
-							<dl>
-								<div data-series="1"><dt>Signups</dt><dd>128</dd></div>
-								<div data-series="2"><dt>Trials</dt><dd>46</dd></div>
-							</dl>
-						</div>
-						<h3>Player</h3>
-						<div class="x-player" data-x-scheme="dark" data-paused style="aspect-ratio: 16 / 9">
-							<div class="x-player-bar">
-								<button class="x-button" data-variant="ghost" data-icon type="button" aria-label="Play"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
-								<div class="x-scrubber" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="124" aria-valuenow="43" aria-valuetext="0:43" style="--value: 35%; --buffered: 70%">
-									<div class="x-scrubber-track"></div><div class="x-scrubber-thumb"></div>
-								</div>
-								<span class="x-player-time">0:43 / 2:04</span>
-								<div class="x-volume">
-									<button class="x-button" data-variant="ghost" data-icon type="button" aria-label="Mute"><svg aria-hidden="true"><use href="#i-volume"/></svg></button>
-									<input class="x-range" type="range" aria-label="Volume" value="70">
-								</div>
-								<button class="x-button" data-variant="ghost" data-icon type="button" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
-							</div>
-						</div>
 						<h3>Sign in</h3>
 						<div class="x-stack" data-gap="2" style="max-inline-size: 22rem">
 							<button class="x-button" data-block type="button"><svg aria-hidden="true"><use href="#i-key"/></svg>Continue with a passkey</button>
@@ -693,9 +612,6 @@
 
 			<section class="x-stack" data-gap="6">
 				<h2>Navigation</h2>
-				<nav aria-label="Breadcrumb">
-					<ol class="x-breadcrumb"><li><a href="#main">Worlds</a></li><li><a href="#main">Aster</a></li><li aria-current="page">Cities</li></ol>
-				</nav>
 				<div class="x-tabs">
 					<div class="x-tablist" role="tablist" aria-label="Project">
 						<button class="x-tab" type="button" role="tab" id="tab-overview" aria-selected="true">Overview</button>
@@ -717,9 +633,6 @@
 						<a class="x-navlink" href="#main" aria-current="page">Projects</a>
 						<a class="x-navlink" href="#main">Library</a>
 						<a class="x-navlink" href="#main">Settings</a>
-					</nav>
-					<nav aria-label="Pages">
-						<ul class="x-pagination"><li><a href="#main">1</a></li><li><a href="#main" aria-current="page">2</a></li><li><a href="#main">3</a></li></ul>
 					</nav>
 				</div>
 				<h3>Site header and footer</h3>
@@ -823,7 +736,7 @@
 			<section class="x-stack" data-gap="6">
 				<h2>Lists and scrollbars</h2>
 				<div class="x-grid">
-					<ul tabindex="0" class="x-stack x-stagger x-scrollbar-stable demo-scroll" style="max-block-size: 12rem; overflow: auto; list-style: none" aria-label="Chat">
+					<ul tabindex="0" class="x-stack x-scrollbar-stable demo-scroll" style="max-block-size: 12rem; overflow: auto; list-style: none" aria-label="Chat">
 						<li><b class="x-readable" style="--x-color: #ffd400">Aster</b> First light over the ridge.</li>
 						<li><b class="x-readable" style="--x-color: #1e90ff">Nyx</b> The map is finally done.</li>
 						<li><b class="x-readable" style="--x-color: #ff69b4">Orin</b> Who drew the northern coast?</li>
@@ -838,7 +751,7 @@
 
 			<section class="x-stack" data-gap="6" id="layout">
 				<h2>Layout and utilities</h2>
-				<div class="x-card" data-flush style="overflow: hidden">
+				<div style="overflow: hidden; border: 1px solid var(--x-line); border-radius: var(--x-radius-lg)">
 					<div class="x-shell" style="min-block-size: 16rem">
 						<header class="x-cluster" data-justify="between" style="padding: var(--x-space-3) var(--x-space-4); border-block-end: 1px solid var(--x-line)">
 							<strong>x-shell</strong><span class="x-muted">header</span>
@@ -869,8 +782,7 @@
 						</div>
 					</div>
 					<div class="x-stack" data-gap="3">
-						<h3>Motion and touch</h3>
-						<button class="x-button x-enter" type="button" onclick="const n=this.cloneNode(true);this.replaceWith(n)">x-enter (press to replay)</button>
+						<h3>Touch</h3>
 						<span style="position: relative; display: inline-block; inline-size: fit-content">
 							<button class="x-button x-touch-target" data-size="sm" data-variant="ghost" data-icon type="button" aria-label="Close" data-tip="44 px hit area on touch screens"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 						</span>
@@ -1018,16 +930,6 @@
 					document.getElementById('palette').close();
 					toast(t('Opened “{name}”.', { name: o.querySelector('span').firstChild.textContent }), { timeout: 4000 });
 				});
-			// The scrubber: the hovered time.
-			const scrub = document.getElementById('scrub');
-			const fmt = (s) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-			scrub.addEventListener('pointermove', (event) => {
-				const r = scrub.getBoundingClientRect();
-				let f = Math.min(1, Math.max(0, (event.clientX - r.left) / r.width));
-				if (getComputedStyle(scrub).direction === 'rtl') f = 1 - f;
-				scrub.style.setProperty('--hover', `${f * 100}%`);
-				scrub.querySelector('output').textContent = fmt(f * 7458);
-			});
 			document.getElementById('dir').addEventListener('change', (event) => {
 				root.dir = event.target.value;
 			});

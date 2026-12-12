@@ -61,13 +61,13 @@
   skip it. Say why next to the control, never only in a tooltip.
 - A number is typed freely, dragged sideways from its grip (like a design tool's fields: one step per 4 px, Shift
   for ten), and stepped with the arrow keys or the two small arrows at its end (side by side on touch screens).
-  Never − and + buttons on both sides. React: `NumberField` (or `DurationField` for m:ss.cc). Without React,
+  Never − and + buttons on both sides. React: `NumberField`. Without React,
   `numbers()` from `xantoom-design/extras.js` gives it the same keys, steps and grip (limits from the input's
   `aria-valuemin` and `aria-valuemax`, the step from `data-step`).
 - A drop zone is pressed to pick files or takes them dropped. Its file input stays hidden even pressed or focused (the
   zone shows the focus ring). Without React, `dropzones()` from `xantoom-design/extras.js` hands dropped files to the
   input, filtered by its `accept` and `multiple`, fires `input` and `change`, and sets `data-drag` while a file is over
-  it; React: `DropZone`.
+  it.
 - Settings: rows on the page, each a label, a muted line saying what it does, and the control at the end. The title
   reads like an `x-dl` term (never small grey capitals). When the frame is narrow, a control without room moves under
   its label; a select or a text field then takes the width, a number keeps its own.

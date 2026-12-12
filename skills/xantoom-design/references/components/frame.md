@@ -5,8 +5,6 @@
 ```html
 <a class="x-skip-link" href="#main">Skip to content</a>            <!-- first element of <body> -->
 <a class="x-navlink" href="/projects" aria-current="page"><svg aria-hidden>…</svg>Projects</a>
-<nav aria-label="Breadcrumb"><ol class="x-breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">…</li></ol></nav>
-<nav aria-label="Pages"><ul class="x-pagination"><li><a href="?p=1" aria-current="page">1</a></li>…</ul></nav>
 <div class="x-tabs">
   <div class="x-tablist" role="tablist" aria-label="…">
     <button class="x-tab" type="button" role="tab" id="t-a" aria-selected="true">A</button>

@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { brand, brands } from '../src/brand.js';
 import { rename } from '../scripts/migrate.ts';
-import { Brand, Dialog, DropZone, Menu, MenuItem, NumberField, Options, SearchField, Switch } from '../src/react';
+import { Brand, Dialog, Menu, MenuItem, NumberField, Options, SearchField, Switch } from '../src/react';
 
 const html = (node: React.ReactElement): string => renderToStaticMarkup(node);
 const noop = (): void => undefined;
@@ -36,12 +36,6 @@ describe('react controls', () => {
 		expect(out).toContain('type="search" aria-label="Search" placeholder=" "');
 		expect(out).toContain('<kbd class="x-kbd" aria-hidden="true">/</kbd>');
 		expect(out).toContain('aria-label="Clear"');
-	});
-
-	test('a drop zone is a label around a hidden file input', () => {
-		const out = html(<DropZone title="Drop" accept="image/*" onFiles={noop} />);
-		// data-x-ready: extras.js dropzones() leaves it to React. The CSS hides the input, even pressed or focused.
-		expect(out).toMatch(/^<label class="x-dropzone" data-x-ready=""><strong>Drop<\/strong><input accept="image\/\*" type="file"\/><\/label>$/);
 	});
 
 	test('a disabled option stays visible, its radio disabled', () => {

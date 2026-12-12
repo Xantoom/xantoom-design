@@ -1,4 +1,4 @@
-/* Navigation: nav links, breadcrumb, pagination, tabs (the skip link is in the foundation: every page has one). */
+/* Navigation: nav links and tabs (the skip link is in the foundation: every page has one). */
 
 /* A navigation link; the current page has aria-current="page". */
 .x-navlink {
@@ -36,79 +36,6 @@
 
 		@media (forced-colors: active) {
 			outline: 1px solid Highlight;
-		}
-	}
-}
-
-/* <nav aria-label="…"><ol class="x-breadcrumb"><li><a href>…</a></li>…<li aria-current="page">…</li></ol></nav> */
-.x-breadcrumb {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: var(--x-space-1-5);
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	color: var(--x-fg-muted);
-	font-size: var(--x-text-sm);
-
-	& > li + li::before {
-		content: "/" / "";
-		margin-inline-end: var(--x-space-1-5);
-		color: var(--x-fg-faint);
-	}
-
-	& a {
-		color: inherit;
-		text-decoration: none;
-
-		&:hover {
-			color: var(--x-fg);
-			text-decoration: underline;
-		}
-	}
-
-	& [aria-current="page"] {
-		color: var(--x-fg);
-	}
-}
-
-/* <nav aria-label="…"><ul class="x-pagination"><li><a href aria-current="page">2</a></li>… */
-.x-pagination {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--x-space-1);
-	margin: 0;
-	padding: 0;
-	list-style: none;
-
-	& :is(a, button) {
-		display: inline-grid;
-		place-items: center;
-		min-inline-size: var(--x-control);
-		min-block-size: var(--x-control);
-		padding-inline: var(--x-space-2);
-		border: 1px solid transparent;
-		border-radius: var(--x-radius-md);
-		background: none;
-		color: var(--x-fg-muted);
-		font-size: var(--x-text-sm);
-		font-variant-numeric: tabular-nums;
-		text-decoration: none;
-		transition-property: background-color, border-color, color;
-		transition-duration: var(--x-duration-fast);
-		transition-timing-function: var(--x-ease-out);
-
-		&:hover {
-			background-color: var(--x-hover);
-			color: var(--x-fg);
-		}
-
-		&[aria-current="page"] {
-			border-color: var(--x-line);
-			background-color: var(--x-raised);
-			color: var(--x-fg);
-			font-weight: var(--x-weight-bold);
 		}
 	}
 }

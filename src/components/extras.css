@@ -1,7 +1,7 @@
 /*
  * Extras: components few pages need, kept out of xantoom.css so pages without them do not load them. A page that
  * uses one imports this file after the design system: @import "xantoom-design/components/extras.css";
- * Command palette, scrubber (a media timeline), error pages, key figures.
+ * Command palette and error pages.
  */
 
 /*
@@ -173,122 +173,24 @@
 }
 
 /*
- * Scrubber (a media timeline): the app sets --value, --buffered and --hover (percentages) and the time in <output>;
- * the keyboard is the app's (role="slider", arrow keys, aria-valuetext with the time).
- * <div class="x-scrubber" role="slider" tabindex="0" aria-label="…" aria-valuemin="0" aria-valuemax="…"
- *   aria-valuenow="…" aria-valuetext="1:12:40"><div class="x-scrubber-track"></div><div class="x-scrubber-thumb"></div>
- *   <output aria-hidden="true">1:44:10</output></div>
- */
-.x-scrubber {
-	position: relative;
-	display: grid;
-	align-items: center;
-	block-size: 1.5rem;
-	cursor: pointer;
-	touch-action: none;
-
-	&:dir(rtl) {
-		--_flip: -1;
-	}
-}
-
-.x-scrubber-track {
-	position: relative;
-	block-size: 0.25rem;
-	overflow: hidden;
-	border-radius: 999px;
-	background-color: color-mix(in oklab, var(--x-fg) 15%, transparent);
-	transition: scale var(--x-duration-fast) var(--x-ease-out);
-
-	&::before,
-	&::after {
-		content: "";
-		position: absolute;
-		inset-block: 0;
-		inset-inline-start: 0;
-		border-radius: inherit;
-	}
-
-	&::before {
-		inline-size: var(--buffered, 0%);
-		background-color: color-mix(in oklab, var(--x-fg) 25%, transparent);
-	}
-
-	&::after {
-		inline-size: var(--value, 0%);
-		background-color: var(--x-accent);
-	}
-
-	@media (forced-colors: active) {
-		border: 1px solid CanvasText;
-	}
-}
-
-.x-scrubber-thumb {
-	position: absolute;
-	inset-inline-start: var(--value, 0%);
-	inline-size: 0.875rem;
-	aspect-ratio: 1;
-	border-radius: 50%;
-	background-color: var(--x-accent);
-	translate: calc(var(--_flip, 1) * -50%) 0;
-	scale: 0;
-	transition: scale var(--x-duration-fast) var(--x-ease-out);
-}
-
-.x-scrubber > output {
-	position: absolute;
-	inset-block-end: 100%;
-	inset-inline-start: var(--hover, 0%);
-	padding: 0.125rem 0.375rem;
-	border: 1px solid var(--x-line);
-	border-radius: var(--x-radius-sm);
-	background-color: var(--x-raised);
-	font-family: var(--x-font-mono);
-	font-size: var(--x-text-xs);
-	font-variant-numeric: tabular-nums;
-	white-space: nowrap;
-	translate: calc(var(--_flip, 1) * -50%) -0.25rem;
-	opacity: 0;
-	pointer-events: none;
-	transition: opacity var(--x-duration-fast) var(--x-ease-out);
-}
-
-/* Thicker under the pointer or focus: scaled, so nothing around it moves. */
-.x-scrubber:is(:hover, :focus-visible) {
-	& > .x-scrubber-track {
-		scale: 1 1.5;
-	}
-
-	& > .x-scrubber-thumb {
-		scale: 1;
-	}
-}
-
-.x-scrubber:hover > output {
-	opacity: 1;
-}
-
-/*
  * Error, 404 and offline pages: <main class="x-status-page"><span class="x-status-icon"><svg aria-hidden>…</svg></span>
  * <p data-code>404</p><h1>…</h1><p>…</p><div class="x-cluster">…actions…</div></main>
+ * Read like the rest of the app: aligned to the start, the title doing the work, the code a quiet detail above it.
  */
 .x-status-page {
 	display: grid;
-	justify-items: center;
+	justify-items: start;
 	align-content: center;
 	gap: var(--x-space-3);
-	max-inline-size: 28rem;
+	max-inline-size: 36rem;
 	min-block-size: 70dvh;
 	margin-inline: auto;
-	padding: var(--x-space-10) var(--x-space-4);
-	text-align: center;
+	padding: var(--x-space-10) var(--x-space-6);
 
 	& > [data-code] {
-		color: var(--x-accent);
-		font-family: var(--x-font-mono);
+		color: var(--x-fg-muted);
 		font-size: var(--x-text-sm);
-		letter-spacing: 0.1em;
+		font-variant-numeric: tabular-nums;
 	}
 
 	& > :is(h1, h2) {
@@ -296,72 +198,22 @@
 	}
 
 	& > p:not([data-code]) {
+		max-inline-size: 60ch;
 		color: var(--x-fg-muted);
 	}
 
 	& > .x-cluster {
-		justify-content: center;
-		margin-block-start: var(--x-space-2);
+		margin-block-start: var(--x-space-3);
 	}
 }
 
 .x-status-icon {
 	display: grid;
 	place-items: center;
-	color: var(--x-fg-faint);
+	color: var(--x-fg-muted);
 
 	& > svg {
-		inline-size: 2.5rem;
-		block-size: 2.5rem;
-	}
-}
-
-/*
- * Key figures: <dl class="x-stats"><div class="x-stat"><dt>…</dt><dd>1 284</dd><dd data-trend="up">…</dd></div>…</dl>
- * The tiles wrap on their own and a short last row stretches, so no cell stays empty; data-trend="up|down" colours
- * the trend (its words say it too).
- */
-.x-stats {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--x-space-3);
-	margin: 0;
-}
-
-.x-stat {
-	flex: 1 1 9rem;
-	display: grid;
-	align-content: start;
-	gap: var(--x-space-1);
-	padding: var(--x-space-4);
-	border: 1px solid var(--x-line);
-	border-radius: var(--x-radius-md);
-	background-color: var(--x-surface);
-
-	& > dt {
-		color: var(--x-fg-muted);
-		font-size: var(--x-text-xs);
-	}
-
-	& > dd:not([data-trend]) {
-		margin: 0;
-		font-size: var(--x-text-xl);
-		font-weight: var(--x-weight-bold);
-		font-variant-numeric: tabular-nums;
-		line-height: 1.1;
-	}
-
-	& > [data-trend] {
-		margin: 0;
-		color: var(--x-fg-muted);
-		font-size: var(--x-text-xs);
-	}
-
-	& > [data-trend="up"] {
-		color: var(--x-success);
-	}
-
-	& > [data-trend="down"] {
-		color: var(--x-danger);
+		inline-size: 2rem;
+		block-size: 2rem;
 	}
 }

@@ -31,24 +31,12 @@ export declare function Spinner({ label, size }: {
     label: string;
     size?: 'sm' | 'lg';
 }): ReactElement;
-/** People together (who is here, who took part): their avatars overlapping, past `max` the rest as "+N". */
-export declare function AvatarStack({ people, label, max, size, }: {
-    people: readonly {
-        id: string;
-        name: string;
-        src?: string | null;
-    }[];
-    /** Names the group, with its count ("3 people here"). */
-    label: string;
-    max?: number;
-    size?: 'sm' | 'lg';
-}): ReactElement;
 /** A page or a panel that waits: it fills its box, and shows only after a beat (a quick answer never flashes it). */
 export declare function Loading({ label }: {
     label: string;
 }): ReactElement;
-/** A titled block (a card): its head with a mark, a count and actions, then what it holds. */
-export declare function Card({ title, count, mark, actions, level, flush, variant, children, className, }: {
+/** One object a person opens, moves or deletes: its head with a mark, a count and actions, then what it holds. */
+export declare function Card({ title, count, mark, actions, level, variant, children, className, }: {
     title: ReactNode;
     /** A total, quiet after the title. */
     count?: ReactNode;
@@ -57,8 +45,6 @@ export declare function Card({ title, count, mark, actions, level, flush, varian
     /** Buttons at the end of the head. */
     actions?: ReactNode;
     level?: 2 | 3 | 4;
-    /** The content edge to edge (a table, a list): the head keeps its padding and a line under it. */
-    flush?: boolean;
     variant?: 'flat';
     children?: ReactNode;
     className?: string;
@@ -142,19 +128,3 @@ export declare function Options<T extends string>({ legend, name, value, options
     onChange: (value: T) => void;
     className?: string;
 }): ReactElement;
-/**
- * `.x-delta`: a value against the period before, as a signed percentage ("+12.5 %"), up in success and down in
- * danger; `invert` when less is better (a cost, a load time). `label` puts the change in the app's words ("{change}
- * vs last month"), `fresh` says something started from nothing, `children` come first (a key figure's own line,
- * then the change, set apart by a space). From 0 to 0 it shows only `children`, or nothing.
- */
-export declare function Delta({ now, before, invert, label, fresh, locale, children, }: {
-    now: number;
-    before: number;
-    invert?: boolean;
-    label?: (change: string) => ReactNode;
-    fresh?: ReactNode;
-    /** For the percentage; the page's language by default. */
-    locale?: string;
-    children?: ReactNode;
-}): ReactElement | null;

@@ -13,6 +13,9 @@ sake.
 - Spatial motion (translate, scale, rotate) is opt-in: write it inside `@media (prefers-reduced-motion:
   no-preference)`, next to the static rule. Under `reduce`, keep the fades (shortened to about 100 ms) and slow the
   loaders down rather than stopping them. Never use a global `animation-duration: 0.01ms`.
+- Nothing enters by itself. A page, a section or a list is there when it loads: no fade or rise on arrival, no items
+  one after another, no reveal on scroll. That is the motion every generated page has, and it delays what the person
+  came to read. The lint finds it (`entrance`).
 - Always keep the final state: an element whose animation does not run must still end visible.
 - Animations can be interrupted, start from where things physically are (`transform-origin`), and never flash more
   than three times a second. Motion that starts by itself and lasts more than 5 s has a pause control.
@@ -28,8 +31,6 @@ sake.
 | Tooltip | Fade, after a 0.45 s delay (neighbours open at once) |
 | Toast | Rises in, sinks out (`data-closing`) |
 | Accordion | Height and chevron |
-| `x-enter` | Content coming in (a page, a panel): rises by 0.5 rem and fades; only fades under reduced motion |
-| `x-stagger` | On a list or grid: its items enter one after the other, 28 ms apart, capped at 12 beats (`sibling-index()`, or `--x-index` where it is missing) |
 | Tabs | Edge fades follow the scroll position |
 | Spinner, indeterminate progress, skeleton | Loops (slower, or a static skeleton, under reduced motion) |
 
@@ -50,5 +51,5 @@ light at once is a flash. Never call `applyTheme()` on a press: it is for the fi
 ## Brand motion (videos, social posts)
 
 Make them with HyperFrames (HTML compositions rendered to video, Apache 2.0) using these same tokens: the brand
-gradient, Geist, `--x-ease-out`, and short durations. Export H.264 MP4 with a still poster. On the web, use
+gradient, Google Sans Flex, `--x-ease-out`, and short durations. Export H.264 MP4 with a still poster. On the web, use
 `<video autoplay muted loop playsinline>`, gated on `prefers-reduced-motion` with a pause control.

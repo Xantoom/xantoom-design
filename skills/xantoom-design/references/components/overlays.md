@@ -31,9 +31,6 @@
   <button class="x-menu-item" type="button" data-tone="danger">Delete…</button>
 </div>
 <div class="x-popover" id="details" popover>…</div>
-<!-- Context menu: a right click (or a long press) on the element opens the menu at the pointer -->
-<li data-context-menu="page-menu">…</li>
-<div class="x-menu" id="page-menu" popover>…</div>
 <!-- Three kinds of text, three looks: a group's label is small, bold and muted, with more room above it than between
      items; an item is plain text; its second line is small and muted, tight under it. The chosen item is marked by its
      check alone, never bold (bold would read as a heading). A disabled item fades whole, so it never passes for a label. -->
@@ -88,9 +85,6 @@ toast(t('trashed'), { tone: 'success', action: { label: t('undo'), onSelect: res
 - A submenu is an item with `aria-haspopup="menu"` and `popovertarget` followed by its own `.x-menu`: a chevron at
   its end, opened by a click, a short hover, Enter or the right arrow (the left one goes back; both flip right to
   left). It sits beside its item, or under it when there is no room. One level only: deeper menus are a dialog.
-- A context menu repeats actions found elsewhere (a row's menu button, a toolbar): never the only way to reach them.
-  `data-context-menu="<menu id>"` on an element opens that menu at the pointer on a right click, a long press or the
-  menu key; fields keep the browser's own. React: `ContextMenu`.
 - The command palette keeps focus in its search; arrow keys, Home and End move the active option
   (`aria-activedescendant`), Enter clicks it, and the first visible option becomes active after each input.
 - Tooltips: `data-tip` (and `data-tip-sub`, a quieter second line) on any element; `data-tip-img` puts a picture

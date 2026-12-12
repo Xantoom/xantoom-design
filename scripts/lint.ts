@@ -105,7 +105,11 @@ export const RULES: readonly Rule[] = [
 	},
 	{
 		id: 'motion', level: 'advice', in: VIEW, find: /cubic-bezier\([^)]*\)|\banimate-(?:bounce|ping|pulse)\b/g,
-		fix: 'Motion of its own. Use --x-ease-out and --x-duration-*, x-enter, x-stagger or x-skeleton (references/motion.md).',
+		fix: 'Motion of its own. Use --x-ease-out and --x-duration-* (references/motion.md).',
+	},
+	{
+		id: 'entrance', level: 'error', in: [...VIEW, 'script'], find: /\bstaggerChildren\b|\bwhileInView\b|\bslide-in-from-[a-z]+\b|\bfade-in-(?:up|down)\b|animation-delay:\s*calc\([^;]*(?:--(?:i|index|x-index)\b|sibling-index\(\))/g,
+		fix: 'Content that fades or slides in by itself, one piece after another. Show it: motion answers a gesture (references/motion.md).',
 	},
 	{
 		id: 'glass', level: 'advice', in: VIEW, find: /\bbackdrop-blur(?:-\w+)?\b|backdrop-filter:\s*blur/g,
@@ -162,13 +166,18 @@ export const RULES: readonly Rule[] = [
 		fix: 'Gone since 0.23.0. x-reveal is the theatre references/motion.md rules out: show the content. Buttons already answer a press, so x-pressable goes. x-cq is `container-type: inline-size` (Tailwind: @container).',
 	},
 	{
+		id: 'retired', level: 'error', in: [...VIEW, 'script'], find: /(?<![\w-])x-(?:enter|stagger|stats?|delta|avatars|toc|lightbox|banner(?:-close)?|breadcrumb|pagination|button-group|scrubber(?:-track|-thumb)?|player(?:-bar|-time)?|volume|tree(?:-row|-actions)?|facet|chart-tip)(?![\w-])|\bdata-flush\b|\bdata-context-menu\b|components\/media\.css|\b(?:AvatarStack|ContextMenu|Delta|DropZone|DurationField|FacetFilter|Tree)\b(?=[^\n]*xantoom-design\/react)/g,
+		// x-lint-ignore retired: the rule itself
+		fix: 'Gone since 0.24.0 (no app used it, or one alone). Content comes in without x-enter or x-stagger; a figure is said in a sentence or a column, never x-stats tiles; a table is a section with an x-card-head, not data-flush. For the rest, copy it from v0.23.1 into the app (CHANGELOG.md says where).',
+	},
+	{
 		id: 'stat-trend', level: 'error', in: VIEW, find: /<\/dd>\s*<span\b[^>]*\bdata-trend\b/g,
 		fix: 'A key figure’s trend is a second <dd data-trend>: a <dl> holds only <dt> and <dd>, so screen readers skip a <span> there (0.23.0).',
 	},
 	{
 		// x-lint-ignore old-font: the rule itself
-		id: 'old-font', level: 'error', in: ALL, find: /@fontsource(?:-variable)?\/(?:inter|jetbrains-mono)\b|(?<![\w-])inter-(?:latin|cyrillic|greek|vietnamese)\b|--font-(?:inter|jetbrains)\b|(["'])Inter(?: Variable)?\1|\bjetbrains[- ]mono\b/gi,
-		fix: 'The fonts before 0.19.0. Load @fontsource-variable/geist/wght.css and @fontsource-variable/geist-mono/wght.css; a preload, a build script or a service worker names their files, geist-latin-wght-normal and geist-mono-latin-wght-normal.',
+		id: 'old-font', level: 'error', in: ALL, find: /@fontsource(?:-variable)?\/(?:inter|jetbrains-mono|geist(?:-mono)?)\b|(?<![\w-])(?:inter|geist(?:-mono)?)-(?:latin|cyrillic|greek|vietnamese)\b|--font-(?:inter|jetbrains|geist)\b|(["'])(?:Inter|Geist(?: Mono)?)(?: Variable| Fallback)?\1|\bjetbrains[- ]mono\b/gi,
+		fix: 'The fonts before 0.24.0. Load @fontsource-variable/google-sans-flex/rond.css and @fontsource-variable/google-sans-code/wght.css; a preload, a build script or a service worker names their files, google-sans-flex-latin-rond-normal and google-sans-code-latin-wght-normal.',
 	},
 ];
 

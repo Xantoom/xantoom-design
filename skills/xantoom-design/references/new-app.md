@@ -5,32 +5,34 @@ what is vivid, rhythm, material): write it with the user, before any colour. The
 
 ## 1. Reserve a hue
 
-Pick a gradient whose hue is at least 25° from every other one in the registry, or a neutral one (graphite, ink).
-When hues run out, vary the shape of the gradient (two or three stops, dark to light, or pastel), not only its hue.
-Add the app to the registry below in the same change.
+Every app takes one hue of the Catppuccin accents: the Latte one in light, the Macchiato one in dark. That hue is its
+accent, its fill and the colour of its logo's family; the grounds and the text stay the signature's. Add the app to the
+registry below in the same change.
 
-| App | What it is | Gradient (logo = fill unless noted) | Hue | Accent light / dark | Radius | Density |
-| --- | --- | --- | --- | --- | --- | --- |
-| xantoom.dev | Portfolio | `#ff5a2c → #ff7a21 → #ffae1a` | 20–40° | `#c23a12` / `#ff8a5c` | 1 | 1 |
-| Vixion | Screen monitor (Vix + vision) | `#ffd36e → #ffa574 → #ff94bf` (pastel) | 40° → 330° | `#a8461c` / `#ffb08f` | 1.1 | 1 |
-| Vexode | Worldbuilding codex (V, X, codex) | `#0b2a4a → #0f6478 → #1aa38f`; fill ends `#12806f` | 210° → 170° | `#0f6478` / `#4fd1bc` | 1.1 | 1 |
-| Vixely | Media and subtitle editor (Vix + pixel) | `#2f6bff → #5a4dff → #9b4dff`; fill `#2b62f0 → … → #8a45f5` | 225–270° | `#3d4fe6` / `#a3a9ff` | 0.9 | 1 |
-| Vixeeny | Screen capture (Vix + screen) | `#43464f → #1c1d23` graphite; dark fill `#f4f4f6 → #c4c6cd` | neutral | `#2e3038` / `#d4d5db` | 0.9 | 1 |
+| App | What it is | Logo gradient (the logo alone) | Hue (Latte / Macchiato) | Accent light / dark | Fill ink | Letters (`round`) | Radius |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| xantoom.dev | Portfolio | `#ff5a2c → #ff7a21 → #ffae1a` | peach `#fe640b` / `#f5a97f` | `#b14305` / `#f5a97f` | dark | 100 | 1 |
+| Vixion | Screen monitor (Vix + vision) | `#ffd36e → #ffa574 → #ff94bf` | pink `#ea76cb` / `#f5bde6` | `#994b84` / `#f5bde6` | dark | 60 | 1.2 |
+| Vexode | Worldbuilding codex (V, X, codex) | `#0b2a4a → #0f6478 → #1aa38f` | teal `#179299` / `#8bd5ca` | `#0f7277` / `#8bd5ca` | dark | 0 | 0.7 |
+| Vixely | Media and subtitle editor (Vix + pixel) | `#2f6bff → #5a4dff → #9b4dff` | blue `#1e66f5` / `#8aadf4` | `#1b5ee2` / `#8aadf4` | white in light | 20 | 0.85 |
+| Vixeeny | Screen capture (Vix + screen) | `#43464f → #1c1d23` graphite | lavender `#7287fd` / `#b7bdf8` | `#5160b7` / `#b7bdf8` | dark | 40 | 0.9 |
 
-Free hue ranges: 50–160° (yellow-green to green) and 280–320° (purple to magenta). Use them in that order, and
-split them as projects arrive.
+Free hues: mauve, sky, sapphire, flamingo, rosewater. Red, yellow and green are danger, warning and success: never an
+app's hue.
 
 ## 2. Write the theme
 
 Copy `tokens/themes/vexode.tokens.json` to `tokens/themes/<app>.tokens.json` and set:
 
-- `brand.1..3`: the logo gradient, which may be as vivid as you like (it is decorative).
-- `fill.1..3`: the same gradient adjusted so that `on-fill` reaches 4.5:1 on all three stops, in both modes. Give a
-  stop a dark value (the `app.xantoom.dark` extension) if the light one disappears on the dark ground.
-- `on-fill`: dark ink on light gradients, white on dark ones.
-- `accent`: a light-mode and a dark-mode colour, each reaching 4.5:1 on `bg`, `surface` and `raised`.
-- `shape.radius` (0.9 to 1.1): sharper for pro tools, softer for consumer apps. `shape.density` stays 1 in every
-  app: one rhythm across them, so switching apps never looks like a zoom.
+- `brand.1..3`: the logo gradient, as vivid as you like (it is decorative, and the only gradient the app shows).
+- `fill.1..3`: one colour in all three. In light, the Latte hue as it is, under the ink that reaches 4.5:1 on it (the
+  dark ground `#181926` or white; darken the hue only if neither does). In dark, the Macchiato hue.
+- `on-fill`: that ink in light, `#181926` in dark.
+- `accent`: the Latte hue darkened until it reaches 4.5:1 on `bg`, `surface`, `raised` and under white; the Macchiato
+  hue in dark.
+- `shape.round` (0 to 100): the roundness of the letters. No two apps within 20 of each other.
+- `shape.radius` (0.7 to 1.2): sharper for tools and references, softer for consumer apps. `shape.density` stays 1
+  in every app: one rhythm across them, so switching apps never looks like a zoom.
 
 Run `bun run check`. The contrast tests list every pair that fails. Then look at the demo with the new theme in light,
 dark, RTL and on a phone.

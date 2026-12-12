@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Avatar, ColorField, Combobox, DurationField, SettingRow, Settings, Tooltip, hueOf } from '../src/react';
+import { Avatar, ColorField, Combobox, SettingRow, Settings, Tooltip, hueOf } from '../src/react';
 
 const html = (node: React.ReactElement): string => renderToStaticMarkup(node);
 const noop = (): void => undefined;
@@ -48,12 +48,6 @@ describe('pickers', () => {
 		expect(out).toContain('<span class="x-menu-text"><span>Événement</span><small>12 elements</small></span>');
 	});
 
-	test('a duration reads m:ss.cc, h:mm:ss.cc from an hour', () => {
-		expect(html(<DurationField label="Start" value={64.25} onChange={noop} locale="en" />)).toContain('value="1:04.25"');
-		expect(html(<DurationField label="Start" value={3725.5} onChange={noop} locale="fr" />)).toContain('value="1:02:05,50"');
-		expect(html(<DurationField label="Start" value={59.999} onChange={noop} locale="en" />)).toContain('value="1:00.00"');
-	});
-
 	test('a colour field is a button naming the colour, its picker labelled part by part', () => {
 		const out = html(<ColorField label="Outline" value="#2f5bff" onChange={noop} labels={{ plane: 'Saturation and brightness', hue: 'Hue', hex: 'Hex' }} />);
 		expect(out).toContain('<span class="x-swatch" style="--x-swatch:#2f5bff"></span>');
@@ -74,7 +68,7 @@ describe('avatars', () => {
 
 describe('stylesheets', () => {
 	test('the rare components live in extras.css, out of xantoom.css', () => {
-		for (const name of ['.x-command', '.x-scrubber', '.x-status-page', '.x-stats']) {
+		for (const name of ['.x-command', '.x-status-page']) {
 			expect(css('dist/xantoom.css')).not.toContain(`${name}{`);
 			expect(css('dist/components/extras.css')).toContain(name);
 		}

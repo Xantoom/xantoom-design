@@ -87,28 +87,6 @@
 	margin-inline-start: auto;
 }
 
-/*
- * A card whose content runs edge to edge (a table, a console, a list): <section class="x-card" data-flush>
- * <header class="x-card-head">…</header><div class="x-table-scroll">…</div></section>. The head keeps its padding
- * and a line under it; a table inside loses its own frame.
- */
-.x-card[data-flush] {
-	gap: 0;
-	padding: 0;
-	overflow: clip;
-
-	& > .x-card-head {
-		min-block-size: 3.5rem;
-		padding: var(--x-space-2) var(--x-space-6);
-		border-block-end: 1px solid var(--x-line);
-	}
-
-	& > .x-table-scroll {
-		border: 0;
-		border-radius: 0;
-	}
-}
-
 .x-card-mark {
 	display: grid;
 	flex: none;
@@ -250,27 +228,6 @@
 	}
 }
 
-/*
- * A change against the period before (React: Delta): <span class="x-delta" data-trend="up">+12.5 %</span>. Up in
- * success, down in danger (the app says which way is good: a cost going down is "up"); the sign says it too.
- */
-.x-delta {
-	font-variant-numeric: tabular-nums;
-
-	&[data-trend="up"] {
-		color: var(--x-success);
-	}
-
-	&[data-trend="down"] {
-		color: var(--x-danger);
-	}
-
-	/* The change, after the line it belongs to. */
-	& > span {
-		margin-inline-start: 0.35em;
-	}
-}
-
 /* A number that grows (unread, results): a pill, so 1 and 999 keep one shape. <span class="x-count">12</span> */
 .x-count {
 	display: inline-grid;
@@ -335,35 +292,6 @@
 
 	&[data-size="lg"] {
 		--_size: 3.5rem;
-	}
-}
-
-/*
- * People together (who is here, who took part): <div class="x-avatars" role="group" aria-label="3 people here">
- * <span class="x-avatar">…</span>…<span class="x-avatar">+4</span></div>. Each overlaps the one before, cut out of
- * it by a ring of the ground; the last says how many more.
- */
-.x-avatars {
-	display: flex;
-	align-items: center;
-
-	& > .x-avatar {
-		box-shadow: 0 0 0 2px var(--_ring, var(--x-bg));
-		/* A touch smaller initials, so the next avatar never covers a letter. */
-		font-size: calc(var(--_size, 2.5rem) * 0.36);
-
-		& + .x-avatar {
-			margin-inline-start: calc(var(--_size, 2.5rem) * -0.15);
-		}
-
-		/* The plain ground is a tint: made solid here, so the avatar under it does not show through. */
-		&:not([data-hue]) {
-			background-color: color-mix(in oklab, var(--x-fg) 7%, var(--_ring, var(--x-bg)));
-		}
-	}
-
-	& > :is(a, button) {
-		border-radius: 50%;
 	}
 }
 
@@ -553,21 +481,26 @@
 /* Empty, error and "nothing yet" states: an icon, a sentence, and the next step. */
 .x-empty {
 	display: grid;
-	justify-items: center;
-	gap: var(--x-space-3);
-	padding: var(--x-space-10) var(--x-space-6);
+	justify-items: start;
+	gap: var(--x-space-2);
+	max-inline-size: 40ch;
+	padding-block: var(--x-space-6);
 	color: var(--x-fg-muted);
-	text-align: center;
 
 	& > svg {
-		inline-size: 2.5rem;
-		block-size: 2.5rem;
-		color: var(--x-fg-faint);
+		inline-size: 1.5rem;
+		block-size: 1.5rem;
+		margin-block-end: var(--x-space-1);
+		color: var(--x-fg-muted);
 	}
 
 	& > :is(h2, h3, h4) {
 		color: var(--x-fg);
-		font-size: var(--x-text-xl);
+		font-size: var(--x-text-md);
+	}
+
+	& > :is(.x-button, .x-cluster) {
+		margin-block-start: var(--x-space-2);
 	}
 }
 
@@ -712,42 +645,10 @@
 }
 
 /*
- * Contents of a long page: <nav class="x-toc" aria-label="…"><a href="#coasts">Coasts</a>…</nav>. xantoom.js marks
- * the link of the section being read (aria-current="true"); nest a level with <a data-level="2">.
- */
-.x-toc {
-	display: grid;
-	align-content: start;
-	gap: var(--x-space-1);
-	font-size: var(--x-text-sm);
-
-	/* The section being read stands out by its text alone: full strength and weight, no rail or stripe. */
-	& > a {
-		padding-block: var(--x-space-1);
-		color: var(--x-fg-faint);
-		text-decoration: none;
-		transition: color var(--x-duration-fast) var(--x-ease-out);
-
-		&:hover {
-			color: var(--x-fg);
-		}
-
-		&[data-level="2"] {
-			padding-inline-start: var(--x-space-4);
-		}
-
-		&[aria-current="true"] {
-			color: var(--x-fg);
-			font-weight: var(--x-weight-medium);
-		}
-	}
-}
-
-/*
  * A captioned picture that opens large:
  * <figure class="x-figure"><button type="button" command="show-modal" commandfor="big" aria-label="Enlarge: …">
  * <img …></button><figcaption>…</figcaption></figure>
- * <dialog class="x-dialog x-lightbox" id="big" aria-label="…" closedby="any"><button class="x-dialog-close" …>…</button><img …></dialog>
+ * <dialog class="x-dialog" id="big" aria-label="…" closedby="any">…</dialog>, the large picture drawn by the app.
  */
 .x-figure {
 	display: grid;
@@ -777,19 +678,5 @@
 	& > figcaption {
 		color: var(--x-fg-muted);
 		font-size: var(--x-text-xs);
-	}
-}
-
-.x-lightbox {
-	--_width: 90rem;
-	padding: var(--x-space-3);
-
-	& > :is(img, svg, video) {
-		display: block;
-		inline-size: 100%;
-		block-size: auto;
-		max-block-size: calc(100dvh - 6rem);
-		object-fit: contain;
-		border-radius: var(--x-radius-md);
 	}
 }

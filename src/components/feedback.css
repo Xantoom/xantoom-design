@@ -1,4 +1,4 @@
-/* Progress, spinner, skeleton, banner. */
+/* Progress, spinner, skeleton. */
 
 /* <progress class="x-progress" value="40" max="100" aria-label="…">; without `value` it is indeterminate. */
 .x-progress {
@@ -111,80 +111,5 @@
 	&[data-shape="circle"] {
 		aspect-ratio: 1;
 		border-radius: 50%;
-	}
-}
-
-/*
- * Banner: one line across the top of the app (an announcement, maintenance, an update ready). Unlike a toast it stays;
- * unlike a callout it is about the app, not the content.
- * <div class="x-banner" data-tone="info|warning|danger" role="status"><svg aria-hidden>…</svg><p>…</p>
- * <button class="x-button" data-size="sm">…</button><button class="x-banner-close" type="button" aria-label="…">×</button></div>
- */
-.x-banner {
-	--_tone: var(--x-tone, var(--x-accent));
-
-	display: flex;
-	align-items: center;
-	gap: var(--x-space-3);
-	padding-block: var(--x-space-2);
-	padding-inline: max(var(--x-space-4), env(safe-area-inset-left)) max(var(--x-space-4), env(safe-area-inset-right));
-	border-block: 1px solid color-mix(in oklab, var(--_tone) 35%, transparent);
-	background-color: color-mix(in oklab, var(--_tone) 12%, var(--x-bg));
-	font-size: var(--x-text-sm);
-
-	& > svg {
-		flex: none;
-		inline-size: 1rem;
-		block-size: 1rem;
-		color: var(--_tone);
-	}
-
-	& > p {
-		flex: 1;
-		min-inline-size: 0;
-	}
-
-	/* Narrow: the action moves under the text instead of squeezing it into a column. */
-	@media (width < 36rem) {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr) auto;
-		row-gap: var(--x-space-2);
-
-		& > .x-button {
-			grid-area: 2 / 2;
-			justify-self: start;
-		}
-	}
-
-	@media (forced-colors: active) {
-		border-color: CanvasText;
-	}
-}
-
-.x-banner-close {
-	display: grid;
-	flex: none;
-	place-items: center;
-	inline-size: 1.75rem;
-	block-size: 1.75rem;
-	padding: 0;
-	border: 0;
-	border-radius: var(--x-radius-sm);
-	background: none;
-	color: var(--x-fg-muted);
-
-	@media (pointer: coarse) {
-		inline-size: var(--x-size-control-touch);
-		block-size: var(--x-size-control-touch);
-	}
-
-	&:hover {
-		background-color: var(--x-hover);
-		color: var(--x-fg);
-	}
-
-	& > svg {
-		inline-size: 1rem;
-		block-size: 1rem;
 	}
 }

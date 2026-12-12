@@ -8,7 +8,7 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 
 | Token | Use |
 | --- | --- |
-| `--x-bg` | Page ground (`#ebebee` light, `#15161c` dark: xantoom.dev's) |
+| `--x-bg` | Page ground (`#e6e9ef` light, `#181926` dark): Catppuccin Latte and Macchiato, like the text and the hues. Dark is a blue-grey, never black, and the text is never pure white: no glow left in the eyes after reading |
 | `--x-surface` | A band or panel on the ground |
 | `--x-raised` | Cards, fields, menus, dialogs |
 | `--x-line` | Decorative separators. Never the only edge of a control |
@@ -26,13 +26,13 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 | `--x-hover`, `--x-press` | Translucent tints for hovered and pressed surfaces |
 | `--x-scrollbar-thumb`, `--x-scrollbar-track` | Scrollbar colours (thumb 3:1 on every surface); set them on a box to restyle its scrollbar |
 | `--x-selection`, `--x-ring` | Text selection, focus outline (`outline: var(--x-ring)`) |
-| `--x-font-sans`, `--x-font-mono` | Geist, Geist Mono, then system fonts |
+| `--x-font-sans`, `--x-font-mono` | Google Sans Flex (weight and roundness axes) and Google Sans Code, then system fonts |
 | `--x-weight-regular`, `--x-weight-medium`, `--x-weight-bold` | 400, 500, 600, and no other. Regular: everything else. Medium: what is pressed, a label, the current item. Bold: titles and key figures. When more than a third of a screen is heavier than regular, nothing stands out |
 | `--x-text-xs`, `-sm`, `-md`, `-xl`, `-3xl`, `-5xl` | Six sizes: 12, 14, 16, 20, 30 and 52 px (0.75 to 3.25 rem). An app's interface is `sm` (`body { font-size: var(--x-text-sm) }`); `md` is for text to read: a page of a site, an editor, a note |
 | `--x-text-display` | Fluid hero size, from 3xl to 5xl |
 | `--x-leading`, `--x-leading-tight` | Line heights, raised automatically for scripts that need it |
 | `--x-space-1`, `-2`, `-3`, `-4`, `-6`, `-10`, `-16` | Seven steps: 4, 8, 12, 16, 24, 40 and 64 px. `0-5` and `1-5` only inside a control |
-| `--x-radius-sm`, `-md`, `-lg`, `-xl` | 6, 8, 10 and 14 px, multiplied by the theme radius (0.9 to 1.1: a theme tilts the shape, never changes it). Nest them concentrically: a child's radius is the parent's minus the gap. Shape follows the role: a word (status, label) has `sm` corners, a number that grows is a pill (`x-count`), a person is a circle, a switch keeps its round track |
+| `--x-radius-sm`, `-md`, `-lg`, `-xl` | 8, 12, 16 and 24 px, multiplied by the theme radius (0.7 to 1.2: a theme tilts the shape, never changes it). Fields and menus `md`, cards `lg`, dialogs `xl`; every button is a pill whatever the theme. Nest them concentrically: a child's radius is the parent's minus the gap. Shape follows the role: a word (status, label) has `sm` corners, a number that grows is a pill (`x-count`), a person is a circle, a switch keeps its round track |
 | `--x-control` | Height of buttons and fields: 2.5 rem, or 2.75 rem on touch screens |
 | `--x-size-container` | Page column (76 rem) |
 | `--x-duration-fast`, `-base`, `-slow` | 160, 240, 420 ms |
@@ -43,11 +43,12 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 
 | Token | Use |
 | --- | --- |
-| `--x-fill` (`--x-fill-1..3`) | The accent gradient: primary buttons, checked controls, progress, avatars |
+| `--x-fill` (`--x-fill-1..3`) | The theme's solid colour: primary buttons, checked controls, progress, avatars. The three stops are one colour (the gradient is the logo's alone) |
 | `--x-on-fill` | Text and icons on the fill (4.5:1 on every stop, in both modes) |
 | `--x-accent` | Accent text, links, focus ring, selected tab, thin marks (4.5:1 on every surface) |
 | `--x-brand` (`--x-brand-1..3`) | The logo gradient. Decorative only |
 | `--x-radius`, `--x-density` | Knobs multiplying radii and spaces. Density is 1 in every theme |
+| `--x-round` | The roundness of the letters (Google Sans Flex `ROND`, 0 to 100): the same family, each app's own voice |
 
 The default stylesheet carries the `xantoom` theme. An app loads its own after it. To show several themes on one page
 (a picker, a preview), load `dist/themes/all.css` and set `data-x-theme="<app>"` on a container.

@@ -2,7 +2,7 @@ import { closeTopLayer, enhance } from 'xantoom-design/js';
 import { type ButtonSize, IconButton } from './button';
 import { Flag, type FlagCode, LanguagesIcon } from './content';
 import { CloseProvider } from './popover';
-import { cloneElement, createContext, type ReactElement, type ReactNode, useCallback, useContext, useId, useState } from 'react';
+import { createContext, type ReactElement, type ReactNode, useCallback, useContext, useId, useState } from 'react';
 
 /** What the menu's button must carry: it opens the menu, and says so. */
 export interface MenuTriggerProps {
@@ -58,39 +58,6 @@ export function Menu({
 			>
 				<MenuContext value={panel}>
 					<CloseProvider element={panel}>{children}</CloseProvider>
-				</MenuContext>
-			</div>
-		</>
-	);
-}
-
-/**
- * A menu opened at the pointer by a right click on `children` (one element), a long press on Android, Shift F10 or the
- * Menu key. It cannot be seen and does not exist on iOS: give the same `items` a visible button too (a Menu).
- */
-export function ContextMenu({
-	label,
-	items,
-	children,
-}: {
-	/** The menu's accessible name. */
-	label: string;
-	items: ReactNode;
-	/** The element the menu is about: it receives `data-context-menu`. */
-	children: ReactElement<Record<string, unknown>>;
-}): ReactElement {
-	const id = useId();
-	const [panel, setPanel] = useState<HTMLElement | null>(null);
-	const ref = useCallback((node: HTMLDivElement | null) => {
-		setPanel(node);
-		if (node) enhance(node);
-	}, []);
-	return (
-		<>
-			{cloneElement(children, { 'data-context-menu': id })}
-			<div ref={ref} id={id} className="x-menu" popover="auto" role="menu" aria-label={label}>
-				<MenuContext value={panel}>
-					<CloseProvider element={panel}>{items}</CloseProvider>
 				</MenuContext>
 			</div>
 		</>

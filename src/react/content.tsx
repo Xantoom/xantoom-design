@@ -1,4 +1,3 @@
-import { pageLocale } from '../shared.js';
 import { themeCycle } from 'xantoom-design/theme.js';
 import { flag, type FlagCode } from 'xantoom-design/flags';
 import { cloneElement, type ReactElement, type ReactNode, type SVGProps, useCallback, useState } from 'react';
@@ -82,35 +81,6 @@ export function Spinner({ label, size }: { label: string; size?: 'sm' | 'lg' }):
 	return <span className="x-spinner" role="status" aria-label={label} data-size={size} />;
 }
 
-/** People together (who is here, who took part): their avatars overlapping, past `max` the rest as "+N". */
-export function AvatarStack({
-	people,
-	label,
-	max = 4,
-	size,
-}: {
-	people: readonly { id: string; name: string; src?: string | null }[];
-	/** Names the group, with its count ("3 people here"). */
-	label: string;
-	max?: number;
-	size?: 'sm' | 'lg';
-}): ReactElement {
-	const shown = people.length > max ? people.slice(0, max - 1) : people;
-	const rest = people.length - shown.length;
-	return (
-		<div className="x-avatars" role="group" aria-label={label}>
-			{shown.map((person) => (
-				<Avatar key={person.id} name={person.name} src={person.src} seed={person.id} size={size} />
-			))}
-			{rest > 0 ? (
-				<span className="x-avatar" data-size={size} aria-hidden="true">
-					+{rest}
-				</span>
-			) : null}
-		</div>
-	);
-}
-
 /** A page or a panel that waits: it fills its box, and shows only after a beat (a quick answer never flashes it). */
 export function Loading({ label }: { label: string }): ReactElement {
 	return (
@@ -120,14 +90,13 @@ export function Loading({ label }: { label: string }): ReactElement {
 	);
 }
 
-/** A titled block (a card): its head with a mark, a count and actions, then what it holds. */
+/** One object a person opens, moves or deletes: its head with a mark, a count and actions, then what it holds. */
 export function Card({
 	title,
 	count,
 	mark,
 	actions,
 	level = 3,
-	flush,
 	variant,
 	children,
 	className,
@@ -140,15 +109,13 @@ export function Card({
 	/** Buttons at the end of the head. */
 	actions?: ReactNode;
 	level?: 2 | 3 | 4;
-	/** The content edge to edge (a table, a list): the head keeps its padding and a line under it. */
-	flush?: boolean;
 	variant?: 'flat';
 	children?: ReactNode;
 	className?: string;
 }): ReactElement {
 	const Heading = `h${level}` as const;
 	return (
-		<section className={className ? `x-card ${className}` : 'x-card'} data-flush={flush ? '' : undefined} data-variant={variant}>
+		<section className={className ? `x-card ${className}` : 'x-card'} data-variant={variant}>
 			<header className="x-card-head">
 				{mark === undefined ? null : <span className="x-card-mark">{mark}</span>}
 				<Heading>
@@ -389,52 +356,5 @@ export function Options<T extends string>({
 				</label>
 			))}
 		</fieldset>
-	);
-}
-
-/**
- * `.x-delta`: a value against the period before, as a signed percentage ("+12.5 %"), up in success and down in
- * danger; `invert` when less is better (a cost, a load time). `label` puts the change in the app's words ("{change}
- * vs last month"), `fresh` says something started from nothing, `children` come first (a key figure's own line,
- * then the change, set apart by a space). From 0 to 0 it shows only `children`, or nothing.
- */
-export function Delta({
-	now,
-	before,
-	invert = false,
-	label,
-	fresh,
-	locale,
-	children,
-}: {
-	now: number;
-	before: number;
-	invert?: boolean;
-	label?: (change: string) => ReactNode;
-	fresh?: ReactNode;
-	/** For the percentage; the page's language by default. */
-	locale?: string;
-	children?: ReactNode;
-}): ReactElement | null {
-	const change = before === 0 ? undefined : (now - before) / Math.abs(before);
-	const text =
-		change === undefined
-			? now === 0 ? null : (fresh ?? null)
-			: (() => {
-					const formatted = new Intl.NumberFormat(pageLocale(locale), {
-						style: 'percent',
-						signDisplay: 'exceptZero',
-						maximumFractionDigits: 1,
-					}).format(change);
-					return label ? label(formatted) : formatted;
-				})();
-	if (text === null && children === undefined) return null;
-	const good = change !== undefined && (invert ? change < 0 : change > 0);
-	return (
-		<span className="x-delta" data-trend={change === undefined || change === 0 ? undefined : good ? 'up' : 'down'}>
-			{children}
-			{children !== undefined && text !== null ? ' ' : null}
-			{children !== undefined && text !== null ? <span>{text}</span> : text}
-		</span>
 	);
 }

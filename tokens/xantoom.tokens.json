@@ -1,28 +1,28 @@
 {
 	"$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
-	"$description": "The Xantoom signature: neutrals, type, space, shape, motion and elevation shared by every app. A colour's dark value is in its \"app.xantoom.dark\" extension.",
+	"$description": "The Xantoom signature: neutrals, type, space, shape, motion and elevation shared by every app. A colour's dark value is in its \"app.xantoom.dark\" extension. The grounds, text and hues start from Catppuccin (Latte in light, Macchiato in dark, MIT), nudged where WCAG AA asks for more.",
 	"color": {
 		"$type": "color",
 		"bg": {
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.9216,
-					0.9216,
-					0.9333
+					0.902,
+					0.9137,
+					0.9373
 				],
-				"hex": "#ebebee"
+				"hex": "#e6e9ef"
 			},
 			"$description": "The page ground.",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.0824,
-						0.0863,
-						0.1098
+						0.0941,
+						0.098,
+						0.149
 					],
-					"hex": "#15161c"
+					"hex": "#181926"
 				}
 			}
 		},
@@ -30,22 +30,22 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.9608,
-					0.9608,
-					0.9686
+					0.9373,
+					0.9451,
+					0.9608
 				],
-				"hex": "#f5f5f7"
+				"hex": "#eff1f5"
 			},
 			"$description": "A band or panel set on the ground.",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.1059,
-						0.1098,
-						0.1373
+						0.1176,
+						0.1255,
+						0.1882
 					],
-					"hex": "#1b1c23"
+					"hex": "#1e2030"
 				}
 			}
 		},
@@ -53,22 +53,22 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					1,
-					1,
-					1
+					0.9765,
+					0.9804,
+					0.9882
 				],
-				"hex": "#ffffff"
+				"hex": "#f9fafc"
 			},
 			"$description": "Cards, fields, menus, dialogs.",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.1333,
-						0.1373,
-						0.1725
+						0.1412,
+						0.1529,
+						0.2275
 					],
-					"hex": "#22232c"
+					"hex": "#24273a"
 				}
 			}
 		},
@@ -76,22 +76,22 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.851,
-					0.851,
-					0.8706
+					0.8,
+					0.8157,
+					0.8549
 				],
-				"hex": "#d9d9de"
+				"hex": "#ccd0da"
 			},
 			"$description": "Decorative separators (not for identifying a control).",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.1725,
-						0.1804,
-						0.2196
+						0.2118,
+						0.2275,
+						0.3098
 					],
-					"hex": "#2c2e38"
+					"hex": "#363a4f"
 				}
 			}
 		},
@@ -99,22 +99,22 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.7255,
-					0.7294,
-					0.7608
+					0.6745,
+					0.6902,
+					0.7451
 				],
-				"hex": "#b9bac2"
+				"hex": "#acb0be"
 			},
 			"$description": "Stronger decorative lines: outlined tags, scrollbars, dividers that must show (not a control edge).",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.2667,
-						0.2784,
-						0.3373
+						0.2863,
+						0.302,
+						0.3922
 					],
-					"hex": "#444756"
+					"hex": "#494d64"
 				}
 			}
 		},
@@ -122,11 +122,11 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.4627,
-					0.4745,
-					0.5176
+					0.5059,
+					0.5176,
+					0.5804
 				],
-				"hex": "#767984"
+				"hex": "#818494"
 			},
 			"$description": "The edge of a field or checkbox: 3:1 on every surface.",
 			"$extensions": {
@@ -134,10 +134,10 @@
 					"colorSpace": "srgb",
 					"components": [
 						0.4314,
-						0.4431,
-						0.502
+						0.451,
+						0.5529
 					],
-					"hex": "#6e7180"
+					"hex": "#6e738d"
 				}
 			}
 		},
@@ -145,22 +145,22 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.0667,
-					0.0706,
-					0.0863
+					0.2784,
+					0.2902,
+					0.3843
 				],
-				"hex": "#111216"
+				"hex": "#474a62"
 			},
 			"$description": "Body text.",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.9294,
-						0.9294,
-						0.949
+						0.7922,
+						0.8275,
+						0.9608
 					],
-					"hex": "#ededf2"
+					"hex": "#cad3f5"
 				}
 			}
 		},
@@ -168,22 +168,22 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.2941,
-					0.3059,
-					0.3451
+					0.3608,
+					0.3725,
+					0.4667
 				],
-				"hex": "#4b4e58"
+				"hex": "#5c5f77"
 			},
 			"$description": "Secondary text.",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.6627,
-						0.6745,
-						0.7216
+						0.6471,
+						0.6784,
+						0.7961
 					],
-					"hex": "#a9acb8"
+					"hex": "#a5adcb"
 				}
 			}
 		},
@@ -191,22 +191,22 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.3725,
-					0.3843,
-					0.4235
+					0.3961,
+					0.4078,
+					0.4902
 				],
-				"hex": "#5f626c"
+				"hex": "#65687d"
 			},
 			"$description": "Placeholders, metadata: still 4.5:1.",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.5529,
-						0.5647,
-						0.6118
+						0.5765,
+						0.6039,
+						0.7176
 					],
-					"hex": "#8d909c"
+					"hex": "#939ab7"
 				}
 			}
 		},
@@ -214,24 +214,24 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.0667,
-					0.0706,
-					0.0863
+					0.0941,
+					0.098,
+					0.149
 				],
-				"alpha": 0.4,
-				"hex": "#111216"
+				"alpha": 0.45,
+				"hex": "#181926"
 			},
 			"$description": "Modal backdrop.",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0,
-						0,
-						0
+						0.0667,
+						0.0667,
+						0.1059
 					],
-					"alpha": 0.6,
-					"hex": "#000000"
+					"alpha": 0.7,
+					"hex": "#11111b"
 				}
 			}
 		},
@@ -239,21 +239,21 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.0667,
-					0.4392,
-					0.2941
+					0.1647,
+					0.4314,
+					0.1059
 				],
-				"hex": "#11704b"
+				"hex": "#2a6e1b"
 			},
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.2196,
-						0.7882,
-						0.5569
+						0.651,
+						0.8549,
+						0.5843
 					],
-					"hex": "#38c98e"
+					"hex": "#a6da95"
 				}
 			}
 		},
@@ -261,21 +261,21 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.5412,
-					0.3529,
-					0
+					0.5373,
+					0.3333,
+					0.051
 				],
-				"hex": "#8a5a00"
+				"hex": "#89550d"
 			},
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.9608,
-						0.7686,
-						0.3176
+						0.9333,
+						0.8314,
+						0.6235
 					],
-					"hex": "#f5c451"
+					"hex": "#eed49f"
 				}
 			}
 		},
@@ -283,21 +283,21 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.7059,
-					0.1373,
-					0.0941
+					0.7451,
+					0.0471,
+					0.2
 				],
-				"hex": "#b42318"
+				"hex": "#be0c33"
 			},
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						1,
-						0.5412,
-						0.502
+						0.9294,
+						0.5294,
+						0.5882
 					],
-					"hex": "#ff8a80"
+					"hex": "#ed8796"
 				}
 			}
 		},
@@ -305,21 +305,21 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.1412,
-					0.3412,
-					0.7725
+					0.098,
+					0.3451,
+					0.8353
 				],
-				"hex": "#2457c5"
+				"hex": "#1958d5"
 			},
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.5608,
-						0.702,
-						1
+						0.5412,
+						0.6784,
+						0.9569
 					],
-					"hex": "#8fb3ff"
+					"hex": "#8aadf4"
 				}
 			}
 		},
@@ -338,11 +338,11 @@
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.1216,
-						0.0314,
-						0.0196
+						0.0941,
+						0.098,
+						0.149
 					],
-					"hex": "#1f0805"
+					"hex": "#181926"
 				}
 			}
 		},
@@ -350,9 +350,9 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					1.0,
-					1.0,
-					1.0
+					1,
+					1,
+					1
 				],
 				"hex": "#ffffff"
 			},
@@ -361,11 +361,11 @@
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.0667,
-						0.0706,
-						0.0863
+						0.0941,
+						0.098,
+						0.149
 					],
-					"hex": "#111216"
+					"hex": "#181926"
 				}
 			}
 		},
@@ -373,22 +373,22 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.0941,
-					0.4157,
-					0.7725
+					0.098,
+					0.3451,
+					0.8353
 				],
-				"hex": "#186ac5"
+				"hex": "#1958d5"
 			},
 			"$description": "Series 1 (blue): a chart line, bar or category. Reaches 4.5:1 on every surface, so it can colour text too.",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.1804,
 						0.5412,
+						0.6784,
 						0.9569
 					],
-					"hex": "#2e8af4"
+					"hex": "#8aadf4"
 				}
 			}
 		},
@@ -396,22 +396,22 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.6824,
-					0.3059,
-					0.102
+					0.651,
+					0.2471,
+					0.0157
 				],
-				"hex": "#ae4e1a"
+				"hex": "#a63f04"
 			},
 			"$description": "Series 2 (orange).",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.9922,
-						0.4118,
-						0.0
+						0.9608,
+						0.6627,
+						0.498
 					],
-					"hex": "#fd6900"
+					"hex": "#f5a97f"
 				}
 			}
 		},
@@ -419,22 +419,22 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.0078,
-					0.4824,
-					0.2157
+					0.1647,
+					0.4314,
+					0.1059
 				],
-				"hex": "#027b37"
+				"hex": "#2a6e1b"
 			},
 			"$description": "Series 3 (green).",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.0,
-						0.7804,
-						0.3608
+						0.651,
+						0.8549,
+						0.5843
 					],
-					"hex": "#00c75c"
+					"hex": "#a6da95"
 				}
 			}
 		},
@@ -442,22 +442,22 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.7529,
-					0.1686,
-					0.5137
+					0.5647,
+					0.2745,
+					0.4863
 				],
-				"hex": "#c02b83"
+				"hex": "#90467c"
 			},
 			"$description": "Series 4 (pink).",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.902,
-						0.3176,
-						0.6392
+						0.9608,
+						0.7412,
+						0.902
 					],
-					"hex": "#e651a3"
+					"hex": "#f5bde6"
 				}
 			}
 		},
@@ -465,22 +465,22 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.5098,
-					0.2784,
-					0.8039
+					0.4784,
+					0.2,
+					0.8471
 				],
-				"hex": "#8247cd"
+				"hex": "#7a33d8"
 			},
 			"$description": "Series 5 (violet).",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.6471,
-						0.4235,
+						0.7765,
+						0.6275,
 						0.9647
 					],
-					"hex": "#a56cf6"
+					"hex": "#c6a0f6"
 				}
 			}
 		},
@@ -488,22 +488,22 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.0275,
-					0.4588,
-					0.5373
+					0.0549,
+					0.4196,
+					0.4392
 				],
-				"hex": "#077589"
+				"hex": "#0e6b70"
 			},
 			"$description": "Series 6 (teal).",
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.0,
-						0.8196,
-						0.9529
+						0.5451,
+						0.8353,
+						0.7922
 					],
-					"hex": "#00d1f3"
+					"hex": "#8bd5ca"
 				}
 			}
 		},
@@ -511,9 +511,9 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					1.0,
-					1.0,
-					1.0
+					1,
+					1,
+					1
 				],
 				"hex": "#ffffff"
 			},
@@ -522,11 +522,11 @@
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.0667,
-						0.0706,
-						0.0863
+						0.0941,
+						0.098,
+						0.149
 					],
-					"hex": "#111216"
+					"hex": "#181926"
 				}
 			}
 		}
@@ -535,9 +535,9 @@
 		"sans": {
 			"$type": "fontFamily",
 			"$value": [
-				"Geist Variable",
-				"Geist",
-				"Geist Fallback",
+				"Google Sans Flex Variable",
+				"Google Sans Flex",
+				"Google Sans Flex Fallback",
 				"system-ui",
 				"-apple-system",
 				"Segoe UI",
@@ -551,8 +551,8 @@
 		"mono": {
 			"$type": "fontFamily",
 			"$value": [
-				"Geist Mono Variable",
-				"Geist Mono",
+				"Google Sans Code Variable",
+				"Google Sans Code",
 				"ui-monospace",
 				"Menlo",
 				"Consolas",
@@ -684,25 +684,25 @@
 		},
 		"sm": {
 			"$value": {
-				"value": 0.375,
+				"value": 0.5,
 				"unit": "rem"
 			}
 		},
 		"md": {
 			"$value": {
-				"value": 0.5,
+				"value": 0.75,
 				"unit": "rem"
 			}
 		},
 		"lg": {
 			"$value": {
-				"value": 0.625,
+				"value": 1,
 				"unit": "rem"
 			}
 		},
 		"xl": {
 			"$value": {
-				"value": 0.875,
+				"value": 1.5,
 				"unit": "rem"
 			}
 		}

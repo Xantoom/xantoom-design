@@ -2,7 +2,7 @@
 import { describe, expect, test } from 'bun:test';
 import { one, render, text } from './browser';
 import { type ReactElement, useState } from 'react';
-import { Button, ColorPicker, Combobox, FacetFilter, NumberField, Select, Slider } from 'xantoom-design/react';
+import { Button, ColorPicker, Combobox, NumberField, Select, Slider } from 'xantoom-design/react';
 
 const COUNTRIES = [
 	{ value: 'fr', label: 'France' },
@@ -183,16 +183,6 @@ describe('Button', () => {
 		user = await render(form(false));
 		await user.click(one('button'));
 		expect(sends).toBe(1);
-	});
-});
-
-describe('FacetFilter', () => {
-	test('the search ignores accents and case', async () => {
-		const options = ['Événement', 'Lieu', 'Objet', 'Personnage', 'Carte', 'Langue', 'Peuple'].map((label) => ({ value: label, label }));
-		const user = await render(<FacetFilter label="Type" options={options} selected={[]} onChange={() => undefined} search={{ label: 'Search', clearLabel: 'Clear', noMatch: 'None' }} />);
-		await user.click(text('button', 'Type'));
-		await user.type(one('[type=search]'), 'evene');
-		expect([...document.querySelectorAll('.x-facet label')].map((l) => l.textContent)).toEqual(['Événement']);
 	});
 });
 

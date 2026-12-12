@@ -1,9 +1,8 @@
-import { accepts, numberReader, pageLocale, separators } from '../shared.js';
+import { numberReader, pageLocale } from '../shared.js';
 import { IconButton } from './button';
 import { Field, type ControlProps, type FieldProps } from './field';
 import {
 	type CSSProperties,
-	type DragEvent,
 	type InputHTMLAttributes,
 	type KeyboardEvent,
 	type PointerEvent,
@@ -220,35 +219,6 @@ export function NumberField({ format, locale, step = 1, ...props }: NumberFieldP
 	return <Spin {...props} step={step} show={(n) => formatter.format(n)} read={read} decimal={decimalsOf(step) > 0} />;
 }
 
-/** Seconds as m:ss.cc (h:mm:ss.cc from an hour), with the locale's decimal mark. */
-function clock(value: number, decimal: string, digits: number): string {
-	// Rounded first, so 59.999 reads 1:00.00 and never 0:60.00.
-	const seconds = Number(value.toFixed(digits));
-	const whole = Math.floor(seconds);
-	const h = Math.floor(whole / 3600);
-	const m = Math.floor((whole % 3600) / 60);
-	const s = (seconds % 60).toFixed(digits).padStart(digits ? digits + 3 : 2, '0').replace('.', decimal);
-	return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
-}
-
-/** "1:04.25", "1:02:03", "64.25" or "64,25" as seconds. */
-function seconds(text: string): number {
-	const parts = text.trim().replace(',', '.').split(':');
-	if (parts.length > 3 || parts.some((p) => !/^\d+(\.\d*)?$/.test(p))) return Number.NaN;
-	return parts.reduce((total, part) => total * 60 + Number(part), 0);
-}
-
-/**
- * A duration in seconds, shown m:ss.cc: the grip, arrows and keys of NumberField (a tenth of a second by default,
- * Shift ten times that), and free typing ("2:30", "150.5" or "150,5").
- */
-export function DurationField({ locale, step = 0.1, min = 0, ...props }: Omit<NumberFieldProps, 'format' | 'unit'>): ReactElement {
-	const language = pageLocale(locale);
-	const { decimal } = useMemo(() => separators(language), [language]);
-	const digits = Math.max(2, decimalsOf(step));
-	return <Spin {...props} step={step} min={min} show={(n) => clock(n, decimal, digits)} read={seconds} decimal digits={digits} />;
-}
-
 const editable = (target: EventTarget | null): boolean =>
 	target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
 
@@ -363,65 +333,6 @@ function FileInput({ onFiles, ...props }: FileOptions & Omit<InputHTMLAttributes
 				if (files.length > 0) onFiles(files);
 			}}
 		/>
-	);
-}
-
-const carriesFiles = (event: DragEvent): boolean => event.dataTransfer.types.includes('Files');
-
-/**
- * A drop zone that is also a button: drop files on it, or press it to choose them. A dropped file that its `accept`
- * refuses is left out, and only the first is kept unless `multiple`.
- */
-export function DropZone({
-	title,
-	hint,
-	detail,
-	icon,
-	className,
-	...options
-}: FileOptions & { title: ReactNode; hint?: ReactNode; detail?: ReactNode; icon?: ReactNode; className?: string }): ReactElement {
-	const [over, setOver] = useState(false);
-	// Enter and leave fire on every child crossed: a count says when the file has really left the zone.
-	const depth = useRef(0);
-	const end = (): void => {
-		depth.current = 0;
-		setOver(false);
-	};
-	return (
-		<label
-			className={className ? `x-dropzone ${className}` : 'x-dropzone'}
-			// Marked ready, so extras.js dropzones() leaves it to React.
-			data-x-ready=""
-			data-drag={over ? '' : undefined}
-			onDragEnter={(event) => {
-				if (!carriesFiles(event)) return;
-				event.preventDefault();
-				depth.current += 1;
-				setOver(true);
-			}}
-			onDragOver={(event) => {
-				if (!carriesFiles(event)) return;
-				event.preventDefault();
-				event.dataTransfer.dropEffect = 'copy';
-			}}
-			onDragLeave={() => {
-				depth.current -= 1;
-				if (depth.current <= 0) end();
-			}}
-			onDrop={(event) => {
-				if (!carriesFiles(event)) return;
-				event.preventDefault();
-				end();
-				const files = [...event.dataTransfer.files].filter((file) => accepts(options.accept, file));
-				if (files.length > 0) options.onFiles(options.multiple === true ? files : files.slice(0, 1));
-			}}
-		>
-			{icon}
-			<strong>{title}</strong>
-			{hint ? <span>{hint}</span> : null}
-			{detail ? <small>{detail}</small> : null}
-			<FileInput {...options} />
-		</label>
 	);
 }
 

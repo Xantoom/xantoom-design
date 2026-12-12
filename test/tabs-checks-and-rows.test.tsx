@@ -1,13 +1,13 @@
-// The 0.12 additions: Tabs, Checks, Delta, series badges, VirtualRows fit and narrow, scrolling sheets.
+// The 0.12 additions: Tabs, Checks, series badges, VirtualRows fit and narrow, scrolling sheets.
 import { describe, expect, test } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Checks, Delta, Dialog, Tabs, VirtualRows } from '../src/react';
+import { Checks, Dialog, Tabs, VirtualRows } from '../src/react';
 
 const html = (node: React.ReactElement): string => renderToStaticMarkup(node);
 const noop = (): void => undefined;
 const css = async (path: string): Promise<string> => Bun.file(new URL(`../src/components/${path}`, import.meta.url)).text();
 
-describe('tabs, checks, delta and rows', () => {
+describe('tabs, checks and rows', () => {
 	test('tabs: one tab stop, the shown panel only', () => {
 		const out = html(<Tabs label="Account" tabs={[{ id: 'a', label: 'A', panel: <p>first</p> }, { id: 'b', label: 'B', panel: <p>second</p> }]} value="b" onChange={noop} />);
 		expect(out).toContain('role="tablist" aria-label="Account"');
@@ -23,14 +23,6 @@ describe('tabs, checks, delta and rows', () => {
 		expect(out).toContain(`<fieldset class="x-fieldset" aria-describedby="${id}"><legend>Plans</legend>`);
 		expect(out).toContain('<input type="checkbox" class="x-checkbox" checked=""/>Pro');
 		expect(out).toContain('<input type="checkbox" class="x-checkbox"/>Free');
-	});
-
-	test('delta: a signed change, its direction, the line before it', () => {
-		expect(html(<Delta now={125} before={100} locale="en" />)).toBe('<span class="x-delta" data-trend="up">+25%</span>');
-		expect(html(<Delta now={125} before={100} locale="en" invert />)).toContain('data-trend="down"');
-		expect(html(<Delta now={5} before={0} locale="en" fresh="New">38 sign-ups</Delta>)).toBe('<span class="x-delta">38 sign-ups <span>New</span></span>');
-		expect(html(<Delta now={0} before={0} />)).toBe('');
-		expect(html(<Delta now={90} before={100} locale="en" label={(change) => `${change} vs last week`} />)).toContain('-10% vs last week');
 	});
 
 	test('a series badge takes the series colour; a sheet scrolls its body', async () => {

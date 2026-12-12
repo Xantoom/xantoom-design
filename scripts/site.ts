@@ -114,7 +114,7 @@ async function firstScreen(html: string): Promise<string> {
 			},
 		},
 	});
-	const fonts = (await stylesheet(join(ROOT, 'node_modules/@fontsource-variable/geist/wght.css'))).replace(/\/\*[\s\S]*?\*\//g, '');
+	const fonts = (await stylesheet(join(ROOT, 'node_modules/@fontsource-variable/google-sans-flex/rond.css'))).replace(/\/\*[\s\S]*?\*\//g, '');
 	const themes = await Bun.file(join(ROOT, 'dist/themes/all.css')).text();
 	return transform({ filename: 'first.css', code: Buffer.from(fonts + code.toString() + themes), minify: true }).code.toString();
 }
@@ -129,7 +129,7 @@ async function page(name: string, split = false): Promise<void> {
 	const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">\n?/g)];
 	const css = (await Promise.all(links.map(([, href]) => stylesheet(join(DEMO, href ?? ''))))).join('\n');
 	const cssUrl = await emit('site.css', css);
-	const font = css.match(/url\((\/assets\/geist-latin-wght-normal-[^)]+)\)/)?.[1];
+	const font = css.match(/url\((\/assets\/google-sans-flex-latin-rond-normal-[^)]+)\)/)?.[1];
 	if (split) {
 		// The sprite's symbols the first screen does not draw move to the end of the page, out of the first round trip.
 		const sprite = html.match(/<svg width="0" height="0"[^>]*>\n?([\s\S]*?)<\/svg>/);

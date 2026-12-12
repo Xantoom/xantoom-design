@@ -4,11 +4,9 @@ import { StrictMode, useRef, useState, useSyncExternalStore, type CSSProperties,
 import { createRoot } from 'react-dom/client';
 import {
 	Avatar,
-	AvatarStack,
 	Card,
 	Checks,
 	ChoiceMenu,
-	ContextMenu,
 	LanguageMenu,
 	LanguagesIcon,
 	Brand,
@@ -18,12 +16,8 @@ import {
 	ColorPicker,
 	Combobox,
 	CommandPalette,
-	Delta,
 	Dialog,
-	DropZone,
-	DurationField,
 	ErrorPage,
-	FacetFilter,
 	Field,
 	FilePicker,
 	Flag,
@@ -55,8 +49,6 @@ import {
 	ThemeCycle,
 	toast,
 	Tooltip,
-	Tree,
-	type TreeNode,
 	useClose,
 	useConfirm,
 	useModal,
@@ -87,80 +79,6 @@ const I = {
 	file: icon('M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5ZM14 3v5h5'),
 	compass: icon('M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M16 8l-2 6-6 2 2-6z'),
 };
-
-/** A combobox whose app does the search (here a pretend server, answering a moment later). */
-interface Page {
-	id: string;
-	name: string;
-	folder?: boolean;
-	children?: Page[];
-}
-
-/** `pages` without `id`, and `id` alone. */
-function pull(pages: Page[], id: string): [Page[], Page | undefined] {
-	let found: Page | undefined;
-	const rest = pages
-		.filter((page) => (page.id === id ? ((found = page), false) : true))
-		.map((page) => {
-			if (!page.children || found) return page;
-			const [children, inside] = pull(page.children, id);
-			found ??= inside;
-			return { ...page, children };
-		});
-	return [rest, found];
-}
-
-/** `page` put under `parent` (null: the root), after `after` (null: first). */
-function put(pages: Page[], page: Page, parent: string | null, after: string | null): Page[] {
-	if (parent === null) {
-		const at = after === null ? 0 : pages.findIndex((p) => p.id === after) + 1;
-		return [...pages.slice(0, at), page, ...pages.slice(at)];
-	}
-	return pages.map((p) => (p.id === parent ? { ...p, children: put(p.children ?? [], page, null, after) } : p.children ? { ...p, children: put(p.children, page, parent, after) } : p));
-}
-
-/** The tree with what a world's pages need: rename in place, drag or Alt and the arrows to move, a menu per page, undo. */
-function Pages({ selected, onSelect }: { selected: string; onSelect: (id: string) => void }): ReactElement {
-	const [pages, setPages] = useState<Page[]>(() => [
-		{ id: 'aster', name: 'Aster', folder: true, children: [{ id: 'cities', name: t('Cities') }, { id: 'coast', name: t('Northern coast') }] },
-		{ id: 'timeline', name: t('Timeline'), folder: true, children: [{ id: 'first', name: t('First age') }] },
-	]);
-	const [renaming, setRenaming] = useState<string | null>(null);
-	const map = (list: Page[], change: (page: Page) => Page): Page[] => list.map((page) => change({ ...page, children: page.children && map(page.children, change) }));
-	const remove = (page: Page): void => {
-		const before = pages;
-		setPages(pull(pages, page.id)[0]);
-		toast(t('“{name}” moved to the trash.', { name: page.name }), { timeout: 8000, action: { label: t('Undo'), onSelect: () => setPages(before) } });
-	};
-	const actions = (page: Page): ReactNode => (
-		<>
-			<MenuItem icon={I.edit} shortcut={<kbd className="x-kbd">F2</kbd>} onSelect={() => setRenaming(page.id)}>{t('Rename…')}</MenuItem>
-			<MenuItem icon={I.trash} tone="danger" onSelect={() => remove(page)}>{t('Move to the trash')}</MenuItem>
-		</>
-	);
-	const nodes = (list: Page[]): TreeNode[] =>
-		list.map((page) => ({
-			id: page.id,
-			label: <ContextMenu label={t('Page actions')} items={actions(page)}><span>{page.name}</span></ContextMenu>,
-			text: page.name,
-			icon: page.folder ? I.folder : I.file,
-			children: page.children && nodes(page.children),
-			actions: (
-				<Menu label={t('Page actions')} trigger={(props) => <IconButton {...props} size="sm" label={t('Page actions')}>{I.more}</IconButton>}>
-					{actions(page)}
-				</Menu>
-			),
-		}));
-	return (
-		<Tree label={t('Pages')} nodes={nodes(pages)} selected={selected} onSelect={onSelect} defaultExpanded={['aster']}
-			renameLabel={t('Name')} renaming={renaming} onRenamingChange={setRenaming}
-			onRename={(id, name) => setPages(map(pages, (page) => (page.id === id ? { ...page, name } : page)))}
-			onMove={(id, to) => {
-				const [rest, page] = pull(pages, id);
-				if (page) setPages(put(rest, page, to.parent, to.after));
-			}} />
-	);
-}
 
 function RemotePlace({ t }: { t: (text: string) => string }): ReactElement {
 	const [place, setPlace] = useState<string | null>(null);
@@ -225,7 +143,6 @@ function Fields({ lang }: { lang: string }): ReactElement {
 
 function Numbers({ lang }: { lang: string }): ReactElement {
 	const [size, setSize] = useState(20);
-	const [time, setTime] = useState(92.5);
 	const [warmth, setWarmth] = useState(20);
 	const [volume, setVolume] = useState(60);
 	const [colour, setColour] = useState('#5c86ff');
@@ -234,7 +151,6 @@ function Numbers({ lang }: { lang: string }): ReactElement {
 	return (
 		<Demo title={t('Numbers, sliders and colours')}>
 			<NumberField label={t('Storage')} value={size} onChange={setSize} min={1} max={500} unit={t('GB')} locale={lang} />
-			<DurationField label={t('Start at')} value={time} onChange={setTime} max={3600} locale={lang} />
 			<Slider label={t('Warmth')} value={warmth} onChange={setWarmth} onCommit={() => toast(t('Warmth saved.'), { timeout: 3000 })} min={-100} max={100} neutral={0}
 				format={(v) => (v > 0 ? `+${v}` : String(v))} reset={t('Back to neutral')} hint={t('Double-click the thumb to reset.')}
 				track="linear-gradient(to right, #5c86ff, #f2f2f2, #ff8a5c)" />
@@ -308,7 +224,7 @@ function FilterForm(): ReactElement {
 function Lightbox({ open, onClose }: { open: boolean; onClose: () => void }): ReactElement {
 	const { ref, shown, closed } = useModal(open, onClose);
 	return (
-		<dialog ref={ref} onClose={closed} className="x-dialog x-lightbox" aria-label={t('Brand tile, large')} closedby="any">
+		<dialog ref={ref} onClose={closed} className="x-dialog" aria-label={t('Brand tile, large')} closedby="any">
 			{shown && <span className="x-tile" style={{ inlineSize: '12rem', blockSize: '12rem' }} aria-hidden="true" />}
 		</dialog>
 	);
@@ -377,7 +293,6 @@ function Overlays(): ReactElement {
 			<FilePicker accept="image/*" multiple onFiles={(f) => setFiles(f.map((x) => x.name))}>
 				{(pick) => <Button onClick={pick}>{I.upload}{t('Choose pictures')}</Button>}
 			</FilePicker>
-			<DropZone title={t('Drop a video here')} hint={t('or click to choose')} detail={t('MP4, WebM · 4 GB')} icon={I.upload} accept="video/*" onFiles={(f) => setFiles(f.map((x) => x.name))} />
 			{files.length > 0 && <p className="x-muted x-truncate">{files.join(', ')}</p>}
 
 			<Dialog open={dialog === 'plain'} onClose={close} title={t('Rename the world')} closeLabel={t('Close')}
@@ -419,24 +334,15 @@ function People(): ReactElement {
 }
 
 function Data({ lang }: { lang: string }): ReactElement {
-	const [status, setStatus] = useState<string[]>(['done']);
-	const [page, setPage] = useState('cities');
 	const [theme, setTheme] = useState<'system' | 'light' | 'dark'>('system');
 	const [language, setLanguage] = useState<'en' | 'fr' | 'de' | 'it'>('en');
-	const [places, setPlaces] = useState<string[]>([]);
 	const [picked, setPicked] = useState<ReadonlySet<number>>(new Set([2]));
 	const [confirm, ask] = useConfirm();
 	const number = new Intl.NumberFormat(lang);
-	const people = ['Mila Arnaud', 'Yanis Benali', 'Léa Fontaine', 'Hugo Marchal', 'Aster', 'Nyx', 'Orin'].map((name) => ({ id: name.toLowerCase(), name }));
 	const schemes = { system: I.system, light: I.sun, dark: I.moon };
 	return (
 		<Demo title={t('Data and pages')}>
 			<div className="x-cluster" data-gap="2">
-				<FacetFilter label={t('Status')} selected={status} onChange={setStatus}
-					options={[{ value: 'done', label: t('Done'), count: 128 }, { value: 'queued', label: t('Queued'), count: 12 }, { value: 'failed', label: t('Failed'), count: 3 }]} />
-				<FacetFilter label={t('Place')} selected={places} onChange={setPlaces} clearLabel={t('Clear filter')}
-					search={{ label: t('Search places'), clearLabel: t('Clear search'), noMatch: t('No place matches.') }}
-					options={['Aster', 'Brume', 'Cendre', 'Dorval', 'Estran', 'Falaise', 'Givre', 'Hautval'].map((name, i) => ({ value: name, label: name, count: (i * 7) % 23 + 1 }))} />
 				<ThemeCycle value={theme} onChange={setTheme}
 					labels={{ system: t('Colour scheme: system'), light: t('Colour scheme: light'), dark: t('Colour scheme: dark') }}
 					icons={schemes} />
@@ -449,27 +355,27 @@ function Data({ lang }: { lang: string }): ReactElement {
 					if (await ask({ title: t('Delete this recording?'), description: t('“Northern coast, 26 November” and its 2.4 GB leave the disk for good.'), confirm: t('Delete'), cancel: t('Cancel'), tone: 'danger', icon: I.trash }))
 						toast(t('Recording deleted.'), { tone: 'danger', timeout: 4000 });
 				}}>{t('Delete…')}</Button>
-				<AvatarStack people={people} label={t('{count} people here', { count: String(people.length) })} />
 			</div>
 			{confirm}
-			<Pages selected={page} onSelect={setPage} />
+			<Card title={t('Northern coast')} mark={I.file} variant="flat"
+				actions={<Menu label={t('Page actions')} trigger={(props) => <IconButton {...props} size="sm" label={t('Page actions')}>{I.more}</IconButton>}>
+					<MenuItem icon={I.edit}>{t('Rename…')}</MenuItem>
+					<MenuItem icon={I.trash} tone="danger">{t('Delete…')}</MenuItem>
+				</Menu>}>
+				<p className="x-muted">{t('2.4 GB')}</p>
+			</Card>
 			<Tabs label={t('Recordings')} tabs={[
-				{ id: 'week', label: t('This week'), panel: (
-					<dl className="x-stats">
-						<div className="x-stat"><dt>{t('Recordings')}</dt><dd>{number.format(1284)}</dd>
-							<Delta now={1284} before={1142} locale={lang} label={(change) => t('{change} vs last week', { change })}>{t('{n} new', { n: number.format(38) })}</Delta></div>
-						<div className="x-stat"><dt>{t('Load time')}</dt><dd>{t('{n} ms', { n: number.format(212) })}</dd>
-							<Delta now={212} before={190} locale={lang} invert label={(change) => t('{change} vs last week', { change })} /></div>
-					</dl>
-				) },
-				{ id: 'month', label: t('This month'), panel: <p>{t('Channels')} <Delta now={27} before={27} locale={lang} /> <Delta now={31} before={27} locale={lang} /></p> },
+				{ id: 'week', label: t('This week'), panel: <p>{t('{n} recordings, {size} on the disk.', { n: number.format(38), size: t('{n} GB', { n: number.format(41.2) }) })}</p> },
+				{ id: 'month', label: t('This month'), panel: <p>{t('{n} recordings, {size} on the disk.', { n: number.format(164), size: t('{n} GB', { n: number.format(178) }) })}</p> },
 			]} />
-			<Card title={t('Log')} count={number.format(5000)} flush>
+			<section className="x-stack" data-gap="3">
+				<header className="x-card-head"><h3>{t('Log')} <span className="x-count">{number.format(5000)}</span></h3></header>
 				<VirtualRows count={5000} rowHeight={36} label={t('Log')} className="demo-rows"
 					onAction={(i) => toast(t('Opened “{name}”.', { name: t('Line {n}', { n: number.format(i + 1) }) }), { timeout: 3000 })}
 					render={(i) => <><span className="x-muted x-tabular">{number.format(i + 1)}</span><span className="x-truncate">{t('Frame {n} written', { n: number.format(i * 25) })}</span></>} />
-			</Card>
-			<Card title={t('Recordings')} count={number.format(2000)} flush>
+			</section>
+			<section className="x-stack" data-gap="3">
+				<header className="x-card-head"><h3>{t('Recordings')} <span className="x-count">{number.format(2000)}</span></h3></header>
 				<VirtualRows count={2000} rowHeight={44} label={t('Recordings')} fit style={{ '--x-rows-max': '16rem' } as CSSProperties} minWidth={480}
 					columns="3rem minmax(12rem, 2fr) minmax(6rem, 1fr) minmax(6rem, 1fr)"
 					narrow={{ columns: '3rem minmax(0, 1fr) 5rem', at: 480 }}
@@ -491,7 +397,7 @@ function Data({ lang }: { lang: string }): ReactElement {
 							<span role="gridcell" className="x-tabular x-muted">{t('{n} MB', { n: number.format(((i * 37) % 900) / 10 + 1) })}</span>
 						</>;
 					}} />
-			</Card>
+			</section>
 			<div className="x-card demo-status" data-variant="flat">
 				<StatusPage as="div" code="404" title={t('This page does not exist')} text={t('The link may be old, or the page has moved.')} icon={I.compass}>
 					<a {...buttonProps({ variant: 'primary' })} href="#main">{t('Back home')}</a>

@@ -29,7 +29,7 @@ bottom, one panel at a time.
 
 `x-toolbar` (search, facets, view at the end), then `x-table` or `x-rows` when the things are compared, `x-grid` of
 `x-card data-interactive` only when their picture is how one recognises them. The count sits in the title (`x-count`). An
-empty result says which filter to remove. A detail opens as its own page with an address (`x-breadcrumb`), or beside the
+empty result says which filter to remove. A detail opens as its own page with an address, or beside the
 list (`x-split`) when one goes through them in a row; a dialog is for a question, not for a page.
 
 ## Settings
@@ -40,9 +40,11 @@ the destructive ones last in their own group. Each change applies at once, witho
 
 ## Admin
 
-What needs an answer first (`x-callout` with its action), then the figures that lead to a decision (`x-stats`, each with
-its change), then the tables. A chart only for something that moves over time, with its `x-legend`. No greeting, no card
-per figure.
+What needs an answer first (`x-callout` with its action), then the tables or rows where the work happens. A figure is
+said where it is read: a sentence above its table ("38 recordings this week, 6 % of the disk left"), a column, a
+chart's title. Never a row of tiles with a big number and a small label: that is the screen every generated admin
+shows, and it answers no question. A chart only for something that moves over time, large enough to read, with its
+`x-legend`. No greeting.
 
 ## Pricing
 
@@ -58,7 +60,7 @@ field (`x-error`).
 
 ## Text: help, legal, changelog
 
-`x-prose`, with `x-toc` at the side over about four sections, a date at the top when it matters, `x-anchor` on headings.
+`x-prose`, a date at the top when it matters, `x-anchor` on headings.
 A changelog is one `<section>` per version, newest first, without tags or colours.
 
 ## Not found, offline, broken

@@ -1,6 +1,6 @@
 {
 	"$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
-	"$description": "Vixeeny: graphite and white, a screen capture tool.",
+	"$description": "Vixeeny: lavender, for its site; the program itself follows Windows.",
 	"color": {
 		"$type": "color",
 		"brand": {
@@ -44,21 +44,21 @@
 				"$value": {
 					"colorSpace": "srgb",
 					"components": [
-						0.2627,
-						0.2745,
-						0.3098
+						0.4471,
+						0.5294,
+						0.9922
 					],
-					"hex": "#43464f"
+					"hex": "#7287fd"
 				},
 				"$extensions": {
 					"app.xantoom.dark": {
 						"colorSpace": "srgb",
 						"components": [
-							0.9569,
-							0.9569,
-							0.9647
+							0.7176,
+							0.7412,
+							0.9725
 						],
-						"hex": "#f4f4f6"
+						"hex": "#b7bdf8"
 					}
 				}
 			},
@@ -66,21 +66,21 @@
 				"$value": {
 					"colorSpace": "srgb",
 					"components": [
-						0.1804,
-						0.1882,
-						0.2196
+						0.4471,
+						0.5294,
+						0.9922
 					],
-					"hex": "#2e3038"
+					"hex": "#7287fd"
 				},
 				"$extensions": {
 					"app.xantoom.dark": {
 						"colorSpace": "srgb",
 						"components": [
-							0.8627,
-							0.8667,
-							0.8863
+							0.7176,
+							0.7412,
+							0.9725
 						],
-						"hex": "#dcdde2"
+						"hex": "#b7bdf8"
 					}
 				}
 			},
@@ -88,45 +88,45 @@
 				"$value": {
 					"colorSpace": "srgb",
 					"components": [
-						0.1098,
-						0.1137,
-						0.1373
+						0.4471,
+						0.5294,
+						0.9922
 					],
-					"hex": "#1c1d23"
+					"hex": "#7287fd"
 				},
 				"$extensions": {
 					"app.xantoom.dark": {
 						"colorSpace": "srgb",
 						"components": [
-							0.7686,
-							0.7765,
-							0.8039
+							0.7176,
+							0.7412,
+							0.9725
 						],
-						"hex": "#c4c6cd"
+						"hex": "#b7bdf8"
 					}
 				}
 			},
-			"$description": "The accent fill gradient for buttons, checked controls, bars. on-fill reads on every stop."
+			"$description": "The primary action and checked controls: one solid colour (the gradient is the logo's alone). on-fill reads on it."
 		},
 		"on-fill": {
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					1,
-					1,
-					1
+					0.0941,
+					0.098,
+					0.149
 				],
-				"hex": "#ffffff"
+				"hex": "#181926"
 			},
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.0824,
-						0.0863,
-						0.1098
+						0.0941,
+						0.098,
+						0.149
 					],
-					"hex": "#15161c"
+					"hex": "#181926"
 				}
 			}
 		},
@@ -134,21 +134,21 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.1804,
-					0.1882,
-					0.2196
+					0.3176,
+					0.3765,
+					0.7176
 				],
-				"hex": "#2e3038"
+				"hex": "#5160b7"
 			},
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.8314,
-						0.8353,
-						0.8588
+						0.7176,
+						0.7412,
+						0.9725
 					],
-					"hex": "#d4d5db"
+					"hex": "#b7bdf8"
 				}
 			},
 			"$description": "Accent text, links, focus rings, thin marks: 4.5:1 on every surface."
@@ -163,6 +163,10 @@
 		"density": {
 			"$value": 1,
 			"$description": "Multiplies every space."
+		},
+		"round": {
+			"$value": 40,
+			"$description": "Roundness of the letters (Google Sans Flex ROND axis, 0 to 100)."
 		}
 	}
 }
