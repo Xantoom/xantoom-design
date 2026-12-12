@@ -126,7 +126,7 @@
 	}
 
 	&:disabled {
-		opacity: 0.55;
+		opacity: var(--x-disabled);
 	}
 }
 
@@ -291,7 +291,7 @@ textarea.x-input {
 	}
 
 	&:has(:disabled) {
-		opacity: 0.55;
+		opacity: var(--x-disabled);
 		cursor: not-allowed;
 	}
 }
@@ -499,7 +499,7 @@ textarea.x-input {
 		}
 
 		&:has(:checked) {
-			background-color: color-mix(in oklab, var(--x-accent) 14%, var(--x-surface));
+			background-color: var(--x-chosen);
 			color: var(--x-fg);
 			font-weight: var(--x-weight-medium);
 
@@ -520,7 +520,7 @@ textarea.x-input {
 
 		/* A choice that cannot be picked now: it stays in place, faded, and the arrow keys skip it. */
 		&:has(> input:disabled) {
-			opacity: 0.45;
+			opacity: var(--x-disabled);
 			cursor: not-allowed;
 
 			&:hover {
@@ -573,7 +573,7 @@ textarea.x-input {
 	}
 
 	&:has(> input:disabled) {
-		opacity: 0.55;
+		opacity: var(--x-disabled);
 	}
 
 	/* On touch screens the arrows sit side by side, each a full target: the field widens to keep room for the value. */
@@ -668,7 +668,7 @@ textarea.x-input {
 		}
 
 		&:disabled {
-			opacity: 0.35;
+			opacity: var(--x-disabled);
 			cursor: not-allowed;
 		}
 	}
@@ -880,7 +880,7 @@ textarea.x-input {
 
 	&:disabled {
 		cursor: not-allowed;
-		opacity: 0.55;
+		opacity: var(--x-disabled);
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
@@ -1060,7 +1060,7 @@ textarea.x-input {
 			cursor: not-allowed;
 
 			& > :is(input, span, [data-detail]) {
-				opacity: 0.55;
+				opacity: var(--x-disabled);
 			}
 		}
 

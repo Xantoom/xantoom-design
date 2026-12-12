@@ -21,6 +21,12 @@
 	--x-accent-hover: color-mix(in oklab, var(--x-accent) 78%, var(--x-fg));
 	--x-hover: color-mix(in oklab, var(--x-fg) 6%, transparent);
 	--x-press: color-mix(in oklab, var(--x-fg) 10%, transparent);
+	/* What is chosen (a pressed toggle, a checked option, a selected row, the current page): one tint of the accent, and
+	   one edge where the thing has a border. Its text stays the text colour; its icon takes the accent. */
+	--x-chosen: color-mix(in oklab, var(--x-accent) 14%, transparent);
+	--x-chosen-edge: color-mix(in oklab, var(--x-accent) 45%, transparent);
+	/* What cannot be used now: one fade for every control. */
+	--x-disabled: 0.5;
 	--x-ring: 2px solid var(--x-accent);
 	--x-selection: color-mix(in oklab, var(--x-accent) 26%, transparent);
 	--x-text-display: clamp(var(--x-text-3xl), 1.4rem + 2.6vw, var(--x-text-5xl));
@@ -306,6 +312,64 @@
 		:where(*) {
 			scrollbar-color: var(--x-scrollbar-thumb) transparent;
 		}
+	}
+}
+
+/*
+ * A box that scrolls sideways fades the edge that has more beyond it, so it reads as one that scrolls even while its
+ * bar is hidden: the tabs and a wide table. Scroll-driven, so it costs nothing when the content fits; without
+ * scroll-driven animations the bar alone says it.
+ */
+@property --x-fade-start {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --x-fade-end {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+
+.x-tablist,
+.x-table-scroll {
+	--x-fade-size: 2.5rem;
+	--_fade-dir: right;
+	--_fade-start-pos: 0;
+	--_fade-end-pos: 100%;
+	mask:
+		linear-gradient(black, black) no-clip subtract,
+		linear-gradient(to var(--_fade-dir), black, transparent) var(--_fade-start-pos) 0 / var(--x-fade-start) 100% no-repeat no-clip,
+		linear-gradient(to var(--_fade-dir), transparent, black) var(--_fade-end-pos) 0 / var(--x-fade-end) 100% no-repeat no-clip;
+	animation:
+		x-fade-start linear both,
+		x-fade-end linear both;
+	animation-timeline: scroll(self inline);
+	animation-range:
+		0 var(--x-fade-size),
+		calc(100% - var(--x-fade-size)) 100%;
+
+	&:dir(rtl) {
+		--_fade-dir: left;
+		--_fade-start-pos: 100%;
+		--_fade-end-pos: 0;
+	}
+
+	@supports not (animation-timeline: scroll()) {
+		mask: none;
+	}
+}
+
+@keyframes x-fade-start {
+	to {
+		--x-fade-start: var(--x-fade-size);
+	}
+}
+
+@keyframes x-fade-end {
+	from {
+		--x-fade-end: var(--x-fade-size);
 	}
 }
 

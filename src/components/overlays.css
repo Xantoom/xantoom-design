@@ -15,7 +15,7 @@
 	transition-behavior: allow-discrete;
 
 	@media (prefers-reduced-motion: reduce) {
-		transition-duration: 100ms;
+		transition-duration: var(--x-duration-fast);
 	}
 
 	&:is([open], :popover-open):where(:not([data-closing])) {
@@ -453,7 +453,7 @@
 	}
 
 	&:is(:disabled, [aria-disabled="true"]) {
-		opacity: 0.5;
+		opacity: var(--x-disabled);
 	}
 }
 

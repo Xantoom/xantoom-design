@@ -50,6 +50,23 @@ describe('sources', () => {
 		expect(offenders(/\bborder(-[a-z]+)*-radius:/, (line) => allowed.test(line.replace(/^.*radius:\s*/, '').replace(/;.*$/, '').trim()))).toEqual([]);
 	});
 
+	test('time transitions and one-off animations with the duration tokens (a loop, such as a spinner, keeps its own)', () => {
+		// A loop's own pace is in seconds (a spinner, slowed under reduced motion); everything else is a token.
+		expect(offenders(/\b(transition(-duration)?\s*:[^;]*\b\d*\.?\d+m?s\b|animation-duration\s*:\s*\d+ms)/)).toEqual([]);
+	});
+
+	test('fade what cannot be used with --x-disabled alone', () => {
+		const files = sources.filter(({ file }) => file.endsWith('.css'));
+		const raw = files.flatMap(({ file, lines }) =>
+			lines.flatMap((line, i) => {
+				if (!/opacity:\s*0?\.\d/.test(line)) return [];
+				const before = lines.slice(Math.max(0, i - 4), i).join(' ');
+				return /disabled/.test(before) ? [`${file}:${i + 1}`] : [];
+			}),
+		);
+		expect(raw).toEqual([]);
+	});
+
 	test('keep !important for `hidden` alone', () => {
 		expect(offenders(/!important/, (line) => line.includes('display: none !important'))).toEqual([]);
 	});

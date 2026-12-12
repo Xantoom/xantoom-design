@@ -57,7 +57,7 @@
 	}
 
 	&:is(:disabled, [aria-disabled="true"]) {
-		opacity: 0.5;
+		opacity: var(--x-disabled);
 	}
 
 	&[data-variant="primary"] {
@@ -78,11 +78,15 @@
 
 	/* A toggle (aria-pressed): pressed, it sits in and takes the accent, whatever its variant. */
 	&[aria-pressed="true"] {
-		--_bg: color-mix(in oklab, var(--x-accent) 14%, var(--x-surface));
-		--_image: none;
+		--_bg: transparent;
+		--_image: linear-gradient(var(--x-chosen) 0 0);
 		--_tint: transparent;
-		--_fg: color-mix(in oklab, var(--x-accent) 75%, var(--x-fg));
-		--_edge: color-mix(in oklab, var(--x-accent) 45%, transparent);
+		--_fg: var(--x-fg);
+		--_edge: var(--x-chosen-edge);
+
+		& > svg {
+			color: var(--x-accent);
+		}
 	}
 
 	&[data-variant="danger"] {

@@ -640,7 +640,9 @@ export function toast(message, { tone, timeout = 0, closeLabel, action } = {}) {
 		close.type = 'button';
 		close.className = 'x-button';
 		Object.assign(close.dataset, { variant: 'ghost', icon: '', size: 'sm' });
-		close.setAttribute('aria-label', closeLabel ?? region.dataset.closeLabel ?? '');
+		const name = closeLabel ?? region.dataset.closeLabel ?? '';
+		if (!name) console.warn('xantoom: toast() needs closeLabel, or data-close-label on .x-toaster, to name its close button');
+		close.setAttribute('aria-label', name);
 		close.append(closeIcon());
 		close.addEventListener('click', handle.dismiss);
 		item.append(text);
@@ -686,13 +688,18 @@ export function toast(message, { tone, timeout = 0, closeLabel, action } = {}) {
 	return handle;
 }
 
-// --- Entry point ------------------------------------------------------------------------------------------------------
-
 // --- Scrollbars ----------------------------------------------------------------------------------------------------
 
 const scrollTimers = new WeakMap();
 let scrollWatched = false;
-/** Marks an area data-x-scrolling while it scrolls and a moment after, so base.css shows its bar only then. */
+/** Shows an area's bar for a moment: base.css draws the thumb of an area marked data-x-scrolling. */
+function showBar(area) {
+	if (!area.hasAttribute('data-x-scrolling')) area.setAttribute('data-x-scrolling', '');
+	clearTimeout(scrollTimers.get(area));
+	scrollTimers.set(area, setTimeout(() => area.removeAttribute('data-x-scrolling'), 900));
+}
+/** Marks an area while it scrolls and a moment after, and the page's own bar while the mouse is near it (it has no
+ * hover of its own to show by), so base.css shows a bar only then. */
 function scrollbars() {
 	if (scrollWatched) return;
 	scrollWatched = true;
@@ -701,12 +708,19 @@ function scrollbars() {
 		'scroll',
 		(event) => {
 			const area = event.target === document ? document.documentElement : event.target;
-			if (!(area instanceof Element)) return;
-			if (!area.hasAttribute('data-x-scrolling')) area.setAttribute('data-x-scrolling', '');
-			clearTimeout(scrollTimers.get(area));
-			scrollTimers.set(area, setTimeout(() => area.removeAttribute('data-x-scrolling'), 900));
+			if (area instanceof Element) showBar(area);
 		},
 		{ capture: true, passive: true },
+	);
+	document.addEventListener(
+		'pointermove',
+		(event) => {
+			const page = document.documentElement;
+			if (event.pointerType !== 'mouse' || page.scrollHeight <= page.clientHeight) return;
+			// Browsers draw the page's bar on the right whatever the direction.
+			if (event.clientX >= page.clientWidth - 24) showBar(page);
+		},
+		{ passive: true },
 	);
 }
 
@@ -745,6 +759,8 @@ function toTop(root) {
 		{ passive: true },
 	);
 }
+
+// --- Entry point ------------------------------------------------------------------------------------------------------
 
 let started = false;
 

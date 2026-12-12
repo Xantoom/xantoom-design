@@ -24,9 +24,9 @@
 		color: var(--x-fg);
 	}
 
-	/* The current page: a quiet ground and heavier, full-strength text, its icon in the accent. No stripe on its edge. */
+	/* The current page: the chosen ground and heavier, full-strength text, its icon in the accent. No stripe on its edge. */
 	&[aria-current="page"] {
-		background-color: var(--x-press);
+		background-color: var(--x-chosen);
 		color: var(--x-fg);
 		font-weight: var(--x-weight-medium);
 
@@ -51,18 +51,6 @@
  * </div>
  * xantoom.js adds the keyboard and the selection; the initial state must be in the HTML.
  */
-@property --x-fade-start {
-	syntax: "<length>";
-	inherits: false;
-	initial-value: 0px;
-}
-
-@property --x-fade-end {
-	syntax: "<length>";
-	inherits: false;
-	initial-value: 0px;
-}
-
 .x-tabs {
 	display: grid;
 	grid-template: "list" auto "panel" 1fr / minmax(0, 1fr);
@@ -92,45 +80,6 @@
 	scroll-snap-type: inline proximity;
 	scroll-padding-inline: var(--x-space-10);
 	border-block-end: 1px solid var(--x-line);
-
-	/* Fades the edges that have more tabs beyond them (scroll-driven, so it costs nothing when the tabs fit). */
-	--x-fade-size: 2.5rem;
-	--_fade-dir: right;
-	--_fade-start-pos: 0;
-	--_fade-end-pos: 100%;
-	mask:
-		linear-gradient(black, black) no-clip subtract,
-		linear-gradient(to var(--_fade-dir), black, transparent) var(--_fade-start-pos) 0 / var(--x-fade-start) 100% no-repeat no-clip,
-		linear-gradient(to var(--_fade-dir), transparent, black) var(--_fade-end-pos) 0 / var(--x-fade-end) 100% no-repeat no-clip;
-	animation:
-		x-fade-start linear both,
-		x-fade-end linear both;
-	animation-timeline: scroll(self inline);
-	animation-range:
-		0 var(--x-fade-size),
-		calc(100% - var(--x-fade-size)) 100%;
-
-	&:dir(rtl) {
-		--_fade-dir: left;
-		--_fade-start-pos: 100%;
-		--_fade-end-pos: 0;
-	}
-
-	@supports not (animation-timeline: scroll()) {
-		mask: none;
-	}
-}
-
-@keyframes x-fade-start {
-	to {
-		--x-fade-start: var(--x-fade-size);
-	}
-}
-
-@keyframes x-fade-end {
-	from {
-		--x-fade-end: var(--x-fade-size);
-	}
 }
 
 .x-tab {

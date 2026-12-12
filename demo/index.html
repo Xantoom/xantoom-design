@@ -255,7 +255,7 @@
 		<header class="x-site-header">
 			<div class="x-container">
 				<a class="x-site-name" href="#main" aria-label="Xantoom design system"><span class="x-tile" aria-hidden="true"></span><span class="bar-name" translate="no">Xantoom design system</span></a>
-				<span class="x-badge" data-tone="accent" id="version">0.25.0</span>
+				<span class="x-badge" data-tone="accent" id="version">0.25.1</span>
 				<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English">
 						<svg aria-hidden="true"><use href="#i-languages"/></svg>
@@ -301,7 +301,11 @@
 						Pure CSS components with tokens, motion and accessibility built in. Switch the theme, the colour scheme and the
 						direction above; resize the window from a phone to an ultra-wide screen.
 					</p>
-					<p class="x-muted">Version 0.25.0: three radii by role, scrollbars that show only when of use, quieter menus, a way back to the top, and this page sorted by family.</p>
+					<p class="x-muted">Version 0.25.1: one look for what is chosen and for what is disabled, chips as tall as small buttons, and wide tables that show they scroll.</p>
+				</div>
+				<div class="x-callout" data-tone="info" id="rtl-note" hidden>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>
+					<p><strong>Right to left mirrors the layout.</strong> The text stays in English, so a full stop or a unit can land at the wrong end; in Arabic or Hebrew it reads in order.</p>
 				</div>
 				<nav class="demo-toc" aria-label="On this page">
 					<a href="#types">Page types</a>
@@ -1144,6 +1148,7 @@
 				});
 			document.getElementById('dir').addEventListener('change', (event) => {
 				root.dir = event.target.value;
+				document.getElementById('rtl-note').hidden = event.target.value !== 'rtl';
 			});
 			document.getElementById('all').indeterminate = true;
 			document.getElementById('sheet-save').addEventListener('click', () => {

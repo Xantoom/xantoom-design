@@ -15,7 +15,7 @@
 </div>
 ```
 
-The current `x-navlink` gets a quiet ground and its icon in the accent, never a stripe on its edge.
+The current `x-navlink` gets the chosen ground (`--x-chosen`) and its icon in the accent, never a stripe on its edge.
 Tabs are not page navigation: use links with `aria-current` for that. Write the initial state in the HTML.
 `enhance()` adds selection, arrow keys, Home and End, find-in-page, and scrolls the selected tab into view. Put no
 padding on the panel itself: put it on a child.
@@ -51,3 +51,5 @@ for the menu). It holds no size an app would fight: the column comes from `x-con
 - A long page (more than three screens) ends with `<a class="x-to-top" href="#" aria-label="Back to top" data-tip="Back
   to top"></a>` (React `<BackToTop label>`): fixed in the end corner, shown once the page has scrolled two screens. The
   arrow is drawn by the CSS; a press goes up and gives the keyboard back to the top. One per page, never on a short one.
+  Content blockers with annoyance lists hide an element named exactly "Back to top": the person chose that, so do not
+  work around it.

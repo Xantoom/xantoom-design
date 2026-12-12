@@ -87,7 +87,8 @@ provider, in a stack, the one most people use first. The words come from the app
 Scrollbars are styled everywhere: a rounded thumb of `--x-scrollbar-thumb` (the control edge, 3:1 on every surface,
 the text colour under `prefers-contrast: more`) on `--x-scrollbar-track`, thickening under the pointer, inside the box's
 corners. It shows only when of use: while the box scrolls (`enhance()` marks it `data-x-scrolling`), under the pointer
-and with the keyboard inside; at rest a page has no bar beside it. Without the script, or with more contrast asked, it
-always shows. Set those two on a box to change its scrollbar; never transition them. Do not set `scrollbar-width` or `scrollbar-color` in app
+and with the keyboard inside, and the page's own bar while the mouse nears the edge; at rest a page has no bar beside
+it. Without the script, or with more contrast asked, it always shows. A box that scrolls sideways (the tabs, a wide
+table) fades the edge that has more beyond it, so it still reads as one that scrolls. Set those two on a box to change its scrollbar; never transition them. Do not set `scrollbar-width` or `scrollbar-color` in app
 code (except `none` through `x-scrollbar-none`): in Chromium they switch off the styled scrollbar and bring back the
 arrow buttons Windows draws.

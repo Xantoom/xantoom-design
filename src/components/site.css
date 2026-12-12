@@ -240,11 +240,11 @@
 	}
 
 	&:hover {
-		background-color: color-mix(in oklab, var(--x-fg) 8%, var(--x-raised));
+		background-image: linear-gradient(var(--x-hover) 0 0);
 	}
 
-	/* With the script, hidden until the page has scrolled far enough. */
-	:root[data-x-scroll] &:not([data-shown]) {
+	/* Once the script (or React) watches it, hidden until the page has scrolled far enough. */
+	&[data-x-wired]:not([data-shown]) {
 		visibility: hidden;
 		opacity: 0;
 

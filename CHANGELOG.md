@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.25.1
+
+Fixed:
+
+- React `BackToTop` no longer hides the page's scrollbars in an app that never calls `enhance()`: the button waits on
+  its own attribute (`data-x-wired`), set by the script or by React.
+- A box that scrolls sideways shows it with its bar hidden: a wide table (`x-table-scroll`), like the tabs, fades the
+  edge that has more beyond it.
+- The page's own bar shows while the mouse nears the edge, so it can be found and dragged.
+- `toast()` warns in the console when its close button has no name (`closeLabel` or `data-close-label`).
+
+Changed:
+
+- What is chosen looks the same everywhere: a pressed button, a pressed chip, a checked option, a selected table row and
+  the current `x-navlink` take `--x-chosen` (and `--x-chosen-edge` where they have a border), their text in the text
+  colour and their icon in the accent.
+- Whatever cannot be used fades by `--x-disabled` (0.5), instead of five values from 0.35 to 0.55.
+- `x-chip` is as tall as a small button and an option group, on the raised ground with the control edge, so they line
+  up in one toolbar.
+- Reduced motion shortens panels and view transitions to `--x-duration-fast`; tests hold transitions to the duration
+  tokens and the disabled fade to `--x-disabled`.
+- The demo lays out its React section like the rest, and says what the right-to-left preview shows.
+
+**In apps:** Nothing to change. A local tint for a selected or current item can become `var(--x-chosen)`, and a local
+disabled opacity `var(--x-disabled)`.
+
 ## 0.25.0
 
 Shapes and quieter details, from a look at every component side by side.

@@ -88,19 +88,20 @@ export function Spinner({ label, size }: { label: string; size?: 'sm' | 'lg' }):
 export function BackToTop({ label }: { label: string }): ReactElement {
 	const [shown, setShown] = useState(false);
 	useEffect(() => {
-		document.documentElement.setAttribute('data-x-scroll', '');
-		let queued = false;
+		let frame = 0;
 		const check = (): void => {
-			if (queued) return;
-			queued = true;
-			requestAnimationFrame(() => {
-				queued = false;
+			if (frame) return;
+			frame = requestAnimationFrame(() => {
+				frame = 0;
 				setShown(scrollY > 2 * innerHeight);
 			});
 		};
 		check();
 		addEventListener('scroll', check, { passive: true });
-		return () => removeEventListener('scroll', check);
+		return () => {
+			removeEventListener('scroll', check);
+			cancelAnimationFrame(frame);
+		};
 	}, []);
 	return (
 		<a
@@ -108,6 +109,7 @@ export function BackToTop({ label }: { label: string }): ReactElement {
 			href="#"
 			aria-label={label}
 			data-tip={label}
+			data-x-wired=""
 			data-shown={shown ? '' : undefined}
 			onClick={(event) => {
 				event.preventDefault();

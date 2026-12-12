@@ -388,7 +388,7 @@ export const fr = {
 	'{n} GB': `{n}${NB}Go`,
 	'Files': 'Fichiers',
 	'Page actions': 'Actions de la page',
-	'Version 0.25.0: three radii by role, scrollbars that show only when of use, quieter menus, a way back to the top, and this page sorted by family.': 'Version 0.25.0 : trois arrondis selon le rôle, des barres de défilement qui n’apparaissent qu’au besoin, des menus plus sobres, un retour en haut, et cette page rangée par famille.',
+	'Version 0.25.1: one look for what is chosen and for what is disabled, chips as tall as small buttons, and wide tables that show they scroll.': 'Version 0.25.1 : une seule apparence pour ce qui est choisi et pour ce qui est désactivé, des chips aussi hautes que les petits boutons, et des tableaux larges qui montrent qu’ils défilent.',
 	'Every component, live': 'Tous les composants, en direct',
 	'Page types': 'Pages types',
 	'Whole screens built from these components, each in the theme of the app it belongs to.': 'Des écrans entiers faits de ces composants, chacun dans le thème de l’app à laquelle il appartient.',
@@ -628,4 +628,6 @@ export const fr = {
 	'A side column, beside the content while it has room': 'Une colonne latérale, à côté du contenu tant qu’elle a la place',
 	'The content: the side column goes above it once it would be narrower than 60 %': 'Le contenu : la colonne latérale passe au-dessus dès qu’il ferait moins de 60 %',
 	'Back to top': 'Revenir en haut',
+	'Right to left mirrors the layout.': 'La lecture de droite à gauche inverse la mise en page.',
+	'The text stays in English, so a full stop or a unit can land at the wrong end; in Arabic or Hebrew it reads in order.': 'Le texte reste en français, donc un point ou une unité peut se retrouver du mauvais côté ; en arabe ou en hébreu, il se lit dans l’ordre.',
 };

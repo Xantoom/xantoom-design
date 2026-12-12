@@ -38,7 +38,7 @@ English, left to right and right to left.
 The CSS and the skill are installed apart; either works without the other.
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.25.0    # the CSS, script, React components and tokens, in a project
+bun add github:Xantoom/xantoom-design#v0.25.1    # the CSS, script, React components and tokens, in a project
 bunx github:Xantoom/xantoom-design skill          # the agent skill, once per machine (~/.claude/skills, ~/.agents/skills)
 ```
 

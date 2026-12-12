@@ -397,7 +397,7 @@
 		}
 
 		&[aria-selected="true"] {
-			background-color: color-mix(in oklab, var(--x-accent) 10%, transparent);
+			background-color: var(--x-chosen);
 		}
 	}
 
@@ -557,11 +557,12 @@
 	display: inline-flex;
 	align-items: center;
 	gap: var(--x-space-1-5);
-	min-block-size: 1.75rem;
-	padding-inline: 0.625rem;
-	border: 1px solid var(--x-line);
+	/* As tall as a small button and an option group, so they line up in one toolbar. */
+	min-block-size: calc(var(--x-control) - 0.5rem);
+	padding-inline: var(--x-space-3);
+	border: 1px solid var(--x-line-strong);
 	border-radius: var(--x-radius-sm);
-	background-color: var(--x-surface);
+	background-color: var(--x-raised);
 	color: var(--x-fg);
 	font-size: var(--x-text-sm);
 	white-space: nowrap;
@@ -576,12 +577,17 @@
 	}
 
 	&:is(button):hover {
-		border-color: var(--x-line-strong);
+		background-image: linear-gradient(var(--x-hover) 0 0);
 	}
 
 	&[aria-pressed="true"] {
-		border-color: color-mix(in oklab, var(--x-accent) 55%, transparent);
-		background-color: color-mix(in oklab, var(--x-accent) 12%, var(--x-surface));
+		border-color: var(--x-chosen-edge);
+		background-color: transparent;
+		background-image: linear-gradient(var(--x-chosen) 0 0);
+
+		& > svg {
+			color: var(--x-accent);
+		}
 
 		@media (forced-colors: active) {
 			outline: 2px solid Highlight;
@@ -622,8 +628,8 @@
 	}
 
 	&:has(> button:hover) {
-		border-color: color-mix(in oklab, var(--x-danger) 55%, transparent);
-		background-color: color-mix(in oklab, var(--x-danger) 7%, var(--x-surface));
+		border-color: color-mix(in oklab, var(--x-danger) 45%, transparent);
+		background-image: linear-gradient(color-mix(in oklab, var(--x-danger) 10%, transparent) 0 0);
 	}
 }
 
