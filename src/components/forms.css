@@ -93,7 +93,7 @@
 	padding-block: var(--x-space-2);
 	padding-inline: var(--x-space-3);
 	border: 1px solid var(--x-control-border);
-	border-radius: var(--x-radius-md);
+	border-radius: var(--x-radius-sm);
 	background-color: var(--x-raised);
 	color: var(--x-fg);
 	font-size: var(--x-text-sm);
@@ -221,12 +221,12 @@ textarea.x-input {
 			rotate: 180deg;
 		}
 
-		/* The list's corners and its options' stay parallel: option radius = list radius − the 2 px between them. */
+		/* The same list as every menu: the block radius, the same inner margin, the same items. */
 		&::picker(select) {
 			margin-block: var(--x-space-1);
-			padding: 2px;
+			padding: var(--x-space-1);
 			border: 1px solid var(--x-line);
-			border-radius: var(--x-radius-lg);
+			border-radius: var(--x-radius-md);
 			background-color: var(--x-raised);
 			color: var(--x-fg);
 			box-shadow: var(--x-shadow-md);
@@ -251,18 +251,21 @@ textarea.x-input {
 			align-items: center;
 			min-block-size: calc(var(--x-control) - 0.25rem);
 			padding-inline: var(--x-space-2);
-			border-radius: calc(var(--x-radius-lg) - 2px);
+			border-radius: var(--x-radius-sm);
 			cursor: pointer;
 
+			font-size: var(--x-text-sm);
+
+			/* The active option is tinted like a menu item, without a ring around it. */
 			&:is(:hover, :focus-visible) {
+				outline: none;
 				background-color: var(--x-hover);
 			}
 
-			&:checked {
-				font-weight: var(--x-weight-medium);
-			}
-
+			/* The chosen one: a check at the end, as in every menu. */
 			&::checkmark {
+				order: 1;
+				margin-inline-start: auto;
 				color: var(--x-accent);
 			}
 		}
@@ -303,7 +306,7 @@ textarea.x-input {
 	aspect-ratio: 1;
 	margin: 0;
 	border: 1.5px solid var(--x-control-border);
-	border-radius: min(var(--x-radius-sm), 0.25rem); /* a square that reads as one at 1rem */
+	border-radius: var(--x-radius-xs);
 	background-color: var(--x-raised);
 	transition-property: background-color, border-color;
 	transition-duration: var(--x-duration-fast);
@@ -446,7 +449,7 @@ textarea.x-input {
 	padding: 0;
 	overflow: hidden;
 	border: 1px solid var(--x-line-strong);
-	border-radius: var(--x-radius-md);
+	border-radius: var(--x-radius-sm);
 	background-color: var(--x-surface);
 
 	& > legend {
@@ -549,7 +552,7 @@ textarea.x-input {
 	max-inline-size: 100%;
 	min-block-size: var(--x-control);
 	border: 1px solid var(--x-control-border);
-	border-radius: var(--x-radius-md);
+	border-radius: var(--x-radius-sm);
 	background-color: var(--x-raised);
 	color: var(--x-fg);
 	font-size: var(--x-text-sm);
@@ -631,8 +634,8 @@ textarea.x-input {
 	inline-size: 1.5rem;
 	overflow: hidden;
 	border-inline-start: 1px solid var(--x-line);
-	border-start-end-radius: calc(var(--x-radius-md) - 1px);
-	border-end-end-radius: calc(var(--x-radius-md) - 1px);
+	border-start-end-radius: inherit;
+	border-end-end-radius: inherit;
 
 	@media (pointer: coarse) {
 		grid-auto-flow: column;
@@ -711,7 +714,7 @@ textarea.x-input {
 		block-size: 1.75rem;
 		padding: 0;
 		border: 0;
-		border-radius: var(--x-radius-sm);
+		border-radius: var(--x-radius-xs);
 		background: none;
 		color: var(--x-fg-muted);
 
@@ -752,7 +755,7 @@ textarea.x-input {
 	gap: var(--x-space-2);
 	padding: var(--x-space-10) var(--x-space-6);
 	border: 1.5px dashed var(--x-line-strong);
-	border-radius: var(--x-radius-lg);
+	border-radius: var(--x-radius-md);
 	color: var(--x-fg-muted);
 	text-align: center;
 	transition-property: border-color, background-color, color;
@@ -832,13 +835,13 @@ textarea.x-input {
 
 	&::-webkit-slider-runnable-track {
 		block-size: 0.375rem;
-		border-radius: var(--x-radius-xl);
+		border-radius: 999px;
 		background: var(--_track);
 	}
 
 	&::-moz-range-track {
 		block-size: 0.375rem;
-		border-radius: var(--x-radius-xl);
+		border-radius: 999px;
 		background: var(--_track);
 	}
 
@@ -966,7 +969,7 @@ textarea.x-input {
 		margin-inline-end: var(--x-space-3);
 		padding-inline: var(--x-space-4);
 		border: 1px solid var(--x-line);
-		border-radius: var(--x-radius-md);
+		border-radius: var(--x-radius-sm);
 		background-color: var(--x-raised);
 		color: var(--x-fg);
 		font: inherit;
@@ -1360,7 +1363,7 @@ button.x-select {
 		flex: none;
 		inline-size: 1.5rem;
 		block-size: 1.5rem;
-		border-radius: calc(var(--x-radius-sm) / 2);
+		border-radius: var(--x-radius-xs);
 		object-fit: cover;
 	}
 
@@ -1402,7 +1405,7 @@ button.x-select {
 	flex: none;
 	inline-size: 1.125rem;
 	block-size: 1.125rem;
-	border-radius: var(--x-radius-sm);
+	border-radius: var(--x-radius-xs);
 	background: var(--x-swatch);
 	box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--x-fg) 20%, transparent);
 }
@@ -1416,7 +1419,7 @@ button.x-select {
 	& > [data-plane] {
 		position: relative;
 		block-size: 9rem;
-		border-radius: var(--x-radius-md);
+		border-radius: var(--x-radius-sm);
 		background:
 			linear-gradient(to top, black, transparent),
 			linear-gradient(to right, white, hwb(var(--_hue, 0) 0% 0%));
@@ -1488,7 +1491,7 @@ button.x-select {
 		& > .x-swatch {
 			inline-size: var(--x-control);
 			block-size: var(--x-control);
-			border-radius: var(--x-radius-md);
+			border-radius: var(--x-radius-xs);
 		}
 	}
 }

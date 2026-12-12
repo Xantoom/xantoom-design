@@ -678,9 +678,15 @@
 	},
 	"radius": {
 		"$type": "dimension",
-		"$description": "Multiplied by the theme radius scale. App tiles use 25 % of their size.",
+		"$description": "Three radii by role, multiplied by the theme's radius: sm for controls (buttons, fields, tabs, menu items), md for blocks (cards, menus, tables, code), lg for windows (dialogs, sheets, the palette). xs is for marks inside them (a checkbox, a key, a flag). What is round by nature (a switch, an avatar, a count) is round; an app tile is 25 % of its size.",
 		"$extensions": {
 			"app.xantoom.scale": "radius"
+		},
+		"xs": {
+			"$value": {
+				"value": 0.25,
+				"unit": "rem"
+			}
 		},
 		"sm": {
 			"$value": {
@@ -697,12 +703,6 @@
 		"lg": {
 			"$value": {
 				"value": 1,
-				"unit": "rem"
-			}
-		},
-		"xl": {
-			"$value": {
-				"value": 1.5,
 				"unit": "rem"
 			}
 		}

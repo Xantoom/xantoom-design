@@ -175,6 +175,11 @@ export const RULES: readonly Rule[] = [
 		fix: 'A key figure’s trend is a second <dd data-trend>: a <dl> holds only <dt> and <dd>, so screen readers skip a <span> there (0.23.0).',
 	},
 	{
+		// x-lint-ignore old-radius: the rule itself
+		id: 'old-radius', level: 'error', in: ALL, find: /--x-radius-xl\b|(?<![\w-])rounded(?:-[a-z]{1,2})?-(?:[234]?xl)\b/g,
+		fix: 'Gone in 0.25.0: three radii by role. A window (dialog, sheet, palette) takes --x-radius-lg (rounded-lg), a block (card, menu, table) --x-radius-md, a control --x-radius-sm, a mark inside one --x-radius-xs.',
+	},
+	{
 		// x-lint-ignore old-font: the rule itself
 		id: 'old-font', level: 'error', in: ALL, find: /@fontsource(?:-variable)?\/(?:inter|jetbrains-mono|geist(?:-mono)?)\b|(?<![\w-])(?:inter|geist(?:-mono)?)-(?:latin|cyrillic|greek|vietnamese)\b|--font-(?:inter|jetbrains|geist)\b|(["'])(?:Inter|Geist(?: Mono)?)(?: Variable| Fallback)?\1|\bjetbrains[- ]mono\b/gi,
 		fix: 'The fonts before 0.24.0. Load @fontsource-variable/google-sans-flex/rond.css and @fontsource-variable/google-sans-code/wght.css; a preload, a build script or a service worker names their files, google-sans-flex-latin-rond-normal and google-sans-code-latin-wght-normal.',

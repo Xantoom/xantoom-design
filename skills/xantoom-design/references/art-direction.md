@@ -22,8 +22,9 @@ half; the second half is decided for each app, and is where a generic result com
    a state that is live right now.
 8. **The same frame.** The tile with the V and the app's name at the start of a 4 rem bar; language, theme, then the
    action at its end (`x-site-header`). Lucide icons, 2 px strokes, never two icon sets.
-9. **Shapes by role.** Every action is a pill; fields and menus have 12 px corners, cards 16, dialogs 24, tilted by
-   the theme's radius. A secondary button is a tint, never an outline.
+9. **Shapes by role.** Three radii: 8 px for what is pressed or typed in, 12 for blocks, 16 for windows, tilted by the
+   theme's radius. Neither pills nor square corners: a button and the field beside it share their corners. A secondary
+   button stands on the raised ground with a thin edge.
 
 ## What each app decides
 

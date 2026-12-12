@@ -7,7 +7,7 @@
 	gap: var(--x-space-4);
 	padding: var(--x-space-6);
 	border: 1px solid var(--x-line);
-	border-radius: var(--x-radius-lg);
+	border-radius: var(--x-radius-md);
 	background-color: var(--_ground, var(--x-raised));
 
 	/*
@@ -151,7 +151,7 @@
 	gap: var(--x-space-1);
 	min-block-size: 1.375rem;
 	padding-inline: var(--x-space-2);
-	border-radius: var(--x-radius-sm);
+	border-radius: var(--x-radius-xs);
 	background-color: color-mix(in oklab, var(--_tone) 14%, transparent);
 	/* The tone alone falls under 4.5:1 on its own tint (a series in dark mode), so the text leans to the foreground. */
 	color: color-mix(in oklab, var(--_tone) 75%, var(--x-fg));
@@ -307,7 +307,7 @@
 	padding-inline: 0.35em;
 	border: 1px solid var(--x-line);
 	border-block-end-width: 2px;
-	border-radius: var(--x-radius-sm);
+	border-radius: var(--x-radius-xs);
 	background-color: var(--x-surface);
 	color: var(--x-fg-muted);
 	font-family: var(--x-font-mono);
@@ -352,7 +352,7 @@
 	max-inline-size: 100%;
 	overflow: auto;
 	border: 1px solid var(--x-line);
-	border-radius: var(--x-radius-lg);
+	border-radius: var(--x-radius-md);
 	background-color: var(--x-raised);
 }
 
@@ -534,7 +534,7 @@
 	align-items: center;
 	block-size: 1.25rem;
 	padding-inline: var(--x-space-1-5);
-	border-radius: calc(var(--x-radius-sm) * 0.5);
+	border-radius: var(--x-radius-xs);
 	background-color: var(--x-danger);
 	color: var(--x-on-danger);
 	font-size: var(--x-text-xs);
@@ -617,7 +617,7 @@
 		}
 
 		&:focus-visible {
-			border-radius: 2px;
+			border-radius: var(--x-radius-xs);
 		}
 	}
 
@@ -640,7 +640,7 @@
 	block-size: 0.9em;
 	aspect-ratio: 3 / 2;
 	overflow: hidden;
-	border-radius: 2px;
+	border-radius: var(--x-radius-xs);
 	box-shadow: 0 0 0 1px color-mix(in oklab, var(--x-fg) 14%, transparent);
 }
 
@@ -658,7 +658,7 @@
 	& > button {
 		padding: 0;
 		border: 0;
-		border-radius: var(--x-radius-md);
+		border-radius: var(--x-radius-sm);
 		overflow: clip;
 		background: none;
 		cursor: zoom-in;

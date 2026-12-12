@@ -12,8 +12,8 @@ registry below in the same change.
 | App | What it is | Logo gradient (the logo alone) | Hue (Latte / Macchiato) | Accent light / dark | Fill ink | Letters (`round`) | Radius |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | xantoom.dev | Portfolio | `#ff5a2c → #ff7a21 → #ffae1a` | peach `#fe640b` / `#f5a97f` | `#b14305` / `#f5a97f` | dark | 100 | 1 |
-| Vixion | Screen monitor (Vix + vision) | `#ffd36e → #ffa574 → #ff94bf` | pink `#ea76cb` / `#f5bde6` | `#994b84` / `#f5bde6` | dark | 60 | 1.2 |
-| Vexode | Worldbuilding codex (V, X, codex) | `#0b2a4a → #0f6478 → #1aa38f` | teal `#179299` / `#8bd5ca` | `#0f7277` / `#8bd5ca` | dark | 0 | 0.7 |
+| Vixion | Screen monitor (Vix + vision) | `#ffd36e → #ffa574 → #ff94bf` | pink `#ea76cb` / `#f5bde6` | `#994b84` / `#f5bde6` | dark | 60 | 1.15 |
+| Vexode | Worldbuilding codex (V, X, codex) | `#0b2a4a → #0f6478 → #1aa38f` | teal `#179299` / `#8bd5ca` | `#0f7277` / `#8bd5ca` | dark | 0 | 0.85 |
 | Vixely | Media and subtitle editor (Vix + pixel) | `#2f6bff → #5a4dff → #9b4dff` | blue `#1e66f5` / `#8aadf4` | `#1b5ee2` / `#8aadf4` | white in light | 20 | 0.85 |
 | Vixeeny | Screen capture (Vix + screen) | `#43464f → #1c1d23` graphite | lavender `#7287fd` / `#b7bdf8` | `#5160b7` / `#b7bdf8` | dark | 40 | 0.9 |
 
@@ -31,7 +31,7 @@ Copy `tokens/themes/vexode.tokens.json` to `tokens/themes/<app>.tokens.json` and
 - `accent`: the Latte hue darkened until it reaches 4.5:1 on `bg`, `surface`, `raised` and under white; the Macchiato
   hue in dark.
 - `shape.round` (0 to 100): the roundness of the letters. No two apps within 20 of each other.
-- `shape.radius` (0.7 to 1.2): sharper for tools and references, softer for consumer apps. `shape.density` stays 1
+- `shape.radius` (0.85 to 1.15): sharper for tools and references, softer for consumer apps. `shape.density` stays 1
   in every app: one rhythm across them, so switching apps never looks like a zoom.
 
 Run `bun run check`. The contrast tests list every pair that fails. Then look at the demo with the new theme in light,

@@ -87,7 +87,7 @@
 	gap: var(--x-space-2);
 	min-inline-size: 0;
 	min-block-size: var(--x-control);
-	border-radius: var(--x-radius-md);
+	border-radius: var(--x-radius-sm);
 	color: var(--x-fg);
 	font-size: var(--x-text-md);
 	font-weight: var(--x-weight-bold);
@@ -169,10 +169,13 @@
 		line-height: var(--x-leading-tight);
 		color: inherit;
 		text-decoration: none;
+		text-underline-offset: 0.2em;
 		transition: color var(--x-duration-fast);
 
-		&:hover {
+		/* A link says it is one under the pointer and the keyboard: the text colour and an underline. */
+		&:is(:hover, :focus-visible) {
 			color: var(--x-fg);
+			text-decoration-line: underline;
 		}
 
 		@media (pointer: coarse) {
@@ -204,9 +207,57 @@
 	}
 }
 
+/*
+ * Back to the top: <a class="x-to-top" href="#" aria-label="Back to top" data-tip="Back to top"></a>, once per page.
+ * In the end corner, over the content; it shows once the page has scrolled two screens (xantoom.js, or React
+ * BackToTop), always without the script. The arrow is drawn here: the app gives the label alone.
+ */
+.x-to-top {
+	position: fixed;
+	inset-block-end: max(var(--x-space-6), env(safe-area-inset-bottom));
+	inset-inline-end: max(var(--x-space-6), env(safe-area-inset-right));
+	z-index: 15;
+	display: grid;
+	place-items: center;
+	inline-size: var(--x-size-control-touch);
+	block-size: var(--x-size-control-touch);
+	border: 1px solid var(--x-line-strong);
+	border-radius: var(--x-radius-sm);
+	background-color: var(--x-raised);
+	box-shadow: var(--x-shadow-md);
+	color: var(--x-fg);
+	transition-property: opacity, translate, visibility, background-color;
+	transition-duration: var(--x-duration-base);
+	transition-timing-function: var(--x-ease-out);
+
+	&::before {
+		content: "";
+		inline-size: 1.25rem;
+		block-size: 1.25rem;
+		rotate: 180deg;
+		background-color: currentcolor;
+		mask: var(--x-icon-chevron) no-repeat center / contain;
+	}
+
+	&:hover {
+		background-color: color-mix(in oklab, var(--x-fg) 8%, var(--x-raised));
+	}
+
+	/* With the script, hidden until the page has scrolled far enough. */
+	:root[data-x-scroll] &:not([data-shown]) {
+		visibility: hidden;
+		opacity: 0;
+
+		@media (prefers-reduced-motion: no-preference) {
+			translate: 0 var(--x-space-2);
+		}
+	}
+}
+
 @media print {
 	.x-site-header,
-	.x-site-footer {
+	.x-site-footer,
+	.x-to-top {
 		display: none;
 	}
 }

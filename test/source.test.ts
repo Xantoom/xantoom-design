@@ -44,6 +44,12 @@ describe('sources', () => {
 		expect(offenders(/light-dark\(\s*\d/)).toEqual([]);
 	});
 
+	test('round corners by role alone: the four radii, round, or none', () => {
+		// xs for marks, sm for controls, md for blocks, lg for windows; 999px and 50% for what is round by nature; 25% for an app tile.
+		const allowed = /^(var\(--x-radius-(xs|sm|md|lg)\)|999px|50%|25%|inherit|0)$/;
+		expect(offenders(/\bborder(-[a-z]+)*-radius:/, (line) => allowed.test(line.replace(/^.*radius:\s*/, '').replace(/;.*$/, '').trim()))).toEqual([]);
+	});
+
 	test('keep !important for `hidden` alone', () => {
 		expect(offenders(/!important/, (line) => line.includes('display: none !important'))).toEqual([]);
 	});

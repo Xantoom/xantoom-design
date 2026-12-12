@@ -31,6 +31,13 @@ export declare function Spinner({ label, size }: {
     label: string;
     size?: 'sm' | 'lg';
 }): ReactElement;
+/**
+ * The way back to the top of a long page, once per page, in the end corner: it shows once the page has scrolled two
+ * screens. A press goes up (smoothly unless motion is reduced) and gives the keyboard back to the top. Needs site.css.
+ */
+export declare function BackToTop({ label }: {
+    label: string;
+}): ReactElement;
 /** A page or a panel that waits: it fills its box, and shows only after a beat (a quick answer never flashes it). */
 export declare function Loading({ label }: {
     label: string;

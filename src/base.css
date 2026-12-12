@@ -234,11 +234,14 @@
 }
 
 /*
- * Scrollbars: a rounded thumb floating on no track, which thickens under the pointer, 3:1 on every surface so how
- * far a page has scrolled can be seen. Chromium and Safari draw it from the WebKit pseudo-elements, which leave out
- * the arrow buttons Windows adds to standard scrollbars; setting scrollbar-width or scrollbar-color would turn those
- * pseudo-elements off, so the standard properties are only for browsers without them (Firefox). Never transition
- * the thumb colour: WebKit flickers on every change.
+ * Scrollbars: a rounded thumb floating on no track, shown only when it is of use: while the area scrolls (xantoom.js
+ * marks it data-x-scrolling), under the pointer (an inner area; the page's own bar where its thumb is), and with the
+ * keyboard inside. At rest nothing shows, so a still page has no bar beside it. Without the script, and when the person
+ * asks for more contrast, it always shows. 3:1 on every surface while shown; the track stops short of rounded corners.
+ * Chromium and Safari draw it from the WebKit pseudo-elements, which leave out the arrow buttons Windows adds to
+ * standard scrollbars; setting scrollbar-width or scrollbar-color would turn those pseudo-elements off, so the standard
+ * properties are only for browsers without them (Firefox). Never transition the thumb colour: WebKit flickers on every
+ * change.
  */
 :root {
 	@media (prefers-contrast: more) {
@@ -256,12 +259,32 @@
 	background: var(--x-scrollbar-track);
 }
 
+::-webkit-scrollbar-track {
+	margin: var(--x-radius-sm);
+}
+
 ::-webkit-scrollbar-thumb {
 	min-inline-size: 40px;
 	min-block-size: 40px;
 	border: 3.5px solid transparent;
-	border-radius: 99px;
-	background: var(--x-scrollbar-thumb) padding-box;
+	border-radius: 999px;
+	background: transparent padding-box;
+}
+
+:is(
+	:root:not([data-x-scroll]),
+	:not(:root):hover,
+	:not(:root):focus-within,
+	[data-x-scrolling]
+)::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb:is(:hover, :active) {
+	background-color: var(--x-scrollbar-thumb);
+}
+
+@media (prefers-contrast: more) {
+	::-webkit-scrollbar-thumb {
+		background-color: var(--x-scrollbar-thumb);
+	}
 }
 
 ::-webkit-scrollbar-thumb:hover,
@@ -272,7 +295,17 @@
 @supports not selector(::-webkit-scrollbar) {
 	:where(*) {
 		scrollbar-width: thin;
-		scrollbar-color: var(--x-scrollbar-thumb) var(--x-scrollbar-track);
+		scrollbar-color: transparent transparent;
+	}
+
+	:where(:root:not([data-x-scroll]), :not(:root):hover, :not(:root):focus-within, [data-x-scrolling]) {
+		scrollbar-color: var(--x-scrollbar-thumb) transparent;
+	}
+
+	@media (prefers-contrast: more) {
+		:where(*) {
+			scrollbar-color: var(--x-scrollbar-thumb) transparent;
+		}
 	}
 }
 

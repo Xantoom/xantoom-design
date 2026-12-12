@@ -2,7 +2,7 @@
 // The CSS works without it; this adds what HTML and CSS cannot do alone, or not yet in every browser:
 // animated exits outside Chromium, invoker commands and light dismiss where missing, a dialog's first focus, menus
 // placed under their button without anchor positioning, tooltips in every browser, tab, menu and command palette
-// keyboards, submenus, shortcuts written for the platform, and toasts (shown over an open modal too). What few pages need is
+// keyboards, submenus, shortcuts written for the platform, scrollbars shown while an area scrolls, the way back to the top, and toasts (shown over an open modal too). What few pages need is
 // in extras.js. Call `enhance()` once the page is parsed,
 // and again on content inserted later.
 
@@ -688,6 +688,64 @@ export function toast(message, { tone, timeout = 0, closeLabel, action } = {}) {
 
 // --- Entry point ------------------------------------------------------------------------------------------------------
 
+// --- Scrollbars ----------------------------------------------------------------------------------------------------
+
+const scrollTimers = new WeakMap();
+let scrollWatched = false;
+/** Marks an area data-x-scrolling while it scrolls and a moment after, so base.css shows its bar only then. */
+function scrollbars() {
+	if (scrollWatched) return;
+	scrollWatched = true;
+	document.documentElement.setAttribute('data-x-scroll', '');
+	document.addEventListener(
+		'scroll',
+		(event) => {
+			const area = event.target === document ? document.documentElement : event.target;
+			if (!(area instanceof Element)) return;
+			if (!area.hasAttribute('data-x-scrolling')) area.setAttribute('data-x-scrolling', '');
+			clearTimeout(scrollTimers.get(area));
+			scrollTimers.set(area, setTimeout(() => area.removeAttribute('data-x-scrolling'), 900));
+		},
+		{ capture: true, passive: true },
+	);
+}
+
+// --- Back to the top ---------------------------------------------------------------------------------------------
+
+/** How far down `.x-to-top` shows: two screens. */
+const farDown = () => scrollY > 2 * innerHeight;
+let topWatched = false;
+/** Shows `.x-to-top` once the page has scrolled two screens; a press goes up (smoothly unless motion is reduced) and
+ * gives the keyboard back to the top of the page. */
+function toTop(root) {
+	for (const link of within(root, '.x-to-top:not([data-x-wired])')) {
+		link.setAttribute('data-x-wired', '');
+		link.toggleAttribute('data-shown', farDown());
+		link.addEventListener('click', (event) => {
+			event.preventDefault();
+			const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+			scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+			const first = document.querySelector('.x-skip-link, a[href], button, [tabindex="0"]');
+			first?.focus({ preventScroll: true });
+		});
+	}
+	if (topWatched) return;
+	topWatched = true;
+	let queued = false;
+	addEventListener(
+		'scroll',
+		() => {
+			if (queued) return;
+			queued = true;
+			requestAnimationFrame(() => {
+				queued = false;
+				for (const link of document.querySelectorAll('.x-to-top')) link.toggleAttribute('data-shown', farDown());
+			});
+		},
+		{ passive: true },
+	);
+}
+
 let started = false;
 
 /** Wires every component under `root` (idempotent: call it again after inserting content). */
@@ -709,8 +767,10 @@ export function enhance(root = document) {
 			true,
 		);
 	}
+	scrollbars();
 	invokerCommands();
 	anchorFallback();
+	toTop(root);
 	dialogs(root);
 	tooltips(root);
 	tabs(root);

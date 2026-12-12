@@ -45,7 +45,7 @@
 	max-block-size: min(100dvh - 2 * var(--x-space-4), 48rem);
 	padding: var(--x-space-6);
 	border: 1px solid var(--x-line);
-	border-radius: var(--x-radius-xl);
+	border-radius: var(--x-radius-lg);
 	background-color: var(--x-raised);
 	box-shadow: var(--x-shadow-lg);
 
@@ -157,8 +157,8 @@
 		margin-inline: auto 0;
 		padding-block-end: max(var(--x-space-6), env(safe-area-inset-bottom));
 		border-radius: 0;
-		border-start-start-radius: var(--x-radius-xl);
-		border-end-start-radius: var(--x-radius-xl);
+		border-start-start-radius: var(--x-radius-lg);
+		border-end-start-radius: var(--x-radius-lg);
 
 		&:dir(rtl) {
 			--_dir: -1;
@@ -253,7 +253,7 @@
 	max-inline-size: min(24rem, 100vw - 2 * var(--x-space-4));
 	padding: var(--x-space-1);
 	border: 1px solid var(--x-line);
-	border-radius: var(--x-radius-lg);
+	border-radius: var(--x-radius-md);
 	background-color: var(--x-raised);
 	box-shadow: var(--x-shadow-md);
 
@@ -313,6 +313,20 @@
 	position-area: block-end span-inline-end;
 	min-inline-size: 0;
 	max-inline-size: 100%;
+}
+
+/* A search at the top of a list (React Select with search): it stays while the list scrolls, its focus drawn inside so
+   the list's edge never cuts it. */
+.x-menu > .x-input {
+	position: sticky;
+	inset-block-start: calc(-1 * var(--x-space-1));
+	z-index: 1;
+	margin-block-end: var(--x-space-1);
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: inset 0 0 0 1px var(--x-accent);
+	}
 }
 
 /* Menu items: buttons or links. A real role="menu" also needs xantoom.js (arrow keys). */
@@ -502,7 +516,7 @@
 	& > img[data-poster] {
 		block-size: 10rem;
 		aspect-ratio: 3 / 4;
-		border-radius: calc(var(--x-radius-sm) / 2);
+		border-radius: var(--x-radius-xs);
 		object-fit: cover;
 	}
 
@@ -549,7 +563,7 @@
 	padding-block: var(--x-space-3);
 	padding-inline: var(--x-space-4) var(--x-space-3);
 	border: 1px solid var(--x-line);
-	border-radius: var(--x-radius-lg);
+	border-radius: var(--x-radius-md);
 	background-color: color-mix(in oklab, var(--_tone) 8%, var(--x-raised));
 	box-shadow: var(--x-shadow-lg);
 	font-size: var(--x-text-sm);

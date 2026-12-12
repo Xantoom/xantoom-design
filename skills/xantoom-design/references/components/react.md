@@ -34,6 +34,7 @@
 | `<ThemeCycle labels icons value? onChange?>` | The `x-cycle` theme switch on `theme.js`; with `value`, the app keeps the choice (its own palettes for light and dark): the button shows it and `onChange` gets the next one |
 | `<SystemIcon size>` | The system theme's icon (a circle half filled), for a `ThemeCycle`, a menu or a setting; `size` in pixels or any length |
 | `<Card title count mark actions level variant>` | `.x-card` with its `x-card-head`: the mark, the title (`h3`, or `level`) with its count, the actions at the end, then the children |
+| `<BackToTop label>` | `.x-to-top` (site.css): the way back to the top of a long page, shown once it has scrolled two screens |
 | `<StatusPage title text code icon as>` | `.x-status-page` (extras.css): 404, errors, offline; the children are the way out (buttons). `as="div"` inside a page with its own `<main>` |
 | `<ErrorPage title text? code? icon? retryLabel onRetry as?>` | `StatusPage` for error boundaries: a primary retry button (`retryLabel` / `onRetry`), a default warning triangle when `icon` is omitted, and optional `children` as a secondary way out |
 | `<Loading label>` | `.x-loading`: a page or a panel that waits, shown only after a beat |

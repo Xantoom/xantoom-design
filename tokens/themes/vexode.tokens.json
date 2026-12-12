@@ -157,7 +157,7 @@
 	"shape": {
 		"$type": "number",
 		"radius": {
-			"$value": 0.7,
+			"$value": 0.85,
 			"$description": "Multiplies every radius."
 		},
 		"density": {

@@ -33,22 +33,86 @@
 					--x-scope-text: light-dark(#2448e6, #8eabff);
 				}
 
-				/* The page types: a name and the app beside it, two columns where there is room. */
+				/* The page types: a name and the app beside it, in columns where there is room. */
 				.page-types {
 					display: grid;
-					grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+					grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
 					column-gap: var(--x-space-10);
 
-					& > div {
+					& > li {
 						display: flex;
 						justify-content: space-between;
+						align-items: baseline;
 						gap: var(--x-space-4);
 					}
 
-					& dd {
-						margin: 0;
+					& span {
 						color: var(--x-fg-muted);
+						font-size: var(--x-text-sm);
 					}
+				}
+
+				/* The sections of the page, as links. */
+				.demo-toc {
+					display: flex;
+					flex-wrap: wrap;
+					gap: var(--x-space-1) var(--x-space-4);
+					font-size: var(--x-text-sm);
+				}
+
+				/* Every section lays its examples on one grid: a caption, then the example, aligned at the top. */
+				.demo-grid {
+					display: grid;
+					grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+					align-items: start;
+					gap: var(--x-space-10) var(--x-space-6);
+				}
+
+				.demo-cell {
+					display: flex;
+					flex-direction: column;
+					gap: var(--x-space-3);
+					min-inline-size: 0;
+
+					& > h3 {
+						color: var(--x-fg-muted);
+						font-size: var(--x-text-sm);
+						font-weight: var(--x-weight-medium);
+					}
+
+					@media (width >= 44rem) {
+						&[data-span="2"] {
+							grid-column: span 2;
+						}
+					}
+
+					&[data-span="all"] {
+						grid-column: 1 / -1;
+					}
+				}
+
+				/* A part that sits fixed in a page's corner, shown where it is written. */
+				.demo-in-place > .x-to-top {
+					position: static;
+				}
+
+				/* A box standing for the place a screen's content would fill. */
+				.demo-frame {
+					display: grid;
+					min-block-size: 14rem;
+					padding: var(--x-space-6);
+					border: 1px solid var(--x-line);
+					border-radius: var(--x-radius-md);
+
+					& > .x-loading {
+						min-block-size: 0;
+					}
+				}
+
+				.swatches {
+					display: grid;
+					grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+					gap: var(--x-space-3);
 				}
 
 				/* Never sideways, even while the content below the first screen waits for its stylesheet. */
@@ -107,18 +171,6 @@
 					font-size: var(--x-text-xl);
 				}
 
-				/* A main sample and a narrower column beside it, stacked on a phone. */
-				.demo-pair {
-					display: grid;
-					grid-template-columns: minmax(0, 1fr);
-					align-items: start;
-					gap: var(--x-space-10);
-
-					@media (width >= 56rem) {
-						grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-					}
-				}
-
 				/* A scrolling list: a rule above and below shows where it ends. */
 				.demo-status > .x-status-page {
 					min-block-size: 0;
@@ -129,7 +181,9 @@
 				}
 
 				.demo-scroll {
+					margin: 0;
 					padding-block: var(--x-space-3);
+					padding-inline: 0;
 					border-block: 1px solid var(--x-line);
 				}
 
@@ -201,7 +255,7 @@
 		<header class="x-site-header">
 			<div class="x-container">
 				<a class="x-site-name" href="#main" aria-label="Xantoom design system"><span class="x-tile" aria-hidden="true"></span><span class="bar-name" translate="no">Xantoom design system</span></a>
-				<span class="x-badge" data-tone="accent" id="version">0.24.1</span>
+				<span class="x-badge" data-tone="accent" id="version">0.25.0</span>
 				<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English">
 						<svg aria-hidden="true"><use href="#i-languages"/></svg>
@@ -247,74 +301,195 @@
 						Pure CSS components with tokens, motion and accessibility built in. Switch the theme, the colour scheme and the
 						direction above; resize the window from a phone to an ultra-wide screen.
 					</p>
-					<p class="x-muted">Version 0.24.1: a page for each kind of screen, and a footer whose links wrap however many there are.</p>
+					<p class="x-muted">Version 0.25.0: three radii by role, scrollbars that show only when of use, quieter menus, a way back to the top, and this page sorted by family.</p>
 				</div>
-				<section class="x-stack" data-gap="3" aria-labelledby="types">
+				<nav class="demo-toc" aria-label="On this page">
+					<a href="#types">Page types</a>
+					<a href="#colours">Colours</a>
+					<a href="#type">Type</a>
+					<a href="#actions">Actions</a>
+					<a href="#forms">Forms</a>
+					<a href="#content">Content</a>
+					<a href="#states">States</a>
+					<a href="#data">Data</a>
+					<a href="#navigation">Navigation</a>
+					<a href="#overlays">Overlays</a>
+					<a href="#reading">Reading</a>
+					<a href="#languages">Languages</a>
+					<a href="#layout">Layout</a>
+					<a href="#react-title">React</a>
+				</nav>
+			</section>
+
+			<section class="x-stack" data-gap="6" aria-labelledby="types">
+				<div class="x-stack" data-gap="2">
 					<h2 id="types">Page types</h2>
 					<p class="x-prose x-muted">Whole screens built from these components, each in the theme of the app it belongs to.</p>
-					<dl class="x-list page-types">
-						<div><dt><a href="./list.html">List and detail</a></dt><dd translate="no">Vixion</dd></div>
-						<div><dt><a href="./settings.html">Settings</a></dt><dd translate="no">Vixely</dd></div>
-						<div><dt><a href="./admin.html">Admin</a></dt><dd translate="no">Vexode</dd></div>
-						<div><dt><a href="./sign-in.html">Sign in</a></dt><dd translate="no">Vixely</dd></div>
-						<div><dt><a href="./changelog.html">Text: a changelog</a></dt><dd translate="no">xantoom.dev</dd></div>
-						<div><dt><a href="./pricing.html">Pricing</a></dt><dd translate="no">Vexode</dd></div>
-						<div><dt><a href="./offline.html">Offline</a></dt><dd translate="no">Vixion</dd></div>
-						<div><dt><a href="./404.html">Page not found</a></dt><dd translate="no">xantoom.dev</dd></div>
-					</dl>
-				</section>
-			</section>
-
-			<section class="x-stack" data-gap="6">
-				<h2>Colours</h2>
-				<div class="x-grid" data-min="sm">
-					<div class="swatch"><span style="background: var(--x-fill)"></span>fill</div>
-					<div class="swatch"><span style="background: var(--x-brand)"></span>brand</div>
-					<div class="swatch"><span style="background: var(--x-accent)"></span>accent</div>
-					<div class="swatch"><span style="background: var(--x-bg)"></span>bg</div>
-					<div class="swatch"><span style="background: var(--x-surface)"></span>surface</div>
-					<div class="swatch"><span style="background: var(--x-raised)"></span>raised</div>
-					<div class="swatch"><span style="background: var(--x-success)"></span>success</div>
-					<div class="swatch"><span style="background: var(--x-warning)"></span>warning</div>
-					<div class="swatch"><span style="background: var(--x-danger)"></span>danger</div>
-					<div class="swatch"><span style="background: var(--x-info)"></span>info</div>
-					<div class="swatch"><span style="background: var(--x-sunken)"></span>sunken</div>
-					<div class="swatch"><span style="background: var(--x-stage)"></span>stage</div>
 				</div>
-				<ul class="x-legend" aria-label="Chart series">
-					<li data-series="1">Signups</li><li data-series="2">Trials</li><li data-series="3">Renewals</li>
-					<li data-series="4">Upgrades</li><li data-series="5">Referrals</li><li data-series="6">Imports</li>
+				<ul class="x-list page-types">
+					<li><a href="./list.html">List and detail</a><span translate="no">Vixion</span></li>
+					<li><a href="./settings.html">Settings</a><span translate="no">Vixely</span></li>
+					<li><a href="./admin.html">Admin</a><span translate="no">Vexode</span></li>
+					<li><a href="./sign-in.html">Sign in</a><span translate="no">Vixely</span></li>
+					<li><a href="./changelog.html">Text: a changelog</a><span translate="no">xantoom.dev</span></li>
+					<li><a href="./pricing.html">Pricing</a><span translate="no">Vexode</span></li>
+					<li><a href="./offline.html">Offline</a><span translate="no">Vixion</span></li>
+					<li><a href="./404.html">Page not found</a><span translate="no">xantoom.dev</span></li>
 				</ul>
-				<div class="x-cluster" data-gap="2">
-					<span class="x-badge" data-tone="accent" data-series="1">Research</span>
-					<span class="x-badge" data-tone="accent" data-series="3">Fieldwork</span>
-					<span class="x-badge" data-tone="accent" data-series="4">Archive</span>
-					<button class="x-button" data-variant="primary" type="button" data-series="5">In a category</button>
+			</section>
+
+			<section class="x-stack" data-gap="6" aria-labelledby="colours">
+				<h2 id="colours">Colours</h2>
+				<div class="demo-grid">
+					<div class="demo-cell" data-span="2">
+						<h3>Grounds and text</h3>
+						<div class="swatches">
+							<div class="swatch"><span style="background: var(--x-bg)"></span>bg</div>
+							<div class="swatch"><span style="background: var(--x-surface)"></span>surface</div>
+							<div class="swatch"><span style="background: var(--x-raised)"></span>raised</div>
+							<div class="swatch"><span style="background: var(--x-sunken)"></span>sunken</div>
+							<div class="swatch"><span style="background: var(--x-stage)"></span>stage</div>
+							<div class="swatch"><span style="background: var(--x-fg)"></span>fg</div>
+						</div>
+					</div>
+					<div class="demo-cell">
+						<h3>The app's colour</h3>
+						<div class="swatches">
+							<div class="swatch"><span style="background: var(--x-fill)"></span>fill</div>
+							<div class="swatch"><span style="background: var(--x-accent)"></span>accent</div>
+							<div class="swatch"><span style="background: var(--x-brand)"></span>brand</div>
+						</div>
+					</div>
+					<div class="demo-cell">
+						<h3>Status</h3>
+						<div class="swatches">
+							<div class="swatch"><span style="background: var(--x-success)"></span>success</div>
+							<div class="swatch"><span style="background: var(--x-warning)"></span>warning</div>
+							<div class="swatch"><span style="background: var(--x-danger)"></span>danger</div>
+							<div class="swatch"><span style="background: var(--x-info)"></span>info</div>
+						</div>
+					</div>
+					<div class="demo-cell">
+						<h3>Six series, for charts and categories</h3>
+						<ul class="x-legend" aria-label="Chart series">
+							<li data-series="1">Signups</li><li data-series="2">Trials</li><li data-series="3">Renewals</li>
+							<li data-series="4">Upgrades</li><li data-series="5">Referrals</li><li data-series="6">Imports</li>
+						</ul>
+						<div class="x-cluster" data-gap="2">
+							<span class="x-badge" data-tone="accent" data-series="1">Research</span>
+							<span class="x-badge" data-tone="accent" data-series="3">Fieldwork</span>
+							<span class="x-badge" data-tone="accent" data-series="4">Archive</span>
+							<button class="x-button" data-variant="primary" data-size="sm" type="button" data-series="5">In a category</button>
+						</div>
+					</div>
+					<div class="demo-cell">
+						<h3>A zone with its own colour</h3>
+						<div class="x-cluster" data-gap="2" data-x-accent="video">
+							<button class="x-button" data-variant="primary" type="button">Export video</button>
+							<label class="x-check"><input type="checkbox" class="x-switch" switch role="switch" checked> Keep audio</label>
+						</div>
+					</div>
 				</div>
 			</section>
 
-			<section class="x-stack" data-gap="6">
-				<h2>Buttons</h2>
-				<div class="x-cluster">
-					<button class="x-button" data-variant="primary" type="button">Save changes</button>
-					<button class="x-button" type="button">Cancel</button>
-					<button class="x-button" data-variant="ghost" type="button">Ghost</button>
-					<button class="x-button" data-variant="danger" type="button">Delete…</button>
-					<button class="x-button" data-variant="primary" type="button" aria-busy="true">Saving…</button>
-					<button class="x-button" type="button" disabled>Disabled</button>
-					<button class="x-button" data-variant="ghost" data-icon type="button" aria-label="Settings" data-tip="Settings">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
-					</button>
-					<button class="x-button" data-icon type="button" aria-label="Next" data-tip="Next" data-tip-sub="→">
-						<svg class="x-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-					</button>
+			<section class="x-stack" data-gap="6" aria-labelledby="type">
+				<h2 id="type">Type</h2>
+				<div class="demo-grid">
+					<div class="demo-cell" data-span="2">
+						<h3>Google Sans Flex, its roundness set by the app</h3>
+						<p class="x-display" translate="no">Aa Gg Rr 0123</p>
+					</div>
+					<div class="demo-cell">
+						<h3>Figures that line up</h3>
+						<p class="x-tabular">1:32<br>24:08<br>3:12:40</p>
+					</div>
+					<div class="demo-cell">
+						<h3>Code</h3>
+						<p class="x-mono" translate="no">const world = 'Aster';</p>
+					</div>
+					<div class="demo-cell">
+						<h3>One line, cut at its end</h3>
+						<p class="x-truncate">The northern coast loses a few steps of cliff every winter</p>
+					</div>
+					<div class="demo-cell">
+						<h3>Quieter text</h3>
+						<p class="x-muted">Last edited today by Mila Arnaud.</p>
+					</div>
+					<div class="demo-cell">
+						<h3>A key to press</h3>
+						<p>Press <kbd class="x-kbd">Ctrl</kbd>&nbsp;+&nbsp;<kbd class="x-kbd">K</kbd> to search.</p>
+					</div>
 				</div>
 			</section>
 
-			<section class="x-stack" data-gap="6">
-				<h2>Forms</h2>
-				<form class="x-grid" data-min="lg" action="#" method="post">
-					<div class="x-stack">
+			<section class="x-stack" data-gap="6" aria-labelledby="actions">
+				<h2 id="actions">Actions</h2>
+				<div class="demo-grid">
+					<div class="demo-cell" data-span="2">
+						<h3>Variants</h3>
+						<div class="x-cluster" data-gap="2">
+							<button class="x-button" data-variant="primary" type="button">Save changes</button>
+							<button class="x-button" type="button">Cancel</button>
+							<button class="x-button" data-variant="ghost" type="button">Skip</button>
+							<button class="x-button" data-variant="danger" type="button">Delete…</button>
+						</div>
+					</div>
+					<div class="demo-cell">
+						<h3>Busy and disabled</h3>
+						<div class="x-cluster" data-gap="2">
+							<button class="x-button" data-variant="primary" type="button" aria-busy="true">Saving…</button>
+							<button class="x-button" type="button" disabled>Disabled</button>
+						</div>
+					</div>
+					<div class="demo-cell">
+						<h3>Icons, with a tooltip</h3>
+						<div class="x-cluster" data-gap="2">
+							<button class="x-button" data-variant="ghost" data-icon type="button" aria-label="Settings" data-tip="Settings">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+							</button>
+							<button class="x-button" data-icon type="button" aria-label="Next" data-tip="Next" data-tip-sub="→">
+								<svg class="x-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+							</button>
+							<span style="position: relative; display: inline-block; inline-size: fit-content">
+								<button class="x-button x-touch-target" data-size="sm" data-variant="ghost" data-icon type="button" aria-label="Close" data-tip="Close" data-tip-sub="44 px to press on a touch screen"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+							</span>
+						</div>
+					</div>
+					<div class="demo-cell">
+						<h3>Full width</h3>
+						<div class="x-stack" data-gap="2">
+							<button class="x-button" data-block type="button"><svg aria-hidden="true"><use href="#i-key"/></svg>Continue with a passkey</button>
+							<button class="x-button" data-block type="button"><svg aria-hidden="true"><use href="#i-mail"/></svg>Continue with email</button>
+						</div>
+					</div>
+					<div class="demo-cell">
+						<h3>Filters and choices</h3>
+						<div class="x-cluster" data-gap="2">
+							<button class="x-chip" type="button" aria-pressed="true" onclick="this.ariaPressed=String(this.ariaPressed!=='true')">Characters</button>
+							<button class="x-chip" type="button" aria-pressed="false" onclick="this.ariaPressed=String(this.ariaPressed!=='true')">Places</button>
+							<span class="x-chip">Aster<button type="button" aria-label="Remove Aster" onclick="this.parentElement.remove()"><svg aria-hidden="true"><use href="#i-x"/></svg></button></span>
+						</div>
+						<fieldset class="x-options">
+							<legend>View</legend>
+							<label><input type="radio" name="view" checked>List</label>
+							<label><input type="radio" name="view">Grid</label>
+							<label><input type="radio" name="view">Board</label>
+							<label><input type="radio" name="view" disabled>Timeline</label>
+						</fieldset>
+						<fieldset class="x-options" data-icons>
+							<legend>Layout</legend>
+							<label><input type="radio" name="layout" aria-label="List" checked><svg aria-hidden="true"><use href="#i-list"/></svg></label>
+							<label><input type="radio" name="layout" aria-label="Grid"><svg aria-hidden="true"><use href="#i-grid"/></svg></label>
+						</fieldset>
+					</div>
+				</div>
+			</section>
+
+			<section class="x-stack" data-gap="6" aria-labelledby="forms">
+				<h2 id="forms">Forms</h2>
+				<form class="demo-grid" action="#" method="post">
+					<div class="demo-cell">
+						<h3>Text</h3>
 						<div class="x-field">
 							<label class="x-label" for="email">Email</label>
 							<input class="x-input" id="email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" placeholder="ada@example.com…" required aria-describedby="email-hint">
@@ -325,21 +500,20 @@
 							<textarea class="x-input" id="bio" name="bio" placeholder="A few words…"></textarea>
 						</div>
 						<div class="x-field">
-							<label class="x-label" for="role">Role</label>
-							<select class="x-select" id="role" name="role">
-								<button><selectedcontent></selectedcontent></button>
-								<option value="editor">Editor</option>
-								<option value="viewer" selected>Viewer</option>
-								<option value="owner">Owner</option>
-							</select>
-						</div>
-						<div class="x-field">
-							<label class="x-label" for="name">Name</label>
+							<label class="x-label" for="name">Name, once it is left too short</label>
 							<input class="x-input" id="name" name="name" aria-invalid="true" aria-describedby="name-error" value="A">
 							<p class="x-error" id="name-error">Use at least 2 characters.</p>
 						</div>
+						<div class="x-field">
+							<label class="x-label" for="pass">Password</label>
+							<div class="x-password">
+								<input class="x-input" id="pass" type="password" autocomplete="new-password">
+								<button type="button" class="x-button" data-variant="ghost" data-icon="" data-size="sm" aria-pressed="false" aria-label="Show the password" data-tip="Show the password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+							</div>
+						</div>
 					</div>
-					<div class="x-stack">
+					<div class="demo-cell">
+						<h3>Choices</h3>
 						<fieldset class="x-fieldset">
 							<legend>Notifications</legend>
 							<label class="x-check"><input type="checkbox" class="x-checkbox" name="mentions" checked> Mentions</label>
@@ -358,6 +532,28 @@
 							<label><input type="radio" class="x-radio" name="encoding"><span>Convert</span><small data-detail>MP4, H.264</small><small>Applies every edit, at the size you choose.</small></label>
 							<label data-locked><input type="radio" class="x-radio" name="encoding" disabled><span>Sound only</span><small data-detail>Opus</small><small>This video has no sound.</small></label>
 						</fieldset>
+					</div>
+					<div class="demo-cell">
+						<h3>Lists, numbers and ranges</h3>
+						<div class="x-field">
+							<label class="x-label" for="role">Role</label>
+							<select class="x-select" id="role" name="role">
+								<button><selectedcontent></selectedcontent></button>
+								<option value="editor">Editor</option>
+								<option value="viewer" selected>Viewer</option>
+								<option value="owner">Owner</option>
+							</select>
+						</div>
+						<div class="x-field">
+							<label class="x-label" for="quota">Warn under</label>
+							<div class="x-number" id="quota-box" data-step="1">
+								<span class="x-number-scrub" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+								<input id="quota" type="text" inputmode="numeric" role="spinbutton" aria-valuemin="1" aria-valuemax="500" aria-valuenow="20" aria-describedby="quota-hint" value="20">
+								<span class="x-number-unit">GB</span>
+								<span class="x-number-steps" aria-hidden="true"><button type="button" tabindex="-1" data-step="up"></button><button type="button" tabindex="-1" data-step="down"></button></span>
+							</div>
+							<p class="x-hint" id="quota-hint">Between 1 and 500 GB. Drag the grip, or use the arrow keys.</p>
+						</div>
 						<div class="x-field">
 							<label class="x-label" for="volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Volume</label>
 							<input class="x-range" id="volume" name="volume" type="range" value="60">
@@ -371,29 +567,36 @@
 							<small id="warmth-hint">From the neutral value to the thumb.</small>
 						</div>
 						<div class="x-field">
-							<label class="x-label" for="pass">Password</label>
-							<div class="x-password">
-								<input class="x-input" id="pass" type="password" autocomplete="new-password">
-								<button type="button" class="x-button" data-variant="ghost" data-icon="" data-size="sm" aria-pressed="false" aria-label="Show the password" data-tip="Show the password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
-							</div>
+							<label class="x-label" for="file-plain">Cover</label>
+							<input class="x-file" id="file-plain" type="file" accept="image/*">
 						</div>
-						<fieldset class="x-options">
-							<legend>View</legend>
-							<label><input type="radio" name="view" checked>List</label>
-							<label><input type="radio" name="view">Grid</label>
-							<label><input type="radio" name="view">Board</label>
-							<label><input type="radio" name="view" disabled>Timeline</label>
-						</fieldset>
-						<div class="x-field">
-							<label class="x-label" for="quota">Warn under</label>
-							<div class="x-number" id="quota-box" data-step="1">
-								<span class="x-number-scrub" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
-								<input id="quota" type="text" inputmode="numeric" role="spinbutton" aria-valuemin="1" aria-valuemax="500" aria-valuenow="20" aria-describedby="quota-hint" value="20">
-								<span class="x-number-unit">GB</span>
-								<span class="x-number-steps" aria-hidden="true"><button type="button" tabindex="-1" data-step="up"></button><button type="button" tabindex="-1" data-step="down"></button></span>
-							</div>
-							<p class="x-hint" id="quota-hint">Between 1 and 500 GB. Drag the grip, or use the arrow keys.</p>
+					</div>
+					<div class="demo-cell">
+						<h3>Files</h3>
+						<label class="x-dropzone">
+							<svg aria-hidden="true"><use href="#i-upload"/></svg>
+							<strong>Drop files here</strong><span>or click to choose</span><small>MP4, MKV or WebM, up to 4 GB.</small>
+							<input type="file" accept="video/mp4,video/x-matroska,video/webm,.mkv" multiple>
+						</label>
+					</div>
+					<div class="demo-cell">
+						<h3>Search</h3>
+						<div class="x-search">
+							<svg aria-hidden="true"><use href="#i-search"/></svg>
+							<input class="x-input" type="search" placeholder="Search places" aria-label="Search places">
+							<kbd class="x-kbd">/</kbd>
+							<button type="button" aria-label="Clear" onclick="const i=this.parentElement.querySelector('input');i.value='';i.focus()"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 						</div>
+					</div>
+					<div class="demo-cell">
+						<h3>Beside their label</h3>
+						<div class="x-stack" data-gap="2">
+							<div class="x-field" data-layout="row"><label class="x-label" for="fps">Frame rate</label><input class="x-input" id="fps" value="25" inputmode="numeric" size="4"></div>
+							<div class="x-field" data-layout="row"><label class="x-label" for="take">Take name</label><input class="x-input" data-variant="inline" id="take" value="Take 12"></div>
+							<div class="x-field" data-layout="row"><label class="x-label" for="loop">Loop</label><input type="checkbox" class="x-switch" switch role="switch" id="loop" aria-describedby="loop-hint"><p class="x-hint" id="loop-hint">Starts again at the end.</p></div>
+						</div>
+					</div>
+					<div class="demo-cell" data-span="all">
 						<div class="x-cluster">
 							<button class="x-button" data-variant="primary" type="submit">Save changes</button>
 						</div>
@@ -401,25 +604,29 @@
 				</form>
 			</section>
 
-			<section class="x-stack" data-gap="6">
-				<h2>Content</h2>
-				<div class="demo-pair">
-					<article class="x-card">
-						<header class="x-card-head">
-							<span class="x-card-mark"><svg aria-hidden="true"><use href="#i-file"/></svg></span>
-							<h3>The northern reaches</h3>
-							<span class="x-badge" data-tone="accent">Draft</span>
-						</header>
-						<dl class="x-dl">
-							<div><dt>Region</dt><dd>The cold coast north of the capital, cut off at high tide.</dd></div>
-							<div><dt>Last edit</dt><dd>Today, by Mila Arnaud.</dd></div>
-						</dl>
-					</article>
-					<div class="x-stack" data-gap="6">
+			<section class="x-stack" data-gap="6" aria-labelledby="content">
+				<h2 id="content">Content</h2>
+				<div class="demo-grid">
+					<div class="demo-cell">
+						<h3>A card to act on</h3>
+						<article class="x-card">
+							<header class="x-card-head">
+								<span class="x-card-mark"><svg aria-hidden="true"><use href="#i-file"/></svg></span>
+								<h4>The northern reaches</h4>
+								<span class="x-badge" data-tone="accent">Draft</span>
+							</header>
+							<dl class="x-dl">
+								<div><dt>Region</dt><dd>The cold coast north of the capital, cut off at high tide.</dd></div>
+								<div><dt>Last edit</dt><dd>Today, by Mila Arnaud.</dd></div>
+							</dl>
+						</article>
+					</div>
+					<div class="demo-cell">
+						<h3>A card that opens</h3>
 						<article class="x-card" data-interactive>
 							<div class="x-cluster" data-gap="3">
 								<span class="x-avatar" data-shape="tile" translate="no">AS</span>
-								<a class="x-card-link" href="#main"><strong translate="no">Aster</strong></a>
+								<a class="x-card-link" href="#content"><strong translate="no">Aster</strong></a>
 							</div>
 							<p class="x-muted">A world of two moons and tidal fords.</p>
 							<div class="x-cluster" data-gap="2">
@@ -427,49 +634,126 @@
 								<span class="x-badge">12 chapters</span>
 							</div>
 						</article>
+					</div>
+					<div class="demo-cell">
+						<h3>A message in the page</h3>
 						<div class="x-callout" data-tone="info" role="status">
 							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>
 							<p><strong>Sync paused.</strong> Changes are kept on this device until you are back online.</p>
 						</div>
 					</div>
+					<div class="demo-cell">
+						<h3>People, with their names on hover</h3>
+						<div class="x-cluster" data-gap="2">
+							<span class="x-avatar" role="img" aria-label="Mila Arnaud" data-hue style="--x-hue: 212" data-tip="Mila Arnaud"><span aria-hidden="true">MA</span></span>
+							<span class="x-avatar" role="img" aria-label="Yanis Benali" data-hue style="--x-hue: 28" data-tip="Yanis Benali"><span aria-hidden="true">YB</span></span>
+							<span class="x-avatar" role="img" aria-label="Léa Fontaine" data-hue style="--x-hue: 145" data-tip="Léa Fontaine"><span aria-hidden="true">LF</span></span>
+							<span class="x-avatar" role="img" aria-label="Hugo Marchal" data-hue style="--x-hue: 300" data-tip="Hugo Marchal"><span aria-hidden="true">HM</span></span>
+							<span class="x-badge" tabindex="0" data-tip="Français" data-tip-sub="Picture above the text: data-tip-img" data-tip-img="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='1' height='2' fill='%23002654'/%3E%3Crect x='1' width='1' height='2' fill='white'/%3E%3Crect x='2' width='1' height='2' fill='%23ce1126'/%3E%3C/svg%3E">FR</span>
+						</div>
+					</div>
+					<div class="demo-cell">
+						<h3>Labels and counts</h3>
+						<div class="x-cluster" data-gap="3">
+							<span class="x-badge" data-tone="accent">Beta</span>
+							<span>Inbox <span class="x-count">12</span></span>
+							<span>Open the palette <kbd class="x-kbd" data-mod>K</kbd></span>
+						</div>
+						<div class="x-cluster" data-gap="4">
+							<span class="x-live">Live</span>
+							<span class="x-state" data-tone="danger"><svg aria-hidden="true"><use href="#i-rec"/></svg>Recording</span>
+							<span class="x-state"><svg aria-hidden="true"><use href="#i-refresh"/></svg>Syncing</span>
+							<span class="x-state" data-tone="success"><svg aria-hidden="true"><use href="#i-check"/></svg>Up to date</span>
+						</div>
+					</div>
+					<div class="demo-cell">
+						<h3>App tiles</h3>
+						<div class="x-cluster" data-gap="2">
+							<span class="x-tile" aria-hidden="true"></span>
+							<span class="x-tile" style="--x-tile: #24292f" aria-hidden="true"><svg><use href="#i-file"/></svg></span>
+							<span class="x-tile" style="--x-tile: #f6c344" data-ink="dark" aria-hidden="true"><svg><use href="#i-folder"/></svg></span>
+							<span class="x-tile" data-series="3" aria-hidden="true"><svg><use href="#i-mail"/></svg></span>
+						</div>
+					</div>
 				</div>
-				<div class="x-empty">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 8v6M14 11h6"/></svg>
-					<h3>No characters yet</h3>
-					<p>Add the first one to start the cast.</p>
-					<button class="x-button" data-variant="primary" type="button">New character…</button>
-				</div>
-				<p class="x-muted">Press <kbd class="x-kbd">Ctrl</kbd>&nbsp;+&nbsp;<kbd class="x-kbd">K</kbd> to search.</p>
 			</section>
 
-			<section class="x-stack" data-gap="6">
-				<h2>Settings, sections and reading</h2>
-				<div class="x-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr))">
-					<section class="x-settings" aria-labelledby="set-rec">
-						<h3 id="set-rec">Recording</h3>
-						<ul>
-							<li>
-								<span class="x-setting-text"><label for="set-chat">Save the chat</label><small id="set-chat-d">Messages show beside the video.</small></span>
-								<input type="checkbox" class="x-switch" switch role="switch" id="set-chat" aria-describedby="set-chat-d" checked>
-							</li>
-							<li>
-								<span class="x-setting-text"><label for="set-quality">Quality</label><small id="set-quality-d">The best the channel streams, at most.</small></span>
-								<select class="x-select" id="set-quality" aria-describedby="set-quality-d"><option>Auto</option><option selected>1080p</option><option>720p</option></select>
-							</li>
-							<li>
-								<span class="x-setting-text"><label for="set-keep">Keep</label><small id="set-keep-d">The oldest go first.</small></span>
-								<div class="x-number" data-step="1">
-									<span class="x-number-scrub" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
-									<input id="set-keep" type="text" inputmode="numeric" role="spinbutton" aria-valuemin="1" aria-valuemax="365" aria-describedby="set-keep-d" value="30">
-									<span class="x-number-unit">days</span>
-									<span class="x-number-steps" aria-hidden="true"><button type="button" tabindex="-1" data-step="up"></button><button type="button" tabindex="-1" data-step="down"></button></span>
-								</div>
-							</li>
-						</ul>
-					</section>
-					<section class="x-stack" data-gap="3">
+			<section class="x-stack" data-gap="6" aria-labelledby="states">
+				<div class="x-stack" data-gap="2">
+					<h2 id="states">Empty, loading and failed</h2>
+					<p class="x-prose x-muted">Every screen has these three, in the place its content would be.</p>
+				</div>
+				<div class="demo-grid">
+					<div class="demo-cell">
+						<h3>Nothing yet</h3>
+						<div class="demo-frame">
+							<div class="x-empty">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 8v6M14 11h6"/></svg>
+								<h4>No characters yet</h4>
+								<p>Add the first one to start the cast.</p>
+								<button class="x-button" data-variant="primary" type="button">New character…</button>
+							</div>
+						</div>
+					</div>
+					<div class="demo-cell">
+						<h3>Loading</h3>
+						<div class="demo-frame">
+							<div class="x-loading" role="status" aria-label="Loading…"><span class="x-spinner" data-size="lg" aria-hidden="true"></span></div>
+						</div>
+						<div class="x-stack" data-gap="2" aria-hidden="true">
+							<span class="x-skeleton"></span>
+							<span class="x-skeleton"></span>
+						</div>
+					</div>
+					<div class="demo-cell">
+						<h3>Not found</h3>
+						<div class="demo-frame">
+							<div class="x-status-page" style="min-block-size: 0">
+								<span class="x-status-icon"><svg aria-hidden="true"><use href="#i-compass"/></svg></span>
+								<p data-code>404</p>
+								<h4>This page does not exist</h4>
+								<p>The link may be old, or the page has moved.</p>
+								<div class="x-cluster"><a class="x-button" data-variant="primary" href="#states">Back home</a></div>
+							</div>
+						</div>
+					</div>
+					<div class="demo-cell" data-span="2">
+						<h3>Progress</h3>
+						<div class="x-stack" data-gap="3">
+							<div class="x-cluster" data-gap="3"><span class="x-spinner" role="status" aria-label="Loading…"></span><span class="x-spinner" data-size="sm" role="status" aria-label="Loading…"></span><span class="x-muted">Waiting for the server</span></div>
+							<progress class="x-progress" value="64" max="100" aria-label="Upload"></progress>
+							<progress class="x-progress" aria-label="Processing"></progress>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="x-stack" data-gap="6" aria-labelledby="data">
+				<h2 id="data">Data</h2>
+				<div class="x-toolbar">
+					<div class="x-search">
+						<svg aria-hidden="true"><use href="#i-search"/></svg>
+						<input class="x-input" type="search" placeholder="Search exports" aria-label="Search exports">
+					</div>
+					<button class="x-button" type="button">Status <span class="x-count">2</span></button>
+					<div data-end><button class="x-button" data-variant="primary" type="button">New export</button></div>
+				</div>
+				<div class="x-table-scroll" role="region" aria-label="Exports" tabindex="0">
+					<table class="x-table">
+						<thead>
+							<tr><th scope="col">File</th><th scope="col">Status</th><th scope="col" data-numeric>Size</th><th scope="col" data-numeric>Duration</th></tr>
+						</thead>
+						<tbody>
+							<tr><td>trailer-final.mp4</td><td><span class="x-badge" data-tone="success">Done</span></td><td data-numeric>48.2&nbsp;MB</td><td data-numeric>1:32</td></tr>
+							<tr aria-selected="true"><td>interview.webm</td><td><span class="x-badge" data-tone="warning">Queued</span></td><td data-numeric>312.0&nbsp;MB</td><td data-numeric>24:08</td></tr>
+							<tr><td>subtitles-fr.srt</td><td><span class="x-badge" data-tone="danger">Failed</span></td><td data-numeric>0.1&nbsp;MB</td><td data-numeric>—</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="demo-grid">
+					<section class="demo-cell" data-span="2" aria-labelledby="recordings-title">
 						<header class="x-card-head">
-							<h3>Recordings <span class="x-count">24</span></h3>
+							<h3 id="recordings-title">Recordings <span class="x-count">24</span></h3>
 							<div class="x-card-actions">
 								<button class="x-button" data-variant="ghost" data-icon type="button" aria-label="Filter" data-tip="Filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg></button>
 								<input class="x-input" data-size="sm" type="search" placeholder="Search" aria-label="Search recordings" style="inline-size: 9rem">
@@ -487,144 +771,191 @@
 							</table>
 						</div>
 					</section>
-				</div>
-				<div class="x-cluster" data-gap="2">
-					<span class="x-avatar" role="img" aria-label="Mila Arnaud" data-hue style="--x-hue: 212" data-tip="Mila Arnaud"><span aria-hidden="true">MA</span></span>
-					<span class="x-avatar" role="img" aria-label="Yanis Benali" data-hue style="--x-hue: 28" data-tip="Yanis Benali"><span aria-hidden="true">YB</span></span>
-					<span class="x-avatar" role="img" aria-label="Léa Fontaine" data-hue style="--x-hue: 145" data-tip="Léa Fontaine"><span aria-hidden="true">LF</span></span>
-					<span class="x-avatar" role="img" aria-label="Hugo Marchal" data-hue style="--x-hue: 300" data-tip="Hugo Marchal"><span aria-hidden="true">HM</span></span>
-					<span class="x-badge" tabindex="0" data-tip="Français" data-tip-sub="Picture above the text: data-tip-img" data-tip-img="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='1' height='2' fill='%23002654'/%3E%3Crect x='1' width='1' height='2' fill='white'/%3E%3Crect x='2' width='1' height='2' fill='%23ce1126'/%3E%3C/svg%3E">FR</span>
-				</div>
-				<div class="x-stack" data-gap="3" style="max-inline-size: 40rem">
-					<div class="x-stack" data-gap="3">
-						<h3>Coasts</h3>
-						<p class="x-muted">The northern coast loses a few steps of cliff every winter; the atlas maps are three seasons old.</p>
-						<h3>Tides</h3>
-						<p class="x-muted">Two moons pull at the sea: the spring tides come back every eleven days and uncover the fords.</p>
-						<h3>The lighthouse</h3>
-						<figure class="x-figure" style="max-inline-size: 24rem">
-							<svg viewBox="0 0 320 160" role="img" aria-label="The bay at low tide"><rect width="320" height="160" fill="#9cc3e6"/><path d="M0 92 60 60l40 22 50-34 60 40 40-18 70 30v60H0Z" fill="#5f7d8c"/><path d="M0 128c50-6 100 2 150 4s110-6 170-2v30H0Z" fill="#3e6e8e"/></svg>
-							<figcaption>The bay at low tide.</figcaption>
-						</figure>
+					<div class="demo-cell">
+						<h3>A list of settings</h3>
+						<section class="x-settings" aria-labelledby="set-rec">
+							<h4 id="set-rec">Recording</h4>
+							<ul>
+								<li>
+									<span class="x-setting-text"><label for="set-chat">Save the chat</label><small id="set-chat-d">Messages show beside the video.</small></span>
+									<input type="checkbox" class="x-switch" switch role="switch" id="set-chat" aria-describedby="set-chat-d" checked>
+								</li>
+								<li>
+									<span class="x-setting-text"><label for="set-quality">Quality</label><small id="set-quality-d">The best the channel streams, at most.</small></span>
+									<select class="x-select" id="set-quality" aria-describedby="set-quality-d"><option>Auto</option><option selected>1080p</option><option>720p</option></select>
+								</li>
+								<li>
+									<span class="x-setting-text"><label for="set-keep">Keep</label><small id="set-keep-d">The oldest go first.</small></span>
+									<div class="x-number" data-step="1">
+										<span class="x-number-scrub" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+										<input id="set-keep" type="text" inputmode="numeric" role="spinbutton" aria-valuemin="1" aria-valuemax="365" aria-describedby="set-keep-d" value="30">
+										<span class="x-number-unit">days</span>
+										<span class="x-number-steps" aria-hidden="true"><button type="button" tabindex="-1" data-step="up"></button><button type="button" tabindex="-1" data-step="down"></button></span>
+									</div>
+								</li>
+							</ul>
+						</section>
+					</div>
+					<div class="demo-cell">
+						<h3>Ruled rows</h3>
+						<ul class="x-list">
+							<li><a href="#data">Compress a video</a></li>
+							<li><a href="#data">Cut a GIF</a></li>
+							<li><a href="#data">Convert subtitles</a></li>
+						</ul>
+						<dl class="x-list">
+							<div><dt>Video</dt><dd>MP4, WebM, MKV and MOV, up to 4 GB</dd></div>
+							<div><dt>Subtitles</dt><dd>SRT, VTT and ASS, with their styles kept</dd></div>
+							<div><dt>Audio</dt><dd>MP3, FLAC, Opus and AAC</dd></div>
+						</dl>
+					</div>
+					<div class="demo-cell">
+						<h3>A chat: names in any colour stay readable</h3>
+						<ul tabindex="0" class="x-stack x-scrollbar-stable demo-scroll" style="max-block-size: 12rem; overflow: auto; list-style: none" aria-label="Chat">
+							<li><b class="x-readable" style="--x-color: #ffd400">Aster</b> First light over the ridge.</li>
+							<li><b class="x-readable" style="--x-color: #1e90ff">Nyx</b> The map is finally done.</li>
+							<li><b class="x-readable" style="--x-color: #ff69b4">Orin</b> Who drew the northern coast?</li>
+							<li><b class="x-readable" style="--x-color: #00ff7f">Vale</b> Me, from the old charts.</li>
+							<li><b class="x-readable" style="--x-color: #9acd32">Ilse</b> It matches the timeline.</li>
+							<li><b class="x-readable" style="--x-color: #ff4500">Teo</b> Adding the river next.</li>
+							<li><b class="x-readable" style="--x-color: #8a2be2">Mira</b> Keep the old names.</li>
+							<li><b class="x-readable" style="--x-color: #daa520">Kai</b> Done, saved as a draft.</li>
+						</ul>
+					</div>
+					<div class="demo-cell">
+						<h3>2,000 rows, drawn as they come near</h3>
+						<ol class="x-stack demo-scroll" id="lazy" style="max-block-size: 12rem; overflow: auto; --x-lazy-size: 1.5rem" aria-label="2,000 rows" tabindex="0"></ol>
+						<ul class="x-stack x-scrollbar-none demo-scroll" style="max-block-size: 6rem; overflow: auto; list-style: none" aria-label="A list that scrolls without a bar" tabindex="0">
+							<li>A list that scrolls without a bar</li>
+							<li>Second</li><li>Third</li><li>Fourth</li><li>Fifth</li><li>Sixth</li>
+						</ul>
 					</div>
 				</div>
 			</section>
 
-			<section class="x-stack" data-gap="6">
-				<h2>More components</h2>
-				<div class="demo-pair">
-					<div class="x-stack" data-gap="10">
-					<div class="x-stack" data-gap="4">
-						<h3>Search and filters</h3>
-						<div class="x-search">
-							<svg aria-hidden="true"><use href="#i-search"/></svg>
-							<input class="x-input" type="search" placeholder="Search places" aria-label="Search places">
-							<kbd class="x-kbd">/</kbd>
-							<button type="button" aria-label="Clear" onclick="const i=this.parentElement.querySelector('input');i.value='';i.focus()"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-						</div>
-						<div class="x-cluster" data-gap="2">
-							<button class="x-chip" type="button" aria-pressed="true" onclick="this.ariaPressed=String(this.ariaPressed!=='true')">Characters</button>
-							<button class="x-chip" type="button" aria-pressed="false" onclick="this.ariaPressed=String(this.ariaPressed!=='true')">Places</button>
-							<span class="x-chip">Aster<button type="button" aria-label="Remove Aster" onclick="this.parentElement.remove()"><svg aria-hidden="true"><use href="#i-x"/></svg></button></span>
-						</div>
-						<div class="x-cluster" data-gap="3">
-							<fieldset class="x-options" data-icons>
-								<legend>Layout</legend>
-								<label><input type="radio" name="layout" aria-label="List" checked><svg aria-hidden="true"><use href="#i-list"/></svg></label>
-								<label><input type="radio" name="layout" aria-label="Grid"><svg aria-hidden="true"><use href="#i-grid"/></svg></label>
-							</fieldset>
-							<span class="x-badge" data-tone="accent">Beta</span>
-							<span>Inbox <span class="x-count">12</span></span>
-							<span>Open the palette <kbd class="x-kbd" data-mod>K</kbd></span>
+			<section class="x-stack" data-gap="6" aria-labelledby="navigation">
+				<h2 id="navigation">Navigation</h2>
+				<div class="demo-grid">
+					<div class="demo-cell" data-span="2">
+						<h3>Tabs</h3>
+						<div class="x-tabs">
+							<div class="x-tablist" role="tablist" aria-label="Project">
+								<button class="x-tab" type="button" role="tab" id="tab-overview" aria-selected="true">Overview</button>
+								<button class="x-tab" type="button" role="tab" id="tab-people">Characters</button>
+								<button class="x-tab" type="button" role="tab" id="tab-places">Places</button>
+								<button class="x-tab" type="button" role="tab" id="tab-timeline">Timeline</button>
+								<button class="x-tab" type="button" role="tab" id="tab-maps">Maps</button>
+								<button class="x-tab" type="button" role="tab" id="tab-settings">Settings</button>
+							</div>
+							<div role="tabpanel" aria-labelledby="tab-overview" tabindex="0"><p>Overview panel.</p></div>
+							<div role="tabpanel" aria-labelledby="tab-people" hidden="until-found"><p>Characters panel.</p></div>
+							<div role="tabpanel" aria-labelledby="tab-places" hidden="until-found"><p>Places panel.</p></div>
+							<div role="tabpanel" aria-labelledby="tab-timeline" hidden="until-found"><p>Timeline panel.</p></div>
+							<div role="tabpanel" aria-labelledby="tab-maps" hidden="until-found"><p>Maps panel.</p></div>
+							<div role="tabpanel" aria-labelledby="tab-settings" hidden="until-found"><p>Settings panel.</p></div>
 						</div>
 					</div>
-					<div class="x-stack" data-gap="4">
-						<h3>States</h3>
-						<div class="x-cluster" data-gap="4">
-							<span class="x-live">Live</span>
-							<span class="x-state" data-tone="danger"><svg aria-hidden="true"><use href="#i-rec"/></svg>Recording</span>
-							<span class="x-state"><svg aria-hidden="true"><use href="#i-refresh"/></svg>Syncing</span>
-							<span class="x-state" data-tone="success"><svg aria-hidden="true"><use href="#i-check"/></svg>Up to date</span>
+					<div class="demo-cell">
+						<h3>A side menu</h3>
+						<nav class="x-stack" data-gap="1" aria-label="Sections">
+							<a class="x-navlink" href="#navigation" aria-current="page"><svg aria-hidden="true"><use href="#i-grid"/></svg>Projects</a>
+							<a class="x-navlink" href="#navigation"><svg aria-hidden="true"><use href="#i-folder"/></svg>Library</a>
+							<a class="x-navlink" href="#navigation"><svg aria-hidden="true"><use href="#i-sliders"/></svg>Settings</a>
+						</nav>
+					</div>
+					<div class="demo-cell" data-span="all">
+						<h3>A site's header and footer</h3>
+						<div class="demo-site" id="site-frame">
+							<div class="x-site-header">
+								<div class="x-container">
+									<a class="x-site-name" href="#navigation"><span class="x-tile" aria-hidden="true"></span><span translate="no">xantoom.dev</span></a>
+									<nav aria-label="Site sample">
+										<a class="x-navlink" href="#navigation" aria-current="page">Projects</a>
+										<a class="x-navlink" href="#navigation">Notes</a>
+										<a class="x-navlink" href="#navigation">About</a>
+									</nav>
+									<div data-end>
+										<button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="site-nav" aria-label="Menu"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
+										<div class="x-menu" id="site-nav" popover>
+											<a class="x-menu-item" href="#navigation" aria-current="page">Projects</a>
+											<a class="x-menu-item" href="#navigation">Notes</a>
+											<a class="x-menu-item" href="#navigation">About</a>
+										</div>
+										<button class="x-button" data-variant="primary" type="button">Get in touch</button>
+									</div>
+								</div>
+							</div>
+							<div class="x-site-footer">
+								<div class="x-container">
+									<div><strong translate="no">xantoom.dev</strong><p>Apps and tools by Xantoom.</p></div>
+									<nav aria-label="Apps"><h2>Apps</h2><a href="#navigation" translate="no">Vixion</a><a href="#navigation" translate="no">Vixely</a><a href="#navigation" translate="no">Vexode</a></nav>
+									<nav aria-label="Elsewhere"><h2>Elsewhere</h2><a href="#navigation">Source code</a><a href="#navigation">Changelog</a></nav>
+									<nav aria-label="Legal"><h2>Legal</h2><a href="#navigation">Privacy</a><a href="#navigation">Terms</a></nav>
+								</div>
+							</div>
 						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="x-stack" data-gap="6" aria-labelledby="overlays">
+				<h2 id="overlays">Overlays</h2>
+				<div class="demo-grid">
+					<div class="demo-cell">
+						<h3>Dialogs</h3>
 						<div class="x-cluster" data-gap="2">
+							<button class="x-button" data-variant="primary" type="button" command="show-modal" commandfor="confirm">Open a dialog</button>
+							<button class="x-button" data-variant="danger" type="button" command="show-modal" commandfor="drop">Delete a recording…</button>
+							<button class="x-button" type="button" command="show-modal" commandfor="sheet">Open a sheet</button>
+							<button class="x-button" type="button" command="show-modal" commandfor="palette">Command palette</button>
+						</div>
+					</div>
+					<div class="demo-cell">
+						<h3>Menus</h3>
+						<div class="x-cluster" data-gap="2">
+							<button class="x-button" type="button" popovertarget="menu">Actions</button>
+							<div class="x-menu" id="menu" popover role="menu" aria-label="Actions">
+								<p class="x-menu-label">Project</p>
+								<button class="x-menu-item" type="button" role="menuitem">Rename…<kbd class="x-kbd">F2</kbd></button>
+								<button class="x-menu-item" type="button" role="menuitem">Duplicate</button>
+								<hr class="x-menu-separator">
+								<button class="x-menu-item" type="button" role="menuitem" data-tone="danger">Delete…</button>
+							</div>
+							<button class="x-button" type="button" popovertarget="tracks">Subtitles</button>
+							<div class="x-menu" id="tracks" popover role="menu" aria-label="Subtitles" style="--rows: 4">
+								<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="true"><span class="x-menu-text"><span>Français</span><small>Default · 312 lines</small></span><span data-detail>ASS</span></button>
+								<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false"><span class="x-menu-text"><span>English</span><small>298 lines</small></span><span data-detail>SRT</span></button>
+								<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false"><span class="x-menu-text"><span>English (SDH)</span><small>Hard of hearing · 340 lines</small></span><span data-detail>SRT</span></button>
+								<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false"><span class="x-menu-text"><span>Deutsch</span><small>301 lines</small></span><span data-detail>VTT</span></button>
+								<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false"><span class="x-menu-text"><span>Español</span><small>305 lines</small></span><span data-detail>SRT</span></button>
+								<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false">None</button>
+							</div>
 							<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="lang" aria-label="Language" data-tip="Language" data-tip-sub="Français"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
 							<div class="x-menu" id="lang" popover>
 								<a class="x-menu-item" href="#lang" hreflang="fr" lang="fr" aria-current="true"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</a>
 								<a class="x-menu-item" href="#lang" hreflang="de" lang="de"><svg class="x-flag" aria-hidden="true"><use href="#flag-de"/></svg>Deutsch</a>
 								<a class="x-menu-item" href="#lang" hreflang="it" lang="it"><svg class="x-flag" aria-hidden="true"><use href="#flag-it"/></svg>Italiano</a>
 							</div>
-							<button class="x-button" type="button" command="show-modal" commandfor="palette">Command palette</button>
 						</div>
 					</div>
-					</div>
-					<div class="x-stack" data-gap="4">
-						<h3>Files</h3>
-						<label class="x-dropzone">
-							<svg aria-hidden="true"><use href="#i-upload"/></svg>
-							<strong>Drop files here</strong><span>or click to choose</span><small>MP4, MKV, WebM · 4 GB max.</small>
-							<input type="file" accept="video/mp4,video/x-matroska,video/webm,.mkv" multiple>
-						</label>
-					</div>
-				</div>
-				<div class="x-card" data-variant="flat">
-					<div class="x-status-page" style="min-block-size: 0">
-						<span class="x-status-icon"><svg aria-hidden="true"><use href="#i-compass"/></svg></span>
-						<p data-code>404</p>
-						<h2>This page does not exist</h2>
-						<p>The link may be old, or the page has moved.</p>
-						<div class="x-cluster"><a class="x-button" data-variant="primary" href="#main">Back home</a></div>
-					</div>
-				</div>
-			</section>
-
-			<section class="x-stack" data-gap="6">
-				<h2>Table</h2>
-				<div class="x-table-scroll" role="region" aria-label="Exports" tabindex="0">
-					<table class="x-table">
-						<thead>
-							<tr><th scope="col">File</th><th scope="col">Status</th><th scope="col" data-numeric>Size</th><th scope="col" data-numeric>Duration</th></tr>
-						</thead>
-						<tbody>
-							<tr><td>trailer-final.mp4</td><td><span class="x-badge" data-tone="success">Done</span></td><td data-numeric>48.2&nbsp;MB</td><td data-numeric>1:32</td></tr>
-							<tr aria-selected="true"><td>interview.webm</td><td><span class="x-badge" data-tone="warning">Queued</span></td><td data-numeric>312.0&nbsp;MB</td><td data-numeric>24:08</td></tr>
-							<tr><td>subtitles-fr.srt</td><td><span class="x-badge" data-tone="danger">Failed</span></td><td data-numeric>0.1&nbsp;MB</td><td data-numeric>—</td></tr>
-						</tbody>
-					</table>
-				</div>
-			</section>
-
-			<section class="x-stack" data-gap="6">
-				<h2>Data, media and reading</h2>
-				<div class="x-toolbar">
-					<div class="x-search">
-						<svg aria-hidden="true"><use href="#i-search"/></svg>
-						<input class="x-input" type="search" placeholder="Search recordings" aria-label="Search recordings">
-					</div>
-					<button class="x-button" type="button">Status <span class="x-count">2</span></button>
-					<div data-end><button class="x-button" data-variant="primary" type="button">New recording</button></div>
-				</div>
-				<div class="demo-pair">
-					<div class="x-stack" data-gap="4">
-						<h3>Inspector</h3>
-						<div class="x-stack" data-gap="2">
-							<div class="x-field" data-layout="row"><label class="x-label" for="fps">Frame rate</label><input class="x-input" id="fps" value="25" inputmode="numeric" size="4"></div>
-							<div class="x-field" data-layout="row"><label class="x-label" for="take">Take name</label><input class="x-input" data-variant="inline" id="take" value="Take 12"></div>
-							<div class="x-field" data-layout="row"><label class="x-label" for="loop">Loop</label><input type="checkbox" class="x-switch" switch role="switch" id="loop" aria-describedby="loop-hint"><p class="x-hint" id="loop-hint">Starts again at the end.</p></div>
-						</div>
-					</div>
-					<div class="x-stack" data-gap="4">
-						<h3>Sign in</h3>
-						<div class="x-stack" data-gap="2" style="max-inline-size: 22rem">
-							<button class="x-button" data-block type="button"><svg aria-hidden="true"><use href="#i-key"/></svg>Continue with a passkey</button>
-							<button class="x-button" data-block type="button"><svg aria-hidden="true"><use href="#i-mail"/></svg>Continue with email</button>
-						</div>
+					<div class="demo-cell">
+						<h3>A panel and a toast</h3>
 						<div class="x-cluster" data-gap="2">
-							<span class="x-tile" style="--x-tile: #24292f" aria-hidden="true"><svg><use href="#i-file"/></svg></span>
-							<span class="x-tile" style="--x-tile: #f6c344" data-ink="dark" aria-hidden="true"><svg><use href="#i-folder"/></svg></span>
-							<span class="x-tile" data-series="3" aria-hidden="true"><svg><use href="#i-mail"/></svg></span>
+							<button class="x-button" type="button" popovertarget="pop">Details</button>
+							<div class="x-popover" id="pop" popover><p>An anchored panel that flips at the screen edges.</p></div>
+							<button class="x-button" type="button" id="toast-button">Show a toast</button>
 						</div>
 					</div>
+					<div class="demo-cell" data-span="all">
+						<h3>Questions</h3>
+						<details class="x-accordion" name="faq"><summary>Can I use it commercially?</summary><div><p>Yes: MIT, and both fonts are under the OFL.</p></div></details>
+						<details class="x-accordion" name="faq"><summary>Does it need JavaScript?</summary><div><p>No. The optional script adds keyboards, exits and toasts.</p></div></details>
+					</div>
 				</div>
+			</section>
+
+			<section class="x-stack" data-gap="6" aria-labelledby="reading">
+				<h2 id="reading">Reading</h2>
 				<article class="x-prose x-stack">
 					<h3 id="setup">Setup <a class="x-anchor" href="#setup" aria-label="Link to this section" data-copied="Link copied">#</a></h3>
 					<p>Install the package from <a href="https://github.com/Xantoom/xantoom-design" target="_blank" rel="noopener">its repository</a>, then import it:</p>
@@ -634,215 +965,63 @@
 @import "xantoom-design/css";</code></pre>
 						<button class="x-button x-code-copy" data-variant="ghost" data-size="sm" data-icon type="button" aria-label="Copy" data-copied="Copied"><svg aria-hidden="true"><use href="#i-copy"/></svg><svg aria-hidden="true"><use href="#i-check"/></svg></button>
 					</div>
+					<h3>Coasts</h3>
+					<p>The northern coast loses a few steps of cliff every winter; the atlas maps are three seasons old.</p>
+					<h3>The lighthouse</h3>
+					<figure class="x-figure" style="max-inline-size: 24rem">
+						<svg viewBox="0 0 320 160" role="img" aria-label="The bay at low tide"><rect width="320" height="160" fill="#9cc3e6"/><path d="M0 92 60 60l40 22 50-34 60 40 40-18 70 30v60H0Z" fill="#5f7d8c"/><path d="M0 128c50-6 100 2 150 4s110-6 170-2v30H0Z" fill="#3e6e8e"/></svg>
+						<figcaption>The bay at low tide.</figcaption>
+					</figure>
 				</article>
-				<div class="x-card" data-variant="flat" style="block-size: 12rem">
-					<div class="x-loading" role="status" aria-label="Loading…"><span class="x-spinner" data-size="lg" aria-hidden="true"></span></div>
-				</div>
 			</section>
 
-			<section class="x-stack" data-gap="6">
-				<h2>Navigation</h2>
-				<div class="x-tabs">
-					<div class="x-tablist" role="tablist" aria-label="Project">
-						<button class="x-tab" type="button" role="tab" id="tab-overview" aria-selected="true">Overview</button>
-						<button class="x-tab" type="button" role="tab" id="tab-people">Characters</button>
-						<button class="x-tab" type="button" role="tab" id="tab-places">Places</button>
-						<button class="x-tab" type="button" role="tab" id="tab-timeline">Timeline</button>
-						<button class="x-tab" type="button" role="tab" id="tab-maps">Maps</button>
-						<button class="x-tab" type="button" role="tab" id="tab-settings">Settings</button>
-					</div>
-					<div role="tabpanel" aria-labelledby="tab-overview" tabindex="0"><p>Overview panel.</p></div>
-					<div role="tabpanel" aria-labelledby="tab-people" hidden="until-found"><p>Characters panel.</p></div>
-					<div role="tabpanel" aria-labelledby="tab-places" hidden="until-found"><p>Places panel.</p></div>
-					<div role="tabpanel" aria-labelledby="tab-timeline" hidden="until-found"><p>Timeline panel.</p></div>
-					<div role="tabpanel" aria-labelledby="tab-maps" hidden="until-found"><p>Maps panel.</p></div>
-					<div role="tabpanel" aria-labelledby="tab-settings" hidden="until-found"><p>Settings panel.</p></div>
-				</div>
-				<div class="x-split">
-					<nav class="x-stack" data-gap="1" aria-label="Sections">
-						<a class="x-navlink" href="#main" aria-current="page">Projects</a>
-						<a class="x-navlink" href="#main">Library</a>
-						<a class="x-navlink" href="#main">Settings</a>
-					</nav>
-				</div>
-				<h3>Site header and footer</h3>
-				<div class="demo-site" id="site-frame">
-					<div class="x-site-header">
-						<div class="x-container">
-							<a class="x-site-name" href="#main"><span class="x-tile" aria-hidden="true"></span><span translate="no">Vexode</span></a>
-							<nav aria-label="Site sample">
-								<a class="x-navlink" href="#main" aria-current="page">Features</a>
-								<a class="x-navlink" href="#main">Pricing</a>
-								<a class="x-navlink" href="#main">Help</a>
-							</nav>
-							<div data-end>
-								<button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="site-nav" aria-label="Menu"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
-								<div class="x-menu" id="site-nav" popover>
-									<a class="x-menu-item" href="#main" aria-current="page">Features</a>
-									<a class="x-menu-item" href="#main">Pricing</a>
-									<a class="x-menu-item" href="#main">Help</a>
-								</div>
-								<button class="x-button" data-variant="primary" type="button">Open the app</button>
-							</div>
-						</div>
-					</div>
-					<div class="x-site-footer">
-						<div class="x-container">
-							<div><strong translate="no">Vexode</strong><p>The maps, people and timeline of a world, in one place.</p></div>
-							<nav aria-label="Product"><h2>Product</h2><a href="#main">Features</a><a href="#main">Pricing</a><a href="#main">Changelog</a></nav>
-							<nav aria-label="Support"><h2>Support</h2><a href="#main">Help</a><a href="#main">Contact</a></nav>
-							<nav aria-label="Legal"><h2>Legal</h2><a href="#main">Privacy</a><a href="#main">Terms</a></nav>
-						</div>
-					</div>
-				</div>
-				<div class="x-split">
-					<div class="x-stack" data-gap="3">
-						<h3>Ruled rows</h3>
-						<ul class="x-list">
-							<li><a href="#main">Compress a video</a></li>
-							<li><a href="#main">Cut a GIF</a></li>
-							<li><a href="#main">Convert subtitles</a></li>
-						</ul>
-					</div>
-					<dl class="x-list">
-						<div><dt>Video</dt><dd>MP4, WebM, MKV and MOV, up to 4 GB</dd></div>
-						<div><dt>Subtitles</dt><dd>SRT, VTT and ASS, with their styles kept</dd></div>
-						<div><dt>Audio</dt><dd>MP3, FLAC, Opus and AAC</dd></div>
-					</dl>
-				</div>
-			</section>
-
-			<section class="x-stack" data-gap="6">
-				<h2>Overlays and feedback</h2>
-				<div class="x-cluster">
-					<button class="x-button" data-variant="primary" type="button" command="show-modal" commandfor="confirm">Open a dialog</button>
-					<button class="x-button" type="button" id="toast-button">Show a toast</button>
-					<button class="x-button" type="button" popovertarget="menu">Actions</button>
-					<div class="x-menu" id="menu" popover role="menu" aria-label="Actions">
-						<p class="x-menu-label">Project</p>
-						<button class="x-menu-item" type="button" role="menuitem">Rename…<kbd class="x-kbd">F2</kbd></button>
-						<button class="x-menu-item" type="button" role="menuitem">Duplicate</button>
-						<hr class="x-menu-separator">
-						<button class="x-menu-item" type="button" role="menuitem" data-tone="danger">Delete…</button>
-					</div>
-					<button class="x-button" type="button" popovertarget="tracks">Subtitles</button>
-					<div class="x-menu" id="tracks" popover role="menu" aria-label="Subtitles" style="--rows: 4">
-						<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="true"><span class="x-menu-text"><span>Français</span><small>Default · 312 lines</small></span><span data-detail>ASS</span></button>
-						<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false"><span class="x-menu-text"><span>English</span><small>298 lines</small></span><span data-detail>SRT</span></button>
-						<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false"><span class="x-menu-text"><span>English (SDH)</span><small>Hard of hearing · 340 lines</small></span><span data-detail>SRT</span></button>
-						<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false"><span class="x-menu-text"><span>Deutsch</span><small>301 lines</small></span><span data-detail>VTT</span></button>
-						<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false"><span class="x-menu-text"><span>Español</span><small>305 lines</small></span><span data-detail>SRT</span></button>
-						<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false">None</button>
-					</div>
-					<button class="x-button" type="button" popovertarget="pop">Details</button>
-					<div class="x-popover" id="pop" popover><p>An anchored panel that flips at the screen edges.</p></div>
-					<button class="x-button" type="button" command="show-modal" commandfor="sheet">Open a sheet</button>
-					<button class="x-button" data-variant="danger" type="button" command="show-modal" commandfor="drop">Delete a recording…</button>
-					<div class="x-cluster" data-gap="2" data-x-accent="video">
-						<button class="x-button" data-variant="primary" type="button">Export video</button>
-						<label class="x-check"><input type="checkbox" class="x-switch" switch role="switch" checked> Keep audio</label>
-					</div>
-					<span class="x-spinner" role="status" aria-label="Loading…"></span>
-					<span class="x-spinner" data-size="sm" role="status" aria-label="Loading…"></span>
-				</div>
-				<progress class="x-progress" value="64" max="100" aria-label="Upload"></progress>
-				<progress class="x-progress" aria-label="Processing"></progress>
-				<div class="x-stack" data-gap="2" aria-hidden="true">
-					<span class="x-skeleton"></span>
-					<span class="x-skeleton"></span>
-				</div>
-				<details class="x-accordion" name="faq"><summary>Can I use it commercially?</summary><div><p>Yes: MIT, and both fonts are under the OFL.</p></div></details>
-				<details class="x-accordion" name="faq"><summary>Does it need JavaScript?</summary><div><p>No. The optional script adds keyboards, exits and toasts.</p></div></details>
-			</section>
-
-			<section class="x-stack" data-gap="6">
-				<h2>Languages</h2>
+			<section class="x-stack" data-gap="6" aria-labelledby="languages">
+				<h2 id="languages">Languages</h2>
 				<div class="x-grid" data-min="lg" data-gap="10">
 					<div class="x-stack demo-sample" data-gap="2" lang="fr"><h3>Monde d’Aster</h3><p>Une carte, des peuples, une chronologie : tout ce qu’il faut pour bâtir un univers.</p></div>
-					<div class="x-stack demo-sample" data-gap="2" lang="ar" dir="rtl"><h3>عالم أستر</h3><p>خريطة وشعوب وخط زمني: كل ما تحتاجه لبناء عالم كامل.</p><button class="x-button" data-variant="primary" type="button">حفظ</button></div>
+					<div class="x-stack demo-sample" data-gap="2" lang="ar" dir="rtl"><h3>عالم أستر</h3><p>خريطة وشعوب وخط زمني: كل ما تحتاجه لبناء عالم كامل.</p><div><button class="x-button" data-variant="primary" type="button">حفظ</button></div></div>
 					<div class="x-stack demo-sample" data-gap="2" lang="ja"><h3>アスターの世界</h3><p>地図、民族、年表。世界を築くために必要なものがすべて揃っています。</p></div>
 					<div class="x-stack demo-sample" data-gap="2" lang="hi"><h3>एस्टर की दुनिया</h3><p>एक नक्शा, लोग और समयरेखा: एक पूरी दुनिया बनाने के लिए सब कुछ।</p></div>
 				</div>
 			</section>
 
-			<section class="x-stack" data-gap="6">
-				<h2>Lists and scrollbars</h2>
-				<div class="x-grid">
-					<ul tabindex="0" class="x-stack x-scrollbar-stable demo-scroll" style="max-block-size: 12rem; overflow: auto; list-style: none" aria-label="Chat">
-						<li><b class="x-readable" style="--x-color: #ffd400">Aster</b> First light over the ridge.</li>
-						<li><b class="x-readable" style="--x-color: #1e90ff">Nyx</b> The map is finally done.</li>
-						<li><b class="x-readable" style="--x-color: #ff69b4">Orin</b> Who drew the northern coast?</li>
-						<li><b class="x-readable" style="--x-color: #00ff7f">Vale</b> Me, from the old charts.</li>
-						<li><b class="x-readable" style="--x-color: #9acd32">Ilse</b> It matches the timeline.</li>
-						<li><b class="x-readable" style="--x-color: #ff4500">Teo</b> Adding the river next.</li>
-						<li><b class="x-readable" style="--x-color: #8a2be2">Mira</b> Keep the old names.</li>
-						<li><b class="x-readable" style="--x-color: #daa520">Kai</b> Done, saved as a draft.</li>
-					</ul>
-				</div>
-			</section>
-
-			<section class="x-stack" data-gap="6" id="layout">
-				<h2>Layout and utilities</h2>
-				<p class="x-display" translate="no">Aa Gg Rr 0123</p>
-				<div style="overflow: hidden; border: 1px solid var(--x-line); border-radius: var(--x-radius-lg)">
-					<div class="x-shell" style="min-block-size: 16rem">
-						<header class="x-cluster" data-justify="between" style="padding: var(--x-space-3) var(--x-space-4); border-block-end: 1px solid var(--x-line)">
-							<strong>x-shell</strong><span class="x-muted">header</span>
-						</header>
-						<nav aria-label="Shell sample" class="x-stack" data-gap="1" style="padding: var(--x-space-3)">
-							<a class="x-navlink" href="#layout" aria-current="page"><svg aria-hidden="true"><use href="#i-grid"/></svg>Projects</a>
-							<a class="x-navlink" href="#layout"><svg aria-hidden="true"><use href="#i-list"/></svg>Recordings</a>
-						</nav>
-						<main class="x-stack" style="padding: var(--x-space-4); container-type: inline-size">
-							<p class="x-muted">The nav moves above main under 48 rem. This main is a size container.</p>
-							<div class="x-split">
-								<aside class="x-muted">x-split: side</aside>
-								<div>x-split: main, the side stacks once main would drop under 60 %</div>
+			<section class="x-stack" data-gap="6" aria-labelledby="layout">
+				<h2 id="layout">Layout</h2>
+				<div class="demo-grid">
+					<div class="demo-cell" data-span="all">
+						<h3>An app's frame: a header, a side menu that moves above under 48 rem, and the content</h3>
+						<div class="demo-frame" style="padding: 0; overflow: hidden">
+							<div class="x-shell" style="min-block-size: 16rem">
+								<header class="x-cluster" data-justify="between" style="padding: var(--x-space-3) var(--x-space-4); border-block-end: 1px solid var(--x-line)">
+									<strong translate="no">Vixion</strong><span class="x-muted">41.2 GB of 60 GB</span>
+								</header>
+								<nav aria-label="Shell sample" class="x-stack" data-gap="1" style="padding: var(--x-space-3)">
+									<a class="x-navlink" href="#layout" aria-current="page"><svg aria-hidden="true"><use href="#i-grid"/></svg>Projects</a>
+									<a class="x-navlink" href="#layout"><svg aria-hidden="true"><use href="#i-list"/></svg>Recordings</a>
+								</nav>
+								<main class="x-stack" style="padding: var(--x-space-4); container-type: inline-size">
+									<div class="x-split">
+										<aside class="x-surface" style="padding: var(--x-space-3); border-radius: var(--x-radius-md)">A side column, beside the content while it has room</aside>
+										<div class="x-raised" style="padding: var(--x-space-3); border-radius: var(--x-radius-md)">The content: the side column goes above it once it would be narrower than 60 %</div>
+									</div>
+								</main>
 							</div>
-						</main>
-					</div>
-				</div>
-				<div class="x-grid" data-gap="10">
-					<div class="x-stack" data-gap="3">
-						<h3>Text utilities</h3>
-						<p class="x-tabular">x-tabular: 1 111, 8 888, 4 044</p>
-						<p class="x-mono">x-mono: const world = 'Aster';</p>
-						<p class="x-truncate" style="max-inline-size: 16rem">x-truncate: a long title that stops at the end of its box with an ellipsis</p>
-						<p class="x-muted">x-muted: quieter text</p>
-						<div class="x-cluster" data-gap="2">
-							<span class="x-surface" style="padding: var(--x-space-2) var(--x-space-3); border-radius: var(--x-radius-md)">x-surface</span>
-							<span class="x-raised" style="padding: var(--x-space-2) var(--x-space-3); border-radius: var(--x-radius-md)">x-raised</span>
 						</div>
 					</div>
-					<div class="x-stack" data-gap="3">
-						<h3>Touch</h3>
-						<span style="position: relative; display: inline-block; inline-size: fit-content">
-							<button class="x-button x-touch-target" data-size="sm" data-variant="ghost" data-icon type="button" aria-label="Close" data-tip="44 px hit area on touch screens"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-						</span>
-					</div>
-					<div class="x-stack" data-gap="3">
-						<h3>Native file input</h3>
-						<label class="x-label" for="file-plain">Cover</label>
-						<input class="x-file" id="file-plain" type="file" accept="image/*">
-					</div>
-					<div class="x-stack" data-gap="3">
-						<h3>Scrolling</h3>
-					<ul class="x-stack x-scrollbar-none demo-scroll" style="max-block-size: 10rem; overflow: auto; list-style: none" aria-label="x-scrollbar-none" tabindex="0">
-						<li><strong>x-scrollbar-none</strong>: this list scrolls without a bar.</li>
-						<li>Second</li><li>Third</li><li>Fourth</li><li>Fifth</li><li>Sixth</li><li>Seventh</li><li>Eighth</li>
-					</ul>
-					<ol class="x-stack demo-scroll" id="lazy" style="max-block-size: 10rem; overflow: auto; --x-lazy-size: 1.5rem" aria-label="x-lazy: 2,000 rows" tabindex="0"></ol>
-					</div>
 				</div>
 			</section>
 
-			<section class="x-stack" data-gap="6">
-				<h2>React</h2>
-				<p class="x-muted">Every component of <code>xantoom-design/react</code>, live.</p>
+			<section class="x-stack" data-gap="6" aria-labelledby="react-title">
+				<div class="x-stack" data-gap="2">
+					<h2 id="react-title">React</h2>
+					<p class="x-muted">Every component of <code>xantoom-design/react</code>, live.</p>
+				</div>
 				<div id="react"></div>
 			</section>
 
 		</main>
+
+		<a class="x-to-top" href="#" aria-label="Back to top" data-tip="Back to top"></a>
 
 		<footer class="x-site-footer" data-line>
 			<div class="x-container">

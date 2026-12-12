@@ -47,3 +47,7 @@ for the menu). It holds no size an app would fight: the column comes from `x-con
 - The logo is an `<svg>`, an `x-tile` or React's `<Brand>`, at 30 px. The name goes in a `<span>` after it: under 24 rem, beside a worded primary action, only the logo shows.
 - At the end, always in this order: language, theme, menu, the one action.
 - A footer of groups puts the name first, on a row of its own under 56 rem. `data-line` is for a small site: one row.
+  Its links are underlined under the pointer and the keyboard.
+- A long page (more than three screens) ends with `<a class="x-to-top" href="#" aria-label="Back to top" data-tip="Back
+  to top"></a>` (React `<BackToTop label>`): fixed in the end corner, shown once the page has scrolled two screens. The
+  arrow is drawn by the CSS; a press goes up and gives the keyboard back to the top. One per page, never on a short one.

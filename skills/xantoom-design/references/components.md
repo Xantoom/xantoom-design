@@ -9,7 +9,7 @@ name and message comes from the app's translations. `demo/index.html` shows each
 | This file | Layout, buttons, utilities | `foundation` (3.8 KB), `actions` (1.1) |
 | [components/forms.md](components/forms.md) | Fields, selects, choices, switches, sliders, numbers, search, drop zone, settings rows | `forms` (4.3) |
 | [components/content.md](components/content.md) | Cards, ruled lists, descriptions, badges, avatars, tables, accordions, callouts, empty and error pages, progress, loading, banner | `content` (2.6), `feedback` (0.9), `extras` (1.3) for key figures and error pages |
-| [components/frame.md](components/frame.md) | Links, breadcrumb, tabs, pagination, a site's header and footer | `navigation` (1.2), `site` (0.8) |
+| [components/frame.md](components/frame.md) | Links, tabs, a site's header and footer, the way back to the top | `navigation` (1.2), `site` (0.8) |
 | [components/overlays.md](components/overlays.md) | Dialogs, sheets, menus, popovers, tooltips, toasts, language menu, command palette | `overlays` (2.4), `extras` for the palette |
 | [components/data.md](components/data.md) | Toolbar, facets, tree, long rows, legends, player, code blocks, heading anchors | `data` (1.5), `media` (0.4), `prose` (0.9) |
 | [components/react.md](components/react.md) | Every React component and its props | |
@@ -85,7 +85,9 @@ recoloured): `<a class="x-button" data-block href="…"><svg aria-hidden="true">
 provider, in a stack, the one most people use first. The words come from the app.
 
 Scrollbars are styled everywhere: a rounded thumb of `--x-scrollbar-thumb` (the control edge, 3:1 on every surface,
-the text colour under `prefers-contrast: more`) on `--x-scrollbar-track`, thickening under the pointer. Set those two
-on a box to change its scrollbar; never transition them. Do not set `scrollbar-width` or `scrollbar-color` in app
+the text colour under `prefers-contrast: more`) on `--x-scrollbar-track`, thickening under the pointer, inside the box's
+corners. It shows only when of use: while the box scrolls (`enhance()` marks it `data-x-scrolling`), under the pointer
+and with the keyboard inside; at rest a page has no bar beside it. Without the script, or with more contrast asked, it
+always shows. Set those two on a box to change its scrollbar; never transition them. Do not set `scrollbar-width` or `scrollbar-color` in app
 code (except `none` through `x-scrollbar-none`): in Chromium they switch off the styled scrollbar and bring back the
 arrow buttons Windows draws.

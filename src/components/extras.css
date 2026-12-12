@@ -109,7 +109,7 @@
 		align-items: center;
 		gap: 0.625rem;
 		padding: var(--x-space-2) 0.625rem;
-		border-radius: calc(var(--x-radius-lg) - var(--_inset));
+		border-radius: var(--x-radius-sm);
 		font-size: var(--x-text-sm);
 		cursor: pointer;
 

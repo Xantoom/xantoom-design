@@ -1,7 +1,7 @@
 // xantoom-design/react: thin components that put the design system's classes on native elements. The CSS draws
 // them; React adds only behaviour (ids, popovers, showModal, busy state), through xantoom.js where it has it.
 export { Button, IconButton, buttonProps, type ButtonProps, type ButtonSize, type ButtonVariant, type IconButtonProps } from './button';
-export { Avatar, Card, ErrorPage, Flag, Loading, StatusPage, Options, Spinner, LanguagesIcon, SystemIcon, ThemeCycle, Toaster, hueOf, type ErrorPageProps, type FlagCode, type Option } from './content';
+export { Avatar, BackToTop, Card, ErrorPage, Flag, Loading, StatusPage, Options, Spinner, LanguagesIcon, SystemIcon, ThemeCycle, Toaster, hueOf, type ErrorPageProps, type FlagCode, type Option } from './content';
 export { Brand } from './brand';
 export { Checks, FilePicker, NumberField, PasswordInput, Radios, SearchField, Slider, Switch, type NumberFieldProps, type RadioChoice } from './controls';
 export { ColorField, ColorPicker, Combobox, Select, SettingRow, Settings, type Choice, type SelectProps } from './pickers';

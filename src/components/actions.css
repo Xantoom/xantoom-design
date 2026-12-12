@@ -1,16 +1,16 @@
 /*
  * Buttons. <button class="x-button" data-variant="primary|secondary|ghost|danger" data-size="sm|lg">
- * A pill: the shape of every action in every app, whatever the theme's radius. Secondary buttons are tonal (a tint of
- * the text colour, no edge); the primary one is the theme's solid fill.
+ * The control radius, like every field and tab beside it. A secondary button stands on the raised ground with a thin
+ * edge; the primary one is the theme's solid fill; a ghost has neither until it is hovered.
  * Icon-only: add data-icon and an aria-label. A toggle: aria-pressed. Busy: aria-busy="true" shows a spinner over the kept label.
  */
 
 .x-button {
-	--_bg: color-mix(in oklab, var(--x-fg) 9%, transparent);
+	--_bg: var(--x-raised);
 	--_image: none;
 	--_tint: transparent;
 	--_fg: var(--x-fg);
-	--_edge: transparent;
+	--_edge: var(--x-line-strong);
 
 	display: inline-flex;
 	align-items: center;
@@ -21,7 +21,7 @@
 	padding-block: 0;
 	padding-inline: var(--x-space-4);
 	border: 1px solid var(--_edge);
-	border-radius: 999px;
+	border-radius: var(--x-radius-sm);
 	background-color: var(--_bg);
 	background-image: linear-gradient(var(--_tint) 0 0), var(--_image);
 	/* The fill starts under the transparent border: from the padding box, it would repeat into the border and show its
@@ -78,11 +78,11 @@
 
 	/* A toggle (aria-pressed): pressed, it sits in and takes the accent, whatever its variant. */
 	&[aria-pressed="true"] {
-		--_bg: color-mix(in oklab, var(--x-accent) 14%, transparent);
+		--_bg: color-mix(in oklab, var(--x-accent) 14%, var(--x-surface));
 		--_image: none;
 		--_tint: transparent;
 		--_fg: color-mix(in oklab, var(--x-accent) 75%, var(--x-fg));
-		--_edge: transparent;
+		--_edge: color-mix(in oklab, var(--x-accent) 45%, transparent);
 	}
 
 	&[data-variant="danger"] {
@@ -164,7 +164,7 @@
 	block-size: var(--x-control);
 	padding: 0;
 	border: 0;
-	border-radius: 999px;
+	border-radius: var(--x-radius-sm);
 	background: none;
 	color: var(--x-fg-muted);
 	transition-property: background-color, color;

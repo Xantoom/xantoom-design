@@ -21,11 +21,18 @@
 
 			@layer demo {
 
+				/* One narrow column in the middle of the screen, a little above its centre. */
+				.sign-in-page {
+					display: grid;
+					place-items: center;
+					min-block-size: calc(100dvh - 12rem);
+					padding-block: var(--x-space-10) var(--x-space-16);
+				}
+
 				.sign-in {
 					display: grid;
 					gap: var(--x-space-6);
-					max-inline-size: 24rem;
-					padding-block: var(--x-space-16);
+					inline-size: min(100%, 24rem);
 				}
 			}
 		</style>
@@ -62,7 +69,7 @@
 				</div>
 			</div>
 		</header>
-		<main class="x-container" data-width="narrow" id="main">
+		<main class="x-container sign-in-page" id="main">
 			<div class="sign-in">
 				<div class="x-stack" data-gap="2">
 					<h1>Sign in to Vixely</h1>
@@ -99,6 +106,7 @@
 				</nav>
 			</div>
 		</footer>
+		<a class="x-to-top" href="#" aria-label="Back to top" data-tip="Back to top"></a>
 		<script type="module" src="./pages.js"></script>
 	</body>
 </html>

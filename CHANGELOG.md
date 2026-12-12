@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.25.0
+
+Shapes and quieter details, from a look at every component side by side.
+
+Changed:
+
+- Three radii by role, times the theme's radius: 8 px for controls (buttons, fields, lists, tabs, menu items, chips),
+  12 for blocks (cards, menus, tables, code, callouts, toasts), 16 for windows (dialogs, sheets, the palette), and 4 for
+  marks inside them (a checkbox, a key, a badge, a flag). `--x-radius-xs` is new; `--x-radius-xl` is gone. Themes tilt
+  them from 0.85 (Vexode) to 1.15 (Vixion), no longer 0.7 to 1.2. A test holds `src/` to these.
+- Buttons take the control radius instead of a pill, so a button and the field beside it match. A secondary button
+  stands on the raised ground with a thin edge.
+- Scrollbars show only when of use: while their box scrolls, under the pointer, or with the keyboard inside it. At rest
+  the page has no bar beside it. The thumb stays inside the box's rounded corners. Without the script, or with more
+  contrast asked, they always show.
+- A select's list is the same list as every menu: smaller text, a hover ground instead of a ring, the check at the end
+  in the accent. A search field at the top of a menu stays in view and keeps clear of its edges.
+- Footer links are underlined under the pointer and the keyboard.
+
+Added:
+
+- `.x-to-top` (site.css) and React `<BackToTop label>`: the way back to the top of a long page, fixed in the end
+  corner, shown once the page has scrolled two screens. A press goes up and gives the keyboard back to the top.
+- Lint `old-radius`: `--x-radius-xl` and Tailwind's `rounded-xl` and larger.
+- The demo catalogue is sorted by family, with a table of contents, a caption over each example, and the empty,
+  loading and failed states side by side. The sign-in page is centred, and every page has the way back to the top.
+
+**In apps:** Replace `--x-radius-xl` with `--x-radius-lg`, and Tailwind's `rounded-xl` / `rounded-2xl` with
+`rounded-lg` (`bunx xantoom-design lint` lists them); a radius set by hand on a component goes. Remove any local
+override that made buttons pills or gave them an outline. Long pages can add
+`<a class="x-to-top" href="#" aria-label="…" data-tip="…"></a>` after their footer (React `<BackToTop label>`).
+Scrollbars hide at rest once `enhance()` runs: delete local code that hid them.
+
 ## 0.24.1
 
 Fixed:

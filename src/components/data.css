@@ -45,7 +45,7 @@
 			content: "";
 			inline-size: 0.625rem;
 			aspect-ratio: 1;
-			border-radius: 2px;
+			border-radius: var(--x-radius-xs);
 			background-color: var(--x-scope, currentcolor);
 		}
 	}

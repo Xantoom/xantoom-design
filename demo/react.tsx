@@ -4,6 +4,7 @@ import { StrictMode, useRef, useState, useSyncExternalStore, type CSSProperties,
 import { createRoot } from 'react-dom/client';
 import {
 	Avatar,
+	BackToTop,
 	Card,
 	Checks,
 	ChoiceMenu,
@@ -355,6 +356,8 @@ function Data({ lang }: { lang: string }): ReactElement {
 					if (await ask({ title: t('Delete this recording?'), description: t('“Northern coast, 26 November” and its 2.4 GB leave the disk for good.'), confirm: t('Delete'), cancel: t('Cancel'), tone: 'danger', icon: I.trash }))
 						toast(t('Recording deleted.'), { tone: 'danger', timeout: 4000 });
 				}}>{t('Delete…')}</Button>
+				{/* Fixed in the corner on a page; shown in place here. */}
+				<span className="demo-in-place"><BackToTop label={t('Back to top')} /></span>
 			</div>
 			{confirm}
 			<Card title={t('Northern coast')} mark={I.file} variant="flat"

@@ -8,7 +8,7 @@
 		--x-fill-3: light-dark(#179299, #8bd5ca);
 		--x-on-fill: light-dark(#181926, #181926);
 		--x-accent: light-dark(#0f7277, #8bd5ca);
-		--x-radius: 0.7;
+		--x-radius: 0.85;
 		--x-density: 1;
 		--x-round: 0;
 		--x-fill: linear-gradient(115deg, var(--x-fill-1), var(--x-fill-2) 48%, var(--x-fill-3));

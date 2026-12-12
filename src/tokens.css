@@ -44,10 +44,10 @@
 		--x-space-16: calc(4rem * var(--x-density));
 		--x-space-0-5: calc(0.125rem * var(--x-density));
 		--x-space-1-5: calc(0.375rem * var(--x-density));
+		--x-radius-xs: calc(0.25rem * var(--x-radius));
 		--x-radius-sm: calc(0.5rem * var(--x-radius));
 		--x-radius-md: calc(0.75rem * var(--x-radius));
 		--x-radius-lg: calc(1rem * var(--x-radius));
-		--x-radius-xl: calc(1.5rem * var(--x-radius));
 		--x-size-control: 2.5rem;
 		--x-size-control-touch: 2.75rem;
 		--x-size-container: 76rem;

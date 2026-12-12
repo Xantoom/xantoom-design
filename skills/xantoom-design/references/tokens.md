@@ -32,7 +32,7 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 | `--x-text-display` | Fluid hero size, from 3xl to 5xl |
 | `--x-leading`, `--x-leading-tight` | Line heights, raised automatically for scripts that need it |
 | `--x-space-1`, `-2`, `-3`, `-4`, `-6`, `-10`, `-16` | Seven steps: 4, 8, 12, 16, 24, 40 and 64 px. `0-5` and `1-5` only inside a control |
-| `--x-radius-sm`, `-md`, `-lg`, `-xl` | 8, 12, 16 and 24 px, multiplied by the theme radius (0.7 to 1.2: a theme tilts the shape, never changes it). Fields and menus `md`, cards `lg`, dialogs `xl`; every button is a pill whatever the theme. Nest them concentrically: a child's radius is the parent's minus the gap. Shape follows the role: a word (status, label) has `sm` corners, a number that grows is a pill (`x-count`), a person is a circle, a switch keeps its round track |
+| `--x-radius-xs`, `-sm`, `-md`, `-lg` | 4, 8, 12 and 16 px, multiplied by the theme radius (0.85 to 1.15: a theme tilts the shape, never changes it), one per role: `sm` for controls (buttons, fields, lists, tabs, menu items, chips), `md` for blocks (cards, menus and their lists, tables, code, callouts), `lg` for windows (dialogs, sheets, the palette), `xs` for marks inside them (a checkbox, a key, a badge, a flag). What is round by nature stays round: a count, a switch, a person, a progress bar. No other radius: a test holds the design system to it |
 | `--x-control` | Height of buttons and fields: 2.5 rem, or 2.75 rem on touch screens |
 | `--x-size-container` | Page column (76 rem) |
 | `--x-duration-fast`, `-base`, `-slow` | 160, 240, 420 ms |

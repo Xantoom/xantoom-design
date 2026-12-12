@@ -85,10 +85,15 @@
 	--font-weight-medium: var(--x-weight-medium);
 	--font-weight-bold: var(--x-weight-bold);
 
+	--radius-xl: initial;
+	--radius-2xl: initial;
+	--radius-3xl: initial;
+	--radius-4xl: initial;
+
+	--radius-xs: var(--x-radius-xs);
 	--radius-sm: var(--x-radius-sm);
 	--radius-md: var(--x-radius-md);
 	--radius-lg: var(--x-radius-lg);
-	--radius-xl: var(--x-radius-xl);
 
 	--shadow-sm: var(--x-shadow-sm);
 	--shadow-md: var(--x-shadow-md);
