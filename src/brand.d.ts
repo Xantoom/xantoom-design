@@ -1,4 +1,4 @@
-export type BrandName = 'vexode' | 'vixely' | 'vixion';
+export type BrandName = 'vexode' | 'vixeeny' | 'vixely' | 'vixion';
 /** The names of the logos: one per app. */
 export const brands: readonly BrandName[];
 /**

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.28.1
+
+Fixed:
+
+- The Vixeeny logo is back (`brand/vixeeny.svg`, `vixeeny` in `brands` and React `Brand`): xantoom.dev shows it on
+  its project page from `xantoom-design/brand/`, and would have failed to build without it. Vixeeny's theme stays
+  removed; only its logo lives here.
+
+**In apps:** Nothing to change.
+
 ## 0.28.0
 
 Removed:

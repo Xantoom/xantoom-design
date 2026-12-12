@@ -49,6 +49,8 @@ All logos share one grammar, so they read as a family:
   - Vixion: a ring with a red live dot (`#e5322d`).
   - Vixely: a transform box with four square handles.
   - Vexode: a compass ring with a gold north diamond (`#ffc861`).
+  - Vixeeny (a native Windows program, outside the design system: its logo alone lives here, for xantoom.dev): the four
+    corners of a capture zone.
 - **Test it** at 16, 32 and 48 px, on light and dark grounds, and in one colour. Under 32 px, drop the element and
   enlarge the V if the element turns to mush. Ask what it evokes to someone who does not know the app.
 - **The family's logos** live in `xantoom-design/brand/<app>.svg`: copy an app's logo there when it changes, and

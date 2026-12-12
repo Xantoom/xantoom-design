@@ -68,7 +68,7 @@ describe('react menus and dialogs', () => {
 
 describe('brand', () => {
 	test('every logo, with ids made unique per call', () => {
-		expect(brands).toEqual(['vexode', 'vixely', 'vixion']);
+		expect(brands).toEqual(['vexode', 'vixeeny', 'vixely', 'vixion']);
 		const a = brand('vixion');
 		const b = brand('vixion', { size: 20, label: 'Vixion' });
 		const idA = /id="([^"]+)"/.exec(a)?.[1];

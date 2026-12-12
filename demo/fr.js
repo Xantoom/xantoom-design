@@ -388,7 +388,7 @@ export const fr = {
 	'{n} GB': `{n}${NB}Go`,
 	'Files': 'Fichiers',
 	'Page actions': 'Actions de la page',
-	'Version 0.28.0: Vixeeny leaves the design system, as it never used it.': 'Version 0.28.0 : Vixeeny quitte le design system, qu’il n’a jamais utilisé.',
+	'Version 0.28.1: the Vixeeny logo is back, for xantoom.dev; its theme stays out.': 'Version 0.28.1 : le logo de Vixeeny revient, pour xantoom.dev ; son thème reste retiré.',
 	'Every component, live': 'Tous les composants, en direct',
 	'Page types': 'Pages types',
 	'Whole screens built from these components, each in the theme of the app it belongs to.': 'Des écrans entiers faits de ces composants, chacun dans le thème de l’app à laquelle il appartient.',
