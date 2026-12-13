@@ -388,7 +388,7 @@ export const fr = {
 	'{n} GB': `{n}${NB}Go`,
 	'Files': 'Fichiers',
 	'Page actions': 'Actions de la page',
-	'Version 0.30.0: the primary button wears the logo’s gradient again, and checked controls one of its colours.': 'Version 0.30.0 : le bouton principal reprend le dégradé du logo, et les contrôles cochés l’une de ses couleurs.',
+	'Version 0.30.1: the lint finds Card’s flush and a removed React part imported over several lines.': 'Version 0.30.1 : le lint repère le flush de Card et une pièce React retirée importée sur plusieurs lignes.',
 	'Every component, live': 'Tous les composants, en direct',
 	'Page types': 'Pages types',
 	'Whole screens built from these components, each in the theme of the app it belongs to.': 'Des écrans entiers faits de ces composants, chacun dans le thème de l’app à laquelle il appartient.',

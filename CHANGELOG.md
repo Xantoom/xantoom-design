@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.30.1
+
+Fixed:
+
+- `xantoom-design lint` (and the audit) finds `Card`'s `flush`, gone since 0.24.0, wherever it stands in the tag, and a
+  removed React part (`DurationField`, `Tree`, `ContextMenu`…) imported over several lines. Both broke an app's build
+  after an update the audit had called clean.
+
+**In apps:** Nothing to change. Run `bunx xantoom-design lint` after updating: what it now finds was already broken.
+
 ## 0.30.0
 
 Changed:

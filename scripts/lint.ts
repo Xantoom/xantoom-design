@@ -166,9 +166,15 @@ export const RULES: readonly Rule[] = [
 		fix: 'Gone since 0.23.0. x-reveal is the theatre references/motion.md rules out: show the content. Buttons already answer a press, so x-pressable goes. x-cq is `container-type: inline-size` (Tailwind: @container).',
 	},
 	{
-		id: 'retired', level: 'error', in: [...VIEW, 'script'], find: /(?<![\w-])x-(?:enter|stagger|stats?|delta|avatars|toc|lightbox|banner(?:-close)?|breadcrumb|pagination|button-group|scrubber(?:-track|-thumb)?|player(?:-bar|-time)?|volume|tree(?:-row|-actions)?|facet|chart-tip)(?![\w-])|\bdata-flush\b|\bdata-context-menu\b|components\/media\.css|\b(?:AvatarStack|ContextMenu|Delta|DropZone|DurationField|FacetFilter|Tree)\b(?=[^\n]*xantoom-design\/react)/g,
+		id: 'retired', level: 'error', in: [...VIEW, 'script'], find: /(?<![\w-])x-(?:enter|stagger|stats?|delta|avatars|toc|lightbox|banner(?:-close)?|breadcrumb|pagination|button-group|scrubber(?:-track|-thumb)?|player(?:-bar|-time)?|volume|tree(?:-row|-actions)?|facet|chart-tip)(?![\w-])|\bdata-flush\b|\bdata-context-menu\b|components\/media\.css|\b(?:AvatarStack|ContextMenu|Delta|DropZone|DurationField|FacetFilter|Tree)\b(?=[^;{}]*\}\s*from\s*['"]xantoom-design\/react['"])/g,
 		// x-lint-ignore retired: the rule itself
 		fix: 'Gone since 0.24.0 (no app used it, or one alone). Content comes in without x-enter or x-stagger; a figure is said in a sentence or a column, never x-stats tiles; a table is a section with an x-card-head, not data-flush. For the rest, copy it from v0.23.1 into the app (CHANGELOG.md says where).',
+	},
+	{
+		// Card's `flush`, anywhere in its opening tag (props may hold arrows and JSX, so the tag is walked, not matched).
+		id: 'retired', level: 'error', in: ['markup'], find: /<Card\b/g,
+		unless: (match, text) => !/^\s*flush$/m.test(openingTag(text, match.index).replaceAll(/\s+/g, '\n')),
+		fix: 'Card’s `flush` is gone since 0.24.0: a table, a log or a list is a <section> with its <header class="x-card-head"> (the title, x-count, x-card-actions), then the rows in their own frame.',
 	},
 	{
 		id: 'stat-trend', level: 'error', in: VIEW, find: /<\/dd>\s*<span\b[^>]*\bdata-trend\b/g,
@@ -204,6 +210,26 @@ function code(text: string, kind: Kind): string {
 	const blank = (s: string): string => s.replaceAll(/[^\n]/g, ' ');
 	let out = text.replaceAll(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g, blank);
 	if (kind !== 'css') out = out.replaceAll(/(^|[\s;{}(,])\/\/[^\n]*/g, (line, before: string) => before + blank(line.slice(before.length)));
+	return out;
+}
+
+/** A JSX element's opening tag from `start`, its attribute values (in braces or quotes) left out. */
+function openingTag(text: string, start: number): string {
+	let depth = 0;
+	let quote = '';
+	let out = '';
+	for (let i = start + 1; i < text.length; i++) {
+		const c = text[i] ?? '';
+		if (quote) {
+			if (c === quote) quote = '';
+		} else if (depth > 0) {
+			if (c === '{') depth++;
+			else if (c === '}') depth--;
+		} else if (c === '{') depth++;
+		else if (c === '"' || c === "'") quote = c;
+		else if (c === '>') return out;
+		else out += c;
+	}
 	return out;
 }
 

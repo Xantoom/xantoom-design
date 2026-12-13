@@ -35,6 +35,9 @@ describe('lint', () => {
 		['retired', 'a.html', '<dl class="x-stats"><div class="x-stat">'],
 		['retired', 'a.tsx', "import { Button, Delta } from 'xantoom-design/react';"],
 		['retired', 'a.tsx', '<section className="x-card" data-flush>'],
+		['retired', 'a.tsx', "import {\n\tButton,\n\tDurationField,\n} from 'xantoom-design/react';"],
+		['retired', 'a.tsx', '<Card title={t.alerts} count={open.length} flush className="reveal">'],
+		['retired', 'a.tsx', '<Card\n\ttitle={<>{t.logs}<span>live</span></>}\n\tactions={<Button onClick={() => go()}>Go</Button>}\n\tflush\n>'],
 		['entrance', 'a.tsx', '<motion.ul transition={{ staggerChildren: 0.05 }}>'],
 		['entrance', 'a.css', '.a > * { animation-delay: calc(var(--i) * 40ms); }'],
 		['entrance', 'a.tsx', '<div className="animate-in fade-in slide-in-from-bottom-4">'],
@@ -58,6 +61,9 @@ describe('lint', () => {
 	for (const [rule, file, text] of BAD) test(`finds ${rule} in ${text}`, () => expect(ids(file, text)).toContain(rule));
 
 	const GOOD: [string, string][] = [
+		['a.tsx', "import { Button } from 'xantoom-design/react';\nimport { Tree } from './tree';"],
+		['a.tsx', '<Card title="Logs" actions={<Button>flush</Button>}>\n\t<p>flush the queue</p>\n</Card>'],
+		['a.tsx', 'const flush = () => {};\nreturn <Card title="A">a</Card>;'],
 		['main.tsx', "import '@fontsource-variable/geist/wght.css';"],
 		['a.tsx', '<div className="rounded-lg border">'],
 		['a.css', ':root { --live: #e5262f; }'],
