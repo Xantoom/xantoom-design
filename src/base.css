@@ -113,6 +113,7 @@
 	--x-fill-1: var(--x-scope);
 	--x-fill-2: var(--x-scope);
 	--x-fill-3: var(--x-scope);
+	--x-fill-solid: var(--x-scope);
 	--x-fill: linear-gradient(var(--x-scope) 0 0);
 	--x-on-fill: var(--x-scope-ink);
 	--x-accent: var(--x-scope-text, var(--x-scope));

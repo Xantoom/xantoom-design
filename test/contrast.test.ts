@@ -70,8 +70,8 @@ for (const file of themes) {
 	const theme = await load(`tokens/themes/${file}`);
 	describe(file, () => {
 		for (const mode of MODES) {
-			test(`on-fill reads on every fill stop (${mode})`, () => {
-				for (const stop of ['--x-fill-1', '--x-fill-2', '--x-fill-3'])
+			test(`on-fill reads on every fill stop and the solid fill (${mode})`, () => {
+				for (const stop of ['--x-fill-1', '--x-fill-2', '--x-fill-3', '--x-fill-solid'])
 					expect(contrast(color(theme, '--x-on-fill', mode), color(theme, stop, mode))).toBeGreaterThanOrEqual(TEXT);
 			});
 			test(`on-accent reads on the accent (${mode})`, () => {
@@ -83,12 +83,14 @@ for (const file of themes) {
 			});
 		}
 		test('sets every theme token', () => {
-			for (const name of ['--x-brand-1', '--x-brand-2', '--x-brand-3', '--x-on-fill', '--x-accent', '--x-shape-radius', '--x-shape-density'])
+			for (const name of ['--x-brand-1', '--x-brand-2', '--x-brand-3', '--x-fill-solid', '--x-on-fill', '--x-accent', '--x-shape-radius', '--x-shape-density'])
 				expect(theme.has(name)).toBe(true);
 		});
-		test('fills with one solid colour: the gradient is the logo\'s alone', () => {
-			const stops = ['--x-fill-1', '--x-fill-2', '--x-fill-3'].map((name) => JSON.stringify([theme.get(name)?.value, theme.get(name)?.dark]));
-			expect(new Set(stops).size).toBe(1);
+		test('fills with the logo\'s colours, the same in light and dark, the solid one among them', () => {
+			const fills = ['--x-fill-1', '--x-fill-2', '--x-fill-3', '--x-fill-solid'].map((name) => theme.get(name));
+			for (const fill of fills) expect(JSON.stringify(fill?.dark ?? fill?.value)).toBe(JSON.stringify(fill?.value));
+			const stops = fills.slice(0, 3).map((fill) => JSON.stringify(fill?.value));
+			expect(stops).toContain(JSON.stringify(fills[3]?.value));
 		});
 		test('keeps the shared density', () => {
 			// Every app has one rhythm: a denser theme looked like a zoom when switching apps.

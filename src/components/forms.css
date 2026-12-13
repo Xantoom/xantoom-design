@@ -331,9 +331,7 @@ textarea.x-input {
 
 	&:is(:checked, :indeterminate) {
 		border-color: transparent;
-		background-color: var(--x-fill-2);
-		background-image: var(--x-fill);
-		background-origin: border-box;
+		background-color: var(--x-fill-solid);
 
 		&::before {
 			scale: 1;
@@ -414,8 +412,7 @@ textarea.x-input {
 	}
 
 	&:checked {
-		background-color: var(--x-fill-2);
-		background-image: var(--x-fill);
+		background-color: var(--x-fill-solid);
 		box-shadow: none;
 
 		&::before {
@@ -812,7 +809,7 @@ textarea.x-input {
 	--_fill: linear-gradient(
 		to right,
 		var(--x-line-strong) var(--_low, 0%),
-		var(--x-fill-2) var(--_low, 0%) var(--_high, 0%),
+		var(--x-fill-solid) var(--_low, 0%) var(--_high, 0%),
 		var(--x-line-strong) var(--_high, 0%)
 	);
 	--_track: var(--x-range-track, var(--_fill));
@@ -828,7 +825,7 @@ textarea.x-input {
 		--_fill: linear-gradient(
 			to left,
 			var(--x-line-strong) var(--_low, 0%),
-			var(--x-fill-2) var(--_low, 0%) var(--_high, 0%),
+			var(--x-fill-solid) var(--_low, 0%) var(--_high, 0%),
 			var(--x-line-strong) var(--_high, 0%)
 		);
 	}

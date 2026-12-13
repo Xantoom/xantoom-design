@@ -16,8 +16,9 @@ half; the second half is decided for each app, and is where a generic result com
    65 characters (`x-prose`).
 5. **Dense where one works, open where one reads.** An editor fills its window, edge to edge, with compact controls. A
    site breathes: 40 to 64 px between sections.
-6. **One colour for the main action.** The theme's fill is solid and marks the main action of the screen; if two
-   things wear it, one of them is not the main action. The gradient belongs to the logo alone.
+6. **The logo's colours mark the main action.** The primary button wears the logo's gradient, the same in light and
+   dark, so the interface carries the app's identity; checked controls wear one solid colour of it. If two things on a
+   screen wear the gradient, one of them is not the main action. Nothing else is a gradient.
 7. **Motion answers a gesture.** Something opened, moved, saved. Nothing floats, pulses or shimmers by itself, except
    a state that is live right now.
 8. **The same frame.** The tile with the V and the app's name at the start of a 4 rem bar; language, theme, then the

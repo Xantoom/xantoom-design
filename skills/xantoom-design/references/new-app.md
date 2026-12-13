@@ -9,12 +9,12 @@ Every app takes one hue of the Catppuccin accents: the Latte one in light, the M
 accent, its fill and the colour of its logo's family; the grounds and the text stay the signature's. Add the app to the
 registry below in the same change.
 
-| App | What it is | Logo gradient (the logo alone) | Hue (Latte / Macchiato) | Accent light / dark | Fill ink | Radius |
-| --- | --- | --- | --- | --- | --- | --- |
-| xantoom.dev | Portfolio | `#ff5a2c → #ff7a21 → #ffae1a` | peach `#fe640b` / `#f5a97f` | `#b14305` / `#f5a97f` | dark | 1 |
-| Vixion | Screen monitor (Vix + vision) | `#ffd36e → #ffa574 → #ff94bf` | pink `#ea76cb` / `#f5bde6` | `#994b84` / `#f5bde6` | dark | 1.15 |
-| Vexode | Worldbuilding codex (V, X, codex) | `#0b2a4a → #0f6478 → #1aa38f` | teal `#179299` / `#8bd5ca` | `#0f7277` / `#8bd5ca` | dark | 0.85 |
-| Vixely | Media and subtitle editor (Vix + pixel) | `#2f6bff → #5a4dff → #9b4dff` | blue `#1e66f5` / `#8aadf4` | `#1b5ee2` / `#8aadf4` | white in light | 0.85 |
+| App | What it is | Logo gradient | Fill (primary button) / solid | Hue (Latte / Macchiato) | Accent light / dark | Fill ink | Radius |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| xantoom.dev | Portfolio | `#ff5a2c → #ff7a21 → #ffae1a` | the logo's / `#ff7a21` | peach `#fe640b` / `#f5a97f` | `#b14305` / `#f5a97f` | dark | 1 |
+| Vixion | Screen monitor (Vix + vision) | `#ffd36e → #ffa574 → #ff94bf` | the logo's / `#ff94bf` | pink `#ea76cb` / `#f5bde6` | `#994b84` / `#f5bde6` | dark | 1.15 |
+| Vexode | Worldbuilding codex (V, X, codex) | `#0b2a4a → #0f6478 → #1aa38f` | `#1aa38f` (no ink reads on the navy) / `#1aa38f` | teal `#179299` / `#8bd5ca` | `#0f7277` / `#8bd5ca` | dark | 0.85 |
+| Vixely | Media and subtitle editor (Vix + pixel) | `#2f6bff → #5a4dff → #9b4dff` | `#2c66f5 → #5a4dff → #8f42ff` / `#5a4dff` | blue `#1e66f5` / `#8aadf4` | `#1b5ee2` / `#8aadf4` | white | 0.85 |
 
 Free hues: lavender, mauve, sky, sapphire, flamingo, rosewater. Red, yellow and green are danger, warning and success: never an
 app's hue.
@@ -23,10 +23,13 @@ app's hue.
 
 Copy `tokens/themes/vexode.tokens.json` to `tokens/themes/<app>.tokens.json` and set:
 
-- `brand.1..3`: the logo gradient, as vivid as you like (it is decorative, and the only gradient the app shows).
-- `fill.1..3`: one colour in all three. In light, the Latte hue as it is, under the ink that reaches 4.5:1 on it (the
-  dark ground `#181926` or white; darken the hue only if neither does). In dark, the Macchiato hue.
-- `on-fill`: that ink in light, `#181926` in dark.
+- `brand.1..3`: the logo gradient, as vivid as you like.
+- `fill.1..3`: the logo gradient again, the same in light and dark: the primary button wears it. Under it, the ink that
+  reaches 4.5:1 on all three stops (the dark ground `#181926` or white). Where one stop fails, move it the least toward
+  the ink's opposite; where no ink reads along the whole gradient (a near-black logo), use the logo's lightest colour
+  that one ink reads on, in all three.
+- `fill.solid`: one of the three stops, the app's hue, for checked controls, progress and counters.
+- `on-fill`: that ink, in light and dark.
 - `accent`: the Latte hue darkened until it reaches 4.5:1 on `bg`, `surface`, `raised` and under white; the Macchiato
   hue in dark.
 - `shape.radius` (0.85 to 1.15): sharper for tools and references, softer for consumer apps. `shape.density` stays 1

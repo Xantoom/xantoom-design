@@ -50,7 +50,7 @@ or the classes). Keep a local wrapper only to adapt props, never to restyle.
 - **`color-scheme` decides `light-dark()`.** Every token is `light-dark()`: if something forces `color-scheme: light`
   (a frame, an old meta), the dark theme never shows even with `data-theme="dark"`.
 - **`--x-fill` is a gradient.** Overriding it with a bare colour does nothing (it is a background image): use
-  `linear-gradient(<colour> 0 0)`, or `data-x-accent` for a zone (tokens.md).
+  `linear-gradient(<colour> 0 0)` and set `--x-fill-solid` too, or `data-x-accent` for a zone (tokens.md).
 - **The lint rejects bridge colours** until `themeImports` names the bridge (new-app.md).
 - **CSS weight.** `xantoom-design/css` in a site that uses three components is mostly unused: import the foundation and
   the families it needs ([components.md](components.md)).

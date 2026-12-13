@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.30.0
+
+Changed:
+
+- The primary button wears the logo's gradient again (`--x-fill`, `--x-fill-1..3`), the same in light and dark, so
+  the interface carries each app's identity. Checked checkboxes, radios and switches, ranges, progress bars and
+  counters wear one solid colour of the logo (`--x-fill-solid`, new). Reverses 0.24.0's "the gradient belongs to the
+  logo alone".
+  - xantoom.dev: `#ff5a2c → #ff7a21 → #ffae1a`, solid `#ff7a21`, dark ink.
+  - Vixion: `#ffd36e → #ffa574 → #ff94bf`, solid `#ff94bf`, dark ink.
+  - Vixely: `#2c66f5 → #5a4dff → #8f42ff` (the logo's ends a little deeper, so white reads at 4.5:1), solid `#5a4dff`,
+    white ink in both themes.
+  - Vexode: `#1aa38f`, solid (no ink reads along its navy-to-teal logo), dark ink.
+- Tailwind: `bg-fill-solid`.
+
+**In apps:** Update, then look at every screen: primary buttons are the logo's gradient and checked controls its
+colour, in light and dark. A local style that painted a control with `--x-fill-2` or `--x-fill` can use
+`--x-fill-solid`. A zone with `data-x-accent` stays flat. An app's own theme adds `--x-fill-solid`.
+
 ## 0.29.0
 
 Changed:

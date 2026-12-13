@@ -44,21 +44,21 @@
 				"$value": {
 					"colorSpace": "srgb",
 					"components": [
-						0.9176,
-						0.4627,
-						0.7961
+						1.0,
+						0.8275,
+						0.4314
 					],
-					"hex": "#ea76cb"
+					"hex": "#ffd36e"
 				},
 				"$extensions": {
 					"app.xantoom.dark": {
 						"colorSpace": "srgb",
 						"components": [
-							0.9608,
-							0.7412,
-							0.902
+							1.0,
+							0.8275,
+							0.4314
 						],
-						"hex": "#f5bde6"
+						"hex": "#ffd36e"
 					}
 				}
 			},
@@ -66,21 +66,21 @@
 				"$value": {
 					"colorSpace": "srgb",
 					"components": [
-						0.9176,
-						0.4627,
-						0.7961
+						1.0,
+						0.6471,
+						0.4549
 					],
-					"hex": "#ea76cb"
+					"hex": "#ffa574"
 				},
 				"$extensions": {
 					"app.xantoom.dark": {
 						"colorSpace": "srgb",
 						"components": [
-							0.9608,
-							0.7412,
-							0.902
+							1.0,
+							0.6471,
+							0.4549
 						],
-						"hex": "#f5bde6"
+						"hex": "#ffa574"
 					}
 				}
 			},
@@ -88,25 +88,47 @@
 				"$value": {
 					"colorSpace": "srgb",
 					"components": [
-						0.9176,
-						0.4627,
-						0.7961
+						1.0,
+						0.5804,
+						0.749
 					],
-					"hex": "#ea76cb"
+					"hex": "#ff94bf"
 				},
 				"$extensions": {
 					"app.xantoom.dark": {
 						"colorSpace": "srgb",
 						"components": [
-							0.9608,
-							0.7412,
-							0.902
+							1.0,
+							0.5804,
+							0.749
 						],
-						"hex": "#f5bde6"
+						"hex": "#ff94bf"
 					}
 				}
 			},
-			"$description": "The primary action and checked controls: one solid colour (the gradient is the logo's alone). on-fill reads on it."
+			"$description": "The logo's colours, the same in light and dark. 1 to 3: the gradient of the primary button (--x-fill), the logo's own or the part of it that on-fill reads on. solid: one of them, for checked controls, progress and counters. on-fill reads on all four.",
+			"solid": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						1.0,
+						0.5804,
+						0.749
+					],
+					"hex": "#ff94bf"
+				},
+				"$extensions": {
+					"app.xantoom.dark": {
+						"colorSpace": "srgb",
+						"components": [
+							1.0,
+							0.5804,
+							0.749
+						],
+						"hex": "#ff94bf"
+					}
+				}
+			}
 		},
 		"on-fill": {
 			"$value": {

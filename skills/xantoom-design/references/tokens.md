@@ -45,7 +45,7 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 
 | Token | Use |
 | --- | --- |
-| `--x-fill` (`--x-fill-1..3`) | The theme's solid colour: primary buttons, checked controls, progress, avatars. The three stops are one colour (the gradient is the logo's alone) |
+| `--x-fill` (`--x-fill-1..3`) | The logo's gradient, the same in light and dark: the primary button. `--x-fill-solid`, one of its stops: checked controls, progress, counters, a range. `--x-on-fill` reads on all of them |
 | `--x-on-fill` | Text and icons on the fill (4.5:1 on every stop, in both modes) |
 | `--x-accent` | Accent text, links, focus ring, selected tab, thin marks (4.5:1 on every surface) |
 | `--x-brand` (`--x-brand-1..3`) | The logo gradient. Decorative only |

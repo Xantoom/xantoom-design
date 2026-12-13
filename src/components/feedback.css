@@ -10,7 +10,7 @@
 	border: 0;
 	border-radius: 999px;
 	background-color: color-mix(in oklab, var(--x-fg) 10%, transparent);
-	color: var(--x-fill-2);
+	color: var(--x-fill-solid);
 
 	&::-webkit-progress-bar {
 		background-color: transparent;
@@ -18,19 +18,17 @@
 
 	&::-webkit-progress-value {
 		border-radius: inherit;
-		background-color: var(--x-fill-2);
-		background-image: var(--x-fill);
+		background-color: var(--x-fill-solid);
 		transition: inline-size var(--x-duration-base) var(--x-ease-out);
 	}
 
 	&::-moz-progress-bar {
 		border-radius: inherit;
-		background-color: var(--x-fill-2);
-		background-image: var(--x-fill);
+		background-color: var(--x-fill-solid);
 	}
 
 	&:indeterminate {
-		background-image: linear-gradient(90deg, transparent, var(--x-fill-2), transparent);
+		background-image: linear-gradient(90deg, transparent, var(--x-fill-solid), transparent);
 		background-size: 40% 100%;
 		background-repeat: no-repeat;
 		animation: x-indeterminate 1.2s var(--x-ease-in-out) infinite;

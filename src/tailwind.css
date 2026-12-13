@@ -34,6 +34,7 @@
 	--color-fill-1: var(--x-fill-1);
 	--color-fill-2: var(--x-fill-2);
 	--color-fill-3: var(--x-fill-3);
+	--color-fill-solid: var(--x-fill-solid);
 	--color-on-fill: var(--x-on-fill);
 	--color-danger: var(--x-danger);
 	--color-on-danger: var(--x-on-danger);

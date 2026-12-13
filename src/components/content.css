@@ -236,8 +236,8 @@
 	block-size: 1.125rem;
 	padding-inline: 0.3125rem;
 	border-radius: 999px;
-	/* The fill, not the accent: on-fill is tested against every fill stop, in both modes. */
-	background-color: var(--x-fill-2);
+	/* The fill, not the accent: on-fill is tested against it, in both modes. */
+	background-color: var(--x-fill-solid);
 	color: var(--x-on-fill);
 	font-size: var(--x-text-xs);
 	font-weight: var(--x-weight-bold);

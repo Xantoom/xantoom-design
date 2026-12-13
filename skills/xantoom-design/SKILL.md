@@ -4,7 +4,7 @@ description: The Xantoom design system and art direction, shared by every Xantoo
 license: MIT
 metadata:
   author: Xantoom
-  version: 0.29.0
+  version: 0.30.0
 ---
 
 # Xantoom design system
@@ -40,9 +40,9 @@ page needs no brief: follow what is there.
 - **Use what exists.** A component of the design system before any new CSS, native HTML before any script, and no
   second version of either in the app. A local wrapper adapts data, never looks. When content needs something else, write
   it in the app's own layer with the tokens: the design system is a default, not a cage.
-- **Tokens only** ([tokens.md](references/tokens.md)): seven type sizes, three weights, seven spaces, one accent. `--x-fill` with
-  `--x-on-fill` for the primary action and checked controls, `--x-accent` for text, links and focus, `--x-brand` for the
-  logo alone. Only those pairs are contrast-tested.
+- **Tokens only** ([tokens.md](references/tokens.md)): seven type sizes, three weights, seven spaces, one accent. `--x-fill` (the logo's
+  gradient) with `--x-on-fill` for the primary action, `--x-fill-solid` for checked controls, `--x-accent` for text,
+  links and focus, `--x-brand` for the logo. Only those pairs are contrast-tested.
 - **Space before lines, lines before boxes.** 4 px between a label and its text, 24 between groups, 40 to 64 between
   sections. A card holds one object a person acts on, and never another card. A label is medium in the text's colour,
   its text regular and muted under it.
@@ -73,7 +73,7 @@ page needs no brief: follow what is there.
 ## Adding it to a project
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.29.0
+bun add github:Xantoom/xantoom-design#v0.30.0
 ```
 
 ```css

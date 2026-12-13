@@ -61,7 +61,7 @@
 	}
 
 	&[data-variant="primary"] {
-		--_bg: var(--x-fill-2);
+		--_bg: var(--x-fill-solid);
 		--_image: var(--x-fill);
 		--_fg: var(--x-on-fill);
 		--_edge: transparent;

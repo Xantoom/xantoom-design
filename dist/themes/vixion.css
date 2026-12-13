@@ -3,9 +3,10 @@
 		--x-brand-1: #ffd36e;
 		--x-brand-2: #ffa574;
 		--x-brand-3: #ff94bf;
-		--x-fill-1: light-dark(#ea76cb, #f5bde6);
-		--x-fill-2: light-dark(#ea76cb, #f5bde6);
-		--x-fill-3: light-dark(#ea76cb, #f5bde6);
+		--x-fill-1: light-dark(#ffd36e, #ffd36e);
+		--x-fill-2: light-dark(#ffa574, #ffa574);
+		--x-fill-3: light-dark(#ff94bf, #ff94bf);
+		--x-fill-solid: light-dark(#ff94bf, #ff94bf);
 		--x-on-fill: light-dark(#181926, #181926);
 		--x-accent: light-dark(#994b84, #f5bde6);
 		--x-radius: 1.15;
