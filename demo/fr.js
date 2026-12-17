@@ -388,7 +388,7 @@ export const fr = {
 	'{n} GB': `{n}${NB}Go`,
 	'Files': 'Fichiers',
 	'Page actions': 'Actions de la page',
-	'Version 0.30.1: the lint finds Card’s flush and a removed React part imported over several lines.': 'Version 0.30.1 : le lint repère le flush de Card et une pièce React retirée importée sur plusieurs lignes.',
+	'Version 0.30.2: an app with a side bar and a panel scrolls inside the panel.': 'Version 0.30.2 : une app avec une barre latérale et un panneau défile dans le panneau.',
 	'Every component, live': 'Tous les composants, en direct',
 	'Page types': 'Pages types',
 	'Whole screens built from these components, each in the theme of the app it belongs to.': 'Des écrans entiers faits de ces composants, chacun dans le thème de l’app à laquelle il appartient.',

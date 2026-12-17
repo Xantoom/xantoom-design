@@ -18,6 +18,12 @@ touch, mouse or keyboard.
   columns (`x-prose`). Use the extra width for side panels, not for longer lines. Test it at 50 % zoom.
 - Square and short screens: never assume a height. Use `dvh` and `lh`, and let dialogs scroll (`max-block-size` is
   set). Check 1:1 and landscape phones, where the keyboard leaves about 200 px.
+- Scroll bars: on Windows, Chrome and Edge keep room for a page's bar beside it, and no CSS lays it over the content.
+  Keep that room (`scrollbar-gutter: stable`) only where it takes the colour of what it borders. A frame with a side
+  bar and a panel (`x-shell`, a dashboard) scrolls inside the panel, with the room on the panel's own surface, and
+  never the page: on the page, the room adds a bare strip beside the panel. A page of one ground from edge to edge can
+  keep it on the root. A box that sometimes scrolls (tabs) takes `x-scrollbar-stable`. Never a scroll bar drawn by a
+  script.
 - Touch: `--x-control` rises to 2.75 rem (44 px) under `pointer: coarse`, and fields go to 16 px. Never rely on
   hover alone.
 - Safe areas: `x-container`, the dialogs and the toaster keep clear of notches and the home indicator with

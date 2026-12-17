@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.30.2
+
+Changed:
+
+- Scroll bars ([responsive.md](skills/xantoom-design/references/responsive.md)): on Windows, Chrome and Edge keep room
+  for a page's bar beside it, and no CSS can lay it over the content. A frame with a side bar and a panel scrolls inside
+  the panel, which keeps that room on its own surface; the page itself keeps none. Room kept on the root showed as a
+  bare strip beside the panel, wider than its other margins.
+
+**In apps:** An app with a side bar and a panel removes `scrollbar-gutter: stable` from `:root` / `html`, gives the
+frame the window's height (`block-size: 100dvh`), and lets the panel's content scroll (`overflow-y: auto;
+scrollbar-gutter: stable`). On a phone, where the frame is one column, the page scrolls again. A router that restores
+the scroll position is pointed at that element. A page of one ground from edge to edge changes nothing.
+
 ## 0.30.1
 
 Fixed:
