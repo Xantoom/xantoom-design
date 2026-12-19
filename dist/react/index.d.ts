@@ -1,16 +1,16 @@
-export { Button, IconButton, buttonProps, type ButtonProps, type ButtonSize, type ButtonVariant, type IconButtonProps } from './button';
-export { Avatar, BackToTop, Card, ErrorPage, Flag, Loading, StatusPage, Options, Spinner, LanguagesIcon, SystemIcon, ThemeCycle, Toaster, hueOf, type ErrorPageProps, type FlagCode, type Option } from './content';
-export { Brand } from './brand';
-export { Checks, FilePicker, NumberField, PasswordInput, Radios, SearchField, Slider, Switch, type NumberFieldProps, type RadioChoice } from './controls';
-export { ColorField, ColorPicker, Combobox, Select, SettingRow, Settings, type Choice, type SelectProps } from './pickers';
-export { CommandPalette, type CommandGroup, type CommandItem, type CommandPaletteProps } from './command';
-export { Dialog, useConfirm, useModal, type ConfirmOptions, type DialogProps } from './dialog';
-export { VirtualRows } from './data';
-export { Field, TextArea, TextField, type ControlProps, type FieldProps } from './field';
-export { ChoiceMenu, LanguageMenu, Menu, MenuGroup, MenuItem, MenuLabel, MenuSeparator, type Language, type MenuItemProps, type MenuTriggerProps } from './menu';
-export { CloseProvider, Popover, useClose, type PopoverTriggerProps } from './popover';
-export { Tabs, type Tab } from './tabs';
-export { Tooltip } from './tooltip';
+export { Button, IconButton, buttonProps, type ButtonProps, type ButtonSize, type ButtonVariant, type IconButtonProps } from './button.js';
+export { Avatar, BackToTop, Card, ErrorPage, Flag, Loading, StatusPage, Options, Spinner, LanguagesIcon, SystemIcon, ThemeCycle, Toaster, hueOf, type ErrorPageProps, type FlagCode, type Option } from './content.js';
+export { Brand } from './brand.js';
+export { Checks, FilePicker, NumberField, PasswordInput, Radios, SearchField, Slider, Switch, type NumberFieldProps, type RadioChoice } from './controls.js';
+export { ColorField, ColorPicker, Combobox, Select, SettingRow, Settings, type Choice, type SelectProps } from './pickers.js';
+export { CommandPalette, type CommandGroup, type CommandItem, type CommandPaletteProps } from './command.js';
+export { Dialog, useConfirm, useModal, type ConfirmOptions, type DialogProps } from './dialog.js';
+export { VirtualRows } from './data.js';
+export { Field, TextArea, TextField, type ControlProps, type FieldProps } from './field.js';
+export { ChoiceMenu, LanguageMenu, Menu, MenuGroup, MenuItem, MenuLabel, MenuSeparator, type Language, type MenuItemProps, type MenuTriggerProps } from './menu.js';
+export { CloseProvider, Popover, useClose, type PopoverTriggerProps } from './popover.js';
+export { Tabs, type Tab } from './tabs.js';
+export { Tooltip } from './tooltip.js';
 export { toast } from 'xantoom-design/js';
 declare module 'react' {
     interface DialogHTMLAttributes<T> {

@@ -29,9 +29,8 @@ them too.
 
 ## Rules
 
-- Bun only, exact versions. `bun run check` must pass before every commit (build, oxlint, tests, `dist/` up to date).
-- Types go through tsrs (the Rust port of TypeScript, pinned exactly), never `tsc`: the type checks in `lint` and
-  the React declarations in `scripts/build.ts`.
+- Bun only, exact versions. `bun run check` must pass before every commit (build, lint, types, tests, `dist/` up to date).
+- Types go through `bun check`, never `tsc`: the type checks in `lint` and the React declarations in `scripts/build.ts`.
 - Change a token in `tokens/`, never in `src/tokens.css` or `dist/`.
 - Every component change updates its family in `references/components/` and the demo. A new rule for apps goes in the
   lint when a command can see it (with a case in `test/lint.test.ts`), else once in the skill: in the reference it belongs

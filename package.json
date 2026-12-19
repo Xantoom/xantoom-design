@@ -69,7 +69,7 @@
 	"scripts": {
 		"build": "bun scripts/build.ts",
 		"test": "bun test",
-		"lint": "oxlint scripts src test demo && tsrs -p tsconfig.json --noEmit && tsrs -p demo/tsconfig.json --noEmit && bun scripts/cli.ts lint",
+		"lint": "bun lint --no-script scripts src test demo && bun check --no-script -p tsconfig.json && bun check --no-script -p demo/tsconfig.json && bun scripts/cli.ts lint",
 		"check": "bun run build && bun run lint && bun test && git diff --exit-code -- dist src/tokens.css src/brand-data.js",
 		"demo": "bun demo/serve.ts",
 		"site": "bun scripts/site.ts",
@@ -98,10 +98,8 @@
 		"@types/react-dom": "19.3.0",
 		"happy-dom": "21.0.4",
 		"lightningcss": "1.33.0",
-		"oxlint": "1.98.0",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
-		"tsrs": "7.1.0",
 		"wrangler": "4.176.0"
 	},
 	"peerDependencies": {

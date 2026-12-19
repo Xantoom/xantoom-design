@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactElement, type ReactNode } from 'react';
-import { type FieldProps } from './field';
+import { type FieldProps } from './field.js';
 type FieldText = Pick<FieldProps, 'label' | 'hint' | 'error' | 'required' | 'hideLabel' | 'className'>;
 export interface Choice<T extends string> {
     value: T;

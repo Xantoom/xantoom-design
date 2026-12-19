@@ -1,5 +1,5 @@
-import { type ButtonSize } from './button';
-import { type FlagCode } from './content';
+import { type ButtonSize } from './button.js';
+import { type FlagCode } from './content.js';
 import { type ReactElement, type ReactNode } from 'react';
 /** What the menu's button must carry: it opens the menu, and says so. */
 export interface MenuTriggerProps {

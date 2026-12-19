@@ -1,4 +1,4 @@
-import { type FieldProps } from './field';
+import { type FieldProps } from './field.js';
 import { type InputHTMLAttributes, type ReactElement, type ReactNode, type Ref } from 'react';
 /** On or off, applied at once (a setting): the native checkbox drawn as a switch, its label beside it. */
 export declare function Switch({ label, checked, onChange, className, ...input }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'checked' | 'onChange' | 'role'> & {

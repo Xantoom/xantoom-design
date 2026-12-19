@@ -87,15 +87,20 @@ async function build(): Promise<void> {
 		entrypoints: [at('src/react/index.ts')],
 		format: 'esm',
 		target: 'browser',
+		dts: true,
 		minify: { whitespace: true, syntax: true },
 		external: ['react', 'react/jsx-runtime', 'xantoom-design/js', 'xantoom-design/theme.js', 'xantoom-design/brand', 'xantoom-design/flags'],
 		define: { 'process.env.NODE_ENV': '"production"' },
 	});
 	if (!react.success) throw new AggregateError(react.logs, 'react build failed');
-	await Bun.write(at('dist/react.js'), (await react.outputs[0]?.text()) ?? '');
 	rmSync(at('dist/react'), { recursive: true, force: true });
-	const types = Bun.spawnSync(['bun', 'x', 'tsrs', '-p', at('tsconfig.json'), '--declaration', '--emitDeclarationOnly', '--outDir', at('dist/react'), '--rootDir', at('src/react')], { stdout: 'inherit', stderr: 'inherit' });
-	if (types.exitCode !== 0) throw new Error('react types failed');
+	for (const output of react.outputs) {
+		if (output.path.endsWith('.d.ts')) {
+			await Bun.write(at('dist/react', basename(output.path)), await output.text());
+		} else if (output.path.endsWith('.js')) {
+			await Bun.write(at('dist/react.js'), await output.text());
+		}
+	}
 
 	for (const file of ['dist/xantoom.css', 'dist/components/extras.css', 'dist/react.js', 'dist/foundation.css', 'dist/xantoom.js', 'dist/extras.js', 'dist/theme.js', 'dist/theme-head.js', 'dist/themes/vexode.css']) {
 		const bytes = await Bun.file(at(file)).bytes();
