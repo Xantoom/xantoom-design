@@ -25,7 +25,8 @@
 		"scripts/contrast.ts",
 		"scripts/migrate.ts",
 		"scripts/lint.ts",
-		"scripts/audit.ts"
+		"scripts/audit.ts",
+		"scripts/visual.ts"
 	],
 	"exports": {
 		".": "./dist/xantoom.css",

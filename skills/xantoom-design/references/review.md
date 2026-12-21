@@ -9,6 +9,11 @@ points at something on the screen.
 Phone (360 px) then a wide screen, light and dark, French and English, hover and keyboard focus, the menus open. Also
 the states with nothing, with one item, with far too many, with a 60-character name, and while something fails.
 
+When `agent-browser` is installed locally, run `bunx xantoom-design visual <url>` (or `bunx github:Xantoom/xantoom-design visual <url>`)
+to capture the phone (360 px) and wide (1440 px) × light and dark screenshots in one pass (with `prefers-reduced-motion: reduce`)
+and check horizontal overflow, loaded fonts, broken images and page errors, then inspect every generated PNG before
+calling the page done. Pass `--baseline <dir>` to diff against captures taken before an edit.
+
 ## Is it this app?
 
 1. Cover the logo and the name. What on this screen says which app it is? (Its object.)

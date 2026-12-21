@@ -12,8 +12,8 @@ them too.
   `src/tokens.css` is generated.
 - `dist/`: built output (committed: projects install this repository as a git dependency, with no build step).
 - `scripts/build.ts`: tokens to CSS, then the lightningcss bundle and the minified script. `scripts/cli.ts` is the
-  `xantoom-design` command (`skill`, `contrast`, `migrate`, `lint`, `audit`). `scripts/lint.ts` holds the rules a command can
-  see, checked here too; `scripts/audit.ts` compares a project with the latest version, from `CHANGELOG.md`.
+  `xantoom-design` command (`skill`, `contrast`, `migrate`, `lint`, `audit`, `visual`). `scripts/lint.ts` holds the rules a command can
+  see, checked here too; `scripts/audit.ts` compares a project with the latest version, from `CHANGELOG.md`; `scripts/visual.ts` captures a local phone/wide × light/dark matrix and checks overflow/images/errors via `agent-browser`.
 - `skills/xantoom-design/`: the cross-agent skill (Agent Skills format), installed on each machine by
   `xantoom-design skill`, never into projects. It ships apart from the CSS: either installs without the other.
 - `demo/`: everything the design system offers on one page (`bun run demo`): `index.html` for the CSS and scripts,

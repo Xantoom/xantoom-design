@@ -8,6 +8,7 @@
 //   xantoom-design migrate …         renames an app's colour and radius classes (scripts/migrate.ts)
 //   xantoom-design lint [paths…]     checks an app's interface code against the rules (scripts/lint.ts)
 //   xantoom-design audit             lists what a project has to change to follow the latest version (scripts/audit.ts)
+//   xantoom-design visual <url> …    captures phone/wide × light/dark screenshots and checks overflow via agent-browser
 import { cpSync, lstatSync, mkdirSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -36,6 +37,11 @@ if (command === 'audit') {
 	exit(main(args));
 }
 
+if (command === 'visual') {
+	const { main } = await import('./visual.ts');
+	exit(main(args));
+}
+
 if (command === 'skill') {
 	const source = join(import.meta.dir, '..', 'skills', NAME);
 	// Claude Code reads ~/.claude/skills; other agents (Agent Skills format) ~/.agents/skills.
@@ -60,5 +66,5 @@ if (command === 'skill') {
 	exit(0);
 }
 
-console.error(`Usage: ${NAME} skill [--force] | contrast … | migrate … | lint [paths…] [--all] [--json] [--github] | audit [--from <version>] [--all]`);
+console.error(`Usage: ${NAME} skill [--force] | contrast … | migrate … | lint [paths…] [--all] [--json] [--github] | audit [--from <version>] [--all] | visual <url> [options]`);
 exit(command ? 1 : 0);
