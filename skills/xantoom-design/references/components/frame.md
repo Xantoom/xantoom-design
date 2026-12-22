@@ -47,7 +47,7 @@ for the menu). It holds no size an app would fight: the column comes from `x-con
   not cover it; inside the bar that margin is off. An app's own sticky or fixed bar takes `data-x-pinned` for the same
   reason, or each press on a control in it scrolls the page. Its links leave for the menu button when it has less than 48 rem (or
   64 rem with `data-fold="wide"`, for more than five links): the same links go in both, `data-menu` marks the button.
-- The logo is an `<svg>`, an `x-tile` or React's `<Brand>`, at 30 px. The name goes in a `<span>` after it: under 24 rem, beside a worded primary action, only the logo shows.
+- The logo is an `<svg>`, an `x-tile` or React's `<Brand>`, at 30 px. The name goes in a `<span>` after it: under 24 rem, beside a worded action, only the logo shows.
 - An app that has no sections (a home, then one page per thing) takes one field in place of the links:
   `<div data-middle><div class="x-search">…</div></div>`. It centres, and goes to a second line on a phone;
   `data-middle="wide"` hides it there. React: `<AppBar>`.
@@ -55,7 +55,7 @@ for the menu). It holds no size an app would fight: the column comes from `x-con
 - A footer of groups puts the name first, on a row of its own under 56 rem. `data-line` is for a small site: one row.
   Its links are underlined under the pointer and the keyboard.
 - A long page (more than three screens) ends with `<a class="x-to-top" href="#" aria-label="Back to top" data-tip="Back
-  to top"></a>` (React `<BackToTop label>`): fixed in the end corner, shown once the page has scrolled two screens. The
+  to top"></a>` (shown by `enhance()`): fixed in the end corner, shown once the page has scrolled two screens. The
   arrow is drawn by the CSS; a press goes up and gives the keyboard back to the top. One per page, never on a short one.
   Content blockers with annoyance lists hide an element named exactly "Back to top": the person chose that, so do not
   work around it.

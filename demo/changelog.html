@@ -6,12 +6,12 @@
 		<meta name="color-scheme" content="light dark">
 		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
 		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
-		<title>Changelog · xantoom.dev</title>
-		<meta name="description" content="A page to read: the design system's changelog, one section per version, newest first.">
+		<title>What is new · Sentier</title>
+		<meta name="description" content="Dated entries, newest first: a changelog, the news, a history.">
 		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
 		<script src="../dist/theme-head.js"></script>
-		<!-- A French visitor fetches the French with the page, not after it. -->
-		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<!-- Of the demo alone: the app's theme chosen on its home, and the French fetched with the page. -->
+		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
 		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
 		<link rel="stylesheet" href="../dist/components/site.css">
@@ -21,9 +21,34 @@
 			@layer x, demo;
 
 			@layer demo {
-
-				.reading {
+				.releases {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					gap: var(--x-space-16);
 					padding-block: var(--x-space-10) var(--x-space-16);
+
+					/* The version stays beside its text while one reads it. */
+					& > section {
+						display: grid;
+						gap: var(--x-space-4) var(--x-space-16);
+
+						@media (width >= 48rem) {
+							grid-template-columns: 11rem minmax(0, 1fr);
+						}
+					}
+				}
+
+				.release-id {
+					position: sticky;
+					inset-block-start: calc(4rem + var(--x-space-6));
+					align-self: start;
+
+					@media (width < 48rem) {
+						position: static;
+						display: flex;
+						align-items: baseline;
+						gap: var(--x-space-3);
+					}
 				}
 			}
 		</style>
@@ -35,15 +60,19 @@
 			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
 			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
 			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-hike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3Z"/></symbol>
 			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
-			<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
-			<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
 		</svg>
 		<header class="x-site-header">
 			<div class="x-container">
-				<a class="x-site-name" href="#main"><span class="x-tile" aria-hidden="true"></span><span translate="no">xantoom.dev</span></a>
+				<a class="x-site-name" id="home" href="./home.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+				<nav aria-label="Main">
+					<a class="x-navlink" href="./home.html">What it does</a>
+					<a class="x-navlink" href="./pricing.html">Plans</a>
+					<a class="x-navlink" href="./article.html">Journal</a>
+				</nav>
 				<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
 					<div class="x-menu" id="ui-lang" popover>
@@ -56,58 +85,49 @@
 						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
 						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
 					</button>
+					<button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="nav" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+					<div class="x-menu" id="nav" popover>
+						<a class="x-menu-item" href="./home.html">What it does</a>
+						<a class="x-menu-item" href="./pricing.html">Plans</a>
+						<a class="x-menu-item" href="./article.html">Journal</a>
+					</div>
+					<a class="x-button" href="./gallery.html">Open Sentier</a>
 				</div>
 			</div>
 		</header>
-		<main class="x-container" data-width="narrow" id="main">
-			<article class="x-prose x-stack reading" data-gap="10">
-				<div class="x-stack" data-gap="2"><h1>Changelog</h1>
-				<p class="x-muted">What changed in the design system, newest first. Each version says what an app does to follow it.</p></div>
-				<section class="x-stack" data-gap="3" aria-labelledby="v0-24-0">
-				<div class="x-stack" data-gap="1"><h2 id="v0-24-0">0.24.0 <a class="x-anchor" href="#v0-24-0" aria-label="Link to this section" data-copied="Link copied">#</a></h2>
-				<p class="x-muted"><time datetime="2026-12-12">12 December 2026</time></p></div>
-				<p>A new signature, drawn from what the apps are, and fewer components.</p>
-				<ul>
-					<li>The grounds, the text and the hues start from Catppuccin: Latte in light, Macchiato in dark.</li>
-					<li>Google Sans Flex replaces Geist; each app sets how round its letters are.</li>
-					<li>Every button is a pill. The gradient belongs to the logo alone.</li>
-					<li>Twenty parts no app used, or one alone, are gone.</li>
-				</ul>
-				<div class="x-code"><pre><code>bun add github:Xantoom/xantoom-design#v0.24.0</code></pre><button class="x-button x-code-copy" data-variant="ghost" data-size="sm" data-icon type="button" aria-label="Copy" data-copied="Copied"><svg aria-hidden="true"><use href="#i-copy"/></svg><svg aria-hidden="true"><use href="#i-check"/></svg></button></div>
+		<main class="x-container releases" id="main">
+			<h1>What is new</h1>
+				<section aria-labelledby="v3-2">
+					<div class="release-id"><h2 id="v3-2">3.2</h2><time class="x-muted" datetime="2026-12-18">2026-12-18</time></div>
+					<div class="x-prose x-stack" data-gap="3"><h3>Maps you can read in the rain</h3><ul><li>Larger contour labels once the screen is wet.</li><li>The route keeps recording when the battery saver turns on.</li><li>A hike can hold up to 200 photos.</li></ul></div>
 				</section>
-				<section class="x-stack" data-gap="3" aria-labelledby="v0-23-1">
-				<div class="x-stack" data-gap="1"><h2 id="v0-23-1">0.23.1 <a class="x-anchor" href="#v0-23-1" aria-label="Link to this section" data-copied="Link copied">#</a></h2>
-				<p class="x-muted"><time datetime="2026-12-11">11 December 2026</time></p></div>
-				<p>A fix for the lint.</p>
-				<ul>
-					<li>A path named on the command line is linted even when git ignores it.</li>
-				</ul>
+				<section aria-labelledby="v3-1">
+					<div class="release-id"><h2 id="v3-1">3.1</h2><time class="x-muted" datetime="2026-11-27">2026-11-27</time></div>
+					<div class="x-prose x-stack" data-gap="3"><h3>Hikes shared with a club</h3><ul><li>Invite people and choose who may edit.</li><li>Every member sees the same closures.</li></ul></div>
 				</section>
-				<section class="x-stack" data-gap="3" aria-labelledby="v0-23-0">
-				<div class="x-stack" data-gap="1"><h2 id="v0-23-0">0.23.0 <a class="x-anchor" href="#v0-23-0" aria-label="Link to this section" data-copied="Link copied">#</a></h2>
-				<p class="x-muted"><time datetime="2026-12-11">11 December 2026</time></p></div>
-				<p>Submenus, and many fixes to forms.</p>
-				<ul>
-					<li>A menu item can open its own menu, by a click, a short hover or the arrow keys.</li>
-					<li>Typing in a menu goes to the item that starts with those letters.</li>
-					<li>A required select holds the form back with the browser's own message.</li>
-				</ul>
+				<section aria-labelledby="v3-0">
+					<div class="release-id"><h2 id="v3-0">3.0</h2><time class="x-muted" datetime="2026-10-30">2026-10-30</time></div>
+					<div class="x-prose x-stack" data-gap="3"><h3>A new journal</h3><ul><li>Every hike on one page, known by its picture.</li><li>Outings sort by date, distance or climb.</li><li>Dark theme, on every screen.</li></ul></div>
 				</section>
-			</article>
 		</main>
-		<footer class="x-site-footer" data-line>
+		<footer class="x-site-footer">
 			<div class="x-container">
-				<nav aria-label="Showcase">
-					<a href="./">All the pages</a>
-					<a href="./components.html">Every component</a>
-				</nav>
+				<div><strong translate="no">Sentier</strong><p>A journal for the hikes you walk.</p></div>
+				<nav aria-label="Product"><h2>Product</h2><a href="./home.html">What it does</a><a href="./pricing.html">Plans</a><a href="./first-use.html">Start a journal</a></nav>
+				<nav aria-label="Read"><h2>Read</h2><a href="./article.html">Journal</a><a href="./article.html">Release notes</a></nav>
+				<nav aria-label="Legal"><h2>Legal</h2><a href="./article.html">Privacy</a><a href="./article.html">Terms</a></nav>
 			</div>
 		</footer>
-		<a class="x-to-top" href="#" aria-label="Back to top" data-tip="Back to top"></a>
 		<script type="module" src="./pages.js"></script>
 		<script type="module">
-			import { copies } from '../dist/extras.js';
-			copies();
+			import { currentLang, onLang } from './i18n.js';
+
+			function show() {
+				const date = new Intl.DateTimeFormat(currentLang(), { dateStyle: 'long', timeZone: 'UTC' });
+				for (const time of document.querySelectorAll('time')) time.textContent = date.format(new Date(time.dateTime));
+			}
+			onLang(show);
+			show();
 		</script>
 	</body>
 </html>

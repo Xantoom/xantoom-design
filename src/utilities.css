@@ -14,10 +14,6 @@
 	font-variant-numeric: tabular-nums;
 }
 
-.x-scrollbar-none {
-	scrollbar-width: none;
-}
-
 /* Keeps room for the scrollbar, so content does not shift when it appears (tabs that may or may not scroll). */
 .x-scrollbar-stable {
 	scrollbar-gutter: stable;
@@ -60,10 +56,6 @@
 	@supports (color: oklch(from red l c h)) {
 		color: light-dark(oklch(from var(--x-color) min(l, 0.47) c h), oklch(from var(--x-color) max(l, 0.75) c h));
 	}
-}
-
-.x-mono {
-	font-family: var(--x-font-mono);
 }
 
 .x-muted {
@@ -118,14 +110,6 @@
 		inline-size: 55%;
 		block-size: 55%;
 	}
-}
-
-.x-surface {
-	background-color: var(--x-surface);
-}
-
-.x-raised {
-	background-color: var(--x-raised);
 }
 
 /* <a class="x-skip-link" href="#main">…</a> as the first element of <body>. */

@@ -6,23 +6,17 @@ import { dirname, join } from 'node:path';
 const ROOT = join(import.meta.dir, '..');
 const read = (path: string): Promise<string> => Bun.file(join(ROOT, path)).text();
 const html = await read('demo/components.html');
-const react = await read('demo/react.tsx');
 const reactSource = (await Promise.all(readdirSync(join(ROOT, 'src/react')).map((f) => read(`src/react/${f}`)))).join('\n');
 const SKILL = 'skills/xantoom-design';
 const families = readdirSync(join(ROOT, SKILL, 'references/components')).map((f) => `${SKILL}/references/components/${f}`);
-// Every other page of the demo: the showcase's home, and the whole pages of the apps.
+// Every other page of the demo: the showcase's home and the page types.
 const PAGE_TYPES = readdirSync(join(ROOT, 'demo')).filter((f) => f.endsWith('.html') && f !== 'components.html');
 const reference = (await Promise.all([`${SKILL}/references/components.md`, ...families].map(read))).join('\n');
 const { version } = (await Bun.file(join(ROOT, 'package.json')).json()) as { version: string };
 
-// Exports the demo does not render on their own: the page has its toast region already, and Popover and Menu
-// provide CloseProvider themselves.
-const NOT_RENDERED = new Set(['Toaster', 'CloseProvider']);
-
 describe('demo', () => {
 	test('shows the current version', () => {
-		expect(html).toContain(`id="version">${version}<`);
-		expect(html).toContain(`Version ${version}:`);
+		expect(html).toContain(`id="version" translate="no">${version}<`);
 	});
 
 	test('links the favicon with its hash', async () => {
@@ -59,23 +53,31 @@ describe('demo', () => {
 		expect(missing).toEqual([]);
 	});
 
-	test('uses every class of the component reference', () => {
+	test('the catalogue shows every class of the component reference', async () => {
 		const classes = new Set(reference.match(/(?<![\w-])x-[a-z0-9]+(?:-[a-z0-9]+)*/g));
-		// A custom property (--x-…) is not a class; a class React draws counts when React renders it.
+		// A utility shows nothing by itself: the reference is enough. A custom property (--x-…) is not a class, and a
+		// class React draws counts when React renders it.
+		const utilities = await read('src/utilities.css');
 		const missing = [...classes].filter(
-			(c) => !reference.includes(`--${c}`) && !new RegExp(`[\\s"'.]${c}[\\s"']`).test(html) && !reactSource.includes(`'${c}`) && !reactSource.includes(`"${c}`),
+			(c) =>
+				!reference.includes(`--${c}`) && !utilities.includes(`.${c}`) && !new RegExp(`[\\s"'.]${c}[\\s"']`).test(html) && !reactSource.includes(`'${c}`) && !reactSource.includes(`"${c}`),
 		);
 		expect(missing).toEqual([]);
 	});
 
-	test('renders every React export', async () => {
-		const index = await read('src/react/index.ts');
-		const names = [...index.matchAll(/export \{([^}]*)\}/g)]
+	test('fills every React slot of the catalogue', async () => {
+		const react = await read('demo/react.tsx');
+		const slots = [...html.matchAll(/data-react="(\w+)"/g)].map(([, name]) => name ?? '');
+		expect(slots.length).toBeGreaterThan(0);
+		expect(slots.filter((name) => !react.includes(`${name}: <`))).toEqual([]);
+	});
+
+	test('the reference names every React export', async () => {
+		const names = [...(await read('src/react/index.ts')).matchAll(/export \{([^}]*)\}/g)]
 			.flatMap((m) => (m[1] ?? '').split(','))
 			.map((n) => n.trim())
 			.filter((n) => n !== '' && !n.startsWith('type '));
-		const missing = names.filter((n) => !NOT_RENDERED.has(n) && !new RegExp(`\\b${n}\\b`).test(react.replace(/^import[\s\S]*?from 'xantoom-design\/react';/m, '')));
-		expect(missing).toEqual([]);
+		expect(names.filter((n) => !new RegExp(`\\b${n}\\b`).test(reference))).toEqual([]);
 	});
 });
 

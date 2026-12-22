@@ -4,7 +4,7 @@
  */
 .x-prose {
 	& :is(h2, h3)[id] {
-		scroll-margin-block-start: var(--x-space-16);
+		scroll-margin-block-start: calc(var(--x-space-16) + var(--x-space-6));
 	}
 
 	/* <h2 id="setup">Setup <a class="x-anchor" href="#setup" aria-label="Link to this section">#</a></h2> */

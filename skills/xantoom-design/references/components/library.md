@@ -1,7 +1,7 @@
 # Library
 
 Things known by their picture, all on one page: `xantoom-design/components/library.css` (not in the full sheet; with
-`forms` for the field and `content` for avatars and chips). Whole pages: `demo/library.html`, `demo/streamer.html`.
+`forms` for the field and `content` for avatars and chips). Whole pages: `demo/gallery.html`, `demo/detail.html`.
 
 ```html
 <header class="x-list-head"><div class="x-list-row">

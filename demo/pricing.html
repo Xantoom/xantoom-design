@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en" data-x-theme="vexode">
+<html lang="en" data-x-theme="xantoom">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="color-scheme" content="light dark">
 		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
 		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
-		<title>Plans · Vexode</title>
-		<meta name="description" content="A pricing page: the plans side by side, the same rows in the same order, the differences first.">
+		<title>Plans · Sentier</title>
+		<meta name="description" content="A few offers side by side: what each costs, what it adds, one put forward.">
 		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
 		<script src="../dist/theme-head.js"></script>
-		<!-- A French visitor fetches the French with the page, not after it. -->
-		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<!-- Of the demo alone: the app's theme chosen on its home, and the French fetched with the page. -->
+		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
 		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
 		<link rel="stylesheet" href="../dist/components/site.css">
@@ -20,7 +20,6 @@
 			@layer x, demo;
 
 			@layer demo {
-
 				.pricing {
 					display: grid;
 					grid-template-columns: minmax(0, 1fr);
@@ -28,27 +27,31 @@
 					padding-block: var(--x-space-10) var(--x-space-16);
 				}
 
+				.pricing-head {
+					display: flex;
+					flex-wrap: wrap;
+					align-items: end;
+					justify-content: space-between;
+					gap: var(--x-space-6);
+				}
+
 				/* Columns under a rule, not boxes. */
 				.plans {
 					display: grid;
-					grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-					gap: var(--x-space-10) var(--x-space-6);
+					grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+					gap: var(--x-space-16) var(--x-space-10);
 				}
 
 				.plan {
 					display: grid;
 					align-content: start;
-					gap: var(--x-space-4);
-					padding-block-start: var(--x-space-4);
-					border-block-start: 1px solid var(--x-line);
+					gap: var(--x-space-6);
+					padding-block-start: var(--x-space-6);
+					border-block-start: 2px solid var(--x-line);
 
 					/* The plan most people need: its rule takes the app's colour. */
 					&[data-main] {
-						border-block-start: 2px solid var(--x-accent);
-					}
-
-					& > .x-dl {
-						margin-block-start: var(--x-space-2);
+						border-block-start-color: var(--x-accent);
 					}
 				}
 
@@ -59,6 +62,7 @@
 
 					& > strong {
 						font-size: var(--x-text-3xl);
+						font-variant-numeric: tabular-nums;
 					}
 				}
 			}
@@ -71,13 +75,19 @@
 			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
 			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
 			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
-			<symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.1 6 9.9 4 3 7v13l6.9-3 4.2 2L21 16V3Z"/><path d="M9.9 4v13M14.1 6v13"/></symbol>
+			<symbol id="i-hike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3Z"/></symbol>
+			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
 		</svg>
 		<header class="x-site-header">
 			<div class="x-container">
-				<a class="x-site-name" href="#main"><span data-brand="vexode"></span><span translate="no">Vexode</span></a>
+				<a class="x-site-name" id="home" href="./home.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+				<nav aria-label="Main">
+					<a class="x-navlink" href="./home.html">What it does</a>
+					<a class="x-navlink" href="./pricing.html" aria-current="page">Plans</a>
+					<a class="x-navlink" href="./article.html">Journal</a>
+				</nav>
 				<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
 					<div class="x-menu" id="ui-lang" popover>
@@ -90,65 +100,71 @@
 						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
 						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
 					</button>
+					<button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="nav" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+					<div class="x-menu" id="nav" popover>
+						<a class="x-menu-item" href="./home.html">What it does</a>
+						<a class="x-menu-item" href="./pricing.html" aria-current="page">Plans</a>
+						<a class="x-menu-item" href="./article.html">Journal</a>
+					</div>
+					<a class="x-button" href="./gallery.html">Open Sentier</a>
 				</div>
 			</div>
 		</header>
 		<main class="x-container" id="main">
 			<div class="pricing">
-				<div class="x-stack" data-gap="2" style="max-inline-size: 40rem">
-					<h1>Plans</h1>
-					<p class="x-muted">Write for free. Pay when your world needs more maps, private pages or a team.</p>
-				</div>
+				<header class="pricing-head">
+					<div class="x-stack" data-gap="2"><h1>Plans</h1><p class="x-muted">Start for free. Change or stop when you like.</p></div>
+					<fieldset class="x-options" id="period"><legend>Pay</legend><label><input type="radio" name="period" value="month" checked> By the month</label><label><input type="radio" name="period" value="year"> By the year</label></fieldset>
+				</header>
 				<div class="plans">
-					<section class="plan" aria-labelledby="p-reader">
-						<h2 id="p-reader">Reader</h2>
-						<p class="price"><strong class="x-tabular">0 €</strong></p>
-						<p class="x-muted">Read every public world, and write one of your own.</p>
-						<button class="x-button" data-block type="button">Choose Reader</button>
-						<dl class="x-dl"><div><dt>Worlds</dt><dd>1 world</dd></div><div><dt>Maps</dt><dd>1 map, up to 20 MB</dd></div><div><dt>Co-authors</dt><dd>Alone</dd></div><div><dt>Pages</dt><dd>Public only</dd></div><div><dt>Export</dt><dd>Markdown</dd></div></dl>
+					<section class="plan" aria-labelledby="walker">
+						<div class="x-stack" data-gap="1"><h2 id="walker">Walker</h2><p class="x-muted">For your own hikes.</p></div>
+						<p class="price"><strong data-month="0" data-year="0">€0</strong></p>
+						<a class="x-button" data-block href="./sign-in.html">Choose Walker</a>
+						<dl class="x-dl"><div><dt>Hikes</dt><dd>30</dd></div><div><dt>Photos</dt><dd>10 per hike</dd></div><div><dt>Maps offline</dt><dd>1 region</dd></div></dl>
 					</section>
-					<section class="plan" aria-labelledby="p-author" data-main>
-						<h2 id="p-author">Author</h2>
-						<p class="price"><strong class="x-tabular">6 €</strong><span class="x-muted">a month</span></p>
-						<p class="x-muted">For a world that grows: maps, timelines, private pages.</p>
-						<button class="x-button" data-variant="primary" data-block type="button">Choose Author</button>
-						<dl class="x-dl"><div><dt>Worlds</dt><dd>10 worlds</dd></div><div><dt>Maps</dt><dd>20 maps, up to 200 MB each</dd></div><div><dt>Co-authors</dt><dd>Alone</dd></div><div><dt>Pages</dt><dd>Public and private</dd></div><div><dt>Export</dt><dd>Markdown, EPUB and PDF</dd></div></dl>
+					<section class="plan" aria-labelledby="guide" data-main>
+						<div class="x-stack" data-gap="1"><h2 id="guide">Guide</h2><p class="x-muted">For those out every week.</p></div>
+						<p class="price"><strong data-month="4" data-year="40">€4</strong><span class="x-muted" data-per>a month</span></p>
+						<a class="x-button" data-variant="primary" data-block href="./sign-in.html">Choose Guide</a>
+						<dl class="x-dl"><div><dt>Hikes</dt><dd>Unlimited</dd></div><div><dt>Photos</dt><dd>Unlimited</dd></div><div><dt>Maps offline</dt><dd>Every region</dd></div></dl>
 					</section>
-					<section class="plan" aria-labelledby="p-studio">
-						<h2 id="p-studio">Studio</h2>
-						<p class="price"><strong class="x-tabular">15 €</strong><span class="x-muted">a month</span></p>
-						<p class="x-muted">For a team writing one world together.</p>
-						<button class="x-button" data-block type="button">Choose Studio</button>
-						<dl class="x-dl"><div><dt>Worlds</dt><dd>Unlimited</dd></div><div><dt>Maps</dt><dd>100 maps, up to 500 MB each</dd></div><div><dt>Co-authors</dt><dd>Up to 8 co-authors</dd></div><div><dt>Pages</dt><dd>Public and private</dd></div><div><dt>Export</dt><dd>Markdown, EPUB and PDF</dd></div></dl>
-					</section>
-				</div>
-				<div class="x-grid" style="--x-min: 18rem">
-					<section class="x-stack" data-gap="3" aria-labelledby="same">
-						<h2 id="same">In every plan</h2>
-						<ul class="x-list"><li>Your worlds stay yours: export them whole, at any time.</li><li>No advertising, and nothing sold about you.</li><li>The editor works offline and syncs when you are back.</li></ul>
-					</section>
-					<section class="x-stack" data-gap="3" aria-labelledby="leave">
-						<h2 id="leave">Leaving</h2>
-						<p class="x-muted">Cancel from your account in two clicks. The plan runs to the end of the month you paid for, then your worlds become read-only. Nothing is deleted for a year.</p>
+					<section class="plan" aria-labelledby="club">
+						<div class="x-stack" data-gap="1"><h2 id="club">Club</h2><p class="x-muted">For a group that shares its routes.</p></div>
+						<p class="price"><strong data-month="12" data-year="120">€12</strong><span class="x-muted" data-per>a month</span></p>
+						<a class="x-button" data-block href="./sign-in.html">Choose Club</a>
+						<dl class="x-dl"><div><dt>Hikes</dt><dd>Unlimited</dd></div><div><dt>Photos</dt><dd>Unlimited</dd></div><div><dt>Maps offline</dt><dd>Every region</dd></div><div><dt>Members</dt><dd>Up to 20</dd></div></dl>
 					</section>
 				</div>
 				<section class="x-stack" data-gap="3" aria-labelledby="faq" style="max-inline-size: 44rem">
-					<h2 id="faq">Money questions</h2>
-					<details class="x-accordion" name="faq"><summary>Can I change plans later?</summary><div><p>Yes, at any time. Going up costs the difference for the days left; going down applies at the end of the month.</p></div></details>
-					<details class="x-accordion" name="faq"><summary>What happens to my maps if I go back to Reader?</summary><div><p>Nothing is deleted. Worlds beyond the first become read-only until you choose a plan again or export them.</p></div></details>
-					<details class="x-accordion" name="faq"><summary>Do you take VAT?</summary><div><p>Prices include French VAT. A company in the EU with a VAT number pays without it.</p></div></details>
+					<h2 id="faq">Before you choose</h2>
+					<details class="x-accordion" name="faq"><summary>What happens to my hikes if I stop paying?</summary><div><p>They all stay. Beyond the first 30 you can read them and export them, but no longer change them.</p></div></details>
+					<details class="x-accordion" name="faq"><summary>Can I change plans later?</summary><div><p>Yes. A larger plan starts at once and you pay the difference; a smaller one starts with the next payment.</p></div></details>
+					<details class="x-accordion" name="faq"><summary>Is VAT included?</summary><div><p>Yes, every price includes it.</p></div></details>
 				</section>
 			</div>
 		</main>
-		<footer class="x-site-footer" data-line>
+		<footer class="x-site-footer">
 			<div class="x-container">
-				<nav aria-label="Showcase">
-					<a href="./">All the pages</a>
-					<a href="./components.html">Every component</a>
-				</nav>
+				<div><strong translate="no">Sentier</strong><p>A journal for the hikes you walk.</p></div>
+				<nav aria-label="Product"><h2>Product</h2><a href="./home.html">What it does</a><a href="./pricing.html">Plans</a><a href="./first-use.html">Start a journal</a></nav>
+				<nav aria-label="Read"><h2>Read</h2><a href="./article.html">Journal</a><a href="./article.html">Release notes</a></nav>
+				<nav aria-label="Legal"><h2>Legal</h2><a href="./article.html">Privacy</a><a href="./article.html">Terms</a></nav>
 			</div>
 		</footer>
-		<a class="x-to-top" href="#" aria-label="Back to top" data-tip="Back to top"></a>
 		<script type="module" src="./pages.js"></script>
+		<script type="module">
+			import { currentLang, onLang, t } from './i18n.js';
+
+			function show() {
+				const period = document.querySelector('[name="period"]:checked').value;
+				const money = new Intl.NumberFormat(currentLang(), { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+				for (const price of document.querySelectorAll('.price > strong')) price.textContent = money.format(Number(price.dataset[period]));
+				for (const per of document.querySelectorAll('[data-per]')) per.textContent = t(period === 'month' ? 'a month' : 'a year');
+			}
+			document.getElementById('period').addEventListener('change', show);
+			onLang(show);
+			show();
+		</script>
 	</body>
 </html>

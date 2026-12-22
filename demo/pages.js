@@ -1,14 +1,11 @@
-// What every page type shares: the design system's script, the theme switch, the language menu and the app's logo.
-// Each page is an app's screen in that app's theme (data-x-theme on <html>); this file stands for the app's own shell.
+// What every page shares: the design system's script, the theme switch and the language menu.
+// The pages belong to no app: their home picks the app whose theme they wear, kept in localStorage.
 
 import { enhance } from '../dist/xantoom.js';
-import { brand } from '../dist/brand.js';
 import { themeCycle } from '../dist/theme.js';
 import { initialLang, setLang, t } from './i18n.js';
 
 enhance();
-
-for (const slot of document.querySelectorAll('[data-brand]')) slot.outerHTML = brand(slot.dataset.brand, { size: 30 });
 
 const mode = document.getElementById('mode');
 if (mode) themeCycle(mode);
@@ -37,6 +34,8 @@ for (const item of menu?.querySelectorAll('[data-lang]') ?? [])
 // Another page changed it: the showcase, around this one in miniature. (The theme follows on its own.)
 addEventListener('storage', (event) => {
 	if (event.key === 'xantoom-demo-lang') void show(initialLang());
+	if (event.key === 'xantoom-demo-app') document.documentElement.dataset.xTheme = event.newValue ?? 'xantoom';
+	if (event.key === 'xantoom-demo-app') document.documentElement.dataset.xTheme = event.newValue ?? 'xantoom';
 });
 if (window.top !== window) document.documentElement.style.scrollbarWidth = 'none';
 await show(initialLang());

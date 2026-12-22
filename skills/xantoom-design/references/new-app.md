@@ -1,7 +1,7 @@
 # A new app or site
 
-Each app keeps the signature and decides what is its own. First its row in [art-direction.md](art-direction.md): write it
-with the user, before any colour. Then its theme, here.
+Each app keeps the signature and decides what is its own. Its content and its layout come first, with the user
+([art-direction.md](art-direction.md)); then its theme, here, and its row in that file's table.
 
 ## 1. Reserve a hue
 

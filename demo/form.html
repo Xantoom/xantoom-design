@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-x-theme="xantoom">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
+		<title>New hike · Sentier</title>
+		<meta name="description" content="Something to create or edit: the few fields it needs, in the order one thinks of them.">
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
+		<script src="../dist/theme-head.js"></script>
+		<!-- Of the demo alone: the app's theme chosen on its home, and the French fetched with the page. -->
+		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
+		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/themes/all.css">
+		<style>
+			@layer x, demo;
+
+			@layer demo {
+				.form {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					gap: var(--x-space-10);
+					padding-block: var(--x-space-6) var(--x-space-16);
+				}
+
+				.form-pair {
+					display: grid;
+					grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+					gap: var(--x-space-6);
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a class="x-skip-link" href="#main">Skip to content</a>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4"/></symbol>
+			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-hike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3Z"/></symbol>
+			<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+			<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></symbol>
+			<symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+			<symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+			<symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+			<symbol id="i-grip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
+			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
+		</svg>
+		<header class="x-site-header">
+			<div class="x-container">
+				<a class="x-site-name" id="home" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+				<div data-end>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
+					<div class="x-menu" id="ui-lang" popover>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+					</div>
+					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
+						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
+						<svg data-v="system" aria-hidden="true"><use href="#i-system"/></svg>
+						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
+						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
+					</button>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="account" aria-haspopup="menu" aria-label="Account"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span></button>
+					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
+						<a class="x-menu-item" role="menuitem" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
+						<a class="x-menu-item" role="menuitem" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
+						<a class="x-menu-item" role="menuitem" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
+						<hr class="x-menu-separator">
+						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
+					</div>
+				</div>
+			</div>
+		</header>
+		<main class="x-container" data-width="narrow" id="main">
+			<form class="form" id="hike" novalidate>
+				<h1>New hike</h1>
+				<div class="x-field">
+					<label class="x-label" for="name">Name</label>
+					<input class="x-input" id="name" name="name" required autocomplete="off" aria-describedby="name-error">
+					<p class="x-error" id="name-error" hidden>Give the hike a name.</p>
+				</div>
+				<div class="form-pair">
+					<div class="x-field">
+						<label class="x-label" for="distance">Distance</label>
+						<div class="x-number" data-step="1"><span class="x-number-scrub" aria-hidden="true"><svg aria-hidden="true"><use href="#i-grip"/></svg></span><input id="distance" type="text" inputmode="decimal" role="spinbutton" aria-valuemin="1" aria-valuemax="200" aria-valuenow="12" value="12"><span class="x-number-unit">km</span><span class="x-number-steps" aria-hidden="true"><button type="button" tabindex="-1" data-step="up"></button><button type="button" tabindex="-1" data-step="down"></button></span></div>
+					</div>
+					<div class="x-field">
+						<label class="x-label" for="climb">Climb</label>
+						<div class="x-number" data-step="50"><span class="x-number-scrub" aria-hidden="true"><svg aria-hidden="true"><use href="#i-grip"/></svg></span><input id="climb" type="text" inputmode="decimal" role="spinbutton" aria-valuemin="0" aria-valuemax="5000" aria-valuenow="400" value="400"><span class="x-number-unit">m</span><span class="x-number-steps" aria-hidden="true"><button type="button" tabindex="-1" data-step="up"></button><button type="button" tabindex="-1" data-step="down"></button></span></div>
+					</div>
+				</div>
+				<div class="x-field">
+					<label class="x-label" for="notes">Notes</label>
+					<textarea class="x-input" id="notes" name="notes" rows="4" aria-describedby="notes-hint"></textarea>
+					<p class="x-hint" id="notes-hint">Where to park, where to find water, what to skip.</p>
+				</div>
+				<label class="x-dropzone"><svg aria-hidden="true"><use href="#i-upload"/></svg><strong>Drop photos here</strong><span>or click to choose</span><input type="file" accept="image/*" multiple></label>
+				<fieldset class="x-radios"><legend>Who can see it</legend>
+					<label><input type="radio" class="x-radio" name="who" checked><span>Only you</span></label>
+					<label><input type="radio" class="x-radio" name="who"><span>Your club</span><small>The 5 people you walk with.</small></label>
+					<label><input type="radio" class="x-radio" name="who"><span>Anyone with the link</span><small>Your name and photos show too.</small></label>
+				</fieldset>
+				<div class="x-cluster"><button class="x-button" data-variant="primary" type="submit">Add the hike</button><a class="x-button" data-variant="ghost" href="./gallery.html">Cancel</a></div>
+			</form>
+		</main>
+		<script type="module" src="./pages.js"></script>
+		<script type="module">
+			import { toast } from '../dist/xantoom.js';
+			import { dropzones, numbers } from '../dist/extras.js';
+			import { t } from './i18n.js';
+
+			numbers();
+			dropzones();
+			const name = document.getElementById('name');
+			const wrong = (yes) => {
+				document.getElementById('name-error').hidden = !yes;
+				name.setAttribute('aria-invalid', String(yes));
+			};
+			name.addEventListener('input', () => wrong(false));
+			document.getElementById('hike').addEventListener('submit', (event) => {
+				event.preventDefault();
+				if (name.value.trim()) toast(t('{name} is in your journal.', { name: name.value.trim() }), { tone: 'success', timeout: 5000 });
+				else {
+					wrong(true);
+					name.focus();
+				}
+			});
+			document.querySelector('.x-dropzone > input').addEventListener('change', ({ target }) => {
+				if (target.files.length > 0) toast(t('Ready: {names}', { names: [...target.files].map((file) => file.name).join(', ') }), { timeout: 5000 });
+			});
+		</script>
+	</body>
+</html>

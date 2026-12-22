@@ -1,5 +1,5 @@
 export { Button, IconButton, buttonProps, type ButtonProps, type ButtonSize, type ButtonVariant, type IconButtonProps } from './button.js';
-export { Avatar, BackToTop, Card, ErrorPage, Flag, Loading, StatusPage, Options, Spinner, LanguagesIcon, SystemIcon, ThemeCycle, Toaster, hueOf, type ErrorPageProps, type FlagCode, type Option } from './content.js';
+export { Avatar, Card, ErrorPage, Flag, Loading, StatusPage, Options, Spinner, LanguagesIcon, SystemIcon, ThemeCycle, Toaster, hueOf, type ErrorPageProps, type FlagCode, type Option } from './content.js';
 export { Brand } from './brand.js';
 export { Checks, FilePicker, NumberField, PasswordInput, Radios, SearchField, Slider, Switch, type NumberFieldProps, type RadioChoice } from './controls.js';
 export { ColorField, ColorPicker, Combobox, Select, SettingRow, Settings, type Choice, type SelectProps } from './pickers.js';

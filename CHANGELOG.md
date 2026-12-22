@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.33.0
+
+The showcase is the pages every app ends up needing, not the apps' own.
+
+Added:
+
+- Neutral page types in the demo, all for one made-up hiking journal: front page, plans, article, news, sign in, first day,
+  gallery, table, detail, form, overview, members, settings, not found, offline. The home shows them in the theme of any app.
+- Lint `retired` finds the names removed below.
+
+Changed:
+
+- The catalogue shows each component once, a row each, by what it is for.
+- The skill starts from an app's existing page: the page types are for a page it does not have yet.
+
+Fixed:
+
+- A list in an `x-stack` no longer adds the browser's margins to the gap.
+- On a narrow phone, a site's name gives way to any worded button of the bar, not only the primary one: it was cut.
+- A heading reached by a link no longer touches the bar above it.
+- The picture of an `x-figure` has rounded corners, like every other.
+
+Removed, as no app used them: `x-chat`, `x-shell`, `x-split`, `x-grid`, `x-state`, `x-file`, `x-card-link` (with the card's
+`data-interactive`), `x-mono`, `x-scrollbar-none`, `x-surface`, `x-raised`, and React's `BackToTop` (`x-to-top` stays). The
+apps' pages and the font menu leave the demo.
+
+**In apps:** Nothing to change for the apps of today; a negative margin that made up for a list's own in an `x-stack` can go. If one of the removed names is found by the lint, its message says what
+to write instead.
+
 ## 0.32.1
 
 Fixed:

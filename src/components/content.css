@@ -10,45 +10,8 @@
 	border-radius: var(--x-radius-md);
 	background-color: var(--_ground, var(--x-raised));
 
-	/*
-	 * A whole-card link: <article class="x-card" data-interactive> … <a class="x-card-link" href>Title</a>
-	 * Hovered, its edge firms up and its ground shifts a shade: nothing moves, so a grid of cards stays still.
-	 */
-	&[data-interactive] {
-		position: relative;
-		transition-property: border-color, background-color;
-		transition-duration: var(--x-duration-fast);
-		transition-timing-function: var(--x-ease-out);
-
-		&:hover {
-			border-color: color-mix(in oklab, var(--x-fg) 30%, var(--x-line));
-			background-color: color-mix(in oklab, var(--x-fg) 3%, var(--_ground, var(--x-raised)));
-		}
-
-		&:has(.x-card-link:focus-visible) {
-			outline: var(--x-ring);
-			outline-offset: 2px;
-		}
-	}
-
 	&[data-variant="flat"] {
 		--_ground: var(--x-surface);
-	}
-}
-
-.x-card-link {
-	color: inherit;
-	text-decoration: none;
-
-	&::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
-	}
-
-	&:focus-visible {
-		outline: none;
 	}
 }
 
@@ -507,31 +470,6 @@
 	}
 }
 
-/*
- * A state is an icon and a word; colour only where it needs attention (recording, an error).
- * <span class="x-state" data-tone="danger"><svg aria-hidden>…</svg>Recording</span>   Live: <span class="x-live">Live</span>
- */
-.x-state {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--x-space-1-5);
-	color: var(--x-fg-muted);
-	font-size: var(--x-text-md);
-
-	& > svg {
-		inline-size: 1rem;
-		block-size: 1rem;
-	}
-
-	&[data-tone="danger"] {
-		color: var(--x-danger);
-	}
-
-	&[data-tone="success"] > svg {
-		color: var(--x-success);
-	}
-}
-
 .x-live {
 	display: inline-flex;
 	align-items: center;
@@ -728,6 +666,10 @@
 	& :is(img, svg, video) {
 		inline-size: 100%;
 		block-size: auto;
+	}
+
+	& > :is(img, video) {
+		border-radius: var(--x-radius-md);
 	}
 
 	& > figcaption {

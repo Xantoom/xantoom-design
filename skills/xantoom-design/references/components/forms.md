@@ -36,7 +36,7 @@
   <!-- x-range: a thin track filled from --_low to --_high, or --x-range-track (a gradient) in its place -->
 <div class="x-password"><input class="x-input" type="password"><button class="x-button" data-variant="ghost" data-icon
   data-size="sm" aria-pressed="false" aria-label="Show the password">…</button></div>
-<input type="file" class="x-file">  <fieldset class="x-fieldset"><legend>…</legend>…</fieldset>
+<fieldset class="x-fieldset"><legend>…</legend>…</fieldset>
 <div class="x-number" data-step="1"><span class="x-number-scrub" aria-hidden="true"><svg>…</svg></span>
   <input id="…" type="text" inputmode="decimal" role="spinbutton" aria-valuemin="1" aria-valuemax="500" aria-valuenow="20">
   <span class="x-number-unit">GB</span><span class="x-number-steps" aria-hidden="true">

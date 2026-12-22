@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en" data-x-theme="vixely">
+<html lang="en" data-x-theme="xantoom">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="color-scheme" content="light dark">
 		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
 		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
-		<title>Sign in · Vixely</title>
-		<meta name="description" content="A sign-in page: one title, the ways in, and what the account is for.">
+		<title>Sign in · Sentier</title>
+		<meta name="description" content="One narrow column: the quick ways in first, then an email and its code.">
 		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
 		<script src="../dist/theme-head.js"></script>
-		<!-- A French visitor fetches the French with the page, not after it. -->
-		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<!-- Of the demo alone: the app's theme chosen on its home, and the French fetched with the page. -->
+		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
 		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
 		<link rel="stylesheet" href="../dist/components/site.css">
@@ -20,19 +20,22 @@
 			@layer x, demo;
 
 			@layer demo {
-
-				/* One narrow column in the middle of the screen, a little above its centre. */
+				/* One narrow column, a little above the middle of the screen. */
 				.sign-in-page {
 					display: grid;
 					place-items: center;
-					min-block-size: calc(100dvh - 12rem);
-					padding-block: var(--x-space-10) var(--x-space-16);
+					min-block-size: calc(100dvh - 10rem);
+					padding-block: var(--x-space-10);
 				}
 
 				.sign-in {
 					display: grid;
 					gap: var(--x-space-6);
 					inline-size: min(100%, 24rem);
+
+					&[hidden] {
+						display: none;
+					}
 				}
 			}
 		</style>
@@ -44,16 +47,16 @@
 			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
 			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
 			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
-			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+			<symbol id="i-hike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3Z"/></symbol>
 			<symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
-			<symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4M9 18c-4.51 2-5-2-7-2"/></symbol>
-			<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+			<symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
 		</svg>
 		<header class="x-site-header">
 			<div class="x-container">
-				<a class="x-site-name" href="#main"><span data-brand="vixely"></span><span translate="no">Vixely</span></a>
+				<a class="x-site-name" id="home" href="./home.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
 				<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
 					<div class="x-menu" id="ui-lang" popover>
@@ -70,35 +73,63 @@
 			</div>
 		</header>
 		<main class="x-container sign-in-page" id="main">
-			<div class="sign-in">
-				<div class="x-stack" data-gap="2">
-					<h1>Sign in to Vixely</h1>
-					<p class="x-muted">Your videos never leave this device. The account keeps your presets and subtitle styles the same on every computer.</p>
-				</div>
+			<div class="sign-in" id="step-email">
+				<h1>Sign in to Sentier</h1>
 				<div class="x-stack" data-gap="2">
 					<button class="x-button" data-block type="button"><svg aria-hidden="true"><use href="#i-key"/></svg>Continue with a passkey</button>
 					<button class="x-button" data-block type="button"><svg aria-hidden="true"><use href="#i-github"/></svg>Continue with GitHub</button>
 				</div>
-				<form class="x-stack" data-gap="3" action="#main">
+				<form class="x-stack" data-gap="3" id="ask">
 					<div class="x-field">
 						<label class="x-label" for="email">Email</label>
-						<input class="x-input" id="email" type="email" autocomplete="email webauthn" required aria-describedby="email-hint">
-						<p class="x-hint" id="email-hint">We send a link that signs you in. No password.</p>
+						<input class="x-input" id="email" name="email" type="email" autocomplete="email webauthn" spellcheck="false" autocapitalize="none" required aria-describedby="email-hint">
+						<p class="x-hint" id="email-hint">We send you a code. No password, and a new account if you have none.</p>
 					</div>
-					<button class="x-button" data-variant="primary" data-block type="submit"><svg aria-hidden="true"><use href="#i-mail"/></svg>Send the link</button>
+					<button class="x-button" data-variant="primary" data-block type="submit">Send the code</button>
 				</form>
-				<p class="x-muted">No account yet? The link creates one.</p>
+			</div>
+			<div class="sign-in" id="step-code" hidden>
+				<div class="x-stack" data-gap="2"><h1>Enter the code</h1><p class="x-muted">Sent to <strong id="address" translate="no"></strong>. It works for ten minutes.</p></div>
+				<form class="x-stack" data-gap="3" id="enter">
+					<div class="x-field">
+						<label class="x-label" for="code">Six-digit code</label>
+						<input class="x-input x-tabular" id="code" name="code" data-size="lg" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required aria-describedby="code-hint code-error">
+						<p class="x-hint" id="code-hint">Nothing after a minute? Look in the spam folder.</p>
+						<p class="x-error" id="code-error" hidden>This code needs six digits.</p>
+					</div>
+					<button class="x-button" data-variant="primary" data-block type="submit">Sign in</button>
+				</form>
+				<button class="x-button" data-variant="ghost" type="button" id="back"><svg aria-hidden="true"><use href="#i-back"/></svg>Use another email</button>
 			</div>
 		</main>
-		<footer class="x-site-footer" data-line>
-			<div class="x-container">
-				<nav aria-label="Showcase">
-					<a href="./">All the pages</a>
-					<a href="./components.html">Every component</a>
-				</nav>
-			</div>
-		</footer>
-		<a class="x-to-top" href="#" aria-label="Back to top" data-tip="Back to top"></a>
 		<script type="module" src="./pages.js"></script>
+		<script type="module">
+			const $ = (id) => document.getElementById(id);
+			function step(name) {
+				$('step-email').hidden = name !== 'email';
+				$('step-code').hidden = name !== 'code';
+				$(name).focus();
+			}
+			$('ask').addEventListener('submit', (event) => {
+				event.preventDefault();
+				$('address').textContent = $('email').value;
+				step('code');
+			});
+			$('back').addEventListener('click', () => step('email'));
+			const wrong = (yes) => {
+				$('code-error').hidden = !yes;
+				$('code').setAttribute('aria-invalid', String(yes));
+			};
+			$('enter').noValidate = true;
+			$('enter').addEventListener('submit', (event) => {
+				event.preventDefault();
+				if ($('code').validity.valid) location.href = $('home').href;
+				else {
+					wrong(true);
+					$('code').focus();
+				}
+			});
+			$('code').addEventListener('input', () => wrong(false));
+		</script>
 	</body>
 </html>

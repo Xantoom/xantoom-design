@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" data-x-theme="xantoom">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
+		<title>Outings · Sentier</title>
+		<meta name="description" content="Things one compares rather than recognises: a table that sorts, filters, selects and acts on several at once.">
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
+		<script src="../dist/theme-head.js"></script>
+		<!-- Of the demo alone: the app's theme chosen on its home, and the French fetched with the page. -->
+		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
+		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/components/library.css">
+		<link rel="stylesheet" href="../dist/themes/all.css">
+		<style>
+			@layer x, demo;
+
+			@layer demo {
+				.table-page {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					align-content: start;
+					gap: var(--x-space-6);
+					min-block-size: calc(100dvh - 4rem);
+					padding-block: var(--x-space-6) var(--x-space-16);
+
+					& [hidden] {
+						display: none;
+					}
+
+					& :is(th, td):first-child {
+						inline-size: 1px;
+						font-size: inherit;
+						padding-inline-end: 0;
+					}
+
+					/* The row's name leads to it, in the text's own colour. */
+					& tbody th {
+						background: none;
+						color: var(--x-fg);
+						font-size: inherit;
+						font-weight: var(--x-weight-medium);
+
+						& > a {
+							color: inherit;
+							text-decoration: none;
+
+							&:hover {
+								color: var(--x-accent);
+							}
+						}
+					}
+
+					/* A head sorts its column; an arrow says which one does, and which way. */
+					& thead button {
+						padding: 0;
+						border: 0;
+						background: none;
+						color: inherit;
+						font: inherit;
+
+						&:hover {
+							color: var(--x-fg);
+						}
+					}
+
+					& [aria-sort] button {
+						color: var(--x-fg);
+						font-weight: var(--x-weight-medium);
+					}
+
+					& [aria-sort="ascending"] button::after {
+						content: " ↑";
+					}
+
+					& [aria-sort="descending"] button::after {
+						content: " ↓";
+					}
+
+					& time {
+						white-space: nowrap;
+					}
+
+					/* On a phone, what one compares first stays, and a long name takes two lines: nothing scrolls sideways. */
+					@media (width < 44rem) {
+						& [data-extra] {
+							display: none;
+						}
+
+						& th[scope="row"] {
+							white-space: normal;
+						}
+
+						& :is(th, td) {
+							padding-inline: var(--x-space-2);
+						}
+					}
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a class="x-skip-link" href="#main">Skip to content</a>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4"/></symbol>
+			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+			<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+			<symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M7 12h10M10 18h4"/></symbol>
+			<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+			<symbol id="i-hike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3Z"/></symbol>
+			<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+			<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></symbol>
+			<symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+			<symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+			<symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
+			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
+		</svg>
+		<header class="x-site-header">
+			<div class="x-container">
+				<a class="x-site-name" id="home" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+				<div data-end>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
+					<div class="x-menu" id="ui-lang" popover>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+					</div>
+					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
+						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
+						<svg data-v="system" aria-hidden="true"><use href="#i-system"/></svg>
+						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
+						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
+					</button>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="account" aria-haspopup="menu" aria-label="Account"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span></button>
+					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
+						<a class="x-menu-item" role="menuitem" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
+						<a class="x-menu-item" role="menuitem" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
+						<a class="x-menu-item" role="menuitem" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
+						<hr class="x-menu-separator">
+						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
+					</div>
+				</div>
+			</div>
+		</header>
+		<main class="x-container table-page" id="main">
+			<header class="x-list-head">
+				<div class="x-list-row" id="head">
+					<h1 id="count" aria-live="polite">10 outings</h1>
+					<div data-chips id="chips"></div>
+					<div data-end>
+						<div class="x-search" data-fold><svg aria-hidden="true"><use href="#i-search"/></svg><input class="x-input" type="search" id="by-name" placeholder="Name" aria-label="Find by name" autocomplete="off"></div>
+						<button class="x-button" data-variant="ghost" type="button" popovertarget="months" id="month-button" aria-haspopup="menu" aria-label="Month"><svg aria-hidden="true"><use href="#i-filter"/></svg><span>Month</span></button>
+						<div class="x-menu" id="months" popover role="menu" aria-label="Month">
+							<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="true" data-month="">Every month</button>
+							<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false" data-month="2026-12">December</button>
+							<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false" data-month="2026-11">November</button>
+							<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false" data-month="2026-10">October</button>
+						</div>
+					</div>
+				</div>
+				<div class="x-list-row" id="selection" hidden>
+					<h2 id="selected" aria-live="polite">1 selected</h2>
+					<div data-chips><button class="x-button" data-variant="ghost" type="button" id="unselect">Select none</button></div>
+					<div data-end>
+						<button class="x-button" type="button" id="export" aria-label="Export"><svg aria-hidden="true"><use href="#i-download"/></svg><span>Export</span></button>
+						<button class="x-button" data-variant="danger" type="button" command="show-modal" commandfor="remove" aria-label="Delete…"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>Delete…</span></button>
+					</div>
+				</div>
+			</header>
+			<div class="x-table-scroll" id="frame" role="region" aria-label="Outings" tabindex="0">
+				<table class="x-table">
+					<thead><tr><th scope="col"><input type="checkbox" class="x-checkbox" id="every" aria-label="Select every outing"></th><th scope="col" data-key="name"><button type="button">Hike</button></th><th scope="col" data-key="date" aria-sort="descending"><button type="button">Date</button></th><th scope="col" data-numeric data-key="km"><button type="button">Distance</button></th><th scope="col" data-numeric data-extra data-key="climb"><button type="button">Climb</button></th><th scope="col" data-numeric data-extra data-key="time"><button type="button">Time</button></th></tr></thead>
+					<tbody id="rows">
+							<tr data-name="Crêtes au couchant" data-date="2026-12-21" data-km="17" data-climb="820" data-time="370">
+								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+								<th scope="row"><a href="./detail.html" translate="no">Crêtes au couchant</a></th>
+								<td><time datetime="2026-12-21">2026-12-21</time></td>
+								<td data-numeric>17 km</td>
+								<td data-numeric data-extra>820 m</td>
+								<td data-numeric data-extra>6:10</td>
+							</tr>
+							<tr data-name="Remparts de Vale" data-date="2026-12-19" data-km="4" data-climb="60" data-time="80">
+								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+								<th scope="row"><a href="./detail.html" translate="no">Remparts de Vale</a></th>
+								<td><time datetime="2026-12-19">2026-12-19</time></td>
+								<td data-numeric>4 km</td>
+								<td data-numeric data-extra>60 m</td>
+								<td data-numeric data-extra>1:20</td>
+							</tr>
+							<tr data-name="Forêt de Brume" data-date="2026-12-17" data-km="12" data-climb="310" data-time="220">
+								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+								<th scope="row"><a href="./detail.html" translate="no">Forêt de Brume</a></th>
+								<td><time datetime="2026-12-17">2026-12-17</time></td>
+								<td data-numeric>12 km</td>
+								<td data-numeric data-extra>310 m</td>
+								<td data-numeric data-extra>3:40</td>
+							</tr>
+							<tr data-name="Baie des Phoques" data-date="2026-12-12" data-km="8" data-climb="90" data-time="130">
+								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+								<th scope="row"><a href="./detail.html" translate="no">Baie des Phoques</a></th>
+								<td><time datetime="2026-12-12">2026-12-12</time></td>
+								<td data-numeric>8 km</td>
+								<td data-numeric data-extra>90 m</td>
+								<td data-numeric data-extra>2:10</td>
+							</tr>
+							<tr data-name="Remparts de Vale" data-date="2026-12-06" data-km="4" data-climb="60" data-time="75">
+								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+								<th scope="row"><a href="./detail.html" translate="no">Remparts de Vale</a></th>
+								<td><time datetime="2026-12-06">2026-12-06</time></td>
+								<td data-numeric>4 km</td>
+								<td data-numeric data-extra>60 m</td>
+								<td data-numeric data-extra>1:15</td>
+							</tr>
+							<tr data-name="Dunes de l’Est" data-date="2026-11-28" data-km="6" data-climb="140" data-time="140">
+								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+								<th scope="row"><a href="./detail.html" translate="no">Dunes de l’Est</a></th>
+								<td><time datetime="2026-11-28">2026-11-28</time></td>
+								<td data-numeric>6 km</td>
+								<td data-numeric data-extra>140 m</td>
+								<td data-numeric data-extra>2:20</td>
+							</tr>
+							<tr data-name="Cratère d’Orn" data-date="2026-11-11" data-km="11" data-climb="700" data-time="310">
+								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+								<th scope="row"><a href="./detail.html" translate="no">Cratère d’Orn</a></th>
+								<td><time datetime="2026-11-11">2026-11-11</time></td>
+								<td data-numeric>11 km</td>
+								<td data-numeric data-extra>700 m</td>
+								<td data-numeric data-extra>5:10</td>
+							</tr>
+							<tr data-name="Lac de la Lune" data-date="2026-10-21" data-km="9" data-climb="240" data-time="175">
+								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+								<th scope="row"><a href="./detail.html" translate="no">Lac de la Lune</a></th>
+								<td><time datetime="2026-10-21">2026-10-21</time></td>
+								<td data-numeric>9 km</td>
+								<td data-numeric data-extra>240 m</td>
+								<td data-numeric data-extra>2:55</td>
+							</tr>
+							<tr data-name="Col du Loup" data-date="2026-10-03" data-km="14" data-climb="960" data-time="330">
+								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+								<th scope="row"><a href="./detail.html" translate="no">Col du Loup</a></th>
+								<td><time datetime="2026-10-03">2026-10-03</time></td>
+								<td data-numeric>14 km</td>
+								<td data-numeric data-extra>960 m</td>
+								<td data-numeric data-extra>5:30</td>
+							</tr>
+							<tr data-name="Sous-bois du Grand Chêne" data-date="2026-08-24" data-km="7" data-climb="120" data-time="125">
+								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+								<th scope="row"><a href="./detail.html" translate="no">Sous-bois du Grand Chêne</a></th>
+								<td><time datetime="2026-08-24">2026-08-24</time></td>
+								<td data-numeric>7 km</td>
+								<td data-numeric data-extra>120 m</td>
+								<td data-numeric data-extra>2:05</td>
+							</tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="x-empty" id="none" hidden><h2>No outing matches.</h2><button class="x-button" type="button" id="all">Show them all</button></div>
+			<dialog class="x-dialog" id="remove" role="alertdialog" aria-labelledby="remove-title" aria-describedby="remove-text" closedby="any">
+				<div class="x-dialog-head"><h2 id="remove-title">Delete the selection?</h2></div>
+				<div class="x-dialog-body"><p id="remove-text">The outings go, and your totals change. The hikes themselves stay.</p></div>
+				<div class="x-dialog-actions">
+					<button class="x-button" type="button" command="close" commandfor="remove">Cancel</button>
+					<button class="x-button" data-variant="danger" type="button" command="close" commandfor="remove" id="remove-confirm">Delete</button>
+				</div>
+			</dialog>
+		</main>
+		<script type="module" src="./pages.js"></script>
+		<script type="module">
+			import { closeTopLayer, toast } from '../dist/xantoom.js';
+			import { currentLang, onLang, t } from './i18n.js';
+
+			const $ = (id) => document.getElementById(id);
+			const body = $('rows');
+			let rows = [...body.children];
+			let month = '';
+			let sort = { key: 'date', down: true };
+			const box = (row) => row.querySelector('input');
+			const shown = () => [...body.children];
+			const picked = () => shown().filter((row) => box(row).checked);
+
+			function show() {
+				const text = $('by-name').value.trim().toLowerCase();
+				const found = rows.filter((row) => row.dataset.name.toLowerCase().includes(text) && row.dataset.date.startsWith(month));
+				found.sort((a, b) => a.dataset[sort.key].localeCompare(b.dataset[sort.key], undefined, { numeric: true }) * (sort.down ? -1 : 1));
+				body.replaceChildren(...found);
+				$('frame').hidden = found.length === 0;
+				$('none').hidden = found.length > 0;
+				$('count').textContent = t(found.length === 1 ? '{count} outing' : '{count} outings', { count: found.length });
+				for (const head of document.querySelectorAll('[data-key]'))
+					if (head.dataset.key === sort.key) head.setAttribute('aria-sort', sort.down ? 'descending' : 'ascending');
+					else head.removeAttribute('aria-sort');
+				for (const item of document.querySelectorAll('[data-month]')) item.setAttribute('aria-checked', String(item.dataset.month === month));
+				$('chips').replaceChildren(...(month ? [chip()] : []));
+				const date = new Intl.DateTimeFormat(currentLang(), { day: 'numeric', month: 'short', timeZone: 'UTC' });
+				for (const time of body.querySelectorAll('time')) time.textContent = date.format(new Date(time.dateTime));
+				select();
+			}
+			function chip() {
+				const name = document.querySelector(`[data-month="${month}"]`).textContent;
+				const element = Object.assign(document.createElement('span'), { className: 'x-chip', textContent: name });
+				const cross = Object.assign(document.createElement('button'), { type: 'button', innerHTML: '<svg aria-hidden="true"><use href="#i-x"/></svg>' });
+				cross.setAttribute('aria-label', t('Remove the filter {name}', { name }));
+				cross.addEventListener('click', () => {
+					month = '';
+					show();
+					$('month-button').focus({ preventScroll: true });
+				});
+				element.append(cross);
+				return element;
+			}
+			/** Something selected: what can be done with it takes the place of the head, so nothing moves. */
+			function select() {
+				const count = picked().length;
+				for (const row of shown()) row.setAttribute('aria-selected', String(box(row).checked));
+				$('head').hidden = count > 0;
+				$('selection').hidden = count === 0;
+				$('selected').textContent = t('{count} selected', { count });
+				$('every').checked = count > 0 && count === shown().length;
+				$('every').indeterminate = count > 0 && count < shown().length;
+			}
+			const none = () => {
+				for (const row of rows) box(row).checked = false;
+				select();
+			};
+
+			body.addEventListener('change', select);
+			$('every').addEventListener('change', (event) => {
+				for (const row of shown()) box(row).checked = event.target.checked;
+				select();
+			});
+			$('unselect').addEventListener('click', none);
+			for (const head of document.querySelectorAll('[data-key]'))
+				head.firstElementChild.addEventListener('click', () => {
+					const { key } = head.dataset;
+					sort = { key, down: sort.key === key ? !sort.down : key !== 'name' };
+					show();
+				});
+			for (const item of document.querySelectorAll('[data-month]'))
+				item.addEventListener('click', () => {
+					month = item.dataset.month;
+					void closeTopLayer($('months'));
+					show();
+				});
+			$('by-name').addEventListener('input', show);
+			$('all').addEventListener('click', () => {
+				month = '';
+				$('by-name').value = '';
+				show();
+			});
+			$('export').addEventListener('click', () => {
+				toast(t('{count} exported.', { count: picked().length }), { tone: 'success', timeout: 4000 });
+				none();
+			});
+			$('remove-confirm').addEventListener('click', () => {
+				const gone = new Set(picked());
+				rows = rows.filter((row) => !gone.has(row));
+				none();
+				show();
+				toast(t('{count} deleted.', { count: gone.size }), { timeout: 4000 });
+			});
+			onLang(show);
+			show();
+		</script>
+	</body>
+</html>

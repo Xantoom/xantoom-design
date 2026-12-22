@@ -5,8 +5,8 @@
 **Look at**: a phone (360 px), a laptop, a 4K window; light and dark; French and English; hover and keyboard focus; menus
 open. Then the page with nothing, with one item, with far too many, with a 60-character name, and while something fails.
 
-**Beside its model**: put it next to the page of [pages.md](pages.md) it starts from. Is it as calm? What does it have
-more, and who asked for it?
+**Beside what it was**: an existing page next to its published version, a new one next to its model in [pages.md](pages.md).
+Is it as calm? What does it have more, or less, and who asked for it?
 
 1. Cover the logo. What says which app this is?
 2. What does the eye reach first, and is it what the person came for?

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-x-theme="xantoom">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
+		<title>A journal for the hikes you walk · Sentier</title>
+		<meta name="description" content="The front page of a product: what it is in one sentence, the product itself, one action.">
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
+		<script src="../dist/theme-head.js"></script>
+		<!-- Of the demo alone: the app's theme chosen on its home, and the French fetched with the page. -->
+		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
+		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/components/library.css">
+		<link rel="stylesheet" href="../dist/themes/all.css">
+		<style>
+			@layer x, demo;
+
+			@layer demo {
+				.home {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					gap: clamp(var(--x-space-16), 9vw, 8rem);
+					padding-block: clamp(var(--x-space-10), 6vw, 6rem) var(--x-space-16);
+				}
+
+				.home-head {
+					display: grid;
+					gap: var(--x-space-6);
+
+					& > h1 {
+						max-inline-size: 20ch;
+						font-size: var(--x-text-display);
+						line-height: var(--x-leading-tight);
+					}
+
+					& > p {
+						max-inline-size: 48ch;
+						color: var(--x-fg-muted);
+						font-size: var(--x-text-lg);
+					}
+				}
+
+				/* The picture belongs to the sentence above it. */
+				.home-picture {
+					margin-block-start: calc(var(--x-space-10) - clamp(var(--x-space-16), 9vw, 8rem));
+
+					& > img {
+						display: block;
+						inline-size: 100%;
+						block-size: clamp(14rem, 38vw, 32rem);
+						border-radius: var(--x-radius-lg);
+						object-fit: cover;
+						object-position: 50% 80%;
+					}
+				}
+
+				/* The words, then what they speak of beside them. */
+				.home-part {
+					display: grid;
+					gap: var(--x-space-10) var(--x-space-16);
+					align-items: center;
+
+					@media (width >= 60rem) {
+						grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+					}
+
+					& h2 {
+						font-size: var(--x-text-3xl);
+						line-height: var(--x-leading-tight);
+					}
+				}
+
+				/* Always the three side by side, or one under the other: never one left alone. */
+				.home-cards {
+					grid-template-columns: minmax(0, 1fr);
+
+					@media (width >= 40rem) {
+						grid-template-columns: repeat(3, minmax(0, 1fr));
+					}
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a class="x-skip-link" href="#main">Skip to content</a>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4"/></symbol>
+			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-hike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3Z"/></symbol>
+			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
+			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
+		</svg>
+		<header class="x-site-header">
+			<div class="x-container">
+				<a class="x-site-name" id="home" href="./home.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+				<nav aria-label="Main">
+					<a class="x-navlink" href="./home.html" aria-current="page">What it does</a>
+					<a class="x-navlink" href="./pricing.html">Plans</a>
+					<a class="x-navlink" href="./article.html">Journal</a>
+				</nav>
+				<div data-end>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
+					<div class="x-menu" id="ui-lang" popover>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+					</div>
+					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
+						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
+						<svg data-v="system" aria-hidden="true"><use href="#i-system"/></svg>
+						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
+						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
+					</button>
+					<button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="nav" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+					<div class="x-menu" id="nav" popover>
+						<a class="x-menu-item" href="./home.html" aria-current="page">What it does</a>
+						<a class="x-menu-item" href="./pricing.html">Plans</a>
+						<a class="x-menu-item" href="./article.html">Journal</a>
+					</div>
+					<a class="x-button" href="./gallery.html">Open Sentier</a>
+				</div>
+			</div>
+		</header>
+		<main class="home" id="main">
+			<section class="x-container home-head">
+				<h1>Every hike you walk, in one place</h1>
+				<p>Keep the route, the photos and the notes of each outing. Find the right one again when the weather is good.</p>
+				<div class="x-cluster"><a class="x-button" data-variant="primary" data-size="lg" href="./first-use.html">Start a journal</a><a class="x-button" data-size="lg" href="./gallery.html">See an example</a></div>
+			</section>
+			<div class="x-container home-picture"><img src="./pictures/peaks-large.webp" alt="Snowy peaks above a line of fir trees"></div>
+			<section class="x-container home-part" aria-labelledby="keep">
+				<div class="x-stack">
+					<h2 id="keep">Add a hike once, walk it for years</h2>
+					<p class="x-muted">Drop the file of your watch or type a name. Sentier fills in the distance, the climb and the time, and adds up every outing.</p>
+				</div>
+				<ul class="x-gallery home-cards">
+					<li class="x-picture-card"><div class="x-picture"><img src="./pictures/sea.webp" alt="" loading="lazy" decoding="async"><span class="x-mark" data-corner="end">8 km</span></div><div class="x-picture-words"><h3><a href="./detail.html" translate="no">Baie des Phoques</a></h3><p>Walked 9 days ago</p></div></li>
+					<li class="x-picture-card"><div class="x-picture"><img src="./pictures/dusk.webp" alt="" loading="lazy" decoding="async"><span class="x-mark" data-corner="end">17 km</span></div><div class="x-picture-words"><h3><a href="./detail.html" translate="no">Crêtes au couchant</a></h3><p>Walked yesterday</p></div></li>
+					<li class="x-picture-card"><div class="x-picture"><img src="./pictures/forest.webp" alt="" loading="lazy" decoding="async"><span class="x-mark" data-corner="end">12 km</span></div><div class="x-picture-words"><h3><a href="./detail.html" translate="no">Forêt de Brume</a></h3><p>Walked 4 days ago</p></div></li>
+				</ul>
+			</section>
+			<section class="x-container home-part" aria-labelledby="yours">
+				<div class="x-stack">
+					<h2 id="yours">Yours, and only yours</h2>
+					<p class="x-muted">Nobody sees a hike until you share it.</p>
+				</div>
+				<dl class="x-list">
+					<div><dt>Private</dt><dd>Every hike, until you say otherwise</dd></div>
+					<div><dt>Offline</dt><dd>Maps and routes stay on your phone</dd></div>
+					<div><dt>Export</dt><dd>GPX and photos, at any time</dd></div>
+				</dl>
+			</section>
+		</main>
+		<footer class="x-site-footer">
+			<div class="x-container">
+				<div><strong translate="no">Sentier</strong><p>A journal for the hikes you walk.</p></div>
+				<nav aria-label="Product"><h2>Product</h2><a href="./home.html">What it does</a><a href="./pricing.html">Plans</a><a href="./first-use.html">Start a journal</a></nav>
+				<nav aria-label="Read"><h2>Read</h2><a href="./article.html">Journal</a><a href="./article.html">Release notes</a></nav>
+				<nav aria-label="Legal"><h2>Legal</h2><a href="./article.html">Privacy</a><a href="./article.html">Terms</a></nav>
+			</div>
+		</footer>
+		<script type="module" src="./pages.js"></script>
+	</body>
+</html>

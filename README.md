@@ -36,7 +36,7 @@ phone, in light and dark, French and English; then
 The CSS and the skill install apart; either works without the other.
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.32.1    # CSS, script, React components and tokens, in a project
+bun add github:Xantoom/xantoom-design#v0.33.0    # CSS, script, React components and tokens, in a project
 bunx github:Xantoom/xantoom-design skill          # the agent skill, once per machine (~/.claude/skills, ~/.agents/skills)
 ```
 

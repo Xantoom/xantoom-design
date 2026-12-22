@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-x-theme="xantoom">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
+		<title>Crêtes au couchant · Sentier</title>
+		<meta name="description" content="One thing and everything about it: its picture, its name, one action, its facts, what it holds.">
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
+		<script src="../dist/theme-head.js"></script>
+		<!-- Of the demo alone: the app's theme chosen on its home, and the French fetched with the page. -->
+		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
+		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/components/library.css">
+		<link rel="stylesheet" href="../dist/themes/all.css">
+		<style>
+			@layer x, demo;
+
+			@layer demo {
+				.detail {
+					--x-picture-ratio: 1.6;
+
+					display: grid;
+					gap: var(--x-space-16);
+					padding-block: var(--x-space-6) var(--x-space-16);
+				}
+
+				.detail-picture {
+					display: block;
+					inline-size: 100%;
+					block-size: clamp(12rem, 32vw, 26rem);
+					border-radius: var(--x-radius-lg);
+					object-fit: cover;
+				}
+
+				.detail-title {
+					display: flex;
+					flex-wrap: wrap;
+					align-items: center;
+					justify-content: space-between;
+					gap: var(--x-space-4);
+					margin-block-start: var(--x-space-6);
+				}
+
+				/* The text, and the facts beside it once there is room. */
+				.detail-body {
+					display: grid;
+					grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+					gap: var(--x-space-10) var(--x-space-16);
+					align-items: start;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a class="x-skip-link" href="#main">Skip to content</a>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4"/></symbol>
+			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></symbol>
+			<symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l14 9-14 9Z" fill="currentColor"/></symbol>
+			<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+			<symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+			<symbol id="i-hike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3Z"/></symbol>
+			<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+			<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></symbol>
+			<symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+			<symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+			<symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+			<symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8M1 3h22v5H1ZM10 12h4"/></symbol>
+			<symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
+			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
+		</svg>
+		<header class="x-site-header">
+			<div class="x-container">
+				<a class="x-site-name" id="home" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+				<div data-end>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
+					<div class="x-menu" id="ui-lang" popover>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+					</div>
+					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
+						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
+						<svg data-v="system" aria-hidden="true"><use href="#i-system"/></svg>
+						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
+						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
+					</button>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="account" aria-haspopup="menu" aria-label="Account"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span></button>
+					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
+						<a class="x-menu-item" role="menuitem" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
+						<a class="x-menu-item" role="menuitem" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
+						<a class="x-menu-item" role="menuitem" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
+						<hr class="x-menu-separator">
+						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
+					</div>
+				</div>
+			</div>
+		</header>
+		<main class="x-container detail" id="main">
+			<header>
+				<img class="detail-picture" src="./pictures/dusk-large.webp" alt="">
+				<div class="detail-title">
+					<h1 translate="no">Crêtes au couchant</h1>
+					<div class="x-cluster" data-gap="2">
+						<a class="x-button" data-variant="primary" href="#main"><svg aria-hidden="true"><use href="#i-play"/></svg>Start the hike</a>
+						<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="more" aria-haspopup="menu" aria-label="More" data-tip="More"><svg aria-hidden="true"><use href="#i-more"/></svg></button>
+						<div class="x-menu" id="more" popover role="menu" aria-label="More">
+							<button class="x-menu-item" type="button" role="menuitem"><svg aria-hidden="true"><use href="#i-share"/></svg><span>Share</span></button>
+							<button class="x-menu-item" type="button" role="menuitem"><svg aria-hidden="true"><use href="#i-download"/></svg><span>Download the route</span><span data-detail>GPX</span></button>
+							<button class="x-menu-item" type="button" role="menuitem"><svg aria-hidden="true"><use href="#i-archive"/></svg><span>Archive</span></button>
+							<hr class="x-menu-separator">
+							<button class="x-menu-item" data-tone="danger" type="button" role="menuitem" command="show-modal" commandfor="remove"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>Delete…</span></button>
+						</div>
+					</div>
+				</div>
+			</header>
+			<div class="detail-body">
+				<div class="x-prose x-stack">
+					<p>Leave from the chapel in the early afternoon and follow the ridge westwards. The path never goes far down, so the whole valley stays in view.</p>
+					<p>The last hour is the one to come for. Keep a lamp for the way back: the forest is dark long before the sky is.</p>
+				</div>
+				<dl class="x-dl" data-layout="row">
+					<div><dt>Distance</dt><dd>17 km</dd></div>
+					<div><dt>Climb</dt><dd>820 m</dd></div>
+					<div><dt>Time</dt><dd>6 hours</dd></div>
+					<div><dt>Best season</dt><dd>June to October</dd></div>
+				</dl>
+			</div>
+			<section class="x-stack" aria-labelledby="photos">
+				<header class="x-list-head"><div class="x-list-row"><h2 id="photos">6 photos</h2><div data-end><button class="x-button" data-variant="ghost" type="button" aria-label="Add photos"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>Add photos</span></button></div></div></header>
+				<ul class="x-gallery">
+					<li class="x-picture-card">
+						<div class="x-picture"><img src="./pictures/peaks.webp" alt="" loading="lazy" decoding="async"></div>
+						<div class="x-picture-words"><h3><a href="#main">The pass at eight</a></h3></div>
+					</li>
+					<li class="x-picture-card">
+						<div class="x-picture"><img src="./pictures/forest.webp" alt="" loading="lazy" decoding="async"></div>
+						<div class="x-picture-words"><h3><a href="#main">Below the clouds</a></h3></div>
+					</li>
+					<li class="x-picture-card">
+						<div class="x-picture"><img src="./pictures/moon.webp" alt="" loading="lazy" decoding="async"></div>
+						<div class="x-picture-words"><h3><a href="#main">Waiting for the night</a></h3></div>
+					</li>
+					<li class="x-picture-card">
+						<div class="x-picture"><img src="./pictures/aurora.webp" alt="" loading="lazy" decoding="async"></div>
+						<div class="x-picture-words"><h3><a href="#main">The surprise of the evening</a></h3></div>
+					</li>
+					<li class="x-picture-card">
+						<div class="x-picture"><img src="./pictures/sea.webp" alt="" loading="lazy" decoding="async"></div>
+						<div class="x-picture-words"><h3><a href="#main">The lake from above</a></h3></div>
+					</li>
+					<li class="x-picture-card">
+						<div class="x-picture"><img src="./pictures/volcano.webp" alt="" loading="lazy" decoding="async"></div>
+						<div class="x-picture-words"><h3><a href="#main">Last light</a></h3></div>
+					</li>
+				</ul>
+			</section>
+			<dialog class="x-dialog" id="remove" role="alertdialog" aria-labelledby="remove-title" aria-describedby="remove-text" closedby="any">
+				<div class="x-dialog-head"><h2 id="remove-title">Delete this hike?</h2></div>
+				<div class="x-dialog-body"><p id="remove-text">Its route and its 6 photos go too. This cannot be undone.</p></div>
+				<div class="x-dialog-actions">
+					<button class="x-button" type="button" command="close" commandfor="remove">Cancel</button>
+					<button class="x-button" data-variant="danger" type="button" command="close" commandfor="remove">Delete</button>
+				</div>
+			</dialog>
+		</main>
+		<script type="module" src="./pages.js"></script>
+	</body>
+</html>

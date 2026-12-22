@@ -4,7 +4,7 @@ description: The Xantoom design system and art direction, shared by every Xantoo
 license: MIT
 metadata:
   author: Xantoom
-  version: 0.32.1
+  version: 0.33.0
 ---
 
 # Xantoom design system
@@ -15,8 +15,9 @@ Its pages, live: <https://xantoom-design.xantoom.workers.dev>.
 
 ## Building or changing a page
 
-1. **Look at the model.** [pages.md](references/pages.md) says which whole page to start from: open it, read its source.
-2. **Read [art-direction.md](references/art-direction.md)**: twenty short rules and the app's own row. They hold every choice
+1. **Look at what is there.** An app's existing page is the start: change what was asked, never redraw the rest unasked.
+   For a page it does not have, [pages.md](references/pages.md) says which whole page to start from: read its source.
+2. **Read [art-direction.md](references/art-direction.md)**: twenty short rules. They hold every choice
    below; the user approved a page made of them.
 3. **Say three lines before a new page**, or a new layout: its *object* (the one thing on screen no other app has), its
    *action* (the only primary button), and *what its content asks for that the model does not give*. When a real choice of
@@ -26,7 +27,7 @@ Its pages, live: <https://xantoom-design.xantoom.workers.dev>.
 5. **Remove.** Each badge, icon, subtitle, line and box has to be missed once gone.
 6. **`bunx xantoom-design lint`**, no error left: each message says what to write instead. An exception carries its reason,
    `x-lint-ignore <rule>: <reason>`, on the line or the one above.
-7. **Look at it** with [review.md](references/review.md), beside its model, before saying it is done.
+7. **Look at it** with [review.md](references/review.md), beside what it was or its model, before saying it is done.
 
 ## Always
 
@@ -54,7 +55,7 @@ Its pages, live: <https://xantoom-design.xantoom.workers.dev>.
 ## Adding it to a project
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.32.1
+bun add github:Xantoom/xantoom-design#v0.33.0
 ```
 
 ```css

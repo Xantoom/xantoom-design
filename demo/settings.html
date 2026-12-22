@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en" data-x-theme="vixely">
+<html lang="en" data-x-theme="xantoom">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="color-scheme" content="light dark">
 		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
 		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
-		<title>Export settings · Vixely</title>
-		<meta name="description" content="A settings page: Vixely's export settings, each applied at once, the result's size said as they change.">
+		<title>Settings · Sentier</title>
+		<meta name="description" content="Choices one makes once: grouped rows, each applied at once, what cannot be undone at the end.">
 		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
 		<script src="../dist/theme-head.js"></script>
-		<!-- A French visitor fetches the French with the page, not after it. -->
-		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<!-- Of the demo alone: the app's theme chosen on its home, and the French fetched with the page. -->
+		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
 		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
 		<link rel="stylesheet" href="../dist/components/site.css">
@@ -20,35 +20,14 @@
 			@layer x, demo;
 
 			@layer demo {
-
 				.settings {
 					display: grid;
 					grid-template-columns: minmax(0, 1fr);
 					gap: var(--x-space-10);
 					padding-block: var(--x-space-6) var(--x-space-16);
-				}
 
-				/* The consequence of the choices, kept in view while they change. */
-				.estimate {
-					position: sticky;
-					inset-block-start: calc(4rem + var(--x-space-2));
-					z-index: 1;
-					display: flex;
-					align-items: center;
-					gap: var(--x-space-3);
-					padding: var(--x-space-3) var(--x-space-4);
-					border-radius: var(--x-radius-lg);
-					background-color: color-mix(in oklab, var(--x-accent) 12%, var(--x-bg));
-
-					& > svg {
-						flex: none;
-						inline-size: 1.25rem;
-						block-size: 1.25rem;
-						color: var(--x-accent);
-					}
-
-					& strong {
-						font-variant-numeric: tabular-nums;
+					& #name {
+						inline-size: min(16rem, 100%);
 					}
 				}
 			}
@@ -61,14 +40,17 @@
 			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
 			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
 			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
-			<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
-			<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3ZM12 9v4M12 17h.01"/></symbol>
+			<symbol id="i-hike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3Z"/></symbol>
+			<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+			<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></symbol>
+			<symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+			<symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
 		</svg>
 		<header class="x-site-header">
 			<div class="x-container">
-				<a class="x-site-name" href="#main"><span data-brand="vixely"></span><span translate="no">Vixely</span></a>
+				<a class="x-site-name" id="home" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
 				<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
 					<div class="x-menu" id="ui-lang" popover>
@@ -81,119 +63,76 @@
 						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
 						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
 					</button>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="account" aria-haspopup="menu" aria-label="Account"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span></button>
+					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
+						<a class="x-menu-item" role="menuitem" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
+						<a class="x-menu-item" role="menuitem" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
+						<a class="x-menu-item" role="menuitem" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
+						<hr class="x-menu-separator">
+						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
+					</div>
 				</div>
 			</div>
 		</header>
 		<main class="x-container" data-width="narrow" id="main">
 			<div class="settings">
-				<div class="x-stack" data-gap="2">
-					<h1>Export settings</h1>
-					<p class="x-muted">Each change applies to the next export at once. Nothing to save.</p>
-				</div>
-				<p class="estimate" aria-live="polite"><svg aria-hidden="true"><use href="#i-gauge"/></svg><span>A 10-minute video comes out at about <strong id="estimate">410 MB</strong>.</span></p>
-				<section class="x-settings" aria-labelledby="g-video">
-					<h2 id="g-video">Video</h2>
+				<h1>Settings</h1>
+				<section class="x-settings" aria-labelledby="g-you">
+					<h2 id="g-you">You</h2>
 					<ul>
-						<li>
-							<span class="x-setting-text"><label for="format">Format</label><small id="format-d">MP4 plays everywhere; MKV is smaller and keeps every track.</small></span>
-							<select class="x-select" id="format" aria-describedby="format-d"><option value="mp4" selected>MP4 (H.264)</option><option value="webm">WebM (VP9)</option><option value="mkv">MKV (H.265)</option></select>
-						</li>
-						<li>
-							<span class="x-setting-text"><label for="quality">Quality</label><small id="quality-d">Balanced is hard to tell from the source.</small></span>
-							<select class="x-select" id="quality" aria-describedby="quality-d"><option value="high">High</option><option value="balanced" selected>Balanced</option><option value="small">Small</option></select>
-						</li>
-						<li>
-							<span class="x-setting-text"><label for="size">Size</label></span>
-							<select class="x-select" id="size"><option value="source">As the source</option><option value="1080" selected>1080p</option><option value="720">720p</option></select>
-						</li>
+						<li><span class="x-setting-text"><span>Photo</span></span><span class="x-cluster" data-gap="3"><span class="x-avatar"><img src="./pictures/fox.webp" alt=""></span><button class="x-button" type="button">Change…</button></span></li>
+						<li><span class="x-setting-text"><label for="name">Name</label></span><input class="x-input" id="name" autocomplete="name" value="Ana Ferreira"></li>
+						<li><span class="x-setting-text"><span>Email</span><small translate="no">ana@example.com</small></span><button class="x-button" type="button">Change…</button></li>
 					</ul>
 				</section>
-				<section class="x-settings" aria-labelledby="g-audio">
-					<h2 id="g-audio">Sound</h2>
+				<section class="x-settings" aria-labelledby="g-hikes">
+					<h2 id="g-hikes">Hikes</h2>
 					<ul>
-						<li>
-							<span class="x-setting-text"><label for="audio">Codec</label><small id="audio-d">Opus sounds better at the same size, in WebM and MKV only.</small></span>
-							<select class="x-select" id="audio" aria-describedby="audio-d"><option value="aac" selected>AAC</option><option value="opus">Opus</option></select>
-						</li>
-						<li>
-							<span class="x-setting-text"><label for="normalize">Even out the volume</label><small id="normalize-d">Quiet and loud parts come closer, like on a streaming site.</small></span>
-							<input type="checkbox" class="x-switch" switch role="switch" id="normalize" aria-describedby="normalize-d" checked>
-						</li>
+						<li><span class="x-setting-text"><label for="units">Units</label></span><select class="x-select" id="units"><option selected>Kilometres</option><option>Miles</option></select></li>
+						<li><span class="x-setting-text"><label for="see">Who sees a new hike</label></span><select class="x-select" id="see"><option selected>Only you</option><option>Your club</option></select></li>
+						<li><span class="x-setting-text"><label for="offline">Keep maps offline</label><small id="offline-d">Those of your last 10 hikes, about 300 MB.</small></span><input type="checkbox" class="x-switch" switch role="switch" id="offline" aria-describedby="offline-d" checked></li>
 					</ul>
 				</section>
-				<section class="x-settings" aria-labelledby="g-subs">
-					<h2 id="g-subs">Subtitles</h2>
+				<section class="x-settings" aria-labelledby="g-mail">
+					<h2 id="g-mail">Emails</h2>
 					<ul>
-						<li>
-							<span class="x-setting-text"><label for="burn">Burn into the picture</label><small id="burn-d">Every player shows them, and nobody can turn them off.</small></span>
-							<input type="checkbox" class="x-switch" switch role="switch" id="burn" aria-describedby="burn-d">
-						</li>
-						<li>
-							<span class="x-setting-text"><label for="subformat">File beside the video</label></span>
-							<select class="x-select" id="subformat"><option value="srt" selected>SRT</option><option value="vtt">WebVTT</option><option value="ass">ASS, with its styles</option></select>
-						</li>
+						<li><span class="x-setting-text"><label for="closed">A trail closes</label><small id="closed-d">Only for the hikes of your journal.</small></span><input type="checkbox" class="x-switch" switch role="switch" id="closed" aria-describedby="closed-d" checked></li>
+						<li><span class="x-setting-text"><label for="month">Your month</label><small id="month-d">What you walked, on the first of the next one.</small></span><input type="checkbox" class="x-switch" switch role="switch" id="month" aria-describedby="month-d"></li>
 					</ul>
 				</section>
-				<section class="x-settings" aria-labelledby="g-files">
-					<h2 id="g-files">Files</h2>
+				<section class="x-settings" aria-labelledby="g-on">
+					<h2 id="g-on">Signed in on</h2>
 					<ul>
-						<li>
-							<span class="x-setting-text"><label for="name">File name</label><small id="name-d">Words in braces are filled in: {title}, {date}, {size}.</small></span>
-							<input class="x-input" data-size="sm" id="name" aria-describedby="name-d" value="{title} {date}" spellcheck="false" style="inline-size: 13rem">
-						</li>
-						<li>
-							<span class="x-setting-text"><label for="open">Show the file when done</label></span>
-							<input type="checkbox" class="x-switch" switch role="switch" id="open" checked>
-						</li>
+						<li><span class="x-setting-text"><span>Firefox on Linux</span><small>This device</small></span></li>
+						<li><span class="x-setting-text"><span>Android phone</span><small>Used 3 hours ago</small></span><button class="x-button" type="button" id="out">Sign out</button></li>
 					</ul>
 				</section>
-				<section class="x-settings" aria-labelledby="g-reset">
-					<h2 id="g-reset">Start over</h2>
+				<section class="x-settings" aria-labelledby="g-end">
+					<h2 id="g-end">Leave Sentier</h2>
 					<ul>
-						<li>
-							<span class="x-setting-text"><span>Reset every setting</span><small>Your presets and projects stay.</small></span>
-							<button class="x-button" data-variant="danger" type="button" command="show-modal" commandfor="reset">Reset…</button>
-						</li>
+						<li><span class="x-setting-text"><span>Export everything</span><small>Routes, notes and photos in one file.</small></span><button class="x-button" type="button">Export</button></li>
+						<li><span class="x-setting-text"><span>Delete the account</span><small>Your hikes and photos go with it.</small></span><button class="x-button" data-variant="danger" type="button" command="show-modal" commandfor="delete">Delete…</button></li>
 					</ul>
 				</section>
 			</div>
-			<dialog class="x-dialog" id="reset" role="alertdialog" aria-labelledby="reset-title" aria-describedby="reset-text" closedby="any">
-				<div class="x-dialog-head"><h2 id="reset-title">Reset every setting?</h2></div>
-				<div class="x-dialog-body"><p id="reset-text">Exports go back to MP4, balanced quality and 1080p. Your presets and projects stay.</p></div>
+			<dialog class="x-dialog" id="delete" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-text" closedby="any">
+				<div class="x-dialog-head"><h2 id="delete-title">Delete the account?</h2></div>
+				<div class="x-dialog-body"><p id="delete-text">Your 10 hikes and their photos are deleted for good. Export them first if you want to keep them.</p></div>
 				<div class="x-dialog-actions">
-					<button class="x-button" type="button" command="close" commandfor="reset">Cancel</button>
-					<button class="x-button" data-variant="danger" type="button" command="close" commandfor="reset" id="reset-confirm">Reset</button>
+					<button class="x-button" type="button" command="close" commandfor="delete">Cancel</button>
+					<button class="x-button" data-variant="danger" type="button" command="close" commandfor="delete">Delete the account</button>
 				</div>
 			</dialog>
 		</main>
-		<footer class="x-site-footer" data-line>
-			<div class="x-container">
-				<nav aria-label="Showcase">
-					<a href="./">All the pages</a>
-					<a href="./components.html">Every component</a>
-				</nav>
-			</div>
-		</footer>
-		<a class="x-to-top" href="#" aria-label="Back to top" data-tip="Back to top"></a>
 		<script type="module" src="./pages.js"></script>
 		<script type="module">
 			import { toast } from '../dist/xantoom.js';
-			import { currentLang, t } from './i18n.js';
+			import { t } from './i18n.js';
 
-			// What a 10-minute video weighs with these settings: the bit rate of each choice, in megabits a second.
-			const RATE = { high: 9, balanced: 5.4, small: 2.8 };
-			const FORMAT = { mp4: 1, webm: 0.82, mkv: 0.7 };
-			const SIZE = { source: 1.6, '1080': 1, '720': 0.5 };
-			const value = (id) => document.getElementById(id).value;
-			const update = () => {
-				const mb = (RATE[value('quality')] * FORMAT[value('format')] * SIZE[value('size')] + 0.16) * 600 / 8;
-				const unit = currentLang() === 'fr' ? 'Mo' : 'MB';
-				document.getElementById('estimate').textContent = `${new Intl.NumberFormat(currentLang()).format(Math.round(mb / 10) * 10)}\u00a0${unit}`;
-			};
-			for (const id of ['quality', 'format', 'size']) document.getElementById(id).addEventListener('change', update);
-			document.addEventListener('demo:lang', update);
-			update();
-			document.getElementById('reset-confirm').addEventListener('click', () => toast(t('Settings reset.'), { timeout: 4000 }));
+			document.getElementById('out').addEventListener('click', ({ target }) => {
+				target.closest('li').remove();
+				toast(t('Signed out of the Android phone.'), { timeout: 4000 });
+			});
 		</script>
 	</body>
 </html>

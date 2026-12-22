@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-x-theme="xantoom">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
+		<title>Your year · Sentier</title>
+		<meta name="description" content="What is going on, in one look: the figure that matters in a sentence, its history, what asks for attention.">
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
+		<script src="../dist/theme-head.js"></script>
+		<!-- Of the demo alone: the app's theme chosen on its home, and the French fetched with the page. -->
+		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
+		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/themes/all.css">
+		<style>
+			@layer x, demo;
+
+			@layer demo {
+				.dashboard {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					gap: var(--x-space-16);
+					padding-block: var(--x-space-6) var(--x-space-16);
+
+					& > .x-callout {
+						margin-block-start: calc(-1 * var(--x-space-6));
+					}
+				}
+
+				.dashboard-sum {
+					max-inline-size: 32ch;
+					font-size: var(--x-text-xl);
+				}
+
+				.dashboard-two {
+					display: grid;
+					grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+					gap: var(--x-space-16);
+				}
+
+				/* One bar a month, its exact figure under the pointer or the focus. */
+				.bars {
+					display: grid;
+					grid-template-columns: repeat(12, minmax(0, 1fr));
+					gap: clamp(2px, 1vw, var(--x-space-4));
+					margin: 0;
+					padding: 0;
+					list-style: none;
+
+					& > li {
+						display: grid;
+						grid-template-rows: 13rem auto;
+						gap: var(--x-space-2);
+						justify-items: center;
+						color: var(--x-fg-muted);
+						font-size: var(--x-text-sm);
+
+						&::before {
+							content: "";
+							align-self: end;
+							inline-size: min(100%, 2.5rem);
+							block-size: calc(var(--km) / var(--max) * 100%);
+							border-radius: var(--x-radius-sm) var(--x-radius-sm) 0 0;
+							background-color: var(--x-series-1);
+							opacity: 0.75;
+							transition: opacity var(--x-duration-fast);
+						}
+
+						&:is(:hover, :focus-visible) {
+							color: var(--x-fg);
+
+							&::before {
+								opacity: 1;
+							}
+						}
+					}
+				}
+
+				.ranks a {
+					display: flex;
+					align-items: center;
+					gap: var(--x-space-3);
+
+					& > strong {
+						flex: 1;
+						font-weight: var(--x-weight-medium);
+					}
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a class="x-skip-link" href="#main">Skip to content</a>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4"/></symbol>
+			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14a2 2 0 0 0 1.8 3h16a2 2 0 0 0 1.7-3ZM12 9v4M12 17h.01"/></symbol>
+			<symbol id="i-hike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3Z"/></symbol>
+			<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+			<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></symbol>
+			<symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+			<symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
+			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
+		</svg>
+		<header class="x-site-header">
+			<div class="x-container">
+				<a class="x-site-name" id="home" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+				<div data-end>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
+					<div class="x-menu" id="ui-lang" popover>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+					</div>
+					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
+						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
+						<svg data-v="system" aria-hidden="true"><use href="#i-system"/></svg>
+						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
+						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
+					</button>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="account" aria-haspopup="menu" aria-label="Account"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span></button>
+					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
+						<a class="x-menu-item" role="menuitem" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
+						<a class="x-menu-item" role="menuitem" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
+						<a class="x-menu-item" role="menuitem" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
+						<hr class="x-menu-separator">
+						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
+					</div>
+				</div>
+			</div>
+		</header>
+		<main class="x-container dashboard" id="main">
+			<header class="x-stack" data-gap="4">
+				<h1>Your year</h1>
+				<p class="dashboard-sum">You walked <strong>367 km</strong> over 38 outings, 41 km more than last year.</p>
+			</header>
+			<div class="x-callout" data-tone="warning" role="status"><svg aria-hidden="true"><use href="#i-alert"/></svg><p><strong translate="no">Cratère d’Orn</strong> <span>is closed until 15 March: falling rocks.</span></p></div>
+			<section class="x-stack" aria-labelledby="months"><h2 id="months">Kilometres each month</h2><ol class="bars" style="--max: 47"><li data-km="14" data-of="1" style="--km: 14" tabindex="0"><span></span></li><li data-km="22" data-of="2" style="--km: 22" tabindex="0"><span></span></li><li data-km="19" data-of="3" style="--km: 19" tabindex="0"><span></span></li><li data-km="31" data-of="4" style="--km: 31" tabindex="0"><span></span></li><li data-km="38" data-of="5" style="--km: 38" tabindex="0"><span></span></li><li data-km="42" data-of="6" style="--km: 42" tabindex="0"><span></span></li><li data-km="29" data-of="7" style="--km: 29" tabindex="0"><span></span></li><li data-km="35" data-of="8" style="--km: 35" tabindex="0"><span></span></li><li data-km="40" data-of="9" style="--km: 40" tabindex="0"><span></span></li><li data-km="33" data-of="10" style="--km: 33" tabindex="0"><span></span></li><li data-km="17" data-of="11" style="--km: 17" tabindex="0"><span></span></li><li data-km="47" data-of="12" style="--km: 47" tabindex="0"><span></span></li></ol></section>
+			<div class="dashboard-two">
+				<section class="x-stack" data-gap="3" aria-labelledby="most"><h2 id="most">Walked most often</h2><ul class="x-list ranks"><li style="--share: 100%"><a href="./detail.html"><span class="x-avatar" data-shape="tile"><img src="./pictures/peaks.webp" alt=""></span><strong translate="no">Col du Loup</strong><span class="x-muted x-tabular" data-times="9">9 times</span></a></li><li style="--share: 78%"><a href="./detail.html"><span class="x-avatar" data-shape="tile"><img src="./pictures/forest.webp" alt=""></span><strong translate="no">Forêt de Brume</strong><span class="x-muted x-tabular" data-times="7">7 times</span></a></li><li style="--share: 67%"><a href="./detail.html"><span class="x-avatar" data-shape="tile"><img src="./pictures/city.webp" alt=""></span><strong translate="no">Remparts de Vale</strong><span class="x-muted x-tabular" data-times="6">6 times</span></a></li><li style="--share: 44%"><a href="./detail.html"><span class="x-avatar" data-shape="tile"><img src="./pictures/sea.webp" alt=""></span><strong translate="no">Baie des Phoques</strong><span class="x-muted x-tabular" data-times="4">4 times</span></a></li></ul></section>
+				<section class="x-stack" data-gap="3" aria-labelledby="records"><h2 id="records">Records of the year</h2>
+					<dl class="x-dl" data-layout="row"><div><dt>Longest</dt><dd>17 km, in December</dd></div><div><dt>Highest climb</dt><dd>960 m, in October</dd></div><div><dt>Longest day</dt><dd>6 hours 10</dd></div><div><dt>Most in a week</dt><dd>4 outings</dd></div></dl></section>
+			</div>
+		</main>
+		<script type="module" src="./pages.js"></script>
+		<script type="module">
+			import { currentLang, onLang, t } from './i18n.js';
+
+			function show() {
+				const long = new Intl.DateTimeFormat(currentLang(), { month: 'long' });
+				const short = new Intl.DateTimeFormat(currentLang(), { month: 'narrow' });
+				for (const bar of document.querySelectorAll('.bars > li')) {
+					const month = new Date(2026, bar.dataset.of - 1);
+					const text = `${long.format(month)}, ${bar.dataset.km} km`;
+					bar.dataset.tip = text;
+					bar.setAttribute('aria-label', text);
+					bar.firstElementChild.textContent = short.format(month);
+				}
+				for (const times of document.querySelectorAll('[data-times]')) times.textContent = t('{count} times', { count: times.dataset.times });
+			}
+			onLang(show);
+			show();
+		</script>
+	</body>
+</html>

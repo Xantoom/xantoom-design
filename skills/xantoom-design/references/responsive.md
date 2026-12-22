@@ -9,7 +9,7 @@ touch, mouse or keyboard.
   its main action into an icon and lets the search take the width; a two-column comparison stays two columns with
   shorter labels. Wrapping onto a second line is the last resort, never the plan.
 - Components adapt to the space they get (container queries, `auto-fill` grids, wrapping flex), not to device
-  names. Media queries are for the page frame (`x-shell`, dialog to bottom sheet) and for capabilities
+  names. Media queries are for the page frame (dialog to bottom sheet) and for capabilities
   (`pointer: coarse`, `hover`, `prefers-*`).
 - Size text in `rem` and use unitless line heights. The root size is the user's own (`100%`): every size follows the
   browser's zoom and text setting, and nothing else, so a 4K or 8K screen gets its size from the system's scale and the
@@ -20,7 +20,7 @@ touch, mouse or keyboard.
   set). Check 1:1 and landscape phones, where the keyboard leaves about 200 px.
 - Scroll bars: on Windows, Chrome and Edge keep room for a page's bar beside it, and no CSS lays it over the content.
   Keep that room (`scrollbar-gutter: stable`) only where it takes the colour of what it borders. A frame with a side
-  bar and a panel (`x-shell`, a dashboard) scrolls inside the panel, with the room on the panel's own surface, and
+  bar and a panel (a tool, a dashboard) scrolls inside the panel, with the room on the panel's own surface, and
   never the page: on the page, the room adds a bare strip beside the panel. A page of one ground from edge to edge can
   keep it on the root. A box that sometimes scrolls (tabs) takes `x-scrollbar-stable`. Never a scroll bar drawn by a
   script.

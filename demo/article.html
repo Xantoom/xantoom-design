@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-x-theme="xantoom">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
+		<title>Walking after sunset · Sentier</title>
+		<meta name="description" content="A text to read: an article, a guide or a legal page. One column, its contents beside it when there is room.">
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
+		<script src="../dist/theme-head.js"></script>
+		<!-- Of the demo alone: the app's theme chosen on its home, and the French fetched with the page. -->
+		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
+		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/components/prose.css">
+		<link rel="stylesheet" href="../dist/themes/all.css">
+		<style>
+			@layer x, demo;
+
+			@layer demo {
+				.reading {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					gap: var(--x-space-10) var(--x-space-16);
+					padding-block: var(--x-space-10) var(--x-space-16);
+
+					@media (width >= 64rem) {
+						grid-template-columns: 13rem minmax(0, 1fr);
+					}
+				}
+
+				/* The contents wait for room: on a phone, the text comes first. */
+				.reading-contents {
+					display: none;
+
+					@media (width >= 64rem) {
+						position: sticky;
+						inset-block-start: calc(4rem + var(--x-space-10));
+						display: grid;
+						align-self: start;
+						gap: var(--x-space-3);
+					}
+
+					& > h2 {
+						font-size: var(--x-text-md);
+					}
+
+					& > a {
+						color: var(--x-fg-muted);
+						text-decoration: none;
+
+						&:hover {
+							color: var(--x-accent);
+						}
+					}
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a class="x-skip-link" href="#main">Skip to content</a>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4"/></symbol>
+			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-hike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3Z"/></symbol>
+			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
+			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
+		</svg>
+		<header class="x-site-header">
+			<div class="x-container">
+				<a class="x-site-name" id="home" href="./home.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+				<nav aria-label="Main">
+					<a class="x-navlink" href="./home.html">What it does</a>
+					<a class="x-navlink" href="./pricing.html">Plans</a>
+					<a class="x-navlink" href="./article.html" aria-current="page">Journal</a>
+				</nav>
+				<div data-end>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
+					<div class="x-menu" id="ui-lang" popover>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+					</div>
+					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
+						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
+						<svg data-v="system" aria-hidden="true"><use href="#i-system"/></svg>
+						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
+						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
+					</button>
+					<button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="nav" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+					<div class="x-menu" id="nav" popover>
+						<a class="x-menu-item" href="./home.html">What it does</a>
+						<a class="x-menu-item" href="./pricing.html">Plans</a>
+						<a class="x-menu-item" href="./article.html" aria-current="page">Journal</a>
+					</div>
+					<a class="x-button" href="./gallery.html">Open Sentier</a>
+				</div>
+			</div>
+		</header>
+		<main class="x-container reading" id="main">
+			<nav class="reading-contents" aria-labelledby="contents">
+				<h2 id="contents">On this page</h2>
+				<a href="#plan">Plan the way back</a>
+				<a href="#lamp">Choose a lamp</a>
+				<a href="#eyes">Let your eyes adjust</a>
+			</nav>
+			<article class="x-prose x-stack" data-gap="6">
+				<header class="x-stack" data-gap="2">
+					<h1>Walking after sunset</h1>
+					<p class="x-muted"><time datetime="2026-12-14">14 December 2026</time></p>
+				</header>
+				<p>The best light of the day comes when most walkers are already back at the car. Staying for it takes little: a route you know, a lamp, and a turnaround time you hold to.</p>
+				<figure class="x-figure"><img src="./pictures/dusk-large.webp" alt="The sun going down behind three lines of hills"><figcaption>The ridge at twenty past five, in December.</figcaption></figure>
+				<h2 id="plan">Plan the way back</h2>
+				<p>Walk the route once by day. In the dark a junction is easy to miss, and a path you have never seen is no place to look for it.</p>
+				<ul>
+					<li>Download the map before you leave: the valley has no signal.</li>
+					<li>Tell someone where you park and when you expect to be back.</li>
+					<li>Turn around at the time you chose, even if the summit is close.</li>
+				</ul>
+				<h2 id="lamp">Choose a lamp</h2>
+				<p>A headlamp of 200 lumens is enough for a good path. More light lasts less long, and hides everything outside its beam. Take spare batteries and keep them warm, in an inside pocket.</p>
+				<blockquote><p>The lamp is for the path. For everything else, turn it off and wait.</p></blockquote>
+				<h2 id="eyes">Let your eyes adjust</h2>
+				<p>It takes about twenty minutes to see well in the dark, and one glance at a phone to lose it. Use the red light of your lamp for the map, and <a href="./detail.html">pick a ridge with an open view</a> for your first try.</p>
+			</article>
+		</main>
+		<footer class="x-site-footer">
+			<div class="x-container">
+				<div><strong translate="no">Sentier</strong><p>A journal for the hikes you walk.</p></div>
+				<nav aria-label="Product"><h2>Product</h2><a href="./home.html">What it does</a><a href="./pricing.html">Plans</a><a href="./first-use.html">Start a journal</a></nav>
+				<nav aria-label="Read"><h2>Read</h2><a href="./article.html">Journal</a><a href="./article.html">Release notes</a></nav>
+				<nav aria-label="Legal"><h2>Legal</h2><a href="./article.html">Privacy</a><a href="./article.html">Terms</a></nav>
+			</div>
+		</footer>
+		<script type="module" src="./pages.js"></script>
+	</body>
+</html>

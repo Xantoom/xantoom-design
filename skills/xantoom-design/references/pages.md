@@ -1,28 +1,29 @@
 # Pages
 
-Whole pages to start from, live at <https://xantoom-design.xantoom.workers.dev/> and in `demo/` of the repository. Open the
-closest one, then read its source (from a checkout, or
-`https://raw.githubusercontent.com/Xantoom/xantoom-design/main/demo/<file>`): the markup, the page's own CSS and its script
-are all in the one file. Keep the order and the restraint, replace the object: a page that only changed words is a copy.
+The pages most apps end up needing, whole, for one made-up hiking journal: live at
+<https://xantoom-design.xantoom.workers.dev/> and in `demo/` of the repository. Open the closest one, then read its source
+(from a checkout, or `https://raw.githubusercontent.com/Xantoom/xantoom-design/main/demo/<file>`): the markup, the page's own
+CSS and its script are all in the one file.
+
+They are for a page an app does not have yet. A page it has is changed from what it is, never replaced by one of these. Keep
+the order and the restraint, put the app's content in: what does not suit it goes.
 
 | To make | Start from | What to keep |
 | --- | --- | --- |
-| Everything one has, by picture (channels, projects, films) | `library.html`, approved | `x-site-header` with one field in its middle, `x-list-head`, `x-gallery`. No tabs, no filter bar |
-| One of them, and what it holds | `streamer.html` | Its banner and face, its name as the title, one primary action, the rest in one menu, then a gallery |
-| A tool | `editor.html` | The whole window, no page scroll. The file in the middle, one panel of settings in rows, export as the only primary button. On a phone the file on top, the panel under it |
-| A text and its object (codex, article, documentation) | `codex.html` | The object beside the text and still while it scrolls, above it on a phone. Facts as `x-dl data-layout="row"` |
-| Settings | `settings.html` | One narrow column of `x-settings`, each change applied at once, the destructive ones last |
-| Admin | `admin.html` | What needs an answer first, figures inside a sentence, then tables. No tiles of big numbers |
-| Pricing | `pricing.html` | The same rows in the same order for each plan, one primary button |
-| Sign in | `sign-in.html` | Providers, then the e-mail. Nothing beside it |
-| Changelog, help, legal | `changelog.html` | `x-prose`, no tags or colours |
-| Not found, offline, broken | `404.html`, `offline.html` | What happened and one way out |
-
-## A site's home
-
-No model yet: draw it from the app's object. The object works on the first screen (drop a file, move the map), with an `<h1>`
-naming the product. Then what it does as a list of real tasks or one large capture, the facts people look for (formats,
-limits, prices), the questions really asked, the foot. No grid of features, no closing call to action.
+| A product's front page | `home.html` | One sentence, the product itself, one action. Then what it does, with the real thing beside the words |
+| Plans | `pricing.html` | The same facts in the same order for each, one put forward |
+| An article, a guide, a legal page | `article.html` | One column of `x-prose`, the contents beside it only when there is room |
+| News, a changelog | `changelog.html` | The date stays beside its text. No tags, no colours |
+| Sign in | `sign-in.html` | One narrow column: the quick ways, then an email and its code. Nothing beside it |
+| The first day | `first-use.html` | No empty list and no tour: the page is the one thing to do |
+| Everything one has, by picture | `gallery.html` | One field in the bar, `x-list-head`, `x-gallery`. No tabs, no filter bar |
+| Things one compares | `table.html` | The same head; heads that sort; what a selection can do takes the head's place |
+| One thing and all it holds | `detail.html` | Its picture, its name, one action, the rest in one menu. Text, facts, then what it holds |
+| Create or edit | `form.html` | Few fields, in the order one thinks of them. The error under its field, the first one focused |
+| An overview, an admin home | `dashboard.html` | The figure that matters in a sentence, what asks for an answer, one history. No tiles of big numbers |
+| Members, users | `members.html` | A row for each, what they may do at its end, those invited apart. Removing can be undone |
+| Settings | `settings.html` | One narrow column of `x-settings`, applied at once, what cannot be undone last |
+| Not found, offline, broken | `404.html`, `offline.html` | What happened, what still works, one way out |
 
 ## In every page
 

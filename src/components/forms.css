@@ -1001,26 +1001,6 @@ textarea.x-input {
 	}
 }
 
-.x-file {
-	/* A percentage, so its button and file name never set the width of what holds it. */
-	inline-size: 100%;
-	min-inline-size: 0;
-	font-size: var(--x-text-md);
-	color: var(--x-fg-muted);
-
-	&::file-selector-button {
-		min-block-size: var(--x-control);
-		margin-inline-end: var(--x-space-3);
-		padding-inline: var(--x-space-4);
-		border: 1px solid var(--x-line);
-		border-radius: var(--x-radius-sm);
-		background-color: var(--x-raised);
-		color: var(--x-fg);
-		font: inherit;
-		font-weight: var(--x-weight-medium);
-	}
-}
-
 .x-fieldset {
 	display: grid;
 	gap: var(--x-space-3);

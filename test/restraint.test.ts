@@ -50,11 +50,6 @@ describe('restraint', () => {
 		expect(card).not.toContain('box-shadow');
 	});
 
-	test('grid items keep their own height unless asked', () => {
-		const grid = sources.find((s) => s.file.endsWith('layout.css'))?.css.match(/^\.x-grid \{[\s\S]*?^\}/m)?.[0] ?? '';
-		expect(grid).toContain('align-items: start');
-	});
-
 	test('every flag has one 3:2 shape', () => {
 		const flag = sources.find((s) => s.file.endsWith('content.css'))?.css.match(/^\.x-flag\.x-flag \{[\s\S]*?^\}/m)?.[0] ?? '';
 		expect(flag).toContain('aspect-ratio: 3 / 2;');

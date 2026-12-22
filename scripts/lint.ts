@@ -199,6 +199,11 @@ export const RULES: readonly Rule[] = [
 		fix: 'Gone since 0.24.0 (no app used it, or one alone). Content comes in without x-enter or x-stagger; a figure is said in a sentence or a column, never x-stats tiles; a table is a section with an x-card-head, not data-flush. For the rest, copy it from v0.23.1 into the app (CHANGELOG.md says where).',
 	},
 	{
+		id: 'retired', level: 'error', in: VIEW, find: /(?<![\w-])x-(?:chat(?:-badge)?|shell|split|grid|state|file|card-link|mono|scrollbar-none|surface|raised)(?![\w-])/g,
+		// x-lint-ignore retired: the rule itself
+		fix: 'Gone since 0.33.0 (no app used it). Columns and frames are the app’s own CSS grid; a whole-card link is an x-picture-card or an x-list row; a state is an x-badge; a file is an x-dropzone. For the rest, copy it from v0.32.1 into the app.',
+	},
+	{
 		// Card's `flush`, anywhere in its opening tag (props may hold arrows and JSX, so the tag is walked, not matched).
 		id: 'retired', level: 'error', in: ['markup'], find: /<Card\b/g,
 		unless: (match, text) => !/^\s*flush$/m.test(openingTag(text, match.index).replaceAll(/\s+/g, '\n')),

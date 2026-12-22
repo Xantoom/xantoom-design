@@ -1,6 +1,6 @@
 import { themeCycle } from 'xantoom-design/theme.js';
 import { flag, type FlagCode } from 'xantoom-design/flags';
-import { cloneElement, type ReactElement, type ReactNode, type SVGProps, useCallback, useEffect, useState } from 'react';
+import { cloneElement, type ReactElement, type ReactNode, type SVGProps, useCallback, useState } from 'react';
 import { Button } from './button';
 import { svgElement } from './svg';
 
@@ -92,45 +92,6 @@ export function Flag({ code, className }: { code: FlagCode; className?: string }
 /** A spinner, named for screen readers. Show it after about 200 ms, for at least about 400 ms. */
 export function Spinner({ label, size }: { label: string; size?: 'sm' | 'lg' }): ReactElement {
 	return <span className="x-spinner" role="status" aria-label={label} data-size={size} />;
-}
-
-/**
- * The way back to the top of a long page, once per page, in the end corner: it shows once the page has scrolled two
- * screens. A press goes up (smoothly unless motion is reduced) and gives the keyboard back to the top. Needs site.css.
- */
-export function BackToTop({ label }: { label: string }): ReactElement {
-	const [shown, setShown] = useState(false);
-	useEffect(() => {
-		let frame = 0;
-		const check = (): void => {
-			if (frame) return;
-			frame = requestAnimationFrame(() => {
-				frame = 0;
-				setShown(scrollY > 2 * innerHeight);
-			});
-		};
-		check();
-		addEventListener('scroll', check, { passive: true });
-		return () => {
-			removeEventListener('scroll', check);
-			cancelAnimationFrame(frame);
-		};
-	}, []);
-	return (
-		<a
-			className="x-to-top"
-			href="#"
-			aria-label={label}
-			data-tip={label}
-			data-x-wired=""
-			data-shown={shown ? '' : undefined}
-			onClick={(event) => {
-				event.preventDefault();
-				scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-				document.querySelector<HTMLElement>('.x-skip-link, a[href], button, [tabindex="0"]')?.focus({ preventScroll: true });
-			}}
-		/>
-	);
 }
 
 /** A page or a panel that waits: it fills its box, and shows only after a beat (a quick answer never flashes it). */

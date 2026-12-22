@@ -27,12 +27,12 @@ export function onLang(fn) {
 }
 
 const ATTRS = ['aria-label', 'placeholder', 'data-tip', 'data-tip-sub', 'data-label-system', 'data-label-light', 'data-label-dark', 'data-close-label', 'title', 'alt', 'aria-valuetext', 'data-copied'];
-const SKIP = 'script, style, code, kbd, [translate="no"], #react';
+const SKIP = 'script, style, code, kbd, [translate="no"], [data-react]';
 const texts = new WeakMap();
 const attrs = new WeakMap();
 const titles = new WeakMap();
 
-/** Translates the static page (the React part translates itself). */
+/** Translates the static page (the React parts translate themselves). */
 function translatePage() {
 	const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
 	for (let node = walker.currentNode; node; node = walker.nextNode()) {

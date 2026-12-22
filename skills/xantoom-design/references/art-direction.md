@@ -2,8 +2,10 @@
 
 What every Xantoom screen has in common, then what each app decides for itself. Look before reading: the pages at
 <https://xantoom-design.xantoom.workers.dev> are the reference, and [pages.md](pages.md) says which one to start from.
-The page of Vixion (`library.html`) is the one the user approved line by line: when a rule below leaves a doubt, do as it
-does.
+`gallery.html` follows the page of Vixion the user approved line by line: when a rule below leaves a doubt, do as it does.
+
+**An app that exists comes first.** Start from its own page as it is, change what was asked, keep the rest: its layout, its
+grounds, its words. A page of the showcase is for a page the app does not have yet, never a reason to redraw one it has.
 
 ## The signature
 
@@ -57,17 +59,16 @@ does.
 
 ## What each app decides
 
-Written with the user before the first page. Two apps that share more than one of these look like the same app.
+Its content, its words, its layout: drawn from what it does, with the user. The design system gives it a theme, and a theme
+sets four things: the hue, the logo's gradient, the corners and the shape of pictures. The grounds and the text are the
+same in every app ([new-app.md](new-app.md)).
 
-| App | Object | Vivid | Rhythm | Material | Theme |
-| --- | --- | --- | --- | --- | --- |
-| Vixion | The channels one records, by face and banner | The banners. Red is on air and nothing else | A wall of cards, then one page per channel | Banners on a blue night | Peach, the softest corners, wide pictures (3:1) |
-| Vixely | The file being edited | The picture or the video | A tool: the whole window, no scroll | A blurred copy of the picture around it | Blue, sharp corners, 16:9 |
-| Vexode | The map of the world | The map and the author's pictures | A book: the map beside a calm page | An atlas: relief, contour lines, a coast | Teal, sharp corners, tall covers (4:5) |
-| xantoom.dev | The avatar with the apps in orbit | The apps' logos | A page to read, one column | The ground itself | Peach, corners as drawn, 16:10 |
-
-A theme sets the hue, the gradient, the corners and the shape of pictures; the grounds are the same in every app ([new-app.md](new-app.md)). A
-new app adds its row here in the same change.
+| Theme | Hue | Corners | Pictures |
+| --- | --- | --- | --- |
+| Vixion | Peach | The softest | 3:1 |
+| Vixely | Blue | Sharp | 16:9 |
+| Vexode | Teal | Sharp | 4:5 |
+| xantoom.dev | Peach | As drawn | 16:10 |
 
 ## Pictures
 

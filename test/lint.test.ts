@@ -44,6 +44,7 @@ describe('lint', () => {
 		['removed', 'a.tsx', '<p className="sm:text-2xl">a</p>'],
 		['removed', 'a.html', '<section class="x-reveal x-stack">'],
 		['retired', 'a.html', '<dl class="x-stats"><div class="x-stat">'],
+		['retired', 'a.html', '<div class="x-grid" data-gap="6">'],
 		['retired', 'a.tsx', "import { Button, Delta } from 'xantoom-design/react';"],
 		['retired', 'a.tsx', '<section className="x-card" data-flush>'],
 		['retired', 'a.tsx', "import {\n\tButton,\n\tDurationField,\n} from 'xantoom-design/react';"],

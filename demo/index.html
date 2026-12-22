@@ -6,12 +6,12 @@
 		<meta name="color-scheme" content="light dark">
 		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
 		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
-		<title>Xantoom design system</title>
-		<meta name="description" content="The Xantoom design system in real pages: one per app, on a wide screen and on a phone, light and dark, in French and English.">
+		<title>Xantoom design</title>
+		<meta name="description" content="The pages every app needs, ready to start from, in the theme of each app.">
 		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
 		<script src="../dist/theme-head.js"></script>
-		<!-- A French visitor fetches the French with the page, not after it. -->
-		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<!-- Of the demo alone: the app's theme chosen on its home, and the French fetched with the page. -->
+		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
 		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
 		<link rel="stylesheet" href="../dist/components/site.css">
@@ -22,8 +22,11 @@
 
 			@layer demo {
 				.showcase {
+					--x-picture-ratio: 1.6;
+
 					display: grid;
-					gap: clamp(var(--x-space-16), 8vw, 7rem);
+					grid-template-columns: minmax(0, 1fr);
+					gap: clamp(var(--x-space-16), 7vw, 6rem);
 					padding-block: clamp(var(--x-space-10), 5vw, 5rem) var(--x-space-16);
 				}
 
@@ -32,103 +35,44 @@
 					gap: var(--x-space-4);
 
 					& > h1 {
-						max-inline-size: 18ch;
 						font-size: var(--x-text-display);
 						line-height: var(--x-leading-tight);
 					}
 
 					& > p {
-						max-inline-size: 60ch;
+						max-inline-size: 54ch;
 						color: var(--x-fg-muted);
 						font-size: var(--x-text-lg);
 					}
 				}
 
-				.plate {
+				.kind {
 					display: grid;
+					grid-template-columns: minmax(0, 1fr);
 					gap: var(--x-space-6);
-					min-inline-size: 0;
 
-					& > header {
-						display: grid;
-						grid-template-columns: auto 1fr;
-						align-items: center;
-						gap: 0 var(--x-space-3);
-
-						& > p {
-							grid-column: 2;
-							color: var(--x-fg-muted);
-						}
+					& > header > p {
+						color: var(--x-fg-muted);
 					}
 				}
 
-				/* The same page twice, at the same height: a wide window, then a phone. */
-				.plate-views {
-					display: grid;
-					/* Widths in the ratio of the two shapes (1440 / 900 and 390 / 844), so both end level. */
-					grid-template-columns: 1.6fr 0.462fr;
-					gap: clamp(var(--x-space-2), 1.5vw, var(--x-space-6));
-					border-radius: var(--x-radius-lg);
-
-					&:focus-visible {
-						outline: var(--x-ring);
-						outline-offset: 6px;
-					}
-				}
-
-				/* On a phone, the phone alone: the wide window would be too small to read. */
-				@media (width < 44rem) {
-					.plate-views {
-						grid-template-columns: minmax(0, 1fr);
-
-						& > .view:first-child {
-							display: none;
-						}
-					}
-
-					.showcase-components {
-						display: none;
-					}
-				}
-
-				/* A page in miniature, drawn at its own size (--w by --h) and scaled to its box. */
+				/* A page in miniature: drawn as in a 1200 px window, scaled to its card. */
 				.view {
-					position: relative;
-					display: block;
-					aspect-ratio: var(--w) / var(--h);
+					position: absolute;
+					inset: 0;
 					overflow: clip;
-					border: 1px solid var(--x-line);
-					border-radius: var(--x-radius-lg);
 					background-color: var(--x-bg);
 
 					& > iframe {
 						position: absolute;
 						inset-block-start: 0;
 						left: 0;
-						inline-size: calc(var(--w) * 1px);
-						block-size: calc(var(--h) * 1px);
+						inline-size: 1200px;
+						block-size: 750px;
 						border: 0;
 						transform-origin: 0 0;
-						scale: var(--fit, 0.5);
+						scale: var(--fit, 0.3);
 						pointer-events: none;
-					}
-				}
-
-				@media (hover: hover) {
-					.plate-views:hover > .view {
-						border-color: var(--x-line-strong);
-					}
-				}
-
-				.showcase-others {
-					--x-picture-ratio: 1.6;
-
-					display: grid;
-					gap: var(--x-space-6);
-
-					& .view {
-						border: 0;
-						border-radius: 0;
 					}
 				}
 			}
@@ -148,7 +92,6 @@
 			<div class="x-container" data-width="wide">
 				<a class="x-site-name" href="#main"><span class="x-tile" aria-hidden="true"></span><span translate="no">Xantoom</span></a>
 				<div data-end>
-					<a class="x-button showcase-components" data-variant="ghost" href="./components.html">Components</a>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
 					<div class="x-menu" id="ui-lang" popover>
 						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
@@ -165,76 +108,101 @@
 		</header>
 		<main class="x-container showcase" id="main" data-width="wide">
 			<header class="showcase-head">
-				<h1>Xantoom, page by page</h1>
-				<p>Each app as it looks on a wide screen and on a phone. Switch to light, to dark or to French above: they all follow.</p>
+				<h1>Pages to start from</h1>
+				<p>The pages every app ends up needing, all for the same made-up hiking journal. Open one, take it, put your own content in it.</p>
+				<div class="x-cluster">
+					<button class="x-button" type="button" popovertarget="apps" aria-haspopup="menu" id="app-button"><span>Theme: <span id="app" translate="no">Xantoom</span></span></button>
+					<div class="x-menu" id="apps" popover role="menu" aria-label="Theme of the pages">
+							<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="true" data-app="xantoom" translate="no">Xantoom</button>
+							<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false" data-app="vixion" translate="no">Vixion</button>
+							<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false" data-app="vixely" translate="no">Vixely</button>
+							<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false" data-app="vexode" translate="no">Vexode</button>
+					</div>
+					<a class="x-button" data-variant="ghost" href="./components.html">Every component</a>
+				</div>
 			</header>
-				<section class="plate" aria-labelledby="vixion">
-					<header>
-						<span data-brand="vixion"></span>
-						<h2 id="vixion" translate="no">Vixion</h2>
-						<p>Records the streams of the channels someone follows, on their own machine.</p>
-					</header>
-					<a class="plate-views" href="./library.html" aria-label="Open the page of Vixion">
-						<span class="view" style="--w: 1440; --h: 900"><iframe src="./library.html" title="Every streamer" loading="lazy" tabindex="-1" inert></iframe></span>
-						<span class="view" style="--w: 390; --h: 844"><iframe src="./library.html" title="Every streamer" loading="lazy" tabindex="-1" inert></iframe></span>
-					</a>
-				</section>
-				<section class="plate" aria-labelledby="vixely">
-					<header>
-						<span data-brand="vixely"></span>
-						<h2 id="vixely" translate="no">Vixely</h2>
-						<p>Edits pictures, videos and sound without sending the file anywhere.</p>
-					</header>
-					<a class="plate-views" href="./editor.html" aria-label="Open the page of Vixely">
-						<span class="view" style="--w: 1440; --h: 900"><iframe src="./editor.html" title="The editor" loading="lazy" tabindex="-1" inert></iframe></span>
-						<span class="view" style="--w: 390; --h: 844"><iframe src="./editor.html" title="The editor" loading="lazy" tabindex="-1" inert></iframe></span>
-					</a>
-				</section>
-				<section class="plate" aria-labelledby="vexode">
-					<header>
-						<span data-brand="vexode"></span>
-						<h2 id="vexode" translate="no">Vexode</h2>
-						<p>Keeps a whole invented world: its places, its people, its maps.</p>
-					</header>
-					<a class="plate-views" href="./codex.html" aria-label="Open the page of Vexode">
-						<span class="view" style="--w: 1440; --h: 900"><iframe src="./codex.html" title="A place in a world" loading="lazy" tabindex="-1" inert></iframe></span>
-						<span class="view" style="--w: 390; --h: 844"><iframe src="./codex.html" title="A place in a world" loading="lazy" tabindex="-1" inert></iframe></span>
-					</a>
-				</section>
-			<section class="showcase-others" aria-labelledby="others">
-				<h2 id="others">The pages every app needs</h2>
+			<section class="kind" aria-labelledby="kind-1">
+				<header><h2 id="kind-1">To present</h2><p>What a visitor sees before they have an account.</p></header>
 				<ul class="x-gallery">
 					<li class="x-picture-card">
-						<div class="x-picture"><span class="view" style="--w: 1024; --h: 640"><iframe src="./streamer.html" title="One streamer" loading="lazy" tabindex="-1" inert></iframe></span></div>
-						<div class="x-picture-words"><h3><a href="./streamer.html">One streamer</a></h3><p translate="no">Vixion</p></div>
+						<div class="x-picture"><span class="view"><iframe src="./home.html" title="Home" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./home.html">Home</a></h3><p>One sentence, the product, one action</p></div>
 					</li>
 					<li class="x-picture-card">
-						<div class="x-picture"><span class="view" style="--w: 1024; --h: 640"><iframe src="./settings.html" title="Settings" loading="lazy" tabindex="-1" inert></iframe></span></div>
-						<div class="x-picture-words"><h3><a href="./settings.html">Settings</a></h3><p translate="no">Vixely</p></div>
+						<div class="x-picture"><span class="view"><iframe src="./pricing.html" title="Plans" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./pricing.html">Plans</a></h3><p>What each costs and what it adds</p></div>
 					</li>
 					<li class="x-picture-card">
-						<div class="x-picture"><span class="view" style="--w: 1024; --h: 640"><iframe src="./admin.html" title="Admin" loading="lazy" tabindex="-1" inert></iframe></span></div>
-						<div class="x-picture-words"><h3><a href="./admin.html">Admin</a></h3><p translate="no">Vexode</p></div>
+						<div class="x-picture"><span class="view"><iframe src="./article.html" title="Article" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./article.html">Article</a></h3><p>A guide, a post or a legal page</p></div>
 					</li>
 					<li class="x-picture-card">
-						<div class="x-picture"><span class="view" style="--w: 1024; --h: 640"><iframe src="./sign-in.html" title="Sign in" loading="lazy" tabindex="-1" inert></iframe></span></div>
-						<div class="x-picture-words"><h3><a href="./sign-in.html">Sign in</a></h3><p translate="no">Vixely</p></div>
+						<div class="x-picture"><span class="view"><iframe src="./changelog.html" title="What is new" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./changelog.html">What is new</a></h3><p>Dated entries, newest first</p></div>
+					</li>
+				</ul>
+			</section>
+			<section class="kind" aria-labelledby="kind-2">
+				<header><h2 id="kind-2">To come in</h2><p>The way to the app, and its first day.</p></header>
+				<ul class="x-gallery">
+					<li class="x-picture-card">
+						<div class="x-picture"><span class="view"><iframe src="./sign-in.html" title="Sign in" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./sign-in.html">Sign in</a></h3><p>The quick ways, then an email and a code</p></div>
 					</li>
 					<li class="x-picture-card">
-						<div class="x-picture"><span class="view" style="--w: 1024; --h: 640"><iframe src="./pricing.html" title="Pricing" loading="lazy" tabindex="-1" inert></iframe></span></div>
-						<div class="x-picture-words"><h3><a href="./pricing.html">Pricing</a></h3><p translate="no">Vexode</p></div>
+						<div class="x-picture"><span class="view"><iframe src="./first-use.html" title="First use" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./first-use.html">First use</a></h3><p>Nothing yet: the one thing to do</p></div>
+					</li>
+				</ul>
+			</section>
+			<section class="kind" aria-labelledby="kind-3">
+				<header><h2 id="kind-3">To use</h2><p>Where people spend their time.</p></header>
+				<ul class="x-gallery">
+					<li class="x-picture-card">
+						<div class="x-picture"><span class="view"><iframe src="./gallery.html" title="Gallery" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./gallery.html">Gallery</a></h3><p>Things known by their picture</p></div>
 					</li>
 					<li class="x-picture-card">
-						<div class="x-picture"><span class="view" style="--w: 1024; --h: 640"><iframe src="./changelog.html" title="A changelog" loading="lazy" tabindex="-1" inert></iframe></span></div>
-						<div class="x-picture-words"><h3><a href="./changelog.html">A changelog</a></h3><p translate="no">xantoom.dev</p></div>
+						<div class="x-picture"><span class="view"><iframe src="./table.html" title="Table" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./table.html">Table</a></h3><p>Things one compares, sorts and selects</p></div>
 					</li>
 					<li class="x-picture-card">
-						<div class="x-picture"><span class="view" style="--w: 1024; --h: 640"><iframe src="./offline.html" title="Offline" loading="lazy" tabindex="-1" inert></iframe></span></div>
-						<div class="x-picture-words"><h3><a href="./offline.html">Offline</a></h3><p translate="no">Vixion</p></div>
+						<div class="x-picture"><span class="view"><iframe src="./detail.html" title="Detail" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./detail.html">Detail</a></h3><p>One thing and all it holds</p></div>
 					</li>
 					<li class="x-picture-card">
-						<div class="x-picture"><span class="view" style="--w: 1024; --h: 640"><iframe src="./404.html" title="Page not found" loading="lazy" tabindex="-1" inert></iframe></span></div>
-						<div class="x-picture-words"><h3><a href="./404.html">Page not found</a></h3><p translate="no">xantoom.dev</p></div>
+						<div class="x-picture"><span class="view"><iframe src="./form.html" title="Form" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./form.html">Form</a></h3><p>Create or edit something</p></div>
+					</li>
+				</ul>
+			</section>
+			<section class="kind" aria-labelledby="kind-4">
+				<header><h2 id="kind-4">To manage</h2><p>Seen less often, understood at once.</p></header>
+				<ul class="x-gallery">
+					<li class="x-picture-card">
+						<div class="x-picture"><span class="view"><iframe src="./dashboard.html" title="Overview" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./dashboard.html">Overview</a></h3><p>What goes on, in one look</p></div>
+					</li>
+					<li class="x-picture-card">
+						<div class="x-picture"><span class="view"><iframe src="./members.html" title="Members" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./members.html">Members</a></h3><p>People and what each may do</p></div>
+					</li>
+					<li class="x-picture-card">
+						<div class="x-picture"><span class="view"><iframe src="./settings.html" title="Settings" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./settings.html">Settings</a></h3><p>Choices one makes once</p></div>
+					</li>
+				</ul>
+			</section>
+			<section class="kind" aria-labelledby="kind-5">
+				<header><h2 id="kind-5">When something is missing</h2><p>Always with a way out.</p></header>
+				<ul class="x-gallery">
+					<li class="x-picture-card">
+						<div class="x-picture"><span class="view"><iframe src="./404.html" title="Not found" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./404.html">Not found</a></h3><p>A page that does not exist</p></div>
+					</li>
+					<li class="x-picture-card">
+						<div class="x-picture"><span class="view"><iframe src="./offline.html" title="Offline" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./offline.html">Offline</a></h3><p>What still works without a connection</p></div>
 					</li>
 				</ul>
 			</section>
@@ -251,11 +219,30 @@
 		</footer>
 		<script type="module" src="./pages.js"></script>
 		<script type="module">
-			// Each miniature keeps its page's own width: scaled to the box it is in.
+			import { closeTopLayer } from '../dist/xantoom.js';
+
+			// Each miniature keeps its page's own width: scaled to the card it is in.
 			const fit = new ResizeObserver((entries) => {
-				for (const { target, contentRect } of entries) target.style.setProperty('--fit', contentRect.width / Number(target.style.getPropertyValue('--w')));
+				for (const { target, contentRect } of entries) target.style.setProperty('--fit', contentRect.width / 1200);
 			});
 			for (const view of document.querySelectorAll('.view')) fit.observe(view);
+
+			// The theme of one app or another, kept for the pages: they follow at once (pages.js).
+			const items = [...document.querySelectorAll('[data-app]')];
+			function show(app) {
+				document.documentElement.dataset.xTheme = app;
+				for (const item of items) {
+					item.setAttribute('aria-checked', String(item.dataset.app === app));
+					if (item.dataset.app === app) document.getElementById('app').textContent = item.textContent;
+				}
+			}
+			for (const item of items)
+				item.addEventListener('click', () => {
+					localStorage.setItem('xantoom-demo-app', item.dataset.app);
+					show(item.dataset.app);
+					void closeTopLayer(document.getElementById('apps'));
+				});
+			show(document.documentElement.dataset.xTheme);
 		</script>
 	</body>
 </html>

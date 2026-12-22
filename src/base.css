@@ -227,7 +227,7 @@
 
 /* A linked target lands clear of a sticky bar. */
 :where([id]) {
-	scroll-margin-block-start: var(--x-space-16);
+	scroll-margin-block-start: calc(var(--x-space-16) + var(--x-space-6));
 }
 
 /* Except what stays in view by itself (the sticky bar, a panel, a dialog): focus coming back to a control there would
