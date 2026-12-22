@@ -25,7 +25,7 @@ them too.
 - `demo/pictures/`: landscapes, faces and maps computed by a script, no one's work and nobody's face. Never a real
   channel's picture, a private app's asset or a generated image.
 - Public demo: `bun run site` (`scripts/site.ts`) builds `site/` (ignored): every page of `demo/` with its stylesheet, the
-  fonts, modules and pictures hashed under `/assets/` (cached a year by `_headers`), the theme script inline and React loaded
+  fonts, modules and pictures hashed under `/files/` (shown from the cache, checked behind: `_headers`), the theme script inline and React loaded
   near its section. CI deploys it from main to the `xantoom-design` Worker (`wrangler.jsonc`), at
   https://xantoom-design.xantoom.workers.dev, with the `CLOUDFLARE_API_TOKEN` secret.
 

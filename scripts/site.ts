@@ -11,16 +11,16 @@ const DEMO = join(ROOT, 'demo');
 const OUT = join(ROOT, 'site');
 
 rmSync(OUT, { recursive: true, force: true });
-mkdirSync(join(OUT, 'assets'), { recursive: true });
+mkdirSync(join(OUT, 'files'), { recursive: true });
 
 const hash = (content: string | Uint8Array): string => new Bun.CryptoHasher('sha256').update(content).digest('hex').slice(0, 10);
 
-/** Writes `content` to /assets/<name>-<hash><ext> and returns its URL. */
+/** Writes `content` to /files/<name>-<hash><ext> and returns its URL. */
 async function emit(name: string, content: string | Uint8Array): Promise<string> {
 	const ext = extname(name);
 	const file = `${basename(name, ext)}-${hash(content)}${ext}`;
-	await Bun.write(join(OUT, 'assets', file), content);
-	return `/assets/${file}`;
+	await Bun.write(join(OUT, 'files', file), content);
+	return `/files/${file}`;
 }
 
 const emitted = new Map<string, Promise<string>>();
@@ -82,7 +82,7 @@ const modules: Record<string, () => Promise<string>> = {
 			return js;
 		}),
 	// What every page type shares (the theme switch, the language menu, the logo), its imports pointed
-	// at their assets.
+	// at their files.
 	'./pages.js': () =>
 		asset(join(DEMO, 'pages.js'), async () => {
 			const shared = ['../dist/xantoom.js', '../dist/brand.js', '../dist/theme.js', './i18n.js'];
@@ -116,7 +116,7 @@ async function page(name: string): Promise<void> {
 	const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">\n?/g)];
 	const css = (await Promise.all(links.map(([, href]) => stylesheet(join(DEMO, href ?? ''))))).join('\n');
 	const cssUrl = await emit('site.css', css);
-	const font = css.match(/url\((\/assets\/geist-latin-wght-normal-[^)]+)\)/)?.[1];
+	const font = css.match(/url\((\/files\/geist-latin-wght-normal-[^)]+)\)/)?.[1];
 	const fontLink = font ? `<link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin>` : '';
 	const head = [`<link rel="stylesheet" href="${cssUrl}">`, fontLink];
 	links.forEach(([tag], i) => {
@@ -149,10 +149,12 @@ async function page(name: string): Promise<void> {
 
 for (const name of readdirSync(DEMO).filter((f) => f.endsWith('.html'))) await page(name);
 await Bun.write(join(OUT, 'favicon.svg'), Bun.file(join(DEMO, 'favicon.svg')));
+// Never `immutable`: the header goes on 404s too, and while a deployment spreads a new file answers 404 for some seconds. A
+// browser would keep that answer for a year. This way it shows what it has at once, and checks behind.
 await Bun.write(
 	join(OUT, '_headers'),
-	`/assets/*
-  Cache-Control: public, max-age=31536000, immutable
+	`/files/*
+  Cache-Control: public, max-age=0, stale-while-revalidate=31536000
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
