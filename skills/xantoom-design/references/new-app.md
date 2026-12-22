@@ -1,13 +1,12 @@
 # A new app or site
 
-Each app keeps the signature and decides what is its own. First its row in [art-direction.md](art-direction.md) (object,
-what is vivid, rhythm, material): write it with the user, before any colour. Then its theme, here.
+Each app keeps the signature and decides what is its own. First its row in [art-direction.md](art-direction.md): write it
+with the user, before any colour. Then its theme, here.
 
 ## 1. Reserve a hue
 
 Every app takes one hue of the Catppuccin accents: the Latte one in light, the Macchiato one in dark. That hue is its
-accent, its fill and the colour of its logo's family; the grounds and the text stay the signature's. Add the app to the
-registry below in the same change.
+accent, its fill and the colour of its logo's family. Add the app to the registry below in the same change.
 
 | App | What it is | Logo gradient | Fill (primary button) / solid | Hue (Latte / Macchiato) | Accent light / dark | Fill ink | Radius |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -34,6 +33,10 @@ Copy `tokens/themes/vexode.tokens.json` to `tokens/themes/<app>.tokens.json` and
   hue in dark.
 - `shape.radius` (0.85 to 1.15): sharper for tools and references, softer for consumer apps. `shape.density` stays 1
   in every app: one rhythm across them, so switching apps never looks like a zoom.
+- `shape.picture-ratio`: the shape of the app's pictures (3 for banners, 1.7778 for videos, 0.8 for covers).
+- The nine neutrals (`bg`, `surface`, `raised`, `line`, `line-strong`, `control-border`, `fg`, `fg-muted`, `fg-faint`), when
+  the subject asks for its own ground: nearly grey around pictures being edited (Vixely), tinted by the sea (Vexode). Keep
+  the signature's lightness and tint lightly; left out, they are the signature's.
 
 Run `bun run check`. The contrast tests list every pair that fails. Then look at the demo with the new theme in light,
 dark, RTL and on a phone.
@@ -77,8 +80,7 @@ it as `image/svg+xml`, or another app's icon on the same port stays.
 The first screen should arrive in the first round trip: a new connection sends about 14 KB (10 packets) before it
 waits for the browser, so a page whose first screen needs more pays a round trip, or several, before it paints. Inline
 the theme head script, keep the HTML up to the end of the first screen small (no large inline sprite or data before
-it), and when the stylesheet is heavy, inline the rules that screen uses and load the full sheet without blocking the
-paint (`scripts/site.ts` does it for the public demo: about 9 KB brotli for its first screen).
+it), and give a stylesheet and a font the page needs a hashed name and a year of cache.
 
 A Tailwind app also runs `@shadcn/lint` (or any lint that checks colours) with the bridge declared as its theme, or
 it rejects every design-system colour. In `.oxlintrc.json`:

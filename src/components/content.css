@@ -137,6 +137,7 @@
 		@container (width >= 32rem) {
 			& > div {
 				grid-template-columns: minmax(8rem, 1fr) 3fr;
+				align-items: baseline;
 				gap: var(--x-space-4);
 			}
 		}
@@ -537,17 +538,61 @@
 	block-size: 1.25rem;
 	padding-inline: var(--x-space-1-5);
 	border-radius: var(--x-radius-xs);
-	background-color: var(--x-danger);
-	color: var(--x-on-danger);
+	background-color: var(--x-live);
+	color: var(--x-on-live);
 	/* x-lint-ignore small-text: a live mark */
 	font-size: var(--x-text-xs);
 	font-weight: var(--x-weight-bold);
-	letter-spacing: 0.04em;
-	/* x-lint-ignore small-caps: the on-air mark */
-	text-transform: uppercase;
 
 	@media (forced-colors: active) {
 		border: 1px solid CanvasText;
+	}
+}
+
+/*
+ * Someone on air: a ring set apart from their picture, the word across its lower edge.
+ * <span class="x-on-air"><span class="x-avatar">…</span><span>Live</span></span>
+ * data-ring: the ring alone, the word for screen readers only, where the picture is under 48 px.
+ */
+.x-on-air {
+	position: relative;
+	display: inline-grid;
+	flex: none;
+	justify-items: center;
+	inline-size: fit-content;
+
+	& > .x-avatar {
+		outline: 3px solid var(--x-live);
+		outline-offset: 3px;
+	}
+
+	& > span:not(.x-avatar) {
+		position: absolute;
+		inset-block-end: -0.375rem;
+		padding: 0.0625rem 0.375rem;
+		border-radius: var(--x-radius-sm);
+		background-color: var(--x-live);
+		color: var(--x-on-live);
+		/* x-lint-ignore small-text: a live mark */
+		font-size: var(--x-text-xs);
+		font-weight: var(--x-weight-bold);
+		line-height: 1.4;
+		white-space: nowrap;
+	}
+
+	&[data-ring] {
+		& > .x-avatar {
+			outline-width: 2px;
+			outline-offset: 2px;
+		}
+
+		& > span:not(.x-avatar) {
+			inline-size: 1px;
+			block-size: 1px;
+			padding: 0;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
 	}
 }
 

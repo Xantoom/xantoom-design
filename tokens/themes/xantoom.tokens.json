@@ -44,7 +44,7 @@
 				"$value": {
 					"colorSpace": "srgb",
 					"components": [
-						1.0,
+						1,
 						0.3529,
 						0.1725
 					],
@@ -54,7 +54,7 @@
 					"app.xantoom.dark": {
 						"colorSpace": "srgb",
 						"components": [
-							1.0,
+							1,
 							0.3529,
 							0.1725
 						],
@@ -66,7 +66,7 @@
 				"$value": {
 					"colorSpace": "srgb",
 					"components": [
-						1.0,
+						1,
 						0.4784,
 						0.1294
 					],
@@ -76,7 +76,7 @@
 					"app.xantoom.dark": {
 						"colorSpace": "srgb",
 						"components": [
-							1.0,
+							1,
 							0.4784,
 							0.1294
 						],
@@ -88,7 +88,7 @@
 				"$value": {
 					"colorSpace": "srgb",
 					"components": [
-						1.0,
+						1,
 						0.6824,
 						0.102
 					],
@@ -98,7 +98,7 @@
 					"app.xantoom.dark": {
 						"colorSpace": "srgb",
 						"components": [
-							1.0,
+							1,
 							0.6824,
 							0.102
 						],
@@ -111,7 +111,7 @@
 				"$value": {
 					"colorSpace": "srgb",
 					"components": [
-						1.0,
+						1,
 						0.4784,
 						0.1294
 					],
@@ -121,7 +121,7 @@
 					"app.xantoom.dark": {
 						"colorSpace": "srgb",
 						"components": [
-							1.0,
+							1,
 							0.4784,
 							0.1294
 						],
@@ -185,6 +185,10 @@
 		"density": {
 			"$value": 1,
 			"$description": "Multiplies every space."
+		},
+		"picture-ratio": {
+			"$value": 1.6,
+			"$description": "Width over height of the picture in a card (x-picture)."
 		}
 	}
 }

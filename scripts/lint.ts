@@ -142,8 +142,27 @@ export const RULES: readonly Rule[] = [
 		fix: 'An emoji standing for an icon. Use a Lucide icon, or a word; a language takes x-flag.',
 	},
 	{
-		id: 'dot-soup', level: 'error', in: ['css', ...WORDS], find: /·[^·\n'"`]*·|content(?:-\[|:\s*)['"][\s_]*·/g,
-		fix: 'Values strung together with dots. Use x-dl, columns or space; one dot between two close details is the most.',
+		id: 'dot-soup', level: 'error', in: ['css', ...WORDS], find: /\s·\s|&middot;|content(?:-\[|:\s*)['"][\s_]*·/g,
+		fix: 'Facts strung together with dots. One fact per line: a second line, a column (x-dl), a comma, or only the one that matters.',
+		// The browser's tab names the page and the app: `<title>`, a `title` prop or variable, a message whose key says so.
+		unless: (m, text) => /title[\w.-]*["'`]?\s*(?:>|[:=]\s*\{?)[^\n<>]*$/i.test(text.slice(text.lastIndexOf('\n', m.index) + 1, m.index)),
+	},
+	{
+		id: 'eyebrow', level: 'error', in: ['markup'], find: /<(p|span|div)\b(?=[^>]*\bclass)(?![^>]*\bdata-code\b)[^>]*>\s*[^<>]{1,60}(?<![.?!…\s])\s*<\/\1>\s*<h[12]\b/g,
+		fix: 'A small label above a title. The title says it alone: delete the label, or put a real fact under the title.',
+	},
+	{
+		// The page's own ground: a handle over a video may well be white.
+		id: 'pure-ground', level: 'error', in: VIEW, find: /(?<![\w.#-])(?:html|body|:root|main)\b[^{}<>]*\{[^}]*?(?<![\w-])background(?:-color)?:\s*(?:#000(?:000)?|#fff(?:fff)?|black|white)\s*(?=[;}])|<(?:html|body|main)\b[^>]*?(?<![\w-])bg-(?:black|white)(?![\w/-])/gi,
+		fix: 'Pure black or white as the page’s ground. Use --x-bg; --x-stage behind a picture.',
+	},
+	{
+		id: 'halo', level: 'error', in: VIEW, find: /box-shadow:\s*(?:inset\s+)?0(?:px)?\s+0(?:px)?\s+[1-9][\d.]*(?:px|rem|em)|(?<![\w-])shadow-\[(?:inset_)?0(?:px)?_0(?:px)?_[1-9]/g,
+		fix: 'A halo around a box. An edge (--x-line) sets it apart; what floats takes --x-shadow-*.',
+	},
+	{
+		id: 'tab-link', level: 'error', in: ['markup'], find: /<(?:a|Link|NavLink)\b[^>]*\brole="tab"/g,
+		fix: 'Tabs that change the page. Pages reached from a title or a card need none; a few sections are links with aria-current (x-navlink).',
 	},
 	{
 		id: 'em-dash', level: 'error', in: WORDS, find: /[\p{L}\p{N}.)»”] — (?=[\p{L}\p{N}«“(])/gu,

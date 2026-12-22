@@ -83,6 +83,8 @@ toast(t('trashed'), { tone: 'success', action: { label: t('undo'), onSelect: res
 - A menu item with `aria-current` (a language, a sort order) gets a check at its end. After a value (`data-detail`),
   items that say `aria-checked="false"` or `aria-current="false"` keep the check's place, so the values stay in line.
 - With `enhance()`, typing in a menu moves to the next item starting with those letters (accents and case aside).
+- `data-hover` on a button that opens a popover: a mouse resting on it opens the panel too, a press keeps it. For the exact
+  figures behind a gauge, never for something the press does not give.
 - A submenu is an item with `aria-haspopup="menu"` and `popovertarget` followed by its own `.x-menu`: a chevron at
   its end, opened by a click, a short hover, Enter or the right arrow (the left one goes back; both flip right to
   left). It sits beside its item, or under it when there is no room. One level only: deeper menus are a dialog.

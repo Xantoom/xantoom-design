@@ -6,7 +6,7 @@ export declare function hueOf(seed: string): number;
  * A picture, or the name's initials when there is none or it fails to load: on the theme fill, or with `seed` (the
  * person's id) on a colour of their own.
  */
-export declare function Avatar({ src, name, size, shape, seed, decorative, className, }: {
+export declare function Avatar({ src, name, size, shape, seed, decorative, live, ring, className, }: {
     src?: string | null;
     /** Used for the initials and as the picture's text. */
     name: string;
@@ -18,6 +18,10 @@ export declare function Avatar({ src, name, size, shape, seed, decorative, class
     seed?: string;
     /** The name is already written beside it: hidden from assistive technology, so it is not read twice. */
     decorative?: boolean;
+    /** On air: the app's word for it ("Live"), across the lower edge of a red ring. */
+    live?: string | undefined;
+    /** The live ring without its word, where the picture is under 48 px. */
+    ring?: boolean;
     className?: string;
 }): ReactElement;
 export type { FlagCode };

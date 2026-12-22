@@ -5,13 +5,13 @@ import { dirname, join } from 'node:path';
 
 const ROOT = join(import.meta.dir, '..');
 const read = (path: string): Promise<string> => Bun.file(join(ROOT, path)).text();
-const html = await read('demo/index.html');
+const html = await read('demo/components.html');
 const react = await read('demo/react.tsx');
 const reactSource = (await Promise.all(readdirSync(join(ROOT, 'src/react')).map((f) => read(`src/react/${f}`)))).join('\n');
 const SKILL = 'skills/xantoom-design';
 const families = readdirSync(join(ROOT, SKILL, 'references/components')).map((f) => `${SKILL}/references/components/${f}`);
-// Every page of the demo: the catalogue's page types, each a whole screen of one app.
-const PAGE_TYPES = readdirSync(join(ROOT, 'demo')).filter((f) => f.endsWith('.html') && f !== 'index.html');
+// Every other page of the demo: the showcase's home, and the whole pages of the apps.
+const PAGE_TYPES = readdirSync(join(ROOT, 'demo')).filter((f) => f.endsWith('.html') && f !== 'components.html');
 const reference = (await Promise.all([`${SKILL}/references/components.md`, ...families].map(read))).join('\n');
 const { version } = (await Bun.file(join(ROOT, 'package.json')).json()) as { version: string };
 
@@ -28,6 +28,11 @@ describe('demo', () => {
 	test('links the favicon with its hash', async () => {
 		const hash = new Bun.CryptoHasher('sha256').update(await read('demo/favicon.svg')).digest('hex').slice(0, 8);
 		expect(html).toContain(`favicon.svg?v=${hash}`);
+	});
+
+	test('the home shows every page', async () => {
+		const home = await read('demo/index.html');
+		expect(PAGE_TYPES.filter((name) => name !== 'index.html' && !home.includes(`src="./${name}"`))).toEqual([]);
 	});
 
 	test('translates every catalogue placeholder it uses', async () => {

@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.32.0
+
+The art direction starts from an approved page, and the showcase is whole pages rather than a catalogue.
+
+Added:
+
+- `components/library.css`: things known by their picture. `x-gallery` and `x-picture-card` (`x-picture`, `x-mark`,
+  `x-picture-act`, `data-off`), `x-list-head` (the count, removable filters, quiet tools), `x-live-count`, `x-meter`,
+  `x-meter-button` and `x-shares`. Not in the full stylesheet.
+- React: `AppBar`, `ListHead`, `Chip`, `Gallery`, `PictureCard`, `Mark`, `Meter`, `Shares`, `MenuCheck`; `Avatar live`,
+  `Popover hover`, `SearchField fold`.
+- `x-on-air`: a person on air, a ring around their picture. `x-search data-fold`: a magnifier that opens into the field.
+  `x-site-header` takes one field in its middle (`data-middle`). `x-container data-width="wall"` and `"full"`.
+- `data-hover` on a popover's button: the panel also opens under the pointer. `glide()` in `extras.js`: sorted or filtered
+  cards travel to their new place.
+- Tokens `--x-live` and `--x-on-live`; `--x-picture-ratio`, the shape of an app's pictures.
+- Lint: `eyebrow` (a label above a title), `pure-ground`, `halo`, `tab-link`.
+- Whole pages in the demo: a library, a channel, an editor, a codex. The home shows them all; the catalogue moved to
+  `/components`.
+
+Changed:
+
+- A theme may tint the grounds and the text: Vixely's are nearly grey, Vexode's take the colour of the sea.
+- `x-live` is in sentence case and takes `--x-live`.
+- Lint `dot-soup` finds a single dot between two facts, not only a row of them. A page's title keeps its own.
+- The skill is shorter: it starts from a page to look at, then twenty rules.
+
+Fixed:
+
+- `x-options` no longer pushes a 320 px screen sideways: a long choice takes two lines.
+
+**In apps:** Follow the lint. A wall of cards of the app's own becomes `x-gallery` and `x-picture-card`; a filter bar becomes
+`x-list-head` with menus; a red of the app's own for what is on air becomes `--x-live`. Delete the local copies of these.
+Vixely and Vexode: look at each screen on the new grounds, and set `<meta name="theme-color">` to the new `--x-bg`.
+
 ## 0.31.2
 
 Fixed:

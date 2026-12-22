@@ -41,13 +41,15 @@ export declare function NumberField({ format, locale, step, ...props }: NumberFi
  * A search box: its icon, the shortcut that focuses it while it is empty (a single key such as "/"), then a button
  * that clears it. Escape clears it too.
  */
-export declare function SearchField({ label, value, onChange, shortcut, clearLabel, className, placeholder, ref, ...input }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange'> & {
+export declare function SearchField({ label, value, onChange, shortcut, clearLabel, fold, className, placeholder, ref, ...input }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange'> & {
     /** The field's accessible name (it has no visible label). */
     label: string;
     value: string;
     onChange: (value: string) => void;
     shortcut?: string;
     clearLabel: string;
+    /** A magnifier until it is pressed, and again once left empty: among the quiet tools of a `ListHead`. */
+    fold?: boolean;
     ref?: Ref<HTMLInputElement>;
 }): ReactElement;
 interface FileOptions {

@@ -9,7 +9,8 @@ export { CommandPalette, type CommandGroup, type CommandItem, type CommandPalett
 export { Dialog, useConfirm, useModal, type ConfirmOptions, type DialogProps } from './dialog';
 export { VirtualRows } from './data';
 export { Field, TextArea, TextField, type ControlProps, type FieldProps } from './field';
-export { ChoiceMenu, LanguageMenu, Menu, MenuGroup, MenuItem, MenuLabel, MenuSeparator, type Language, type MenuItemProps, type MenuTriggerProps } from './menu';
+export { AppBar, Chip, Gallery, ListHead, Mark, Meter, PictureCard, Shares, type Share } from './library';
+export { ChoiceMenu, LanguageMenu, Menu, MenuCheck, MenuGroup, MenuItem, MenuLabel, MenuSeparator, type Language, type MenuItemProps, type MenuTriggerProps } from './menu';
 export { CloseProvider, Popover, useClose, type PopoverTriggerProps } from './popover';
 export { Tabs, type Tab } from './tabs';
 export { Tooltip } from './tooltip';

@@ -9,8 +9,18 @@
 		--x-fill-solid: light-dark(#5a4dff, #5a4dff);
 		--x-on-fill: light-dark(#ffffff, #ffffff);
 		--x-accent: light-dark(#1b5ee2, #8aadf4);
+		--x-bg: light-dark(#e8e9eb, #191a1f);
+		--x-surface: light-dark(#f1f1f2, #202127);
+		--x-raised: light-dark(#fafafb, #27282f);
+		--x-line: light-dark(#cfd0d3, #3a3b42);
+		--x-line-strong: light-dark(#afb0b5, #4d4e56);
+		--x-control-border: light-dark(#84858a, #72747d);
+		--x-fg: light-dark(#4a4b54, #d1d4e0);
+		--x-fg-muted: light-dark(#5b5c65, #acaeb8);
+		--x-fg-faint: light-dark(#64656c, #999ba5);
 		--x-radius: 0.85;
 		--x-density: 1;
+		--x-picture-ratio: 1.7778;
 		--x-fill: linear-gradient(115deg, var(--x-fill-1), var(--x-fill-2) 48%, var(--x-fill-3));
 		--x-brand: linear-gradient(115deg, var(--x-brand-1), var(--x-brand-2) 48%, var(--x-brand-3));
 	}

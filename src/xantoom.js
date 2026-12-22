@@ -137,6 +137,61 @@ function invokerCommands() {
 	});
 }
 
+// --- Panels that open under the pointer (data-hover on a popover's button) --------------------------------------------
+
+let hovers = false;
+/**
+ * `data-hover` on a button that opens a popover: a mouse resting on it opens the panel, and leaving both closes it. A
+ * press keeps it open, the only way in with a finger or the keyboard: so it never holds more than the press gives.
+ */
+function hoverPanels() {
+	if (hovers) return;
+	hovers = true;
+	/** The panel the pointer opened, not yet kept by a press, and its button. */
+	let shown = null;
+	let timer = 0;
+	const buttonOf = (event) => event.target.closest?.('[data-hover][popovertarget]');
+	const inside = (target) => shown !== null && target instanceof Node && (shown.button.contains(target) || shown.panel.contains(target));
+	document.addEventListener('pointerover', (event) => {
+		if (event.pointerType !== 'mouse') return;
+		if (inside(event.target)) return clearTimeout(timer);
+		const button = buttonOf(event);
+		const panel = button && document.getElementById(button.getAttribute('popovertarget'));
+		if (!panel || panel.matches(':popover-open')) return;
+		clearTimeout(timer);
+		// Crossing the button opens nothing, and nothing opens over a menu someone is in (it would close it).
+		timer = setTimeout(() => {
+			if (document.querySelector(':popover-open:not([popover="manual"])')) return;
+			shown = { button, panel };
+			panel.showPopover({ source: button });
+		}, 250);
+	});
+	document.addEventListener('pointerout', (event) => {
+		if (event.pointerType !== 'mouse' || (!shown && !buttonOf(event))) return;
+		if (inside(event.relatedTarget) || (!shown && buttonOf(event).contains(event.relatedTarget))) return;
+		clearTimeout(timer);
+		timer = setTimeout(() => {
+			if (shown) void closeTopLayer(shown.panel);
+		}, 200);
+	});
+	document.addEventListener('click', (event) => {
+		const button = buttonOf(event);
+		if (!button) return;
+		clearTimeout(timer);
+		if (shown?.button !== button) return;
+		// Open already: the press keeps it rather than closing it.
+		event.preventDefault();
+		shown = null;
+	});
+	document.addEventListener(
+		'toggle',
+		(event) => {
+			if (event.newState === 'closed' && shown?.panel === event.target) shown = null;
+		},
+		true,
+	);
+}
+
 // --- Menus and popovers under their button where anchor positioning is missing ------------------------------------
 
 let anchors = false;
@@ -813,6 +868,7 @@ export function enhance(root = document) {
 	scrollbars();
 	invokerCommands();
 	anchorFallback();
+	hoverPanels();
 	toTop(root);
 	dialogs(root);
 	tooltips(root);

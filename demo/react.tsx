@@ -3,10 +3,12 @@
 import { StrictMode, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
+	AppBar,
 	Avatar,
 	BackToTop,
 	Card,
 	Checks,
+	Chip,
 	ChoiceMenu,
 	LanguageMenu,
 	LanguagesIcon,
@@ -22,23 +24,30 @@ import {
 	Field,
 	FilePicker,
 	Flag,
+	Gallery,
 	hueOf,
 	IconButton,
+	ListHead,
 	Loading,
+	Mark,
 	Menu,
+	MenuCheck,
 	MenuGroup,
 	MenuItem,
 	MenuLabel,
 	MenuSeparator,
+	Meter,
 	NumberField,
 	Options,
 	Radios,
 	PasswordInput,
+	PictureCard,
 	Popover,
 	SearchField,
 	Select,
 	SettingRow,
 	Settings,
+	Shares,
 	Slider,
 	Spinner,
 	StatusPage,
@@ -187,7 +196,7 @@ function Choices({ lang }: { lang: string }): ReactElement {
 			</div>
 			<Switch label={t('Notifications')} checked={notify} onChange={setNotify} />
 			<Checks legend={t('Shown to')} hint={t('None ticked: every plan.')} value={plans} onChange={setPlans}
-				options={[{ value: 'free', label: t('Free') }, { value: 'pro', label: 'Pro' }, { value: 'ultra', label: 'Ultra' }]} />
+				options={[{ value: 'free', label: t('Left') }, { value: 'pro', label: 'Pro' }, { value: 'ultra', label: 'Ultra' }]} />
 			<Radios legend={t('Encoding')} value={encoding} onChange={setEncoding}
 				options={[
 					{ value: 'copy', label: t('Original'), detail: 'MKV', description: t('Nothing is encoded again: the picture stays intact.') },
@@ -422,6 +431,65 @@ function Data({ lang }: { lang: string }): ReactElement {
 	);
 }
 
+const STREAMERS = [
+	{ name: 'Fennec', face: 'fox', picture: 'dusk', live: true, off: false },
+	{ name: 'Nocturne', face: 'owl', picture: 'moon', live: false, off: false },
+	{ name: 'Cobalt Wave', face: 'wave', picture: 'sea', live: true, off: true },
+];
+
+/** A page of things known by their picture, and the bar of an app that has one home. */
+function Library(): ReactElement {
+	const [name, setName] = useState('');
+	const [adding, setAdding] = useState('');
+	const [live, setLive] = useState(false);
+	const found = STREAMERS.filter((one) => one.name.toLowerCase().includes(name.toLowerCase()) && (!live || one.live));
+	const shares = [
+		{ label: t('Recordings'), value: 820, text: '820 GB', own: true },
+		{ label: t('Other files'), value: 540, text: '540 GB' },
+	];
+	return (
+		<Demo title={t('Library')}>
+			<AppBar
+				name={<a className="x-site-name" href="#react-title"><Brand name="vixion" size={30} /><span translate="no">Vixion</span></a>}
+				middle={<SearchField label={t('Add a streamer')} placeholder={t('Add a streamer')} clearLabel={t('Clear the search')} value={adding} onChange={setAdding} />}
+			>
+				<Popover
+					hover
+					label={t('Disk')}
+					trigger={(props) => <button {...props} type="button" className="x-meter-button" aria-label={t('Disk: 640 GB free of 2 TB')}><Meter shares={shares} total={2000} /></button>}
+				>
+					<Shares shares={shares} left={{ label: t('Left'), text: '640 GB' }} />
+				</Popover>
+			</AppBar>
+			<ListHead
+				level={2}
+				title={t(found.length === 1 ? '{count} streamer' : '{count} streamers', { count: found.length })}
+				chips={live ? <Chip removeLabel={t('Remove the filter {name}', { name: t('Live now') })} onRemove={() => setLive(false)}>{t('Live now')}</Chip> : null}
+			>
+				<SearchField fold label={t('Find by name')} placeholder={t('Name')} clearLabel={t('Clear the search')} value={name} onChange={setName} />
+				<Menu label={t('Filter')} trigger={(props) => <Button {...props} variant="ghost" aria-label={t('Filter')}>{I.filter}<span>{t('Filter')}</span></Button>}>
+					<MenuCheck checked={live} detail={2} onChange={setLive}>{t('Live now')}</MenuCheck>
+				</Menu>
+			</ListHead>
+			<Gallery>
+				{found.map((one) => (
+					<PictureCard
+						key={one.name}
+						level={4}
+						off={one.off}
+						picture={`./pictures/${one.picture}.webp`}
+						mark={one.off ? <Mark>{t('Not monitored')}</Mark> : one.live ? <Mark tone="live">{t('Recording')} 0:55:12</Mark> : null}
+						face={<Avatar name={one.name} src={`./pictures/${one.face}.webp`} live={one.live ? t('Live') : undefined} decorative />}
+						title={<a href="#react-title" translate="no">{one.name}</a>}
+					>
+						{one.live ? t('Live now') : t('Last stream yesterday')}
+					</PictureCard>
+				))}
+			</Gallery>
+		</Demo>
+	);
+}
+
 function App(): ReactElement {
 	const lang = useSyncExternalStore(onLang, currentLang);
 	return (
@@ -432,6 +500,7 @@ function App(): ReactElement {
 			<Overlays />
 			<People />
 			<Data lang={lang} />
+			<Library />
 		</div>
 	);
 }

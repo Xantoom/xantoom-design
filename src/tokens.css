@@ -16,6 +16,8 @@
 		--x-danger: light-dark(#be0c33, #ed8796);
 		--x-info: light-dark(#1958d5, #8aadf4);
 		--x-on-danger: light-dark(#ffffff, #181926);
+		--x-live: light-dark(#cc1729, #cc1729);
+		--x-on-live: light-dark(#ffffff, #ffffff);
 		--x-on-accent: light-dark(#ffffff, #181926);
 		--x-series-1: light-dark(#1958d5, #8aadf4);
 		--x-series-2: light-dark(#a63f04, #f5a97f);
@@ -75,6 +77,7 @@
 		--x-accent: light-dark(#b14305, #f5a97f);
 		--x-radius: 1;
 		--x-density: 1;
+		--x-picture-ratio: 1.6;
 		--x-fill: linear-gradient(115deg, var(--x-fill-1), var(--x-fill-2) 48%, var(--x-fill-3));
 		--x-brand: linear-gradient(115deg, var(--x-brand-1), var(--x-brand-2) 48%, var(--x-brand-3));
 	}

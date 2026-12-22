@@ -2,13 +2,14 @@
 
 Classes start with `x-`, variants are `data-*` attributes, and state comes from native attributes (`disabled`,
 `aria-selected`, `aria-current`, `aria-busy`, `:checked`, `[open]`). The design system holds no text: every label,
-name and message comes from the app's translations. `demo/index.html` shows each of them working.
+name and message comes from the app's translations. <https://xantoom-design.xantoom.workers.dev/components> shows each of them working (`demo/components.html`).
 
 | Read | Holds | Stylesheet (brotli) |
 | --- | --- | --- |
 | This file | Layout, buttons, utilities | `foundation` (3.8 KB), `actions` (1.1) |
 | [components/forms.md](components/forms.md) | Fields, selects, choices, switches, sliders, numbers, search, drop zone, settings rows | `forms` (4.3) |
 | [components/content.md](components/content.md) | Cards, ruled lists, descriptions, badges, avatars, tables, accordions, callouts, empty and error pages, progress, loading, banner | `content` (2.6), `feedback` (0.9), `extras` (1.3) for key figures and error pages |
+| [components/library.md](components/library.md) | Picture cards and their gallery, the head that sorts and filters it, marks, a gauge and its figures | `library`, with `extras.js` for the glide |
 | [components/frame.md](components/frame.md) | Links, tabs, a site's header and footer, the way back to the top | `navigation` (1.2), `site` (0.8) |
 | [components/overlays.md](components/overlays.md) | Dialogs, sheets, menus, popovers, tooltips, toasts, language menu, command palette | `overlays` (2.4), `extras` for the palette |
 | [components/data.md](components/data.md) | Toolbar, long rows, a chat, legends, code blocks, heading anchors | `data` (1.5), `media` (0.4), `prose` (0.9) |
@@ -22,7 +23,7 @@ the foundation and their families instead.
 
 | Class | What it does |
 | --- | --- |
-| `x-container` | Centred column with safe-area gutters. `data-width="narrow"` (44 rem) or `"wide"` (120 rem) |
+| `x-container` | Centred column with safe-area gutters. `data-width="narrow"` (44 rem), `"wide"` (120 rem), `"wall"` (pictures: the whole window, inside its gutters) or `"full"` (a tool: no gutters) |
 | `x-stack` | Vertical flow. `data-gap="1|2|6|10|16"` (default 4) |
 | `x-cluster` | Wrapping row. `data-justify="end|between"`, `data-gap` |
 | `x-grid` | As many columns as fit. `data-min="sm|lg"` (11, 16 or 22 rem), `data-gap`. Each item keeps its own height; `data-stretch` gives a row one height, only where the items are true peers |

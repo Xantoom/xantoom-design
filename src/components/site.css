@@ -6,6 +6,7 @@
  *   <nav aria-label="…"><a class="x-navlink" href="…">…</a>…</nav>
  *   <div data-end>…language, theme…<button class="x-button" data-menu popovertarget="nav" …>…</button></div>
  * </div></header>
+ * An app with one home and no sections: <div data-middle><div class="x-search">…</div></div> in place of the links.
  */
 
 .x-site-header {
@@ -52,6 +53,46 @@
 		align-items: center;
 		gap: var(--x-space-1);
 		margin-inline-start: auto;
+	}
+
+	/*
+	 * An app whose pages are one place: no links, a field in the middle that adds or finds (data-middle), what the app
+	 * says at the end. On a phone the field takes a second line; data-middle="wide" leaves it to the pages that need it.
+	 */
+	& > .x-container:has(> [data-middle]) {
+		display: grid;
+		grid-template-columns: 1fr minmax(16rem, 28rem) 1fr;
+		gap: var(--x-space-2) var(--x-space-6);
+
+		& > .x-site-name {
+			justify-self: start;
+		}
+	}
+
+	@container (width < 62rem) {
+		& > .x-container:has(> [data-middle]) {
+			grid-template-columns: auto minmax(0, 1fr) auto;
+		}
+	}
+
+	@container (width < 44rem) {
+		& > .x-container:has(> [data-middle]) {
+			grid-template-columns: auto 1fr;
+			column-gap: var(--x-space-3);
+
+			&:not(:has(> [data-middle="wide"])) {
+				padding-block: 0.625rem;
+			}
+
+			& > [data-middle] {
+				grid-row: 2;
+				grid-column: 1 / -1;
+			}
+
+			& > [data-middle="wide"] {
+				display: none;
+			}
+		}
 	}
 
 	/*

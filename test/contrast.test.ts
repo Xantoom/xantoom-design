@@ -22,7 +22,8 @@ const SURFACES = ['--x-bg', '--x-surface', '--x-raised'];
 const TEXT = 4.5;
 const NON_TEXT = 3;
 
-describe('signature', () => {
+/** The text, the edges and the tones on the grounds of `base`: the signature's, or a theme's own. */
+const legible = (name: string, base: Map<string, Token>): void => describe(name, () => {
 	for (const mode of MODES) {
 		for (const name of ['--x-fg', '--x-fg-muted', '--x-fg-faint', '--x-success', '--x-warning', '--x-danger', '--x-info'])
 			test(`${name} is text-legible on every surface (${mode})`, () => {
@@ -58,16 +59,23 @@ describe('signature', () => {
 				expect(contrast(color(base, '--x-fg-muted', mode), tint)).toBeGreaterThanOrEqual(TEXT);
 			}
 		});
+		test(`the live mark reads (${mode})`, () => {
+			expect(contrast(color(base, '--x-on-live', mode), color(base, '--x-live', mode))).toBeGreaterThanOrEqual(TEXT);
+		});
 		test(`text on a danger fill is legible (${mode})`, () => {
 			expect(contrast(color(base, '--x-on-danger', mode), color(base, '--x-danger', mode))).toBeGreaterThanOrEqual(TEXT);
 		});
 	}
 });
 
+legible('signature', base);
+
 const themes = readdirSync(join(ROOT, 'tokens/themes')).filter((f) => f.endsWith('.tokens.json'));
 
 for (const file of themes) {
 	const theme = await load(`tokens/themes/${file}`);
+	const whole = new Map([...base, ...theme]);
+	legible(`${file}, its grounds`, whole);
 	describe(file, () => {
 		for (const mode of MODES) {
 			test(`on-fill reads on every fill stop and the solid fill (${mode})`, () => {
@@ -79,11 +87,11 @@ for (const file of themes) {
 			});
 			test(`the accent is text-legible on every surface (${mode})`, () => {
 				for (const surface of SURFACES)
-					expect(contrast(color(theme, '--x-accent', mode), color(base, surface, mode))).toBeGreaterThanOrEqual(TEXT);
+					expect(contrast(color(theme, '--x-accent', mode), color(whole, surface, mode))).toBeGreaterThanOrEqual(TEXT);
 			});
 		}
 		test('sets every theme token', () => {
-			for (const name of ['--x-brand-1', '--x-brand-2', '--x-brand-3', '--x-fill-solid', '--x-on-fill', '--x-accent', '--x-shape-radius', '--x-shape-density'])
+			for (const name of ['--x-brand-1', '--x-brand-2', '--x-brand-3', '--x-fill-solid', '--x-on-fill', '--x-accent', '--x-shape-radius', '--x-shape-density', '--x-shape-picture-ratio'])
 				expect(theme.has(name)).toBe(true);
 		});
 		test('fills with the logo\'s colours, the same in light and dark, the solid one among them', () => {

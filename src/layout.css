@@ -30,6 +30,17 @@
 	&[data-width="wide"] {
 		--x-container: 120rem;
 	}
+
+	/* A wall of pictures: it takes the window, however wide, inside the page's usual edges. */
+	&[data-width="wall"] {
+		--x-container: none;
+	}
+
+	/* A tool that has the whole window (an editor, a map): its bar goes edge to edge. */
+	&[data-width="full"] {
+		--x-container: none;
+		--x-gutter: var(--x-space-4);
+	}
 }
 
 /* A readable text column, at the size of long reading. */

@@ -4,7 +4,7 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 `app.xantoom.dark` extension; the build turns the pair into `light-dark()`. So every colour follows
 `color-scheme`: the system preference by default, or `data-theme="light|dark"` on `<html>` to force one.
 
-## Signature (the same in every app)
+## Signature (the same in every app, save the grounds and text a theme may tint)
 
 | Token | Use |
 | --- | --- |
@@ -19,6 +19,7 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 | `--x-fg`, `--x-fg-muted`, `--x-fg-faint` | Text: body, secondary, metadata and placeholders (all 4.5:1) |
 | `--x-success`, `--x-warning`, `--x-danger`, `--x-info` | Status text and marks (4.5:1). Tints: `color-mix(in oklab, var(--x-danger) 14%, transparent)` |
 | `--x-on-danger` | Text on a `--x-danger` fill |
+| `--x-live`, `--x-on-live` | On air: the ring, the mark, the count. Nothing else is this red (Tailwind: `bg-live`, `text-on-live`) |
 | `--x-on-accent` | Text on a flat `--x-accent` background (a selected day, a small marker); text on the gradient is `--x-on-fill` |
 | `--x-series-1` to `-6`, `--x-on-series` | Chart and category colours (blue, orange, green, magenta, violet, teal), 4.5:1 on every surface, with their ink. `data-series="1"`–`"6"` picks one for a zone |
 | `--x-overlay` | Modal backdrop |
@@ -50,6 +51,7 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 | `--x-accent` | Accent text, links, focus ring, selected tab, thin marks (4.5:1 on every surface) |
 | `--x-brand` (`--x-brand-1..3`) | The logo gradient. Decorative only |
 | `--x-radius`, `--x-density` | Knobs multiplying radii and spaces. Density is 1 in every theme |
+| `--x-picture-ratio` | The shape of the app's pictures in `x-picture`: 3 (Vixion), 1.7778 (Vixely), 0.8 (Vexode), 1.6 |
 
 The default stylesheet carries the `xantoom` theme. An app loads its own after it. To show several themes on one page
 (a picker, a preview), load `dist/themes/all.css` and set `data-x-theme="<app>"` on a container.

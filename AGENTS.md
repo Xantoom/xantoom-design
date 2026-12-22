@@ -16,16 +16,18 @@ them too.
   see, checked here too; `scripts/audit.ts` compares a project with the latest version, from `CHANGELOG.md`; `scripts/visual.ts` captures a local phone/wide × light/dark matrix and checks overflow/images/errors via `agent-browser`.
 - `skills/xantoom-design/`: the cross-agent skill (Agent Skills format), installed on each machine by
   `xantoom-design skill`, never into projects. It ships apart from the CSS: either installs without the other.
-- `demo/`: everything the design system offers on one page (`bun run demo`): `index.html` for the CSS and scripts,
-  `react.tsx` for every React component (bundled by `bundle.ts`), `i18n.js` for the language switch and `fr.js` for
-  the French, loaded only for French readers. The other pages are page types, one whole screen each in its app's theme,
-  sharing `pages.js` (theme switch, language menu, logo). `font.js` adds a menu to every page's bar to compare
-  Geist with other free fonts (devDependencies, loaded once chosen) and the system's and the browser's fonts. A new page joins the footer of every other one and the
-  catalogue's list.
-- Public demo: `bun run site` (`scripts/site.ts`) builds `site/` (ignored): every page of `demo/`
-  with one hashed stylesheet each, the fonts and modules hashed under `/assets/` (cached a year by `_headers`), the
-  theme script inline and React loaded near its section. CI deploys it from main to the `xantoom-design` Worker
-  (`wrangler.jsonc`), at https://xantoom-design.xantoom.workers.dev, with the `CLOUDFLARE_API_TOKEN` secret.
+- `demo/` (`bun run demo`): the showcase, and what the skill's `pages.md` sends agents to read. `index.html` shows every
+  whole page in miniature (live iframes). The whole pages (`library`, `streamer`, `editor`, `codex`, `settings`, `admin`,
+  `pricing`, `sign-in`, `changelog`, `offline`, `404`), one app's theme each, hold their own CSS and script in the one file,
+  and share `pages.js` (theme, language, logo). `components.html` is the catalogue: every class, `react.tsx` for every React
+  component (bundled by `bundle.ts`), and `font.js`, a menu to compare fonts. `i18n.js` switches the language, `fr.js` holds
+  the French. A new page joins `index.html` and the table of `pages.md`; its footer links only to these two.
+- `demo/pictures/`: landscapes, faces and maps computed by a script, no one's work and nobody's face. Never a real
+  channel's picture, a private app's asset or a generated image.
+- Public demo: `bun run site` (`scripts/site.ts`) builds `site/` (ignored): every page of `demo/` with its stylesheet, the
+  fonts, modules and pictures hashed under `/assets/` (cached a year by `_headers`), the theme script inline and React loaded
+  near its section. CI deploys it from main to the `xantoom-design` Worker (`wrangler.jsonc`), at
+  https://xantoom-design.xantoom.workers.dev, with the `CLOUDFLARE_API_TOKEN` secret.
 
 ## Rules
 
@@ -37,6 +39,8 @@ them too.
   to, never in two places.
   `test/demo.test.ts` fails when the demo misses a class of the reference, a React export, the current version or a
   French text for one of its English ones (add each new string to `demo/fr.js`, React strings through `t()`).
+- `demo/library.html` follows the page of Vixion the user approved: it is the measure of the art direction. Change what it
+  shows only when they ask.
 - Keep to the tests' guards: logical properties, no `transition: all`, no raw colours in `src/`, `!important` only for
   `hidden`. No size budgets: the build prints each file's weight, and what a page does not need goes in an optional
   family or module.

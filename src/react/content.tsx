@@ -31,6 +31,8 @@ export function Avatar({
 	shape,
 	seed,
 	decorative,
+	live,
+	ring = false,
 	className,
 }: {
 	src?: string | null;
@@ -44,12 +46,16 @@ export function Avatar({
 	seed?: string;
 	/** The name is already written beside it: hidden from assistive technology, so it is not read twice. */
 	decorative?: boolean;
+	/** On air: the app's word for it ("Live"), across the lower edge of a red ring. */
+	live?: string | undefined;
+	/** The live ring without its word, where the picture is under 48 px. */
+	ring?: boolean;
 	className?: string;
 }): ReactElement {
 	const [failed, setFailed] = useState<string | null>(null);
 	const named = size === 'sm' || size === 'lg';
 	const style = { ...(size && !named ? { '--_size': size } : {}), ...(seed === undefined ? {} : { '--x-hue': hueOf(seed) }) };
-	return (
+	const picture = (
 		<span
 			className={className ? `x-avatar ${className}` : 'x-avatar'}
 			data-size={named ? size : undefined}
@@ -65,6 +71,13 @@ export function Avatar({
 			) : (
 				<span aria-hidden="true">{initials(name)}</span>
 			)}
+		</span>
+	);
+	if (!live) return picture;
+	return (
+		<span className="x-on-air" data-ring={ring ? '' : undefined}>
+			{picture}
+			<span>{live}</span>
 		</span>
 	);
 }

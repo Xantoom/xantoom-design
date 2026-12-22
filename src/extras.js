@@ -2,7 +2,7 @@
 // `numbers()` gives a plain .x-number field (no
 // React) its keys, steps and grip; `dropzones()` lets a plain .x-dropzone take dropped files; `copies()` wires the copy
 // button of each .x-code block and the anchors that copy their section's address. Call them once the page is parsed,
-// and again on content inserted later.
+// and again on content inserted later. `glide()` moves the cards of a gallery to their new place.
 
 import { accepts, numberReader, pageLocale } from './shared.js';
 
@@ -159,4 +159,26 @@ export function copies(root = document) {
 			}
 		});
 	}
+}
+
+// --- Cards that glide to their new place --------------------------------------------------------------------------------
+
+/**
+ * Runs `update`, which filters or sorts the cards of an `.x-gallery`, while they glide to their new place. `update`
+ * changes the page before it returns or resolves (in React: `() => flushSync(() => setSort(next))`). Past 200 cards, or
+ * where the browser has no view transitions, it just runs.
+ */
+export function glide(update) {
+	const root = document.documentElement;
+	if (!document.startViewTransition || document.hidden || document.querySelectorAll('.x-gallery > *').length > 200) return Promise.resolve(update());
+	root.setAttribute('data-x-gliding', '');
+	const transition = document.startViewTransition(update);
+	const token = (root.xGliding = transition);
+	const end = () => {
+		// A second change skips the first one's transition: the attribute stays for the one that runs.
+		if (root.xGliding === token) root.removeAttribute('data-x-gliding');
+	};
+	transition.finished.then(end, end);
+	transition.ready.catch(() => {});
+	return transition.updateCallbackDone;
 }

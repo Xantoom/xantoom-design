@@ -16,7 +16,8 @@
 ```
 
 The current `x-navlink` gets the chosen ground (`--x-chosen`) and its icon in the accent, never a stripe on its edge.
-Tabs are not page navigation: use links with `aria-current` for that. Write the initial state in the HTML.
+Tabs show one of a few views of the same thing, and are rarely needed: pages and a title do more. They are not page
+navigation: use links with `aria-current` for that. Write the initial state in the HTML.
 `enhance()` adds selection, arrow keys, Home and End, find-in-page, and scrolls the selected tab into view. Put no
 padding on the panel itself: put it on a child.
 
@@ -47,6 +48,9 @@ for the menu). It holds no size an app would fight: the column comes from `x-con
   reason, or each press on a control in it scrolls the page. Its links leave for the menu button when it has less than 48 rem (or
   64 rem with `data-fold="wide"`, for more than five links): the same links go in both, `data-menu` marks the button.
 - The logo is an `<svg>`, an `x-tile` or React's `<Brand>`, at 30 px. The name goes in a `<span>` after it: under 24 rem, beside a worded primary action, only the logo shows.
+- An app that has no sections (a home, then one page per thing) takes one field in place of the links:
+  `<div data-middle><div class="x-search">…</div></div>`. It centres, and goes to a second line on a phone;
+  `data-middle="wide"` hides it there. React: `<AppBar>`.
 - At the end, always in this order: language, theme, menu, the one action.
 - A footer of groups puts the name first, on a row of its own under 56 rem. `data-line` is for a small site: one row.
   Its links are underlined under the pointer and the keyboard.

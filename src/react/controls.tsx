@@ -232,6 +232,7 @@ export function SearchField({
 	onChange,
 	shortcut,
 	clearLabel,
+	fold = false,
 	className,
 	placeholder,
 	ref,
@@ -243,6 +244,8 @@ export function SearchField({
 	onChange: (value: string) => void;
 	shortcut?: string;
 	clearLabel: string;
+	/** A magnifier until it is pressed, and again once left empty: among the quiet tools of a `ListHead`. */
+	fold?: boolean;
 	ref?: Ref<HTMLInputElement>;
 }): ReactElement {
 	const own = useRef<HTMLInputElement | null>(null);
@@ -257,7 +260,7 @@ export function SearchField({
 		return () => document.removeEventListener('keydown', listen);
 	}, [shortcut]);
 	return (
-		<div className={className ? `x-search ${className}` : 'x-search'}>
+		<div className={className ? `x-search ${className}` : 'x-search'} data-fold={fold ? '' : undefined}>
 			<svg {...ICON}>
 				<circle cx="11" cy="11" r="7" />
 				<path d="m20 20-3.5-3.5" />

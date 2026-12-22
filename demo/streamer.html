@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-x-theme="vixion">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
+		<title>Fennec · Vixion</title>
+		<meta name="description" content="One streamer: their recorded streams, each known by its picture.">
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
+		<script src="../dist/theme-head.js"></script>
+		<!-- A French visitor fetches the French with the page, not after it. -->
+		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
+		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/components/library.css">
+		<link rel="stylesheet" href="../dist/themes/all.css">
+		<style>
+			@layer x, demo;
+
+			@layer demo {
+				.streamer {
+					display: grid;
+					gap: var(--x-space-10);
+					padding-block: var(--x-space-6) var(--x-space-16);
+				}
+
+				.streamer-banner {
+					display: block;
+					inline-size: 100%;
+					block-size: clamp(8rem, 24vw, 20rem);
+					border-radius: var(--x-radius-lg);
+					object-fit: cover;
+				}
+
+				.streamer-id {
+					display: flex;
+					flex-wrap: wrap;
+					align-items: end;
+					gap: var(--x-space-4) var(--x-space-6);
+					margin-block-start: -2.5rem;
+					padding-inline: var(--x-space-6);
+
+					& .x-avatar {
+						--_size: 6rem;
+
+						box-shadow: 0 0 0 3px var(--x-bg);
+					}
+
+					& > h1 {
+						flex: 1;
+						font-size: var(--x-text-3xl);
+						line-height: var(--x-leading-tight);
+					}
+
+					@media (width < 44rem) {
+						padding-inline: var(--x-space-2);
+
+						& > .x-cluster {
+							inline-size: 100%;
+						}
+					}
+				}
+
+				.streamer-streams {
+					/* A stream's own picture, not a banner. */
+					--x-picture-ratio: 16 / 9;
+
+					display: grid;
+					gap: var(--x-space-4);
+				}
+
+				.disk:popover-open {
+					display: grid;
+					gap: var(--x-space-4);
+					inline-size: 16rem;
+
+					& > h2 {
+						font-size: var(--x-text-lg);
+					}
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a class="x-skip-link" href="#main">Skip to content</a>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4"/></symbol>
+			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></symbol>
+			<symbol id="i-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></symbol>
+			<symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 5.1A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.2 3.1M6.6 6.6A16.6 16.6 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M2 2l20 20"/></symbol>
+			<symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l14 9-14 9Z" fill="currentColor"/></symbol>
+			<symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+			<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></symbol>
+			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
+			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
+		</svg>
+		<header class="x-site-header">
+			<div class="x-container" data-width="wall">
+				<a class="x-site-name" href="./library.html"><span data-brand="vixion"></span><span translate="no">Vixion</span></a>
+				<div data-middle="wide">
+					<form class="x-search" action="./library.html"><svg aria-hidden="true"><use href="#i-plus"/></svg><input class="x-input" type="search" name="login" placeholder="Add a streamer" aria-label="Add a streamer" autocomplete="off" enterkeyhint="done"></form>
+				</div>
+				<div data-end>
+					<button class="x-meter-button" type="button" popovertarget="disk" data-hover aria-label="Disk: 640 GB free of 2 TB"><span class="x-meter" aria-hidden="true"><i data-own style="--share: 41%"></i><i style="--share: 27%"></i></span></button>
+					<div class="x-popover disk" id="disk" popover role="dialog" aria-label="Disk">
+						<h2>640 GB free</h2>
+						<span class="x-meter" aria-hidden="true"><i data-own style="--share: 41%"></i><i style="--share: 27%"></i></span>
+						<dl class="x-shares">
+							<div data-own><dt>Recordings</dt><dd>820 GB</dd></div>
+							<div><dt>Other files</dt><dd>540 GB</dd></div>
+							<div data-left><dt>Left</dt><dd>640 GB</dd></div>
+						</dl>
+					</div>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
+					<div class="x-menu" id="ui-lang" popover>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+					</div>
+					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
+						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
+						<svg data-v="system" aria-hidden="true"><use href="#i-system"/></svg>
+						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
+						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
+					</button>
+				</div>
+			</div>
+		</header>
+		<main class="x-container streamer" id="main" data-width="wall">
+			<header class="streamer-head">
+				<img class="streamer-banner" src="./pictures/dusk-large.webp" alt="">
+				<div class="streamer-id">
+					<span class="x-on-air"><span class="x-avatar" data-size="lg"><img src="./pictures/fox.webp" alt=""></span><span>Live</span></span>
+					<h1 translate="no">Fennec</h1>
+					<div class="x-cluster" data-gap="2">
+						<a class="x-button" data-variant="primary" href="#main"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch the live stream</a>
+						<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="more" aria-haspopup="menu" aria-label="More" data-tip="More"><svg aria-hidden="true"><use href="#i-more"/></svg></button>
+						<div class="x-menu" id="more" popover role="menu" aria-label="More">
+							<button class="x-menu-item" type="button" role="menuitem"><svg aria-hidden="true"><use href="#i-sliders"/></svg><span>Recording quality</span><span data-detail>1080p</span></button>
+							<button class="x-menu-item" type="button" role="menuitem"><svg aria-hidden="true"><use href="#i-eye-off"/></svg><span>Stop monitoring</span></button>
+						</div>
+					</div>
+				</div>
+			</header>
+			<section class="streamer-streams" aria-labelledby="streams">
+				<header class="x-list-head">
+					<div class="x-list-row">
+						<h2 id="streams">8 recorded streams</h2>
+						<div data-end>
+							<button class="x-button" data-variant="ghost" type="button" popovertarget="orders" aria-haspopup="menu" aria-label="Sort"><svg aria-hidden="true"><use href="#i-sort"/></svg><span id="order">Most recent</span></button>
+							<div class="x-menu" id="orders" popover role="menu" aria-label="Sort">
+								<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="true" data-order="recent">Most recent</button>
+								<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false" data-order="long">Longest</button>
+							</div>
+						</div>
+					</div>
+				</header>
+				<ul class="x-gallery" id="cards">
+				<li class="x-picture-card">
+					<div class="x-picture"><img src="./pictures/dusk.webp" alt="" loading="lazy" decoding="async"></div>
+					<span class="x-mark" data-tone="live"><b>Recording</b> <span data-since="3312">0:55:12</span></span>
+					<div class="x-picture-words"><h3><a href="#main" translate="no" data-tip="Randonnée jusqu’au refuge du col, avec le son du vent et les questions du tchat">Randonnée jusqu’au refuge du col, avec le son du vent et les questions du tchat</a></h3><p>Today</p></div>
+				</li>
+				<li class="x-picture-card">
+					<div class="x-picture"><img src="./pictures/peaks.webp" alt="" loading="lazy" decoding="async"><span class="x-mark" data-corner="end">4:12:08</span></div>
+					<div class="x-picture-words"><h3><a href="#main" translate="no" data-tip="Lever de soleil sur les crêtes">Lever de soleil sur les crêtes</a></h3><p>20 December</p></div>
+				</li>
+				<li class="x-picture-card">
+					<div class="x-picture"><img src="./pictures/forest.webp" alt="" loading="lazy" decoding="async"><span class="x-mark" data-corner="end">2:47:31</span></div>
+					<div class="x-picture-words"><h3><a href="#main" translate="no" data-tip="On monte la tente avant l’orage">On monte la tente avant l’orage</a></h3><p>18 December</p></div>
+				</li>
+				<li class="x-picture-card">
+					<div class="x-picture"><img src="./pictures/aurora.webp" alt="" loading="lazy" decoding="async"><span class="x-mark" data-corner="end">6:30:00</span></div>
+					<div class="x-picture-words"><h3><a href="#main" translate="no" data-tip="Nuit d’aurores, caméra fixe">Nuit d’aurores, caméra fixe</a></h3><p>15 December</p></div>
+				</li>
+				<li class="x-picture-card">
+					<div class="x-picture"><img src="./pictures/sea.webp" alt="" loading="lazy" decoding="async"><span class="x-mark" data-corner="end">3:05:44</span></div>
+					<div class="x-picture-words"><h3><a href="#main" translate="no" data-tip="Le tour du lac en kayak">Le tour du lac en kayak</a></h3><p>12 December</p></div>
+				</li>
+				<li class="x-picture-card">
+					<div class="x-picture"><img src="./pictures/moon.webp" alt="" loading="lazy" decoding="async"><span class="x-mark" data-corner="end">1:52:19</span></div>
+					<div class="x-picture-words"><h3><a href="#main" translate="no" data-tip="Questions, réponses et carte routière">Questions, réponses et carte routière</a></h3><p>9 December</p></div>
+				</li>
+				<li class="x-picture-card">
+					<div class="x-picture"><img src="./pictures/dunes.webp" alt="" loading="lazy" decoding="async"><span class="x-mark" data-corner="end">5:18:57</span></div>
+					<div class="x-picture-words"><h3><a href="#main" translate="no" data-tip="Traversée des dunes, jour 2">Traversée des dunes, jour 2</a></h3><p>4 December</p></div>
+				</li>
+				<li class="x-picture-card">
+					<div class="x-picture"><img src="./pictures/volcano.webp" alt="" loading="lazy" decoding="async"><span class="x-mark" data-corner="end">2:21:03</span></div>
+					<div class="x-picture-words"><h3><a href="#main" translate="no" data-tip="Au bord du cratère">Au bord du cratère</a></h3><p>1 December</p></div>
+				</li>
+				</ul>
+			</section>
+		</main>
+		<footer class="x-site-footer" data-line>
+			<div class="x-container" data-width="wall">
+				<nav aria-label="Showcase">
+					<a href="./">All the pages</a>
+					<a href="./components.html">Every component</a>
+				</nav>
+			</div>
+		</footer>
+		<script type="module" src="./pages.js"></script>
+		<script type="module">
+			import { closeTopLayer } from '../dist/xantoom.js';
+			import { glide } from '../dist/extras.js';
+			import { onLang, t } from './i18n.js';
+
+			const list = document.getElementById('cards');
+			const recent = [...list.children];
+			const clock = (s) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+			const at = list.querySelector('[data-since]');
+			const start = Date.now();
+			setInterval(() => {
+				at.textContent = clock(Number(at.dataset.since) + Math.floor((Date.now() - start) / 1000));
+			}, 1000);
+
+			const seconds = (card) => card.querySelector('.x-mark').textContent.match(/[\d:]+$/)[0].split(':').reduce((sum, part) => sum * 60 + Number(part), 0);
+			const names = { recent: 'Most recent', long: 'Longest' };
+			let order = 'recent';
+			const show = () => {
+				list.append(...(order === 'recent' ? recent : recent.toSorted((a, b) => seconds(b) - seconds(a))));
+				document.getElementById('order').textContent = t(names[order]);
+				for (const item of document.querySelectorAll('[data-order]')) item.setAttribute('aria-checked', String(item.dataset.order === order));
+			};
+			for (const item of document.querySelectorAll('[data-order]'))
+				item.addEventListener('click', () => {
+					order = item.dataset.order;
+					void closeTopLayer(document.getElementById('orders'));
+					void glide(show);
+				});
+			onLang(show);
+		</script>
+	</body>
+</html>

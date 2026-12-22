@@ -29,6 +29,7 @@ export function CloseProvider({ element, children }: { element: HTMLElement | nu
 export interface PopoverTriggerProps {
 	popoverTarget: string;
 	'aria-expanded': boolean;
+	'data-hover'?: '';
 }
 
 /**
@@ -41,6 +42,7 @@ export function Popover({
 	children,
 	open,
 	onOpenChange,
+	hover = false,
 	className,
 }: {
 	/** The button; spread the props on it. */
@@ -50,6 +52,8 @@ export function Popover({
 	children: ReactNode;
 	open?: boolean;
 	onOpenChange?: (open: boolean) => void;
+	/** Opens under a mouse resting on the button too (figures behind a gauge); a press keeps it open. */
+	hover?: boolean;
 	/** Size and padding. Never a display (flex, grid): it would show the closed panel; lay out an inner element. */
 	className?: string;
 }): ReactElement {
@@ -73,7 +77,7 @@ export function Popover({
 
 	return (
 		<>
-			{trigger({ popoverTarget: id, 'aria-expanded': shown })}
+			{trigger({ popoverTarget: id, 'aria-expanded': shown, ...(hover ? { 'data-hover': '' as const } : {}) })}
 			<div
 				ref={ref}
 				id={id}

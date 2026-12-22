@@ -13,3 +13,8 @@ export function dropzones(root?: ParentNode): void;
  * copied state: its second icon, if it has two, shows meanwhile.
  */
 export function copies(root?: ParentNode): void;
+/**
+ * Runs `update`, which filters or sorts the cards of an `.x-gallery`, while they glide to their new place. `update`
+ * changes the page before it returns or resolves (in React: `() => flushSync(() => setSort(next))`).
+ */
+export function glide(update: () => void | Promise<void>): Promise<void>;

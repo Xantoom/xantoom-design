@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" data-x-theme="vexode">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
+		<title>Port Aldin · Vexode</title>
+		<meta name="description" content="A world in Vexode: the map is the way through it, the text of the chosen place beside it.">
+		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
+		<script src="../dist/theme-head.js"></script>
+		<!-- A French visitor fetches the French with the page, not after it. -->
+		<script>{let l;try{l=localStorage.getItem('xantoom-demo-lang')}catch{}if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
+		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/components/prose.css">
+		<link rel="stylesheet" href="../dist/themes/all.css">
+		<style>
+			@layer x, demo;
+
+			@layer demo {
+				/* The atlas is the way through the world: the map stays, the text of the chosen place stands beside it. */
+				.codex {
+					display: grid;
+					grid-template-columns: minmax(0, 1.35fr) minmax(24rem, 1fr);
+
+					@media (width < 60rem) {
+						grid-template-columns: minmax(0, 1fr);
+					}
+				}
+
+				.codex-map {
+					container-type: size;
+					position: sticky;
+					inset-block-start: calc(4rem + 1px);
+					block-size: calc(100dvh - 4rem - 1px);
+					overflow: clip;
+					background-color: light-dark(#d3e6e8, #0f2427);
+
+					@media (width < 60rem) {
+						position: relative;
+						inset: auto;
+						block-size: 46dvh;
+					}
+				}
+
+				/* Larger than its window, moved to bring the chosen place (--at-x, --at-y) to the middle, never past its own edge. */
+				.codex-sheet {
+					position: absolute;
+					inset-block-start: 0;
+					left: 0;
+					inline-size: max(120cqi, 200cqb);
+					aspect-ratio: 1.6;
+					translate: clamp(100cqi - 100%, 50cqi - var(--at-x), 0px) clamp(100cqb - 100%, 50cqb - var(--at-y), 0px);
+
+					@media (prefers-reduced-motion: no-preference) {
+						transition: translate var(--x-duration-slow) var(--x-ease-in-out);
+					}
+
+					& > img {
+						position: absolute;
+						inset: 0;
+						inline-size: 100%;
+						block-size: 100%;
+					}
+				}
+
+				.codex-sheet > [data-scheme="dark"] {
+					display: none;
+				}
+
+				@media (prefers-color-scheme: dark) {
+					:root:not([data-theme="light"]) .codex-sheet {
+						& > [data-scheme="dark"] { display: block; }
+						& > [data-scheme="light"] { display: none; }
+					}
+				}
+
+				:root[data-theme="dark"] .codex-sheet {
+					& > [data-scheme="dark"] { display: block; }
+					& > [data-scheme="light"] { display: none; }
+				}
+
+				/* The point of the pin on the place; its name beside it. */
+				.codex-pin {
+					position: absolute;
+					left: var(--x);
+					inset-block-start: var(--y);
+					display: flex;
+					align-items: center;
+					gap: var(--x-space-1);
+					padding: var(--x-space-1) var(--x-space-2) var(--x-space-1) var(--x-space-1);
+					translate: -0.875rem -100%;
+					border-radius: var(--x-radius-sm);
+					background-color: var(--x-raised);
+					color: var(--x-fg);
+					font-weight: var(--x-weight-medium);
+					text-decoration: none;
+					white-space: nowrap;
+
+					& > svg {
+						inline-size: 1.25rem;
+						block-size: 1.25rem;
+					}
+
+					&:hover {
+						color: var(--x-accent);
+					}
+
+					&[aria-current] {
+						z-index: 1;
+						background-color: var(--x-fill-solid);
+						color: var(--x-on-fill);
+					}
+
+					&:focus-visible {
+						outline: var(--x-ring);
+						outline-offset: 2px;
+					}
+				}
+
+				.codex-text {
+					padding: clamp(var(--x-space-6), 5vw, var(--x-space-16)) clamp(var(--x-space-4), 4vw, var(--x-space-16)) var(--x-space-16);
+
+					& > article {
+						display: grid;
+						gap: var(--x-space-10);
+						max-inline-size: 40rem;
+					}
+
+					& h1 {
+						font-size: var(--x-text-display);
+						line-height: var(--x-leading-tight);
+						outline: none;
+					}
+
+					& h1 + p {
+						margin-block-start: var(--x-space-2);
+						font-size: var(--x-text-lg);
+					}
+
+					& h2 {
+						margin-block-end: var(--x-space-4);
+						font-size: var(--x-text-xl);
+					}
+				}
+
+				.codex-people {
+					display: grid;
+					gap: var(--x-space-4);
+					margin: 0;
+					padding: 0;
+					list-style: none;
+
+					& > li {
+						display: flex;
+						align-items: center;
+						gap: var(--x-space-4);
+
+						& > div {
+							display: grid;
+						}
+
+						& > div > strong {
+							font-weight: var(--x-weight-medium);
+						}
+
+						& > div > span {
+							color: var(--x-fg-muted);
+						}
+					}
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a class="x-skip-link" href="#main">Skip to content</a>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4"/></symbol>
+			<symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+			<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+			<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
+			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
+		</svg>
+		<header class="x-site-header">
+			<div class="x-container" data-width="full">
+				<a class="x-site-name" href="#main"><span data-brand="vexode"></span><span translate="no">Vexode</span></a>
+				<div data-middle="wide">
+					<form class="x-search" id="find"><svg aria-hidden="true"><use href="#i-search"/></svg><input class="x-input" type="search" name="place" list="places" placeholder="Find in Aster" aria-label="Find in Aster" autocomplete="off"><datalist id="places"><option value="Port Aldin"></option><option value="The White Table"></option><option value="Hollin"></option><option value="Karn"></option></datalist></form>
+				</div>
+				<div data-end>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
+					<div class="x-menu" id="ui-lang" popover>
+						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
+						<button class="x-menu-item" type="button" data-lang="fr" lang="fr"><svg class="x-flag" aria-hidden="true"><use href="#flag-fr"/></svg>Français</button>
+					</div>
+					<button class="x-cycle" id="mode" type="button" data-label-system="Colour scheme: system. Switch to light"
+						data-label-light="Colour scheme: light. Switch to dark" data-label-dark="Colour scheme: dark. Switch to system">
+						<svg data-v="system" aria-hidden="true"><use href="#i-system"/></svg>
+						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
+						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
+					</button>
+				</div>
+			</div>
+		</header>
+		<main class="codex" id="main">
+			<div class="codex-map">
+				<div class="codex-sheet" id="sheet">
+					<img data-scheme="light" src="./pictures/atlas-light.webp" width="1600" height="1000" alt="">
+					<img data-scheme="dark" src="./pictures/atlas-dark.webp" width="1600" height="1000" alt="">
+					<a class="codex-pin" href="#aldin" data-place="aldin" style="--x: 78.5%; --y: 60%"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Port Aldin</span></a>
+					<a class="codex-pin" href="#table" data-place="table" style="--x: 46%; --y: 50%"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>The White Table</span></a>
+					<a class="codex-pin" href="#hollin" data-place="hollin" style="--x: 20.5%; --y: 45%"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Hollin</span></a>
+					<a class="codex-pin" href="#karn" data-place="karn" style="--x: 87%; --y: 76%"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Karn</span></a>
+				</div>
+			</div>
+			<div class="codex-text">
+				<article id="aldin" aria-labelledby="aldin-name">
+					<header><h1 id="aldin-name" tabindex="-1">Port Aldin</h1><p class="x-muted">A town on two shores</p></header>
+					<div class="x-prose x-stack"><p>Port Aldin holds the strait. Every ship bound for the inner sea waits here for the tide, and pays for the wait: the town lives from its ropes, its inns and its clocks.</p><p>Two families have kept the harbour bell since the flood. One rings it at high water, the other at low water, and neither has ever spoken of the winter when it rang on its own.</p></div>
+					<dl class="x-dl" data-layout="row">
+						<div><dt>People</dt><dd>4,200</dd></div>
+						<div><dt>Founded</dt><dd>Year 212, after the flood</dd></div>
+						<div><dt>Known for</dt><dd>Rope, salted fish, tide clocks</dd></div>
+					</dl>
+					<section aria-labelledby="aldin-people">
+						<h2 id="aldin-people">Characters</h2>
+						<ul class="codex-people">
+							<li><span class="x-avatar" data-size="lg"><img src="./pictures/owl.webp" alt="" loading="lazy"></span><div><strong>Sela Marn</strong><span>Keeps the bell</span></div></li>
+							<li><span class="x-avatar" data-size="lg"><img src="./pictures/cat.webp" alt="" loading="lazy"></span><div><strong>Tovik</strong><span>Smuggler, retired</span></div></li>
+						</ul>
+					</section>
+				</article>
+				<article id="table" aria-labelledby="table-name" hidden>
+					<header><h1 id="table-name" tabindex="-1">The White Table</h1><p class="x-muted">A plateau under snow</p></header>
+					<div class="x-prose x-stack"><p>Nobody lives on the White Table. Shepherds take their flocks to its edge in July and come back down before the first fog, which can last until spring.</p><p>The old road crosses it from end to end. Its stones are still level, and still warm in places.</p></div>
+					<dl class="x-dl" data-layout="row">
+						<div><dt>Height</dt><dd>2,914 m</dd></div>
+						<div><dt>Open</dt><dd>July to September</dd></div>
+						<div><dt>Known for</dt><dd>The warm road</dd></div>
+					</dl>
+					<section aria-labelledby="table-people">
+						<h2 id="table-people">Characters</h2>
+						<ul class="codex-people">
+							<li><span class="x-avatar" data-size="lg"><img src="./pictures/bear.webp" alt="" loading="lazy"></span><div><strong>Old Bren</strong><span>Last guide of the plateau</span></div></li>
+						</ul>
+					</section>
+				</article>
+				<article id="hollin" aria-labelledby="hollin-name" hidden>
+					<header><h1 id="hollin-name" tabindex="-1">Hollin</h1><p class="x-muted">A village in the wind</p></header>
+					<div class="x-prose x-stack"><p>Hollin faces the open sea with its back turned: no window looks west. Its mills turn all year, and grind the grain of half the island.</p><p>When the wind drops, the whole village stops working and goes out to listen.</p></div>
+					<dl class="x-dl" data-layout="row">
+						<div><dt>People</dt><dd>640</dd></div>
+						<div><dt>Founded</dt><dd>Unknown</dd></div>
+						<div><dt>Known for</dt><dd>Its eleven mills</dd></div>
+					</dl>
+					<section aria-labelledby="hollin-people">
+						<h2 id="hollin-people">Characters</h2>
+						<ul class="codex-people">
+							<li><span class="x-avatar" data-size="lg"><img src="./pictures/wave.webp" alt="" loading="lazy"></span><div><strong>Iseult Dray</strong><span>Miller</span></div></li>
+							<li><span class="x-avatar" data-size="lg"><img src="./pictures/robot.webp" alt="" loading="lazy"></span><div><strong>The Clerk</strong><span>Counts the sacks, never sleeps</span></div></li>
+						</ul>
+					</section>
+				</article>
+				<article id="karn" aria-labelledby="karn-name" hidden>
+					<header><h1 id="karn-name" tabindex="-1">Karn</h1><p class="x-muted">An island of its own</p></header>
+					<div class="x-prose x-stack"><p>Karn broke away in one night, and has not forgiven the coast. The strait is an hour across; the letters take a month.</p><p>Its people still vote in the assembly of Port Aldin. Their chairs are kept empty, and dusted.</p></div>
+					<dl class="x-dl" data-layout="row">
+						<div><dt>People</dt><dd>1,100</dd></div>
+						<div><dt>Founded</dt><dd>Year 1, by its own count</dd></div>
+						<div><dt>Known for</dt><dd>Black wool, silence</dd></div>
+					</dl>
+					<section aria-labelledby="karn-people">
+						<h2 id="karn-people">Characters</h2>
+						<ul class="codex-people">
+							<li><span class="x-avatar" data-size="lg"><img src="./pictures/ghost.webp" alt="" loading="lazy"></span><div><strong>The Absent</strong><span>Seven chairs in the assembly</span></div></li>
+						</ul>
+					</section>
+				</article>
+			</div>
+		</main>
+		<script type="module" src="./pages.js"></script>
+		<script type="module">
+			import { toast } from '../dist/xantoom.js';
+			import { t } from './i18n.js';
+
+			const sheet = document.getElementById('sheet');
+			const pins = [...document.querySelectorAll('.codex-pin')];
+			const known = (id) => pins.some((pin) => pin.dataset.place === id);
+			/** The place the address names: its pin, its text, and the map moved to it. */
+			function show(focus = true) {
+				const id = known(location.hash.slice(1)) ? location.hash.slice(1) : pins[0].dataset.place;
+				for (const pin of pins) {
+					const here = pin.dataset.place === id;
+					pin.toggleAttribute('aria-current', here);
+					if (here) pin.setAttribute('aria-current', 'location');
+					document.getElementById(pin.dataset.place).hidden = !here;
+					if (!here) continue;
+					sheet.style.setProperty('--at-x', pin.style.getPropertyValue('--x'));
+					sheet.style.setProperty('--at-y', pin.style.getPropertyValue('--y'));
+				}
+				if (focus) document.getElementById(`${id}-name`).focus({ preventScroll: true });
+			}
+			for (const pin of pins)
+				pin.addEventListener('click', (event) => {
+					event.preventDefault();
+					history.pushState(null, '', pin.hash);
+					show();
+				});
+			addEventListener('popstate', () => show());
+			show(false);
+			document.getElementById('find').addEventListener('submit', (event) => {
+				event.preventDefault();
+				const text = event.target.place.value.trim().toLowerCase();
+				const pin = text && pins.find((one) => one.textContent.trim().toLowerCase().includes(text));
+				if (pin) pin.click();
+				else if (text) toast(t('No place has this name.'), { timeout: 4000 });
+			});
+		</script>
+	</body>
+</html>

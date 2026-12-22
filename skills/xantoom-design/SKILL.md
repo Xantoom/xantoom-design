@@ -4,76 +4,57 @@ description: The Xantoom design system and art direction, shared by every Xantoo
 license: MIT
 metadata:
   author: Xantoom
-  version: 0.31.2
+  version: 0.32.0
 ---
 
 # Xantoom design system
 
-Every Xantoom interface shares one signature and is its own app: the frame, type, spacing, components and words are
-common; the object on screen, what is vivid and the theme are not. The package is `xantoom-design`
-(github.com/Xantoom/xantoom-design): pure CSS over native HTML, an optional script, React components, a Tailwind bridge.
+Every Xantoom interface shares one signature and is its own app. The package `xantoom-design`
+(github.com/Xantoom/xantoom-design) is CSS over native HTML, an optional script, React components and a Tailwind bridge.
+Its pages, live: <https://xantoom-design.xantoom.workers.dev>.
 
-## What to do first
+## Building or changing a page
 
-| Asked to | Start with |
+1. **Look at the model.** [pages.md](references/pages.md) says which whole page to start from: open it, read its source.
+2. **Read [art-direction.md](references/art-direction.md)**: twenty short rules and the app's own row. They hold every choice
+   below; the user approved a page made of them.
+3. **Say three lines before a new page**, or a new layout: its *object* (the one thing on screen no other app has), its
+   *action* (the only primary button), and *what its content asks for that the model does not give*. When a real choice of
+   layout remains, it is the user's: ask, with one reference rather than a list of styles. A fix inside a page needs none.
+4. **Build with what exists** ([components.md](references/components.md)): a component before any new CSS, native HTML
+   before any script. Tokens only ([tokens.md](references/tokens.md)). What is missing goes in the app's own layer.
+5. **Remove.** Each badge, icon, subtitle, line and box has to be missed once gone.
+6. **`bunx xantoom-design lint`**, no error left: each message says what to write instead. An exception carries its reason,
+   `x-lint-ignore <rule>: <reason>`, on the line or the one above.
+7. **Look at it** with [review.md](references/review.md), beside its model, before saying it is done.
+
+## Always
+
+- **Everything that can be pressed shows a pointer** and answers under it; everything else stays still.
+- **An icon has a name** (`aria-label`) and a tooltip (`data-tip`); Lucide only.
+- **Every state is drawn**: empty, loading, failing, too long, too many. A destructive choice asks (`useConfirm()`, an alert
+  dialog).
+- **When room runs out, reorganise**: secondary actions fold into one menu, buttons keep their icon. Keyed to the container,
+  from 320 px to 8K ([responsive.md](references/responsive.md)).
+- **French and English**, through the app's translations, dates and numbers through `Intl`, right-to-left safe
+  ([i18n.md](references/i18n.md)), in plain words ([voice.md](references/voice.md)).
+- **WCAG 2.2 AA** ([accessibility.md](references/accessibility.md)): visible focus, 24 px targets (44 on touch), never colour
+  alone.
+- **Light**: only the families a page uses, no other interface library, `x-lazy` or `VirtualRows` for long lists. Motion as
+  in [motion.md](references/motion.md); a newer browser feature needs a fallback ([browsers.md](references/browsers.md)).
+
+## Other requests
+
+| Asked to | Read |
 | --- | --- |
-| Build or change a page or a component | The brief below, then [components.md](references/components.md) and [pages.md](references/pages.md) |
-| Update a project to the latest design system, or audit it | [updating.md](references/updating.md): an audit first, changes after a yes |
-| Start an app or a site | [new-app.md](references/new-app.md), with its row in [art-direction.md](references/art-direction.md) |
+| Update a project to the latest version, or audit it | [updating.md](references/updating.md): an audit first, changes after a yes |
+| Start an app or a site | [new-app.md](references/new-app.md) |
 | Move an app that has its own components | [migrating.md](references/migrating.md) |
-
-## The brief
-
-Before a new page, or a change to how one is laid out, read [art-direction.md](references/art-direction.md) and write
-three lines in the message:
-
-1. **Object**: the one thing this screen is about, and that no other app has.
-2. **Action**: the one thing the person came to do. It gets the only primary button.
-3. **Different because**: what its content asks for that the usual page would miss.
-
-If line 3 could be said of any product, the layout is not decided yet. Layout and art direction are the user's call:
-when the three lines leave a real choice, ask, with a reference rather than a list of styles. A fix inside an existing
-page needs no brief: follow what is there.
-
-## Rules
-
-- **Use what exists.** A component of the design system before any new CSS, native HTML before any script, and no
-  second version of either in the app. A local wrapper adapts data, never looks. When content needs something else, write
-  it in the app's own layer with the tokens: the design system is a default, not a cage.
-- **Tokens only** ([tokens.md](references/tokens.md)): seven type sizes, three weights, seven spaces, one accent. `--x-fill` (the logo's
-  gradient) with `--x-on-fill` for the primary action and what is active, `--x-fill-solid` for small marks, `--x-accent` for text,
-  links and focus, `--x-brand` for the logo. Only those pairs are contrast-tested.
-- **Space before lines, lines before boxes.** 4 px between a label and its text, 24 between groups, 40 to 64 between
-  sections. A card holds one object a person acts on, and never another card. A label is medium in the text's colour,
-  its text regular and muted under it.
-- **Icons over words** when the meaning is clear (Lucide), always with an accessible name and a `data-tip`.
-- **Everything that can be pressed shows a pointer** (a disabled one `not-allowed`); everything else stays still under it.
-- **Reorganise, do not stack.** When room runs out, secondary actions fold behind one button and the main one becomes
-  an icon. Key it to the container (`@container`), from 320 px to 8K ([responsive.md](references/responsive.md)).
-- **Every state is designed**: empty, loading, error, too long, too many. A destructive choice asks through
-  `useConfirm()` or an alert dialog.
-- **Real words** ([voice.md](references/voice.md)) in French and English, through the app's translations, dates and
-  numbers through `Intl`, right-to-left safe ([i18n.md](references/i18n.md)).
-- **WCAG 2.2 AA** ([accessibility.md](references/accessibility.md)): visible focus, 24 px targets (44 on touch), never
-  colour alone.
-- **Motion** ([motion.md](references/motion.md)): only opacity and transforms, only to answer a gesture, spatial motion
-  only under `prefers-reduced-motion: no-preference`.
-- **Light.** Import only the families a page uses, no interface library for what the platform or this package does, no
-  blur on large surfaces, `x-lazy` or `VirtualRows` for long lists.
-  A newer browser feature needs a fallback ([browsers.md](references/browsers.md)).
-
-## Before saying it is done
-
-1. `bunx xantoom-design lint` in the project: no error left. Each message says what to write instead. An exception carries
-   its reason: `x-lint-ignore <rule>: <reason>` on the line or the one above.
-2. The rendered page, looked at with [review.md](references/review.md): phone and wide, light and dark, French and English,
-   hover and focus.
-3. An app with its own themes: `bunx xantoom-design contrast <themes.css> --theme <app>`.
 
 ## Adding it to a project
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.31.2
+bun add github:Xantoom/xantoom-design#v0.32.0
 ```
 
 ```css

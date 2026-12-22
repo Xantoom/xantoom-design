@@ -180,6 +180,35 @@ export function MenuItem({
 	);
 }
 
+/** One of several filters that add up: ticked or not, how many it would show at its end; the menu stays open for another. */
+export function MenuCheck({
+	icon,
+	children,
+	checked,
+	detail,
+	disabled,
+	onChange,
+}: {
+	icon?: ReactNode;
+	children: ReactNode;
+	checked: boolean;
+	detail?: ReactNode;
+	disabled?: boolean;
+	onChange: (checked: boolean) => void;
+}): ReactElement {
+	return (
+		<button className="x-menu-item" type="button" role="menuitemcheckbox" aria-checked={checked} tabIndex={-1} disabled={disabled} onClick={() => onChange(!checked)}>
+			{icon}
+			<span className="x-truncate">{children}</span>
+			{detail === undefined ? null : (
+				<span className="x-tabular" data-detail="">
+					{detail}
+				</span>
+			)}
+		</button>
+	);
+}
+
 export function MenuLabel({ children }: { children: ReactNode }): ReactElement {
 	return (
 		<p className="x-menu-label" role="presentation">

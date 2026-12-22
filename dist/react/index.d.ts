@@ -7,7 +7,8 @@ export { CommandPalette, type CommandGroup, type CommandItem, type CommandPalett
 export { Dialog, useConfirm, useModal, type ConfirmOptions, type DialogProps } from './dialog.js';
 export { VirtualRows } from './data.js';
 export { Field, TextArea, TextField, type ControlProps, type FieldProps } from './field.js';
-export { ChoiceMenu, LanguageMenu, Menu, MenuGroup, MenuItem, MenuLabel, MenuSeparator, type Language, type MenuItemProps, type MenuTriggerProps } from './menu.js';
+export { AppBar, Chip, Gallery, ListHead, Mark, Meter, PictureCard, Shares, type Share } from './library.js';
+export { ChoiceMenu, LanguageMenu, Menu, MenuCheck, MenuGroup, MenuItem, MenuLabel, MenuSeparator, type Language, type MenuItemProps, type MenuTriggerProps } from './menu.js';
 export { CloseProvider, Popover, useClose, type PopoverTriggerProps } from './popover.js';
 export { Tabs, type Tab } from './tabs.js';
 export { Tooltip } from './tooltip.js';

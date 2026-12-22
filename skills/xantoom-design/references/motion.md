@@ -40,6 +40,8 @@ Entry transitions use `@starting-style`. Exits from the top layer use `transitio
 
 ## View transitions
 
+Cards sorted or filtered: `glide()` ([components/library.md](components/library.md)).
+
 Same-document view transitions take the Xantoom timing automatically. A multi-page site opts in to cross-document ones
 with `@view-transition { navigation: auto; }` in its own CSS. Name only the elements that really travel
 (`view-transition-name`), and keep the default cross-fade for the rest.

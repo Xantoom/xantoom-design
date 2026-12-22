@@ -45,6 +45,15 @@ export interface MenuItemProps {
     disabled?: boolean;
 }
 export declare function MenuItem({ icon, children, description, detail, onSelect, checked, tone, shortcut, items, href, target, download, disabled, }: MenuItemProps): ReactElement;
+/** One of several filters that add up: ticked or not, how many it would show at its end; the menu stays open for another. */
+export declare function MenuCheck({ icon, children, checked, detail, disabled, onChange, }: {
+    icon?: ReactNode;
+    children: ReactNode;
+    checked: boolean;
+    detail?: ReactNode;
+    disabled?: boolean;
+    onChange: (checked: boolean) => void;
+}): ReactElement;
 export declare function MenuLabel({ children }: {
     children: ReactNode;
 }): ReactElement;

@@ -26,6 +26,7 @@
   <label data-locked><input type="radio" class="x-radio" name="enc" disabled><span>Sound only</span>
     <small>This video has no sound.</small></label>   <!-- data-locked: a lock, and the line says why -->
 </fieldset>
+<!-- data-fold on x-search: a magnifier until it is pressed, among the tools of a head (library.md) -->
 <div class="x-search"><svg aria-hidden>…</svg><input class="x-input" type="search" placeholder=" " aria-label="…">
   <kbd class="x-kbd">/</kbd><button type="button" aria-label="Clear"><svg aria-hidden>…</svg></button></div>
 <label class="x-dropzone"><svg aria-hidden>…</svg><strong>Drop files here</strong><span>or choose</span>

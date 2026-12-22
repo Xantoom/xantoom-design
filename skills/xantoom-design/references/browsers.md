@@ -27,6 +27,7 @@ Measured in November 2026 (caniuse and web-features, global usage):
 | `overlay` (top-layer exits) | Chromium | `closeTopLayer()` plays the exit through `data-closing` |
 | `ariaNotify()` | Baseline 2026 | Live region (built into `toast()`) |
 | `focusgroup` | Chromium | Arrow keys from `enhance()` |
+| `view-transition-name: match-element` | Chromium, Safari | `glide()` cross-fades the page instead |
 | `closedby` | Chromium, Firefox | Click-outside handling from `enhance()` |
 | `text-autospace`, `word-break: auto-phrase` | Chromium | Default CJK spacing |
 

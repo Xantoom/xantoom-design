@@ -446,6 +446,8 @@ textarea.x-input {
 .x-options {
 	display: inline-flex;
 	inline-size: fit-content;
+	/* A fieldset never goes under its content by itself; narrow, a long choice takes two lines. */
+	min-inline-size: 0;
 	max-inline-size: 100%;
 	margin: 0;
 	padding: 0;
@@ -471,9 +473,9 @@ textarea.x-input {
 		gap: var(--x-space-1-5);
 		min-block-size: calc(var(--x-control) - 0.5rem);
 		padding-inline: var(--x-space-3);
+		text-align: center;
 		color: var(--x-fg-muted);
 		font-size: var(--x-text-md);
-		white-space: nowrap;
 		transition-property: background-color, color;
 		transition-duration: var(--x-duration-fast);
 		transition-timing-function: var(--x-ease-out);
@@ -738,6 +740,42 @@ textarea.x-input {
 
 		& > .x-kbd {
 			display: none;
+		}
+	}
+
+	/*
+	 * data-fold: a magnifier among a head's quiet buttons that turns into the field once pressed or reached with the
+	 * keyboard, and back once it is left empty. It is the same field all along, so nothing has to be scripted.
+	 */
+	&[data-fold] {
+		inline-size: 15rem;
+		max-inline-size: 100%;
+
+		&:not(:focus-within):has(> input:placeholder-shown) {
+			inline-size: var(--x-control);
+
+			& > svg {
+				inset-inline-start: calc((var(--x-control) - 1rem) / 2);
+			}
+
+			& > input {
+				padding: 0;
+				border-color: transparent;
+				background-color: transparent;
+				cursor: pointer;
+
+				&::placeholder {
+					color: transparent;
+				}
+
+				&:hover {
+					background-color: var(--x-hover);
+				}
+			}
+
+			& > .x-kbd {
+				display: none;
+			}
 		}
 	}
 }

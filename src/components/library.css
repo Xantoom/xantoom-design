@@ -1,0 +1,545 @@
+/*
+ * A library: things a person knows by their picture (channels, films, worlds, projects), all on one page. The head says
+ * how many and narrows them, the cards show them. Not in the full stylesheet: import components/library.css.
+ */
+
+/*
+ * What is there, what narrows it, and three quiet ways to change it:
+ * <header class="x-list-head"><div class="x-list-row"><h1>15 streamers</h1><div data-chips>…x-live-count, x-chip…</div>
+ *   <div data-end>…x-search[data-fold], then <button class="x-button" data-variant="ghost"><svg>…</svg><span>Filter</span></button>…</div></div></header>
+ * Narrow, the buttons keep their icon alone (give each an aria-label) and a name being typed takes the line.
+ */
+.x-list-head {
+	container-type: inline-size;
+
+	& > .x-list-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--x-space-2) var(--x-space-3);
+		min-block-size: var(--x-control);
+	}
+
+	& :is(h1, h2) {
+		font-size: var(--x-text-xl);
+		white-space: nowrap;
+	}
+
+	& [data-chips] {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--x-space-2);
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	& [data-end] {
+		display: flex;
+		align-items: center;
+		gap: var(--x-space-1);
+		margin-inline-start: auto;
+
+		& > .x-button[data-variant="ghost"] {
+			color: var(--x-fg-muted);
+
+			&:is(:hover, [aria-expanded="true"]) {
+				color: var(--x-fg);
+			}
+		}
+	}
+
+	@container (width < 44rem) {
+		& [data-end] > .x-button:not([data-icon]):has(> svg) {
+			inline-size: var(--x-control);
+			padding: 0;
+
+			& > span {
+				display: none;
+			}
+		}
+
+		& > .x-list-row:has(.x-search[data-fold]:is(:focus-within, :has(> input:not(:placeholder-shown)))) {
+			/* Heard still, as it changes. */
+			& :is(h1, h2) {
+				position: absolute;
+				inline-size: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+			}
+
+			& [data-end] {
+				flex: 1;
+			}
+		}
+	}
+
+	@container (width < 30rem) {
+		& [data-chips] {
+			order: 3;
+			flex: 1 1 100%;
+		}
+	}
+}
+
+/* How many are on air now, and the way to see them alone: <button class="x-live-count" type="button">5 live</button> */
+.x-live-count {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--x-space-2);
+	min-block-size: calc(var(--x-control) - 0.5rem);
+	padding-inline: 0.625rem;
+	border: 0;
+	border-radius: var(--x-radius-sm);
+	background: none;
+	color: var(--x-fg-muted);
+	transition-property: background-color, color;
+	transition-duration: var(--x-duration-fast);
+	transition-timing-function: var(--x-ease-out);
+
+	&::before {
+		content: "";
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+		border-radius: 50%;
+		background-color: var(--x-live);
+	}
+
+	&:hover {
+		background-color: var(--x-hover);
+		color: var(--x-fg);
+	}
+}
+
+/* The cards, as many to a row as fit: <ul class="x-gallery">. data-min="sm" for tall pictures (covers, posters). */
+.x-gallery {
+	display: grid;
+	/* On a very wide window the cards grow too, rather than line up fifteen to a row. */
+	grid-template-columns: repeat(auto-fill, minmax(min(max(var(--_min, 18.5rem), 11vw), 100%), 1fr));
+	gap: calc(1.25rem * var(--x-density));
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	&[data-min="sm"] {
+		grid-template-columns: repeat(auto-fill, minmax(min(max(var(--_min), 7vw), 100%), 1fr));
+		--_min: 11rem;
+	}
+
+	&[data-min="lg"] {
+		--_min: 24rem;
+	}
+}
+
+/*
+ * One thing and its picture. The same facts at the same place on every card, one line under the name and no more; what
+ * is out of the ordinary is a mark on the picture, and a card with nothing to report has none.
+ * <li class="x-picture-card">
+ *   <div class="x-picture"><img src alt="" loading="lazy"></div>
+ *   <span class="x-mark" data-tone="live">Recording 2:31</span>
+ *   <span class="x-on-air"><span class="x-avatar">…</span><span>Live</span></span>
+ *   <div class="x-picture-words"><h2><a href="…">Name</a></h2><p>One line</p></div>
+ *   <a class="x-picture-act" href="…" aria-label="…" data-tip="…"><svg>…</svg></a>
+ * </li>
+ * A line that may be cut (a title): <p><a href="…" tabindex="-1" data-tip="the whole text">…</a></p>
+ * data-off: it is there, but nothing happens with it (not followed, archived). It loses its colours, all of them, and
+ * gets them back under the pointer.
+ */
+.x-picture-card {
+	--_ground: var(--x-surface);
+
+	container-type: inline-size;
+	position: relative;
+	min-inline-size: 0;
+	overflow: clip;
+	border: 1px solid var(--x-line);
+	border-radius: var(--x-radius-lg);
+	background-color: var(--_ground);
+	transition-property: border-color, background-color;
+	transition-duration: var(--x-duration-fast), var(--x-duration-base);
+	transition-timing-function: var(--x-ease-out);
+
+	&:has(.x-picture-words a:focus-visible) {
+		outline: var(--x-ring);
+		outline-offset: 3px;
+	}
+
+	& > :is(.x-avatar, .x-on-air) {
+		position: relative;
+		display: grid;
+		margin-block-start: -2.75rem;
+		margin-inline-start: var(--x-space-4);
+	}
+
+	& .x-avatar {
+		--_size: 4.5rem;
+
+		box-shadow: 0 0 0 4px var(--_ground);
+	}
+
+	& > .x-on-air > .x-avatar {
+		outline: none;
+		box-shadow:
+			0 0 0 2px var(--_ground),
+			0 0 0 5px var(--x-live),
+			0 0 0 8px var(--_ground);
+	}
+
+	@container (width < 17rem) {
+		& > :is(.x-avatar, .x-on-air) {
+			margin-block-start: -2rem;
+		}
+	}
+}
+
+/* The picture, in the shape the theme gives them all (--x-picture-ratio). data-stand-in: none of its own, so another one's colours. */
+.x-picture {
+	position: relative;
+	aspect-ratio: var(--x-picture-ratio);
+	overflow: clip;
+	background-color: var(--x-raised);
+
+	& > :is(img, svg, video) {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+		transition-property: scale, filter, opacity;
+		transition-duration: var(--x-duration-slow), var(--x-duration-base), var(--x-duration-base);
+		transition-timing-function: var(--x-ease-out);
+	}
+
+	& > [data-stand-in] {
+		scale: 1.4;
+		filter: blur(22px) saturate(1.1);
+	}
+}
+
+.x-picture-words {
+	padding: var(--x-space-3) var(--x-space-4) var(--x-space-4);
+
+	& > :is(h2, h3, h4) {
+		font-size: var(--x-text-md);
+		font-weight: var(--x-weight-bold);
+		line-height: 1.4;
+
+		& > a {
+			color: inherit;
+			text-decoration: none;
+			transition: color var(--x-duration-fast) var(--x-ease-out);
+
+			/* The whole card opens it. */
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+			}
+
+			&:focus-visible {
+				outline: none;
+			}
+		}
+	}
+
+	& > p {
+		color: var(--x-fg-muted);
+		font-size: var(--x-text-sm);
+	}
+
+	& > p,
+	& > :is(h2, h3, h4) > a {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	/* A line that may be cut shows whole under the pointer: a link of its own over the card's, to the same page, that
+	   the keyboard skips. */
+	& > p > a[data-tip] {
+		position: relative;
+		z-index: 1;
+		display: block;
+		overflow: hidden;
+		color: inherit;
+		text-decoration: none;
+		text-overflow: ellipsis;
+	}
+}
+
+/*
+ * What is out of the ordinary, on the picture, always in its first corner: <span class="x-mark" data-tone="live|warning">
+ * Without a tone, a plain fact (not followed). An icon and a word, or a number that runs; data-tip says why.
+ */
+.x-mark {
+	position: absolute;
+	inset-block-start: var(--x-space-2);
+	inset-inline-start: var(--x-space-2);
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: var(--x-space-1-5);
+	max-inline-size: calc(100% - 2 * var(--x-space-2));
+	padding: 0.1875rem 0.5625rem;
+	border-radius: var(--x-radius-sm);
+	background-color: var(--x-raised);
+	color: var(--x-fg-muted);
+	/* x-lint-ignore small-text: a mark on a picture */
+	font-size: var(--x-text-sm);
+	font-weight: var(--x-weight-medium);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+
+	& > svg {
+		flex: none;
+		inline-size: 1rem;
+		block-size: 1rem;
+	}
+
+	/* A recording's length, inside its .x-picture: the one figure every card of a kind has, at its foot. */
+	&[data-corner="end"] {
+		inset: auto var(--x-space-2) var(--x-space-2) auto;
+		color: var(--x-fg);
+	}
+
+	&[data-tone="live"] {
+		background-color: var(--x-live);
+		color: var(--x-on-live);
+
+		&::before {
+			content: "";
+			flex: none;
+			inline-size: 0.5rem;
+			block-size: 0.5rem;
+			border-radius: 50%;
+			background-color: currentcolor;
+		}
+	}
+
+	&[data-tone="warning"] {
+		background-color: var(--x-warning);
+		color: var(--x-raised);
+		font-weight: var(--x-weight-bold);
+	}
+
+	@media (forced-colors: active) {
+		border: 1px solid CanvasText;
+	}
+}
+
+/* The one thing to do without opening it, in the other corner. */
+.x-picture-act {
+	position: absolute;
+	inset-block-start: var(--x-space-2);
+	inset-inline-end: var(--x-space-2);
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	inline-size: 2.25rem;
+	block-size: 2.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--x-radius-sm);
+	background-image: var(--x-fill);
+	color: var(--x-on-fill);
+	transition: scale var(--x-duration-fast) var(--x-ease-out);
+
+	& > svg {
+		inline-size: 1.25rem;
+		block-size: 1.25rem;
+	}
+
+	&:focus-visible {
+		outline: var(--x-ring);
+		outline-offset: 2px;
+	}
+
+	@media (pointer: coarse) {
+		inline-size: var(--x-control);
+		block-size: var(--x-control);
+	}
+}
+
+.x-picture-card[data-off] {
+	--_ground: var(--x-bg);
+	/* The live mark, greyed: its word stays readable on it. */
+	--x-live: color-mix(in oklab, var(--x-line-strong) 60%, var(--x-line));
+	--x-on-live: var(--x-fg);
+
+	& .x-picture > :is(img, svg, video) {
+		filter: grayscale(1);
+		opacity: 0.4;
+	}
+
+	& .x-picture > [data-stand-in] {
+		filter: blur(22px) grayscale(1);
+	}
+
+	& .x-avatar > :is(img, svg) {
+		filter: grayscale(1);
+		transition: filter var(--x-duration-base) var(--x-ease-out);
+	}
+
+	& .x-picture-words > :is(h2, h3, h4) {
+		color: var(--x-fg-muted);
+	}
+}
+
+/* Pointed at, a card answers, and one without colours gets them back. */
+@media (hover: hover) {
+	.x-picture-card:hover {
+		border-color: var(--x-line-strong);
+
+		& .x-picture-words > :is(h2, h3, h4) > a {
+			color: var(--x-accent);
+		}
+	}
+
+	.x-picture-card[data-off]:hover {
+		& .x-picture > :is(img, svg, video) {
+			opacity: 0.9;
+		}
+
+		& .x-picture > :is(img, svg, video):not([data-stand-in]),
+		& .x-avatar > :is(img, svg) {
+			filter: grayscale(0);
+		}
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.x-picture-card:hover .x-picture > :not([data-stand-in]) {
+		scale: 1.035;
+	}
+
+	.x-picture-act:hover {
+		scale: 1.08;
+	}
+}
+
+/*
+ * Filtered or sorted, the cards glide to their new place, under the bar and the open menu: glide(update) from extras.js
+ * sets data-x-gliding meanwhile. Without match-element the page cross-fades instead.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	:root[data-x-gliding] {
+		& .x-gallery > * {
+			view-transition-name: match-element;
+		}
+
+		& .x-site-header {
+			view-transition-name: x-bar;
+		}
+
+		& .x-menu:popover-open {
+			view-transition-name: x-menu;
+		}
+	}
+}
+
+/*
+ * How much of something is taken, at a glance: the app's own part in its colours, the others in grey, what is left empty.
+ * <span class="x-meter" role="img" aria-label="…"><i data-own style="--share: 38%"></i><i style="--share: 20%"></i></span>
+ * data-tone="danger" when it runs out. Its exact figures go in a panel that opens under the pointer (popover with
+ * data-hover on the button): <button class="x-meter-button" popovertarget="disk" data-hover aria-label="…">…</button>
+ */
+.x-meter {
+	display: flex;
+	gap: 2px;
+	inline-size: 100%;
+	block-size: 0.5rem;
+	overflow: hidden;
+	border-radius: 999px;
+	background-color: var(--x-line-strong);
+
+	& > * {
+		flex: none;
+		inline-size: var(--share, 0%);
+		background-color: var(--x-fg-muted);
+
+		&[data-own] {
+			background: var(--x-fill);
+		}
+	}
+
+	&[data-tone="danger"] > [data-own] {
+		background: var(--x-danger);
+	}
+
+	@media (forced-colors: active) {
+		border: 1px solid CanvasText;
+
+		& > [data-own] {
+			background: Highlight;
+		}
+	}
+}
+
+.x-meter-button {
+	display: grid;
+	align-items: center;
+	inline-size: 7rem;
+	min-block-size: var(--x-control);
+	padding: 0 var(--x-space-2);
+	border: 0;
+	border-radius: var(--x-radius-sm);
+	background: none;
+	transition: background-color var(--x-duration-fast) var(--x-ease-out);
+
+	&:is(:hover, [aria-expanded="true"]) {
+		background-color: var(--x-hover);
+	}
+
+	@media (width < 44rem) {
+		inline-size: 4rem;
+	}
+}
+
+/*
+ * A meter's figures, in its order and its colours:
+ * <dl class="x-shares"><div data-own><dt>Recordings</dt><dd>412 GB</dd></div><div><dt>Other files</dt><dd>…</dd></div><div data-left>…</div></dl>
+ */
+.x-shares {
+	display: grid;
+	gap: var(--x-space-1-5);
+	margin: 0;
+
+	& > div {
+		display: flex;
+		align-items: center;
+		gap: var(--x-space-2);
+
+		&::before {
+			content: "";
+			flex: none;
+			inline-size: 0.625rem;
+			block-size: 0.625rem;
+			border-radius: var(--x-radius-xs);
+			background-color: var(--x-fg-muted);
+		}
+
+		&[data-own]::before {
+			background: var(--x-fill);
+		}
+
+		&[data-left]::before {
+			background-color: var(--x-line-strong);
+		}
+	}
+
+	&[data-tone="danger"] > [data-own]::before {
+		background: var(--x-danger);
+	}
+
+	& dt {
+		flex: 1;
+		color: var(--x-fg-muted);
+	}
+
+	& dd {
+		margin: 0;
+		font-variant-numeric: tabular-nums;
+	}
+}

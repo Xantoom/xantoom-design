@@ -346,6 +346,51 @@
 				}
 			}
 		},
+		"live": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [
+					0.8,
+					0.0902,
+					0.1608
+				],
+				"hex": "#cc1729"
+			},
+			"$description": "On air right now: a broadcast, a recording that runs. Nothing else is this red.",
+			"$extensions": {
+				"app.xantoom.dark": {
+					"colorSpace": "srgb",
+					"components": [
+						0.8,
+						0.0902,
+						0.1608
+					],
+					"hex": "#cc1729"
+				}
+			}
+		},
+		"on-live": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [
+					1,
+					1,
+					1
+				],
+				"hex": "#ffffff"
+			},
+			"$extensions": {
+				"app.xantoom.dark": {
+					"colorSpace": "srgb",
+					"components": [
+						1,
+						1,
+						1
+					],
+					"hex": "#ffffff"
+				}
+			}
+		},
 		"on-accent": {
 			"$value": {
 				"colorSpace": "srgb",

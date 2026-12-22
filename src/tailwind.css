@@ -38,6 +38,8 @@
 	--color-on-fill: var(--x-on-fill);
 	--color-danger: var(--x-danger);
 	--color-on-danger: var(--x-on-danger);
+	--color-live: var(--x-live);
+	--color-on-live: var(--x-on-live);
 	--color-warning: var(--x-warning);
 	--color-success: var(--x-success);
 	--color-info: var(--x-info);

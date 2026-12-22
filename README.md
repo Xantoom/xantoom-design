@@ -1,11 +1,12 @@
 # Xantoom design system
 
-One signature, one theme per app. The design language of every Xantoom web project (Vixion,
+One signature, an identity per app. The design language of every Xantoom web project (Vixion,
 [Vixely](https://vixely.app), Vexode, [xantoom.dev](https://xantoom.dev)): tokens, pure-CSS components, an optional
 script, React components, a Tailwind bridge and an agent skill.
 
-**[See every component live](https://xantoom-design.xantoom.workers.dev)**, in each app's theme, light and dark, French
-and English, left to right and right to left.
+**[See the pages](https://xantoom-design.xantoom.workers.dev)**, whole, as each app wears them on a wide screen and on a
+phone, in light and dark, French and English; then
+[every component](https://xantoom-design.xantoom.workers.dev/components), in any theme and direction.
 
 - **Pure CSS over native HTML**: `<dialog>`, `popover`, `<details>`, `<select>`, invoker commands. The browser handles
   focus, top layer, Esc and form semantics. Cascade layers let an app's own CSS always win.
@@ -16,8 +17,10 @@ and English, left to right and right to left.
 - **Optional script** (`xantoom-design/js`): exit animations outside Chromium, tooltips, menu, tab and palette keyboards,
   platform shortcuts, toasts, and fallbacks for invoker commands and `closedby`. `theme.js` applies the light or dark
   choice before the first paint.
-- **Families for few pages**, imported one by one: `site` (a site's header and footer), `data`, `prose` and `extras`
-  (command palette, error pages), plus `extras.js` (contents that follow the reading, number fields without React).
+- **Families for few pages**, imported one by one: `library` (picture cards, their gallery, the head that sorts and
+  filters them, gauges), `site` (a site's header and footer), `data`, `prose` and `extras`
+  (command palette, error pages), plus `extras.js` (cards that glide when sorted, contents that follow the reading,
+  number fields without React).
 - **React and Tailwind**: `xantoom-design/react` (thin components that put the classes on native elements; apps bundle
   what they import) and `xantoom-design/tailwind.css` (the tokens under Tailwind's names, its palette cleared).
 - **The family's logos** in [`brand/`](brand).
@@ -33,7 +36,7 @@ and English, left to right and right to left.
 The CSS and the skill install apart; either works without the other.
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.31.2    # CSS, script, React components and tokens, in a project
+bun add github:Xantoom/xantoom-design#v0.32.0    # CSS, script, React components and tokens, in a project
 bunx github:Xantoom/xantoom-design skill          # the agent skill, once per machine (~/.claude/skills, ~/.agents/skills)
 ```
 
@@ -69,12 +72,12 @@ from [Catppuccin](https://catppuccin.com): Latte in light, Macchiato in dark.
 
 ## Themes
 
-| Theme | Hue | Corners |
-| --- | --- | --- |
-| `xantoom` | peach | as drawn (1) |
-| `vixion` | peach | the softest (1.15) |
-| `vixely` | blue | sharp (0.85) |
-| `vexode` | teal | sharp (0.85) |
+| Theme | Hue | Grounds | Corners | Pictures |
+| --- | --- | --- | --- | --- |
+| `xantoom` | peach | the signature's blue-grey | as drawn (1) | 16:10 |
+| `vixion` | peach | the signature's blue-grey | the softest (1.15) | 3:1, banners |
+| `vixely` | blue | nearly grey, for true colours | sharp (0.85) | 16:9 |
+| `vexode` | teal | tinted by the sea | sharp (0.85) | 4:5, covers |
 
 The primary button and what is active wear the app's logo gradient. A new app takes a free hue from the registry in
 [`new-app.md`](skills/xantoom-design/references/new-app.md), adds `tokens/themes/<app>.tokens.json`, and passes the
