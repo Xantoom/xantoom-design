@@ -106,7 +106,7 @@ describe('dialogs and tooltips', () => {
 
 describe('tooltips, pickers and search', () => {
 	test('a tooltip that would repeat the words on screen does not show', () => {
-		expect(source('src/xantoom.js')).toContain('normalize(host.innerText) === normalize(text)) return hideTip();');
+		expect(source('src/xantoom.js')).toContain('normalize(host.innerText) === normalize(text) && !isCut(host)) return hideTip();');
 	});
 
 	test('ColorPicker is the picker alone, and ColorField uses it', () => {

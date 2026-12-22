@@ -238,12 +238,24 @@ function tipLabel(element) {
 // Touched, these show their tooltip; a control does what it does instead.
 const TAP = 'a[href], button, input, select, textarea, label, [role=button], [role=switch], [role=slider], [role=tab]';
 
+/** Whether an ellipsis or a line clamp cuts its words: its own, one inside it, or the one of the box around it. */
+function isCut(element) {
+	return [element.parentElement, element, ...element.querySelectorAll('*')].some((box) => {
+		const wide = box.scrollWidth > box.clientWidth;
+		// Half a line at least: a tight line height alone overflows by a pixel or two.
+		const tall = box.scrollHeight > box.clientHeight + 8;
+		if (!wide && !tall) return false;
+		const { textOverflow, webkitLineClamp } = getComputedStyle(box);
+		return (wide && textOverflow === 'ellipsis') || (tall && !!webkitLineClamp && webkitLineClamp !== 'none');
+	});
+}
+
 function showTip(host) {
 	clearTimeout(tipTimer);
 	clearTimeout(tipLeaving);
 	const { tip: text, tipSub, tipImg, tipPoster } = host.dataset;
-	// Its words are on screen already (a label hidden only when narrow): the tooltip would repeat them.
-	if (!tipSub && !tipImg && !tipPoster && normalize(host.innerText) === normalize(text)) return hideTip();
+	// Its words are on screen already (a label hidden only when narrow), and whole: the tooltip would repeat them.
+	if (!tipSub && !tipImg && !tipPoster && normalize(host.innerText) === normalize(text) && !isCut(host)) return hideTip();
 	tipHost = host;
 	tipLabel(host);
 	tip.replaceChildren(text);

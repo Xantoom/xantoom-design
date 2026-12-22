@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.31.2
+
+Fixed:
+
+- In a menu whose items end with a value (`data-detail`), checking one no longer moves its value: the check has its
+  place before it shows.
+- A tooltip that repeats its trigger's words shows when an ellipsis or a line clamp cuts them. It stayed hidden, as if
+  they could be read whole.
+
+**In apps:** Put the whole text in `data-tip` on what may be cut, and delete the code that measured it first. Delete
+local margins that kept a menu's values in line.
+
 ## 0.31.1
 
 Fixed:

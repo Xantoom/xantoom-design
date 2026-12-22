@@ -80,7 +80,8 @@ toast(t('trashed'), { tone: 'success', action: { label: t('undo'), onSelect: res
   `enhance()` places them under their button (above it when there is no room), keeps them there as the page or a box
   scrolls, and closes them once the button is out of sight.
 - A long menu: `style="--rows: 6"` shows six items and half the seventh, then scrolls.
-- A menu item with `aria-current` (a language, a sort order) gets a check at its end.
+- A menu item with `aria-current` (a language, a sort order) gets a check at its end. After a value (`data-detail`),
+  items that say `aria-checked="false"` or `aria-current="false"` keep the check's place, so the values stay in line.
 - With `enhance()`, typing in a menu moves to the next item starting with those letters (accents and case aside).
 - A submenu is an item with `aria-haspopup="menu"` and `popovertarget` followed by its own `.x-menu`: a chevron at
   its end, opened by a click, a short hover, Enter or the right arrow (the left one goes back; both flip right to
@@ -92,7 +93,8 @@ toast(t('trashed'), { tone: 'success', action: { label: t('undo'), onSelect: res
   tooltip shows on mouse hover (after 450 ms; at once on a neighbour) and keyboard focus, above its trigger or under
   it, and hides on Escape, a press, a scroll or when the window loses focus. The pointer can move onto it to read it
   (WCAG 1.4.13): it stays while the pointer is on it. It names a trigger that has none and
-  describes one whose name says something else (`aria-description`). On touch, a tap on anything but a control (a
+  describes one whose name says something else (`aria-description`). One that repeats its trigger's words shows only
+  when an ellipsis or a line clamp cuts them: a text that may be cut carries itself whole in `data-tip`. On touch, a tap on anything but a control (a
   link, a button, a field, a label, a switch, a slider, a tab) shows it, and a second tap or a tap elsewhere hides
   it; a control does what it does instead, so never put needed information only there.
 - A toast sits on a faint tint of its tone, with no side stripe, its tone's icon first. Toasts are for supplemental

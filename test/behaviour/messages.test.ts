@@ -28,6 +28,20 @@ describe('tooltips', () => {
 		await user.keyboard('{Escape}');
 		expect(isOpen(one('#x-tip'))).toBe(false);
 	});
+
+	test('one that repeats its words shows only when they are cut', async () => {
+		const user = await page('<button data-tip="A long title" style="text-overflow: ellipsis">A long title</button>');
+		enhance(document);
+		await user.tab();
+		await wait(40);
+		expect(isOpen(one('#x-tip'))).toBe(false);
+		// No layout here: the width its words would need is given.
+		Object.defineProperty(one('button'), 'scrollWidth', { value: 200 });
+		one('button').blur();
+		await user.tab();
+		await wait(40);
+		expect(isOpen(one('#x-tip'))).toBe(true);
+	});
 });
 
 describe('toasts', () => {

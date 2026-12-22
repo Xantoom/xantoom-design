@@ -448,8 +448,17 @@
 		}
 	}
 
-	&:has(> [data-detail])::after {
-		margin-inline-start: 0;
+	/* After a value, the check has its place before it shows: the values stay in line whatever is chosen. */
+	&:has(> [data-detail]) {
+		&:is([aria-current="false"], [aria-checked="false"])::after {
+			content: "";
+			flex: none;
+			inline-size: 1rem;
+		}
+
+		&:is([aria-current], [aria-checked], [aria-haspopup])::after {
+			margin-inline-start: 0;
+		}
 	}
 
 	&:is(:disabled, [aria-disabled="true"]) {
