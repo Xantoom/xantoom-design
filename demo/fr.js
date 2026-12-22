@@ -388,7 +388,7 @@ export const fr = {
 	'{n} GB': `{n}${NB}Go`,
 	'Files': 'Fichiers',
 	'Page actions': 'Actions de la page',
-	'Version 0.31.0: the interface reads at 16 px, and the logo’s gradient marks what is active.': 'Version 0.31.0 : l’interface se lit à 16 px, et le dégradé du logo marque ce qui est actif.',
+	'Version 0.31.1: the interface reads at 16 px, and the logo’s gradient marks what is active.': 'Version 0.31.1 : l’interface se lit à 16 px, et le dégradé du logo marque ce qui est actif.',
 	'Every component, live': 'Tous les composants, en direct',
 	'Page types': 'Pages types',
 	'Whole screens built from these components, each in the theme of the app it belongs to.': 'Des écrans entiers faits de ces composants, chacun dans le thème de l’app à laquelle il appartient.',

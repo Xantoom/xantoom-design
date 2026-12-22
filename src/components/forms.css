@@ -964,7 +964,9 @@ textarea.x-input {
 }
 
 .x-file {
-	max-inline-size: 100%;
+	/* A percentage, so its button and file name never set the width of what holds it. */
+	inline-size: 100%;
+	min-inline-size: 0;
 	font-size: var(--x-text-md);
 	color: var(--x-fg-muted);
 

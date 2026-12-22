@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.31.1
+
+Fixed:
+
+- `x-file` takes the width of what holds it: with the larger text of 0.31.0, it pushed a 360 px screen sideways.
+
+**In apps:** Nothing to change.
+
 ## 0.31.0
 
 Changed:
