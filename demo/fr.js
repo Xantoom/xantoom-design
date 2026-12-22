@@ -379,7 +379,7 @@ export const fr = {
 	'{n} GB': `{n}${NB}Go`,
 	'Files': 'Fichiers',
 	'Page actions': 'Actions de la page',
-	'Version 0.32.0: picture cards, gauges, and whole pages to start from.': 'Version 0.32.0 : des cartes à image, des jauges et des pages entières dont partir.',
+	'Version 0.32.1: picture cards, gauges, and whole pages to start from.': 'Version 0.32.1 : des cartes à image, des jauges et des pages entières dont partir.',
 	'Every component, live': 'Tous les composants, en direct',
 	'Admin': 'Admin',
 	'Offline': 'Hors ligne',

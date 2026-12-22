@@ -62,11 +62,11 @@ Written with the user before the first page. Two apps that share more than one o
 | App | Object | Vivid | Rhythm | Material | Theme |
 | --- | --- | --- | --- | --- | --- |
 | Vixion | The channels one records, by face and banner | The banners. Red is on air and nothing else | A wall of cards, then one page per channel | Banners on a blue night | Peach, the softest corners, wide pictures (3:1) |
-| Vixely | The file being edited | The picture or the video | A tool: the whole window, no scroll | A blurred copy of the picture around it | Blue, nearly grey grounds that leave the colours true, sharp corners, 16:9 |
-| Vexode | The map of the world | The map and the author's pictures | A book: the map beside a calm page | An atlas: relief, contour lines, a coast | Teal, grounds tinted by the sea, sharp corners, tall covers (4:5) |
+| Vixely | The file being edited | The picture or the video | A tool: the whole window, no scroll | A blurred copy of the picture around it | Blue, sharp corners, 16:9 |
+| Vexode | The map of the world | The map and the author's pictures | A book: the map beside a calm page | An atlas: relief, contour lines, a coast | Teal, sharp corners, tall covers (4:5) |
 | xantoom.dev | The avatar with the apps in orbit | The apps' logos | A page to read, one column | The ground itself | Peach, corners as drawn, 16:10 |
 
-A theme sets the hue, the gradient, the nine neutrals, the corners and the shape of pictures ([new-app.md](new-app.md)). A
+A theme sets the hue, the gradient, the corners and the shape of pictures; the grounds are the same in every app ([new-app.md](new-app.md)). A
 new app adds its row here in the same change.
 
 ## Pictures

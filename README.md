@@ -36,7 +36,7 @@ phone, in light and dark, French and English; then
 The CSS and the skill install apart; either works without the other.
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.32.0    # CSS, script, React components and tokens, in a project
+bun add github:Xantoom/xantoom-design#v0.32.1    # CSS, script, React components and tokens, in a project
 bunx github:Xantoom/xantoom-design skill          # the agent skill, once per machine (~/.claude/skills, ~/.agents/skills)
 ```
 
@@ -72,12 +72,12 @@ from [Catppuccin](https://catppuccin.com): Latte in light, Macchiato in dark.
 
 ## Themes
 
-| Theme | Hue | Grounds | Corners | Pictures |
-| --- | --- | --- | --- | --- |
-| `xantoom` | peach | the signature's blue-grey | as drawn (1) | 16:10 |
-| `vixion` | peach | the signature's blue-grey | the softest (1.15) | 3:1, banners |
-| `vixely` | blue | nearly grey, for true colours | sharp (0.85) | 16:9 |
-| `vexode` | teal | tinted by the sea | sharp (0.85) | 4:5, covers |
+| Theme | Hue | Corners | Pictures |
+| --- | --- | --- | --- |
+| `xantoom` | peach | as drawn (1) | 16:10 |
+| `vixion` | peach | the softest (1.15) | 3:1, banners |
+| `vixely` | blue | sharp (0.85) | 16:9 |
+| `vexode` | teal | sharp (0.85) | 4:5, covers |
 
 The primary button and what is active wear the app's logo gradient. A new app takes a free hue from the registry in
 [`new-app.md`](skills/xantoom-design/references/new-app.md), adds `tokens/themes/<app>.tokens.json`, and passes the

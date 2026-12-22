@@ -34,9 +34,7 @@ Copy `tokens/themes/vexode.tokens.json` to `tokens/themes/<app>.tokens.json` and
 - `shape.radius` (0.85 to 1.15): sharper for tools and references, softer for consumer apps. `shape.density` stays 1
   in every app: one rhythm across them, so switching apps never looks like a zoom.
 - `shape.picture-ratio`: the shape of the app's pictures (3 for banners, 1.7778 for videos, 0.8 for covers).
-- The nine neutrals (`bg`, `surface`, `raised`, `line`, `line-strong`, `control-border`, `fg`, `fg-muted`, `fg-faint`), when
-  the subject asks for its own ground: nearly grey around pictures being edited (Vixely), tinted by the sea (Vexode). Keep
-  the signature's lightness and tint lightly; left out, they are the signature's.
+- Nothing for the grounds and the text: they are the signature's in every app.
 
 Run `bun run check`. The contrast tests list every pair that fails. Then look at the demo with the new theme in light,
 dark, RTL and on a phone.

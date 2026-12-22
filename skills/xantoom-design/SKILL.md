@@ -4,7 +4,7 @@ description: The Xantoom design system and art direction, shared by every Xantoo
 license: MIT
 metadata:
   author: Xantoom
-  version: 0.32.0
+  version: 0.32.1
 ---
 
 # Xantoom design system
@@ -54,7 +54,7 @@ Its pages, live: <https://xantoom-design.xantoom.workers.dev>.
 ## Adding it to a project
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.32.0
+bun add github:Xantoom/xantoom-design#v0.32.1
 ```
 
 ```css

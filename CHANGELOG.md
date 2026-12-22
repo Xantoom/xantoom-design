@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.32.1
+
+Fixed:
+
+- Vixely and Vexode have the signature's grounds and text again: 0.32.0 tinted them. Every app shares the same ones.
+
+**In apps:** Take this version rather than 0.32.0. Nothing to change.
+
 ## 0.32.0
 
 The art direction starts from an approved page, and the showcase is whole pages rather than a catalogue.

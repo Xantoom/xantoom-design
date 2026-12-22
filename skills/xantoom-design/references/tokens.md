@@ -4,7 +4,7 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 `app.xantoom.dark` extension; the build turns the pair into `light-dark()`. So every colour follows
 `color-scheme`: the system preference by default, or `data-theme="light|dark"` on `<html>` to force one.
 
-## Signature (the same in every app, save the grounds and text a theme may tint)
+## Signature (the same in every app)
 
 | Token | Use |
 | --- | --- |

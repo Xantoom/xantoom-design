@@ -50,6 +50,7 @@ them too.
 - Every changelog entry ends with `**In apps:**`: what an app changes to follow it, and the local copies it can delete
   ("Nothing to change." when so). The update audit reads that part, and a test holds it.
 - No text in components: every label comes from the app.
+- Every app keeps the signature's grounds: a theme never changes the background or text colours (tried in 0.32.0, rejected).
 - Rejected designs, never propose them again: an `x-options` / segmented control variant where the chosen option is a
   raised or floating "pill" bubble (the joined cells with a thin divider and an accent-tinted choice stay).
 - Release: bump `version` in `package.json`, the skill's metadata and the demo (badge and banner), update `CHANGELOG.md`,
