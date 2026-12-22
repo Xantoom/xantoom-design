@@ -33,7 +33,7 @@ and English, left to right and right to left.
 The CSS and the skill install apart; either works without the other.
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.30.2    # CSS, script, React components and tokens, in a project
+bun add github:Xantoom/xantoom-design#v0.31.0    # CSS, script, React components and tokens, in a project
 bunx github:Xantoom/xantoom-design skill          # the agent skill, once per machine (~/.claude/skills, ~/.agents/skills)
 ```
 
@@ -72,11 +72,11 @@ from [Catppuccin](https://catppuccin.com): Latte in light, Macchiato in dark.
 | Theme | Hue | Corners |
 | --- | --- | --- |
 | `xantoom` | peach | as drawn (1) |
-| `vixion` | pink | the softest (1.15) |
+| `vixion` | peach | the softest (1.15) |
 | `vixely` | blue | sharp (0.85) |
 | `vexode` | teal | sharp (0.85) |
 
-Each primary button wears its app's logo gradient. A new app takes a free hue from the registry in
+The primary button and what is active wear the app's logo gradient. A new app takes a free hue from the registry in
 [`new-app.md`](skills/xantoom-design/references/new-app.md), adds `tokens/themes/<app>.tokens.json`, and passes the
 contrast tests.
 

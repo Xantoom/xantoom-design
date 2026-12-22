@@ -388,7 +388,7 @@ export const fr = {
 	'{n} GB': `{n}${NB}Go`,
 	'Files': 'Fichiers',
 	'Page actions': 'Actions de la page',
-	'Version 0.30.2: an app with a side bar and a panel scrolls inside the panel.': 'Version 0.30.2 : une app avec une barre latérale et un panneau défile dans le panneau.',
+	'Version 0.31.0: the interface reads at 16 px, and the logo’s gradient marks what is active.': 'Version 0.31.0 : l’interface se lit à 16 px, et le dégradé du logo marque ce qui est actif.',
 	'Every component, live': 'Tous les composants, en direct',
 	'Page types': 'Pages types',
 	'Whole screens built from these components, each in the theme of the app it belongs to.': 'Des écrans entiers faits de ces composants, chacun dans le thème de l’app à laquelle il appartient.',

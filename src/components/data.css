@@ -122,7 +122,7 @@
 			/* Like a table's header (x-table). */
 			background-color: var(--x-surface);
 			color: var(--x-fg-muted);
-			font-size: var(--x-text-xs);
+			font-size: var(--x-text-sm);
 		}
 
 		& :is([role="gridcell"], [role="rowheader"], [role="columnheader"]) {

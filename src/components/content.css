@@ -67,7 +67,7 @@
 	& > :is(h1, h2, h3, h4) {
 		flex: 1 1 12ch;
 		min-inline-size: 0;
-		font-size: var(--x-text-md);
+		font-size: var(--x-text-lg);
 	}
 }
 
@@ -155,6 +155,7 @@
 	background-color: color-mix(in oklab, var(--_tone) 14%, transparent);
 	/* The tone alone falls under 4.5:1 on its own tint (a series in dark mode), so the text leans to the foreground. */
 	color: color-mix(in oklab, var(--_tone) 75%, var(--x-fg));
+	/* x-lint-ignore small-text: a badge */
 	font-size: var(--x-text-xs);
 	font-weight: var(--x-weight-medium);
 	font-variant-numeric: tabular-nums;
@@ -239,6 +240,7 @@
 	/* The fill, not the accent: on-fill is tested against it, in both modes. */
 	background-color: var(--x-fill-solid);
 	color: var(--x-on-fill);
+	/* x-lint-ignore small-text: a count */
 	font-size: var(--x-text-xs);
 	font-weight: var(--x-weight-bold);
 	font-variant-numeric: tabular-nums;
@@ -360,7 +362,7 @@
 	inline-size: 100%;
 	border-collapse: separate;
 	border-spacing: 0;
-	font-size: var(--x-text-sm);
+	font-size: var(--x-text-md);
 
 	& :is(th, td) {
 		padding-block: var(--x-space-3);
@@ -375,7 +377,7 @@
 		inset-block-start: 0;
 		background-color: var(--x-surface);
 		color: var(--x-fg-muted);
-		font-size: var(--x-text-xs);
+		font-size: var(--x-text-sm);
 		font-weight: var(--x-weight-regular);
 		white-space: nowrap;
 	}
@@ -405,7 +407,7 @@
 		padding: var(--x-space-3) var(--x-space-4);
 		caption-side: bottom;
 		color: var(--x-fg-muted);
-		font-size: var(--x-text-xs);
+		font-size: var(--x-text-sm);
 		text-align: start;
 	}
 
@@ -496,7 +498,7 @@
 
 	& > :is(h2, h3, h4) {
 		color: var(--x-fg);
-		font-size: var(--x-text-md);
+		font-size: var(--x-text-lg);
 	}
 
 	& > :is(.x-button, .x-cluster) {
@@ -513,7 +515,7 @@
 	align-items: center;
 	gap: var(--x-space-1-5);
 	color: var(--x-fg-muted);
-	font-size: var(--x-text-sm);
+	font-size: var(--x-text-md);
 
 	& > svg {
 		inline-size: 1rem;
@@ -537,6 +539,7 @@
 	border-radius: var(--x-radius-xs);
 	background-color: var(--x-danger);
 	color: var(--x-on-danger);
+	/* x-lint-ignore small-text: a live mark */
 	font-size: var(--x-text-xs);
 	font-weight: var(--x-weight-bold);
 	letter-spacing: 0.04em;
@@ -564,6 +567,7 @@
 	border-radius: var(--x-radius-sm);
 	background-color: var(--x-raised);
 	color: var(--x-fg);
+	/* x-lint-ignore small-text: a chip, packed in a row */
 	font-size: var(--x-text-sm);
 	white-space: nowrap;
 	transition-property: border-color, background-color;
@@ -683,6 +687,6 @@
 
 	& > figcaption {
 		color: var(--x-fg-muted);
-		font-size: var(--x-text-xs);
+		font-size: var(--x-text-sm);
 	}
 }

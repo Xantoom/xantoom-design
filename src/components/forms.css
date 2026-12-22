@@ -38,7 +38,7 @@
 }
 
 .x-label {
-	font-size: var(--x-text-sm);
+	font-size: var(--x-text-md);
 	font-weight: var(--x-weight-medium);
 
 	/* An icon before the words (a moon, a sun): on their line, at their size. */
@@ -64,7 +64,7 @@
 
 .x-hint {
 	color: var(--x-fg-muted);
-	font-size: var(--x-text-xs);
+	font-size: var(--x-text-sm);
 }
 
 .x-error {
@@ -72,7 +72,7 @@
 	gap: var(--x-space-1-5);
 	align-items: start;
 	color: var(--x-danger);
-	font-size: var(--x-text-xs);
+	font-size: var(--x-text-sm);
 
 	/* An icon as well as the colour (WCAG 1.4.1). */
 	&::before {
@@ -96,7 +96,7 @@
 	border-radius: var(--x-radius-sm);
 	background-color: var(--x-raised);
 	color: var(--x-fg);
-	font-size: var(--x-text-sm);
+	font-size: var(--x-text-md);
 	line-height: 1.4;
 	transition-property: border-color, background-color;
 	transition-duration: var(--x-duration-fast);
@@ -254,7 +254,7 @@ textarea.x-input {
 			border-radius: var(--x-radius-sm);
 			cursor: pointer;
 
-			font-size: var(--x-text-sm);
+			font-size: var(--x-text-md);
 
 			/* The active option is tinted like a menu item, without a ring around it. */
 			&:is(:hover, :focus-visible) {
@@ -284,7 +284,7 @@ textarea.x-input {
 	align-items: center;
 	gap: var(--x-space-2);
 	min-block-size: 1.5rem;
-	font-size: var(--x-text-sm);
+	font-size: var(--x-text-md);
 
 	@media (pointer: coarse) {
 		min-block-size: 2.75rem;
@@ -413,7 +413,12 @@ textarea.x-input {
 
 	&:checked {
 		background-color: var(--x-fill-solid);
+		background-image: var(--x-fill);
 		box-shadow: none;
+
+		@media (forced-colors: active) {
+			background-image: none;
+		}
 
 		&::before {
 			translate: calc(var(--_dir) * 1em) 0;
@@ -467,7 +472,7 @@ textarea.x-input {
 		min-block-size: calc(var(--x-control) - 0.5rem);
 		padding-inline: var(--x-space-3);
 		color: var(--x-fg-muted);
-		font-size: var(--x-text-sm);
+		font-size: var(--x-text-md);
 		white-space: nowrap;
 		transition-property: background-color, color;
 		transition-duration: var(--x-duration-fast);
@@ -552,7 +557,7 @@ textarea.x-input {
 	border-radius: var(--x-radius-sm);
 	background-color: var(--x-raised);
 	color: var(--x-fg);
-	font-size: var(--x-text-sm);
+	font-size: var(--x-text-md);
 	transition: border-color var(--x-duration-fast) var(--x-ease-out);
 
 	&:hover:not(:focus-within, :has(:disabled)) {
@@ -770,7 +775,8 @@ textarea.x-input {
 	}
 
 	& > small {
-		font-size: var(--x-text-xs);
+		/* x-lint-ignore small-text: the note under the zone's text */
+		font-size: var(--x-text-sm);
 	}
 
 	&:is(:hover, [data-drag]) {
@@ -909,7 +915,7 @@ textarea.x-input {
 		align-items: center;
 		gap: var(--x-space-2);
 		min-block-size: var(--x-space-6);
-		font-size: var(--x-text-sm);
+		font-size: var(--x-text-md);
 	}
 
 	& label {
@@ -958,7 +964,8 @@ textarea.x-input {
 }
 
 .x-file {
-	font-size: var(--x-text-sm);
+	max-inline-size: 100%;
+	font-size: var(--x-text-md);
 	color: var(--x-fg-muted);
 
 	&::file-selector-button {
@@ -984,7 +991,7 @@ textarea.x-input {
 	& > legend {
 		margin-block-end: var(--x-space-2);
 		padding: 0;
-		font-size: var(--x-text-sm);
+		font-size: var(--x-text-md);
 		font-weight: var(--x-weight-bold);
 	}
 }
@@ -1021,7 +1028,7 @@ textarea.x-input {
 		gap: var(--x-space-0-5) var(--x-space-3);
 		padding: var(--x-space-2);
 		border-radius: var(--x-radius-sm);
-		font-size: var(--x-text-sm);
+		font-size: var(--x-text-md);
 		transition: background-color var(--x-duration-fast) var(--x-ease-out);
 
 		@media (pointer: coarse) {
@@ -1042,7 +1049,7 @@ textarea.x-input {
 		& > small {
 			grid-column: 2 / -1;
 			color: var(--x-fg-muted);
-			font-size: var(--x-text-xs);
+			font-size: var(--x-text-sm);
 			line-height: var(--x-leading);
 			text-wrap: pretty;
 		}
@@ -1093,7 +1100,7 @@ textarea.x-input {
 
 	/* The title reads like an x-dl term: the page's text, bold, never small grey capitals. */
 	& > :is(h2, h3, h4) {
-		font-size: var(--x-text-md);
+		font-size: var(--x-text-lg);
 		font-weight: var(--x-weight-bold);
 	}
 
@@ -1146,13 +1153,13 @@ textarea.x-input {
 	min-inline-size: 0;
 
 	& > :is(label, span) {
-		font-size: var(--x-text-sm);
+		font-size: var(--x-text-md);
 		font-weight: var(--x-weight-medium);
 	}
 
 	& > small {
 		color: var(--x-fg-muted);
-		font-size: var(--x-text-xs);
+		font-size: var(--x-text-sm);
 		line-height: var(--x-leading);
 	}
 }
@@ -1390,7 +1397,7 @@ button.x-select {
 		margin: 0;
 		padding: var(--x-space-2);
 		color: var(--x-fg-muted);
-		font-size: var(--x-text-sm);
+		font-size: var(--x-text-md);
 	}
 }
 

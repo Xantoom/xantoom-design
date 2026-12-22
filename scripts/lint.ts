@@ -71,7 +71,16 @@ export const RULES: readonly Rule[] = [
 	},
 	{
 		id: 'type-scale', level: 'error', in: VIEW, find: /\btext-\[(?:clamp\(|\d*\.?\d+(?:px|rem))[^\]]*\]|font-size:\s*(?!0(?![.\d]))\d*\.?\d+(?:px|rem)/g,
-		fix: 'A size outside the six steps. Use --x-text-xs, -sm, -md, -xl, -3xl or -5xl (--x-text-display for a hero).',
+		fix: 'A size outside the seven steps. Use --x-text-xs, -sm, -md, -lg, -xl, -3xl or -5xl (--x-text-display for a hero).',
+	},
+	{
+		id: 'small-text', level: 'error', in: VIEW, find: /(?<![\w-])text-xs(?![\w-])|font-size:\s*var\(--x-text-xs\)/g,
+		fix: 'Text at 12 px. That size belongs to badges and counts (x-badge, x-count, x-live), which set it themselves. A detail is text-sm (14 px) and muted, everything else text-md (16 px).',
+	},
+	{
+		id: 'small-text', level: 'error', in: VIEW, find: /(?<![\w-])text-sm(?![\w-])|font-size:\s*var\(--x-text-sm\)/g,
+		fix: 'Ordinary text at 14 px. An interface reads at text-md (16 px); text-sm is for a detail under or beside a text, and says so with its colour (text-fg-muted, var(--x-fg-muted)).',
+		unless: (m, text) => /fg-(?:muted|faint)|text-(?:danger|warning|success|info)\b|--x-(?:danger|warning|success|info)\b/.test(around(text, m.index)),
 	},
 	{
 		id: 'type-weight', level: 'error', in: VIEW, find: /(?<![\w-])font-(?:thin|extralight|light|normal|semibold|extrabold|black|\[(?:weight:)?\d{3}\])(?![\w-])|(?<![\w-])font-weight:\s*(?:\d{1,4}\b|normal\b|bold(?:er)?\b|lighter\b)/g,
@@ -81,7 +90,7 @@ export const RULES: readonly Rule[] = [
 	},
 	{
 		id: 'own-scale', level: 'error', in: ['css'], find: /(?<![\w-])--text-[a-z0-9]+(?:-[a-z0-9]+)*\s*:\s*(?:clamp\(|calc\(|\d*\.?\d+(?:px|rem|em)\b)/g,
-		fix: 'A text scale of the app’s own. Delete it and use the six steps: text-xs, -sm, -md, -xl, -3xl, -5xl, or x-display for a page title.',
+		fix: 'A text scale of the app’s own. Delete it and use the seven steps: text-xs, -sm, -md, -lg, -xl, -3xl, -5xl, or x-display for a page title.',
 		// The line height or spacing of a step is not a size.
 		unless: (m) => /^--text-[\w-]+?--/.test(m[0]),
 	},

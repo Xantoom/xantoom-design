@@ -45,7 +45,7 @@
 		padding: var(--x-space-2) var(--x-space-4);
 		border-block-start: 1px solid var(--x-line);
 		color: var(--x-fg-muted);
-		font-size: var(--x-text-xs);
+		font-size: var(--x-text-sm);
 	}
 }
 
@@ -76,7 +76,7 @@
 		border: 0;
 		outline: none;
 		background: none;
-		font-size: var(--x-text-md);
+		font-size: var(--x-text-lg);
 	}
 
 	&:has(:focus-visible) {
@@ -96,7 +96,7 @@
 		display: block;
 		padding: var(--x-space-2) 0.625rem var(--x-space-1);
 		color: var(--x-fg-muted);
-		font-size: var(--x-text-xs);
+		font-size: var(--x-text-sm);
 		font-weight: var(--x-weight-bold);
 	}
 
@@ -110,7 +110,7 @@
 		gap: 0.625rem;
 		padding: var(--x-space-2) 0.625rem;
 		border-radius: var(--x-radius-sm);
-		font-size: var(--x-text-sm);
+		font-size: var(--x-text-md);
 		cursor: pointer;
 
 		& > svg {
@@ -125,7 +125,7 @@
 
 		& > small {
 			color: var(--x-fg-muted);
-			font-size: var(--x-text-xs);
+			font-size: var(--x-text-sm);
 		}
 
 		& > .x-command-label {
@@ -152,7 +152,7 @@
 	display: -webkit-box;
 	overflow: hidden;
 	color: var(--x-fg-muted);
-	font-size: var(--x-text-xs);
+	font-size: var(--x-text-sm);
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 2;
 	line-clamp: 2;
@@ -168,7 +168,7 @@
 	margin: 0;
 	padding: var(--x-space-6) var(--x-space-4);
 	color: var(--x-fg-muted);
-	font-size: var(--x-text-sm);
+	font-size: var(--x-text-md);
 	text-align: center;
 }
 

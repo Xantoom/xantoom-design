@@ -28,8 +28,23 @@
 		min-inline-size: 0;
 	}
 
-	& .x-navlink {
+	/* The page someone is on wears the app's gradient under its name, like a selected tab. */
+	& nav .x-navlink {
+		position: relative;
 		white-space: nowrap;
+
+		&[aria-current="page"] {
+			background-color: transparent;
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset: auto var(--x-space-3) 0;
+				block-size: 3px;
+				border-radius: 999px;
+				background-image: var(--x-fill);
+			}
+		}
 	}
 
 	& [data-end] {
@@ -89,7 +104,7 @@
 	min-block-size: var(--x-control);
 	border-radius: var(--x-radius-sm);
 	color: var(--x-fg);
-	font-size: var(--x-text-md);
+	font-size: var(--x-text-lg);
 	font-weight: var(--x-weight-bold);
 	letter-spacing: -0.022em;
 	text-decoration: none;
@@ -157,6 +172,7 @@
 	& h2 {
 		margin-block-end: var(--x-space-2);
 		color: var(--x-fg);
+		/* x-lint-ignore small-text: the footer's column heads */
 		font-size: var(--x-text-sm);
 	}
 

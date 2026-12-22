@@ -12,11 +12,11 @@ registry below in the same change.
 | App | What it is | Logo gradient | Fill (primary button) / solid | Hue (Latte / Macchiato) | Accent light / dark | Fill ink | Radius |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | xantoom.dev | Portfolio | `#ff5a2c → #ff7a21 → #ffae1a` | the logo's / `#ff7a21` | peach `#fe640b` / `#f5a97f` | `#b14305` / `#f5a97f` | dark | 1 |
-| Vixion | Screen monitor (Vix + vision) | `#ffd36e → #ffa574 → #ff94bf` | the logo's / `#ff94bf` | pink `#ea76cb` / `#f5bde6` | `#994b84` / `#f5bde6` | dark | 1.15 |
+| Vixion | Screen monitor (Vix + vision) | `#ffd36e → #ffa574 → #ff94bf` | the logo's / `#ffa574` | peach, the middle of its logo | `#b14305` / `#ffb08a` | dark | 1.15 |
 | Vexode | Worldbuilding codex (V, X, codex) | `#0b2a4a → #0f6478 → #1aa38f` | `#1aa38f` (no ink reads on the navy) / `#1aa38f` | teal `#179299` / `#8bd5ca` | `#0f7277` / `#8bd5ca` | dark | 0.85 |
 | Vixely | Media and subtitle editor (Vix + pixel) | `#2f6bff → #5a4dff → #9b4dff` | `#2c66f5 → #5a4dff → #8f42ff` / `#5a4dff` | blue `#1e66f5` / `#8aadf4` | `#1b5ee2` / `#8aadf4` | white | 0.85 |
 
-Free hues: lavender, mauve, sky, sapphire, flamingo, rosewater. Red, yellow and green are danger, warning and success: never an
+Free hues: pink, lavender, mauve, sky, sapphire, flamingo, rosewater. Red, yellow and green are danger, warning and success: never an
 app's hue.
 
 ## 2. Write the theme

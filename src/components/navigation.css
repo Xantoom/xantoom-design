@@ -9,7 +9,7 @@
 	padding-inline: var(--x-space-3);
 	border-radius: var(--x-radius-sm);
 	color: var(--x-fg-muted);
-	font-size: var(--x-text-sm);
+	font-size: var(--x-text-md);
 	text-decoration: none;
 	transition-property: background-color, color;
 	transition-duration: var(--x-duration-fast);
@@ -93,7 +93,7 @@
 	border: 0;
 	background: none;
 	color: var(--x-fg-muted);
-	font-size: var(--x-text-sm);
+	font-size: var(--x-text-md);
 	font-weight: var(--x-weight-medium);
 	white-space: nowrap;
 	scroll-snap-align: start;
@@ -116,12 +116,17 @@
 			content: "";
 			position: absolute;
 			inset: auto var(--x-space-2) 0;
-			border-block-end: 2px solid var(--x-accent);
+			block-size: 3px;
 			border-radius: 999px;
+			background-image: var(--x-fill);
 			animation: x-fade var(--x-duration-base) var(--x-ease-out);
 
 			@media (prefers-reduced-motion: no-preference) {
 				animation-name: x-spread;
+			}
+
+			@media (forced-colors: active) {
+				background: Highlight;
 			}
 		}
 	}

@@ -30,7 +30,7 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 | `--x-selection`, `--x-ring` | Text selection, focus outline (`outline: var(--x-ring)`) |
 | `--x-font-sans`, `--x-font-mono` | Geist and Geist Mono (variable weight), then system fonts |
 | `--x-weight-regular`, `--x-weight-medium`, `--x-weight-bold` | 400, 500, 600, and no other. Regular: everything else. Medium: what is pressed, a label, the current item. Bold: titles and key figures. When more than a third of a screen is heavier than regular, nothing stands out |
-| `--x-text-xs`, `-sm`, `-md`, `-lg`, `-xl`, `-3xl`, `-5xl` | Seven sizes: 12, 14, 16, 18, 20, 30 and 52 px (0.75 to 3.25 rem). An app's interface is `sm` (`body { font-size: var(--x-text-sm) }`); `md` is for text to read in an interface: a page of a site, an editor, a note; `lg` is long reading, set by `x-prose`: an article, docs, a changelog |
+| `--x-text-xs`, `-sm`, `-md`, `-lg`, `-xl`, `-3xl`, `-5xl` | Seven sizes: 12, 14, 16, 18, 20, 30 and 52 px (0.75 to 3.25 rem). `md` is all ordinary text: menus, buttons, fields, settings, tables. `lg` is the title of an item (a video, a card) and long reading, set by `x-prose`. `sm` is only a detail under or beside a text, muted. `xs` is only a badge or a count. The lint (`small-text`) holds an app to it |
 | `--x-text-display` | Fluid hero size, from 3xl to 5xl |
 | `--x-leading`, `--x-leading-tight` | Line heights, raised automatically for scripts that need it |
 | `--x-space-1`, `-2`, `-3`, `-4`, `-6`, `-10`, `-16` | Seven steps: 4, 8, 12, 16, 24, 40 and 64 px. `0-5` and `1-5` only inside a control |
@@ -45,7 +45,7 @@ The source of truth is `tokens/*.tokens.json` (DTCG 2025.10). A colour's dark va
 
 | Token | Use |
 | --- | --- |
-| `--x-fill` (`--x-fill-1..3`) | The logo's gradient, the same in light and dark: the primary button. `--x-fill-solid`, one of its stops: checked controls, progress, counters, a range. `--x-on-fill` reads on all of them |
+| `--x-fill` (`--x-fill-1..3`) | The logo's gradient, the same in light and dark: the primary button and what is active (the current page, the selected tab, a switch that is on, progress). `--x-fill-solid`, one of its stops: marks too small for a gradient (a checkbox, a radio, a counter, a range). `--x-on-fill` reads on all of them |
 | `--x-on-fill` | Text and icons on the fill (4.5:1 on every stop, in both modes) |
 | `--x-accent` | Accent text, links, focus ring, selected tab, thin marks (4.5:1 on every surface) |
 | `--x-brand` (`--x-brand-1..3`) | The logo gradient. Decorative only |

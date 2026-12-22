@@ -90,7 +90,7 @@
 		background-color: var(--x-sunken);
 		color: var(--x-fg-muted);
 		font-family: var(--x-font-mono);
-		font-size: var(--x-text-xs);
+		font-size: var(--x-text-sm);
 		overflow-wrap: anywhere;
 	}
 
@@ -106,6 +106,7 @@
 		border-radius: var(--x-radius-md);
 		background-color: var(--x-sunken);
 		font-family: var(--x-font-mono);
+		/* x-lint-ignore small-text: code, wider than prose */
 		font-size: var(--x-text-sm);
 		line-height: 1.6;
 		tab-size: 2;

@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.31.0
+
+Changed:
+
+- An interface reads at 16 px (`--x-text-md`), no longer 14: buttons, fields, labels, menus, tabs, tables, navigation,
+  toasts. Hints, errors, tooltips, table heads and second lines go from 12 to 14 px (`sm`), the titles of cards,
+  settings and empty states to 18 (`lg`). 12 px (`xs`) is left to badges, counts and live marks. A small button
+  (`data-size="sm"`) keeps 14 px.
+- The logo's gradient (`--x-fill`) marks what is active, beyond the primary button: the selected tab, the current page in
+  `x-site-header`, a switch that is on, progress. Checkboxes, radios, ranges and counters keep one solid colour.
+- Vixion's accent is its logo's orange (`#b14305` light, `#ffb08a` dark) in place of pink, its solid fill `#ffa574`.
+
+Added:
+
+- Lint `small-text`: 12 px outside the components that own it, and 14 px on text that is not a muted detail.
+
+**In apps:** Delete `body { font-size: var(--x-text-sm) }`, then follow the lint: `text-sm` becomes `text-md` (or
+nothing, once inherited) unless the text is a muted detail, and `text-xs` becomes `text-sm`. Look at every screen,
+narrow ones first: buttons, menus and tables are wider. Delete local gradients drawn under a tab or a current link.
+
 ## 0.30.2
 
 Changed:

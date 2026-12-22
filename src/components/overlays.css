@@ -341,7 +341,7 @@
 	border-radius: var(--x-radius-sm);
 	background: none;
 	color: inherit;
-	font-size: var(--x-text-sm);
+	font-size: var(--x-text-md);
 	text-align: start;
 	text-decoration: none;
 
@@ -372,7 +372,7 @@
 		/* Muted, not faint: the line stays legible on the hover tint of the active or chosen item, as in x-command. */
 		& > small {
 			color: var(--x-fg-muted);
-			font-size: var(--x-text-xs);
+			font-size: var(--x-text-sm);
 			font-weight: var(--x-weight-regular);
 			font-variant-numeric: tabular-nums;
 		}
@@ -386,7 +386,7 @@
 	.x-menu:has(.x-menu-text > small) {
 		--_row: max(
 			var(--x-control) - 0.25rem,
-			2 * var(--x-space-1-5) + (var(--x-text-sm) + var(--x-text-xs)) * var(--x-leading-tight)
+			2 * var(--x-space-1-5) + (var(--x-text-md) + var(--x-text-sm)) * var(--x-leading-tight)
 		);
 	}
 
@@ -395,7 +395,7 @@
 		flex: none;
 		margin-inline-start: auto;
 		color: var(--x-fg-muted);
-		font-size: var(--x-text-xs);
+		font-size: var(--x-text-sm);
 		font-weight: var(--x-weight-regular);
 	}
 
@@ -466,7 +466,7 @@
 .x-menu-label {
 	padding: var(--x-space-2) var(--x-space-2) var(--x-space-1);
 	color: var(--x-fg-muted);
-	font-size: var(--x-text-xs);
+	font-size: var(--x-text-sm);
 	font-weight: var(--x-weight-bold);
 }
 
@@ -488,7 +488,8 @@
 	border-radius: var(--x-radius-sm);
 	background-color: var(--x-fg);
 	color: var(--x-bg);
-	font-size: var(--x-text-xs);
+	/* x-lint-ignore small-text: a tooltip is a detail */
+	font-size: var(--x-text-sm);
 	line-height: 1.4;
 	box-shadow: var(--x-shadow-md);
 
@@ -566,7 +567,7 @@
 	border-radius: var(--x-radius-md);
 	background-color: color-mix(in oklab, var(--_tone) 8%, var(--x-raised));
 	box-shadow: var(--x-shadow-lg);
-	font-size: var(--x-text-sm);
+	font-size: var(--x-text-md);
 	transition-property: opacity, translate;
 	transition-duration: var(--x-duration-base);
 	transition-timing-function: var(--x-ease-out);

@@ -28,7 +28,7 @@
 	   other end as a 1px seam. */
 	background-origin: border-box;
 	color: var(--_fg);
-	font-size: var(--x-text-sm);
+	font-size: var(--x-text-md);
 	font-weight: var(--x-weight-medium);
 	line-height: 1.2;
 	text-align: center;
@@ -98,6 +98,8 @@
 	&[data-size="sm"] {
 		--x-control: calc(var(--x-size-control) - 0.5rem);
 		padding-inline: var(--x-space-3);
+		/* x-lint-ignore small-text: a small button, on request */
+		font-size: var(--x-text-sm);
 
 		/* As small on a touch screen, but pressed as easily: 44 px around it. */
 		@media (pointer: coarse) {
@@ -114,7 +116,7 @@
 	&[data-size="lg"] {
 		--x-control: calc(var(--x-size-control) + 0.5rem);
 		padding-inline: var(--x-space-6);
-		font-size: var(--x-text-md);
+		font-size: var(--x-text-lg);
 	}
 
 	&[data-icon] {

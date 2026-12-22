@@ -19,12 +19,14 @@
 	&::-webkit-progress-value {
 		border-radius: inherit;
 		background-color: var(--x-fill-solid);
+		background-image: var(--x-fill);
 		transition: inline-size var(--x-duration-base) var(--x-ease-out);
 	}
 
 	&::-moz-progress-bar {
 		border-radius: inherit;
 		background-color: var(--x-fill-solid);
+		background-image: var(--x-fill);
 	}
 
 	&:indeterminate {

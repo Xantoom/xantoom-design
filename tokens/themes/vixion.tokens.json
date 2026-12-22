@@ -1,6 +1,6 @@
 {
 	"$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
-	"$description": "Vixion: pink, so red stays for live and amber for what expires.",
+	"$description": "Vixion: the orange of its logo, so red stays for live and amber for what expires.",
 	"color": {
 		"$type": "color",
 		"brand": {
@@ -106,26 +106,26 @@
 					}
 				}
 			},
-			"$description": "The logo's colours, the same in light and dark. 1 to 3: the gradient of the primary button (--x-fill), the logo's own or the part of it that on-fill reads on. solid: one of them, for checked controls, progress and counters. on-fill reads on all four.",
+			"$description": "The logo's colours, the same in light and dark. 1 to 3: the gradient of the primary button and of what is active (--x-fill), the logo's own or the part of it that on-fill reads on. solid: one of them, for small marks: a checkbox, a radio, a counter. on-fill reads on all four.",
 			"solid": {
 				"$value": {
 					"colorSpace": "srgb",
 					"components": [
 						1.0,
-						0.5804,
-						0.749
+						0.6471,
+						0.4549
 					],
-					"hex": "#ff94bf"
+					"hex": "#ffa574"
 				},
 				"$extensions": {
 					"app.xantoom.dark": {
 						"colorSpace": "srgb",
 						"components": [
 							1.0,
-							0.5804,
-							0.749
+							0.6471,
+							0.4549
 						],
-						"hex": "#ff94bf"
+						"hex": "#ffa574"
 					}
 				}
 			}
@@ -156,21 +156,21 @@
 			"$value": {
 				"colorSpace": "srgb",
 				"components": [
-					0.6,
-					0.2941,
-					0.5176
+					0.6941,
+					0.2627,
+					0.0196
 				],
-				"hex": "#994b84"
+				"hex": "#b14305"
 			},
 			"$extensions": {
 				"app.xantoom.dark": {
 					"colorSpace": "srgb",
 					"components": [
-						0.9608,
-						0.7412,
-						0.902
+						1.0,
+						0.6902,
+						0.5412
 					],
-					"hex": "#f5bde6"
+					"hex": "#ffb08a"
 				}
 			},
 			"$description": "Accent text, links, focus rings, thin marks: 4.5:1 on every surface."
