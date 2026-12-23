@@ -14,201 +14,12 @@
 		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
 		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
+		<link rel="stylesheet" href="../dist/components/app.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
 		<style>
 			@layer x, demo;
 
 			@layer demo {
-				/* The frame of an app that has several pages: they stand on the side, the open one is a sheet laid on the ground. */
-				.app {
-					display: grid;
-					grid-template-columns: 15.5rem minmax(0, 1fr);
-					min-block-size: 100dvh;
-
-					@media (width < 60rem) {
-						grid-template-columns: minmax(0, 1fr);
-					}
-				}
-
-				.app-side {
-					display: flex;
-					flex-direction: column;
-					gap: var(--x-space-6);
-					padding: var(--x-space-4) var(--x-space-3);
-
-					@media (width >= 60rem) {
-						position: sticky;
-						inset: 0 auto auto;
-						inline-size: auto;
-						block-size: 100dvh;
-						margin: 0;
-						overflow: visible;
-						border: 0;
-						background: none;
-						color: inherit;
-					}
-
-					/* On a small screen the same links wait behind the menu button. */
-					@media (width < 60rem) {
-						inset: 0 auto 0 0;
-						inline-size: min(18rem, 85vw);
-						block-size: 100dvh;
-						max-block-size: none;
-						margin: 0;
-						border: 0;
-						border-inline-end: 1px solid var(--x-line);
-						background-color: var(--x-bg);
-						color: var(--x-fg);
-
-						&:not(:popover-open) {
-							display: none;
-						}
-
-						&::backdrop {
-							background-color: var(--x-overlay);
-						}
-					}
-
-					& > .x-site-name {
-						display: flex;
-						align-items: center;
-						gap: var(--x-space-2);
-						min-block-size: 2.5rem;
-						padding-inline: var(--x-space-2);
-						color: var(--x-fg);
-						font-size: var(--x-text-lg);
-						font-weight: var(--x-weight-bold);
-						text-decoration: none;
-
-						& > .x-tile {
-							inline-size: 1.875rem;
-							block-size: 1.875rem;
-						}
-					}
-
-					& > nav,
-					& > .app-side-end {
-						display: grid;
-						gap: var(--x-space-0-5);
-					}
-				}
-
-				.app-side-end {
-					margin-block-start: auto;
-				}
-
-				.app-account {
-					display: flex;
-					align-items: center;
-					gap: var(--x-space-2);
-					min-block-size: 3rem;
-					padding-inline: var(--x-space-2);
-					border: 0;
-					border-radius: var(--x-radius-sm);
-					background: none;
-					color: inherit;
-					font: inherit;
-					cursor: pointer;
-
-					&:is(:hover, [aria-expanded="true"]) {
-						background-color: var(--x-hover);
-					}
-
-					&:focus-visible {
-						outline: var(--x-ring);
-					}
-
-					& > svg {
-						inline-size: 1em;
-						block-size: 1em;
-						margin-inline-start: auto;
-						color: var(--x-fg-faint);
-					}
-				}
-
-				.app-panel {
-					min-inline-size: 0;
-					background-color: var(--x-surface);
-
-					@media (width >= 60rem) {
-						margin: var(--x-space-2) var(--x-space-2) var(--x-space-2) 0;
-						border: 1px solid var(--x-line);
-						border-radius: var(--x-radius-lg);
-					}
-				}
-
-				.app-bar {
-					position: sticky;
-					inset-block-start: 0;
-					z-index: 10;
-					display: flex;
-					align-items: center;
-					gap: var(--x-space-2);
-					min-block-size: 3.5rem;
-					padding-inline: var(--x-space-6) var(--x-space-3);
-					border-block-end: 1px solid var(--x-line);
-					border-start-start-radius: inherit;
-					border-start-end-radius: inherit;
-					background-color: var(--x-surface);
-
-					@media (width >= 60rem) {
-						& > [popovertarget="side"] {
-							display: none;
-						}
-					}
-
-					@media (width < 60rem) {
-						padding-inline: var(--x-space-2);
-					}
-
-					& > nav {
-						min-inline-size: 0;
-					}
-
-					& ol {
-						display: flex;
-						margin: 0;
-						padding: 0;
-						list-style: none;
-						white-space: nowrap;
-					}
-
-					& li {
-						overflow: hidden;
-						text-overflow: ellipsis;
-						white-space: nowrap;
-						text-wrap: nowrap;
-					}
-
-					/* A phone keeps the way back, the title under the bar says the rest. */
-					@media (width < 40rem) {
-						& li + li {
-							display: none;
-						}
-					}
-
-					& li + li::before {
-						content: "/" / "";
-						margin-inline: var(--x-space-2);
-						color: var(--x-fg-faint);
-					}
-
-					& a {
-						color: var(--x-fg-muted);
-						text-decoration: none;
-
-						&:hover {
-							color: var(--x-fg);
-							text-decoration: underline;
-						}
-					}
-
-					& > [data-end] {
-						display: flex;
-						margin-inline-start: auto;
-					}
-				}
-
 				.dashboard {
 					/* The app's own hue, deep enough to stand out on the card. */
 					--now: color-mix(in oklab, var(--x-fill-solid) 65%, var(--x-accent));
@@ -408,8 +219,8 @@
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
 		</svg>
-		<div class="app">
-			<aside class="app-side" id="side" popover aria-label="Menu">
+		<div class="x-app">
+			<aside class="x-app-side" id="side" popover aria-label="Menu">
 				<a class="x-site-name" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
 				<nav aria-label="Main">
 					<a class="x-navlink" href="./gallery.html"><svg aria-hidden="true"><use href="#i-hike"/></svg><span>Hikes</span></a>
@@ -417,18 +228,18 @@
 					<a class="x-navlink" href="./dashboard.html" aria-current="page"><svg aria-hidden="true"><use href="#i-gauge"/></svg><span>Your year</span></a>
 					<a class="x-navlink" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
 				</nav>
-				<div class="app-side-end">
+				<div data-end>
 					<a class="x-navlink" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
-					<button class="app-account" type="button" popovertarget="account" aria-haspopup="menu"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span><span translate="no">Ana Ferreira</span><svg aria-hidden="true"><use href="#i-updown"/></svg></button>
+					<button class="x-app-account" type="button" popovertarget="account" aria-haspopup="menu"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span><span translate="no">Ana Ferreira</span><svg aria-hidden="true"><use href="#i-updown"/></svg></button>
 					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
 						<a class="x-menu-item" role="menuitem" href="./pricing.html"><svg aria-hidden="true"><use href="#i-flag"/></svg><span>Plans</span></a>
 						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
 					</div>
 				</div>
 			</aside>
-			<div class="app-panel">
-				<div class="app-bar" data-x-pinned>
-					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="side" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+			<div class="x-app-panel">
+				<div class="x-app-bar" data-x-pinned>
+					<button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="side" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 					<nav aria-label="You are here"><ol><li aria-current="page">Your year</li></ol></nav>
 					<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>

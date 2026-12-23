@@ -17,6 +17,31 @@
 		<link rel="stylesheet" href="../dist/components/site.css">
 		<link rel="stylesheet" href="../dist/components/extras.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
+		<style>
+			@layer x, demo;
+
+			@layer demo {
+				.lost {
+					position: relative;
+					isolation: isolate;
+					display: grid;
+					align-content: center;
+					min-block-size: calc(100dvh - 4rem);
+					overflow: clip;
+				}
+
+				.relief {
+					position: absolute;
+					inset: 0;
+					z-index: -1;
+					inline-size: 100%;
+					block-size: 100%;
+					color: var(--x-fg-faint);
+					opacity: 0.4;
+					mask-image: radial-gradient(ellipse 45% 55% at 50% 50%, transparent 40%, #000 100%);
+				}
+			}
+		</style>
 	</head>
 	<body>
 		<a class="x-skip-link" href="#main">Skip to content</a>
@@ -26,7 +51,6 @@
 			<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
 			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
 			<symbol id="i-hike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3Z"/></symbol>
-			<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3Z"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
 		</svg>
@@ -48,13 +72,14 @@
 				</div>
 			</div>
 		</header>
-		<main class="x-status-page" id="main">
-			<span class="x-status-icon"><svg aria-hidden="true"><use href="#i-compass"/></svg></span>
-			<p data-code>404</p>
-			<h1>This page does not exist</h1>
-			<p>The link may be old, or the page has moved.</p>
-			<div class="x-cluster"><a class="x-button" data-variant="primary" href="./">Back home</a></div>
-		</main>
+		<div class="lost">
+			<svg class="relief" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="./pictures/relief.svg#minor"/><use href="./pictures/relief.svg#major"/></svg>
+			<main class="x-status-page" id="main">
+				<h1>This page does not exist</h1>
+				<p>The link may be old, or the page has moved.</p>
+				<div class="x-cluster"><a class="x-button" data-variant="primary" href="./">Back home</a></div>
+			</main>
+		</div>
 		<script type="module" src="./pages.js"></script>
 	</body>
 </html>

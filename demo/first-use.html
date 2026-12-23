@@ -14,24 +14,56 @@
 		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
 		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
-		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/components/app.css">
+		<link rel="stylesheet" href="../dist/components/extras.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
 		<style>
 			@layer x, demo;
 
 			@layer demo {
+				/* The map is there already, waiting for a route. */
 				.first {
+					position: relative;
+					isolation: isolate;
 					display: grid;
-					align-content: center;
-					justify-content: center;
-					grid-template-columns: min(100%, 34rem);
-					gap: var(--x-space-6);
-					min-block-size: calc(100dvh - 8rem);
-					padding-block: var(--x-space-10);
+					place-items: center;
+					min-block-size: calc(100dvh - 5rem);
+					padding: var(--x-space-10) var(--x-space-4);
+					overflow: clip;
 
-					& > .x-dropzone {
-						min-block-size: 16rem;
+					& > div {
+						display: grid;
+						gap: var(--x-space-6);
+						justify-items: center;
+						inline-size: min(100%, 34rem);
+						text-align: center;
 					}
+
+					& h1 {
+						font-size: var(--x-text-display);
+						letter-spacing: -0.03em;
+					}
+
+					& .x-dropzone {
+						inline-size: 100%;
+						min-block-size: 16rem;
+						background-color: var(--x-raised);
+					}
+
+					& p {
+						color: var(--x-fg-muted);
+					}
+				}
+
+				.relief {
+					position: absolute;
+					inset: 0;
+					z-index: -1;
+					inline-size: 100%;
+					block-size: 100%;
+					color: var(--x-fg-faint);
+					opacity: 0.4;
+					mask-image: radial-gradient(ellipse 55% 60% at 50% 50%, transparent 35%, #000 100%);
 				}
 			}
 		</style>
@@ -47,15 +79,38 @@
 			<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
 			<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></symbol>
 			<symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+			<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+			<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1v19"/></symbol>
 			<symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
 			<symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="i-updown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
 		</svg>
-		<header class="x-site-header">
-			<div class="x-container">
-				<a class="x-site-name" id="home" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+		<div class="x-app">
+			<aside class="x-app-side" id="side" popover aria-label="Menu">
+				<a class="x-site-name" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+				<nav aria-label="Main">
+					<a class="x-navlink" href="./gallery.html" aria-current="page"><svg aria-hidden="true"><use href="#i-hike"/></svg><span>Hikes</span></a>
+					<a class="x-navlink" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
+					<a class="x-navlink" href="./dashboard.html"><svg aria-hidden="true"><use href="#i-gauge"/></svg><span>Your year</span></a>
+					<a class="x-navlink" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
+				</nav>
 				<div data-end>
+					<a class="x-navlink" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
+					<button class="x-app-account" type="button" popovertarget="account" aria-haspopup="menu"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span><span translate="no">Ana Ferreira</span><svg aria-hidden="true"><use href="#i-updown"/></svg></button>
+					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
+						<a class="x-menu-item" role="menuitem" href="./pricing.html"><svg aria-hidden="true"><use href="#i-flag"/></svg><span>Plans</span></a>
+						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
+					</div>
+				</div>
+			</aside>
+			<div class="x-app-panel">
+				<div class="x-app-bar" data-x-pinned>
+					<button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="side" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+					<nav aria-label="You are here"><ol><li aria-current="page">Hikes</li></ol></nav>
+					<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
 					<div class="x-menu" id="ui-lang" popover>
 						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
@@ -67,32 +122,26 @@
 						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
 						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
 					</button>
-					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="account" aria-haspopup="menu" aria-label="Account"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span></button>
-					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
-						<a class="x-menu-item" role="menuitem" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
-						<a class="x-menu-item" role="menuitem" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
-						<a class="x-menu-item" role="menuitem" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
-						<hr class="x-menu-separator">
-						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
 					</div>
 				</div>
+				<main class="first" id="main">
+					<svg class="relief" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="./pictures/relief.svg#minor"/><use href="./pictures/relief.svg#major"/></svg>
+					<div>
+						<h1>Add your first hike</h1>
+						<label class="x-dropzone"><svg aria-hidden="true"><use href="#i-upload"/></svg><strong>Drop the file of your watch here</strong><span>or click to choose</span><small>GPX or FIT, up to 20 MB</small><input type="file" accept=".gpx,.fit"></label>
+						<p>No file at hand? <a href="./form.html">Try with one of ours</a>.</p>
+					</div>
+				</main>
 			</div>
-		</header>
-		<main class="x-container first" id="main">
-			<div class="x-stack" data-gap="2"><h1>Add your first hike</h1><p class="x-muted">The file of your watch or phone holds the route, the distance and the climb.</p></div>
-			<label class="x-dropzone"><svg aria-hidden="true"><use href="#i-upload"/></svg><strong>Drop a route here</strong><span>or click to choose</span><small>GPX or FIT, up to 20 MB</small><input type="file" accept=".gpx,.fit"></label>
-			<p class="x-muted">No file? <a href="./form.html">Fill it in by hand</a>.</p>
-		</main>
+		</div>
 		<script type="module" src="./pages.js"></script>
 		<script type="module">
-			import { toast } from '../dist/xantoom.js';
 			import { dropzones } from '../dist/extras.js';
-			import { t } from './i18n.js';
 
 			dropzones();
+			// The app reads the file, then shows what it found: the page that adds a hike.
 			document.querySelector('.x-dropzone > input').addEventListener('change', ({ target }) => {
-				const [file] = target.files;
-				if (file) toast(t('{name} is in your journal.', { name: file.name }), { tone: 'success', timeout: 5000 });
+				if (target.files.length > 0) location.href = './form.html';
 			});
 		</script>
 	</body>

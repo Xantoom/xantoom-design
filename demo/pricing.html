@@ -23,35 +23,84 @@
 				.pricing {
 					display: grid;
 					grid-template-columns: minmax(0, 1fr);
-					gap: var(--x-space-16);
-					padding-block: var(--x-space-10) var(--x-space-16);
+					gap: clamp(var(--x-space-10), 4vw, var(--x-space-16));
+					padding-block: clamp(var(--x-space-10), 4.5vw, 4.5rem) var(--x-space-16);
+
+					& > header {
+						display: grid;
+						justify-items: center;
+						gap: var(--x-space-4);
+						text-align: center;
+
+						& > h1 {
+							max-inline-size: 22ch;
+							font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem);
+							line-height: var(--x-leading-tight);
+							letter-spacing: -0.035em;
+							text-wrap: balance;
+						}
+
+						& > p {
+							color: var(--x-fg-muted);
+							font-size: var(--x-text-lg);
+							text-wrap: balance;
+						}
+
+						& > .x-options {
+							margin-block-start: var(--x-space-4);
+						}
+					}
 				}
 
-				.pricing-head {
-					display: flex;
-					flex-wrap: wrap;
-					align-items: end;
-					justify-content: space-between;
-					gap: var(--x-space-6);
-				}
-
-				/* Columns under a rule, not boxes. */
+				/* Three offers one chooses between: a card each, the same facts at the same place. */
 				.plans {
 					display: grid;
-					grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-					gap: var(--x-space-16) var(--x-space-10);
+					grid-template-columns: minmax(0, 1fr);
+					gap: var(--x-space-6);
+
+					@media (width >= 60rem) {
+						grid-template-columns: repeat(3, minmax(0, 1fr));
+					}
 				}
 
 				.plan {
 					display: grid;
 					align-content: start;
 					gap: var(--x-space-6);
-					padding-block-start: var(--x-space-6);
-					border-block-start: 2px solid var(--x-line);
+					padding: var(--x-space-6);
+					border: 1px solid var(--x-line);
+					border-radius: var(--x-radius-lg);
+					background-color: var(--x-raised);
 
-					/* The plan most people need: its rule takes the app's colour. */
+					/* The one most people need comes forward. */
 					&[data-main] {
-						border-block-start-color: var(--x-accent);
+						border-color: var(--x-accent);
+						box-shadow: var(--x-shadow-md);
+					}
+
+					& > div > p {
+						color: var(--x-fg-muted);
+					}
+
+					& > ul {
+						display: grid;
+						gap: var(--x-space-3);
+						margin: 0;
+						padding: 0;
+						list-style: none;
+					}
+
+					& li {
+						display: flex;
+						gap: var(--x-space-3);
+
+						& > svg {
+							flex: none;
+							inline-size: 1.125em;
+							block-size: 1.125em;
+							margin-block-start: 0.2em;
+							color: var(--x-fg-muted);
+						}
 					}
 				}
 
@@ -59,10 +108,27 @@
 					display: flex;
 					align-items: baseline;
 					gap: var(--x-space-2);
+					color: var(--x-fg-muted);
 
 					& > strong {
-						font-size: var(--x-text-3xl);
+						color: var(--x-fg);
+						font-size: var(--x-text-5xl);
 						font-variant-numeric: tabular-nums;
+						letter-spacing: -0.03em;
+						line-height: 1;
+					}
+				}
+
+				.pricing-asked {
+					display: grid;
+					grid-template-columns: minmax(0, 42rem);
+					justify-content: center;
+					gap: var(--x-space-6);
+					padding-block-start: var(--x-space-6);
+
+					& > h2 {
+						font-size: var(--x-text-3xl);
+						text-align: center;
 					}
 				}
 			}
@@ -77,6 +143,7 @@
 			<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
 			<symbol id="i-hike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3Z"/></symbol>
 			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
 		</svg>
@@ -110,39 +177,40 @@
 				</div>
 			</div>
 		</header>
-		<main class="x-container" id="main">
-			<div class="pricing">
-				<header class="pricing-head">
-					<div class="x-stack" data-gap="2"><h1>Plans</h1><p class="x-muted">Start for free. Change or stop when you like.</p></div>
-					<fieldset class="x-options" id="period"><legend>Pay</legend><label><input type="radio" name="period" value="month" checked> By the month</label><label><input type="radio" name="period" value="year"> By the year</label></fieldset>
-				</header>
-				<div class="plans">
-					<section class="plan" aria-labelledby="walker">
-						<div class="x-stack" data-gap="1"><h2 id="walker">Walker</h2><p class="x-muted">For your own hikes.</p></div>
-						<p class="price"><strong data-month="0" data-year="0">€0</strong></p>
-						<a class="x-button" data-block href="./sign-in.html">Choose Walker</a>
-						<dl class="x-dl"><div><dt>Hikes</dt><dd>30</dd></div><div><dt>Photos</dt><dd>10 per hike</dd></div><div><dt>Maps offline</dt><dd>1 region</dd></div></dl>
-					</section>
-					<section class="plan" aria-labelledby="guide" data-main>
-						<div class="x-stack" data-gap="1"><h2 id="guide">Guide</h2><p class="x-muted">For those out every week.</p></div>
-						<p class="price"><strong data-month="4" data-year="40">€4</strong><span class="x-muted" data-per>a month</span></p>
-						<a class="x-button" data-variant="primary" data-block href="./sign-in.html">Choose Guide</a>
-						<dl class="x-dl"><div><dt>Hikes</dt><dd>Unlimited</dd></div><div><dt>Photos</dt><dd>Unlimited</dd></div><div><dt>Maps offline</dt><dd>Every region</dd></div></dl>
-					</section>
-					<section class="plan" aria-labelledby="club">
-						<div class="x-stack" data-gap="1"><h2 id="club">Club</h2><p class="x-muted">For a group that shares its routes.</p></div>
-						<p class="price"><strong data-month="12" data-year="120">€12</strong><span class="x-muted" data-per>a month</span></p>
-						<a class="x-button" data-block href="./sign-in.html">Choose Club</a>
-						<dl class="x-dl"><div><dt>Hikes</dt><dd>Unlimited</dd></div><div><dt>Photos</dt><dd>Unlimited</dd></div><div><dt>Maps offline</dt><dd>Every region</dd></div><div><dt>Members</dt><dd>Up to 20</dd></div></dl>
-					</section>
-				</div>
-				<section class="x-stack" data-gap="3" aria-labelledby="faq" style="max-inline-size: 44rem">
-					<h2 id="faq">Before you choose</h2>
+		<main class="x-container pricing" id="main">
+			<header>
+				<h1>Your first 30 hikes are free</h1>
+				<p>After that, choose a plan. Change it or stop when you like.</p>
+				<fieldset class="x-options" id="period"><legend class="x-sr-only">Pay</legend><label><input type="radio" name="period" value="month" checked> By the month</label><label><input type="radio" name="period" value="year"> By the year</label></fieldset>
+			</header>
+			<div class="plans">
+				<section class="plan" aria-labelledby="walker">
+					<div><h2 id="walker">Walker</h2><p>For your own hikes.</p></div>
+					<p class="price"><strong data-month="0" data-year="0">€0</strong></p>
+					<a class="x-button" data-block href="./sign-in.html">Choose Walker</a>
+					<ul><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>30 hikes</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>10 photos for each</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Offline maps of one region</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>You alone</span></li></ul>
+				</section>
+				<section class="plan" aria-labelledby="guide" data-main>
+					<div><h2 id="guide">Guide</h2><p>For those out every week.</p></div>
+					<p class="price"><strong data-month="4" data-year="40">€4</strong><span data-per>a month</span></p>
+					<a class="x-button" data-variant="primary" data-block href="./sign-in.html">Choose Guide</a>
+					<ul><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Every hike you walk</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>As many photos as you like</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Offline maps of every region</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>You alone</span></li></ul>
+				</section>
+				<section class="plan" aria-labelledby="club">
+					<div><h2 id="club">Club</h2><p>For a group that shares its routes.</p></div>
+					<p class="price"><strong data-month="12" data-year="120">€12</strong><span data-per>a month</span></p>
+					<a class="x-button" data-block href="./sign-in.html">Choose Club</a>
+					<ul><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Every hike you walk</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>As many photos as you like</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Offline maps of every region</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Up to 20 members</span></li></ul>
+				</section>
+			</div>
+			<section class="pricing-asked" aria-labelledby="faq">
+				<h2 id="faq">Before you choose</h2>
+				<div>
 					<details class="x-accordion" name="faq"><summary>What happens to my hikes if I stop paying?</summary><div><p>They all stay. Beyond the first 30 you can read them and export them, but no longer change them.</p></div></details>
 					<details class="x-accordion" name="faq"><summary>Can I change plans later?</summary><div><p>Yes. A larger plan starts at once and you pay the difference; a smaller one starts with the next payment.</p></div></details>
 					<details class="x-accordion" name="faq"><summary>Is VAT included?</summary><div><p>Yes, every price includes it.</p></div></details>
-				</section>
-			</div>
+				</div>
+			</section>
 		</main>
 		<footer class="x-site-footer">
 			<div class="x-container">

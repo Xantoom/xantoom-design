@@ -14,7 +14,7 @@
 		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
 		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
-		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/components/app.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
 		<style>
 			@layer x, demo;
@@ -23,26 +23,69 @@
 				.members {
 					display: grid;
 					grid-template-columns: minmax(0, 1fr);
-					gap: var(--x-space-10);
-					padding-block: var(--x-space-6) var(--x-space-16);
-				}
+					gap: var(--x-space-6);
+					max-inline-size: 56rem;
+					margin-inline: auto;
+					padding: var(--x-space-6) clamp(var(--x-space-4), 2.5vw, var(--x-space-10)) var(--x-space-16);
 
-				.people > li {
-					display: flex;
-					align-items: center;
-					gap: var(--x-space-3);
+					& > header {
+						display: flex;
+						align-items: center;
+						justify-content: space-between;
+						gap: var(--x-space-4);
 
-					/* The role goes under the name when the row has no room for both. */
-					@media (width < 32rem) {
-						flex-wrap: wrap;
-
-						& > .x-select {
-							margin-inline-start: calc(2.5rem + var(--x-space-3));
+						& > h1 {
+							font-size: var(--x-text-3xl);
 						}
 					}
 
-					& > .x-select {
-						inline-size: auto;
+					& > section {
+						display: grid;
+						gap: var(--x-space-3);
+						margin-block-start: var(--x-space-4);
+
+						& > h2 {
+							font-size: var(--x-text-lg);
+						}
+					}
+				}
+
+				/* One card for the whole list, a hairline between two people. */
+				.people {
+					margin: 0;
+					padding: 0;
+					border: 1px solid var(--x-line);
+					border-radius: var(--x-radius-md);
+					background-color: var(--x-raised);
+					list-style: none;
+
+					& > li {
+						display: flex;
+						align-items: center;
+						gap: var(--x-space-3);
+						min-block-size: 4.5rem;
+						padding: var(--x-space-3) var(--x-space-4);
+
+						& + li {
+							border-block-start: 1px solid var(--x-line);
+						}
+
+						/* The role goes under the name when the row has no room for both. */
+						@media (width < 32rem) {
+							flex-wrap: wrap;
+
+							& > .member + * {
+								margin-inline-start: calc(2.5rem + var(--x-space-3));
+							}
+
+							& > [data-remove] {
+								margin-inline-start: auto;
+							}
+						}
+
+						& > .x-select {
+							inline-size: auto;
+						}
 					}
 				}
 
@@ -51,6 +94,10 @@
 					flex: 1 1 10rem;
 					min-inline-size: 0;
 					overflow-wrap: anywhere;
+
+					& > strong {
+						font-weight: var(--x-weight-medium);
+					}
 
 					& > span {
 						color: var(--x-fg-muted);
@@ -73,14 +120,37 @@
 			<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
 			<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></symbol>
 			<symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+			<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+			<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1v19"/></symbol>
 			<symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="i-updown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
 		</svg>
-		<header class="x-site-header">
-			<div class="x-container">
-				<a class="x-site-name" id="home" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+		<div class="x-app">
+			<aside class="x-app-side" id="side" popover aria-label="Menu">
+				<a class="x-site-name" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+				<nav aria-label="Main">
+					<a class="x-navlink" href="./gallery.html"><svg aria-hidden="true"><use href="#i-hike"/></svg><span>Hikes</span></a>
+					<a class="x-navlink" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
+					<a class="x-navlink" href="./dashboard.html"><svg aria-hidden="true"><use href="#i-gauge"/></svg><span>Your year</span></a>
+					<a class="x-navlink" href="./members.html" aria-current="page"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
+				</nav>
 				<div data-end>
+					<a class="x-navlink" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
+					<button class="x-app-account" type="button" popovertarget="account" aria-haspopup="menu"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span><span translate="no">Ana Ferreira</span><svg aria-hidden="true"><use href="#i-updown"/></svg></button>
+					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
+						<a class="x-menu-item" role="menuitem" href="./pricing.html"><svg aria-hidden="true"><use href="#i-flag"/></svg><span>Plans</span></a>
+						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
+					</div>
+				</div>
+			</aside>
+			<div class="x-app-panel">
+				<div class="x-app-bar" data-x-pinned>
+					<button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="side" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+					<nav aria-label="You are here"><ol><li aria-current="page">Members</li></ol></nav>
+					<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
 					<div class="x-menu" id="ui-lang" popover>
 						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
@@ -92,76 +162,67 @@
 						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
 						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
 					</button>
-					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="account" aria-haspopup="menu" aria-label="Account"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span></button>
-					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
-						<a class="x-menu-item" role="menuitem" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
-						<a class="x-menu-item" role="menuitem" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
-						<a class="x-menu-item" role="menuitem" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
-						<hr class="x-menu-separator">
-						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
 					</div>
 				</div>
-			</div>
-		</header>
-		<main class="x-container" data-width="narrow" id="main">
-			<div class="members">
-				<header class="x-card-head"><h1 id="count">5 members</h1><button class="x-button" data-variant="primary" type="button" command="show-modal" commandfor="invite"><svg aria-hidden="true"><use href="#i-plus"/></svg>Invite</button></header>
-				<ul class="x-list people" id="people">
-					<li>
-						<span class="x-avatar"><img src="./pictures/fox.webp" alt=""></span>
-						<span class="member"><strong translate="no">Ana Ferreira</strong><span translate="no">ana@example.com</span></span>
-						<span class="x-muted">Owner</span>
-					</li>
-					<li>
-						<span class="x-avatar"><img src="./pictures/bear.webp" alt=""></span>
-						<span class="member"><strong translate="no">Bruno Keller</strong><span translate="no">bruno@example.com</span></span>
-						<select class="x-select" aria-label="Role"><option value="edit" selected>Can edit</option><option value="read">Can read</option></select>
-						<button class="x-button" data-variant="ghost" data-icon type="button" data-remove aria-label="Remove" data-tip="Remove"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-					</li>
-					<li>
-						<span class="x-avatar"><img src="./pictures/owl.webp" alt=""></span>
-						<span class="member"><strong translate="no">Chloé Marchand</strong><span translate="no">chloe@example.com</span></span>
-						<select class="x-select" aria-label="Role"><option value="edit" selected>Can edit</option><option value="read">Can read</option></select>
-						<button class="x-button" data-variant="ghost" data-icon type="button" data-remove aria-label="Remove" data-tip="Remove"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-					</li>
-					<li>
-						<span class="x-avatar"><img src="./pictures/cat.webp" alt=""></span>
-						<span class="member"><strong translate="no">Driss Amrani</strong><span translate="no">driss@example.com</span></span>
-						<select class="x-select" aria-label="Role"><option value="edit">Can edit</option><option value="read" selected>Can read</option></select>
-						<button class="x-button" data-variant="ghost" data-icon type="button" data-remove aria-label="Remove" data-tip="Remove"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-					</li>
-					<li>
-						<span class="x-avatar"><img src="./pictures/robot.webp" alt=""></span>
-						<span class="member"><strong translate="no">Emi Sato</strong><span translate="no">emi@example.com</span></span>
-						<select class="x-select" aria-label="Role"><option value="edit">Can edit</option><option value="read" selected>Can read</option></select>
-						<button class="x-button" data-variant="ghost" data-icon type="button" data-remove aria-label="Remove" data-tip="Remove"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-					</li>
-				</ul>
-				<section class="x-stack" data-gap="3" aria-labelledby="waiting">
-					<h2 id="waiting">Waiting for an answer</h2>
-					<ul class="x-list people">
-						<li>
-							<span class="x-avatar" translate="no" aria-hidden="true">F</span>
-							<span class="member"><strong translate="no">farid@example.com</strong><span>Invited 2 days ago</span></span>
-							<button class="x-button" data-variant="ghost" type="button" id="again">Send again</button>
-						</li>
+				<main class="members" id="main">
+					<header><h1 id="count">5 members</h1><button class="x-button" data-variant="primary" type="button" command="show-modal" commandfor="invite"><svg aria-hidden="true"><use href="#i-plus"/></svg>Invite</button></header>
+					<ul class="people" id="people" aria-labelledby="count">
+								<li>
+									<span class="x-avatar"><img src="./pictures/fox.webp" alt=""></span>
+									<span class="member"><strong translate="no">Ana Ferreira</strong><span translate="no">ana@example.com</span></span>
+									<span class="x-muted">Owner</span>
+								</li>
+								<li>
+									<span class="x-avatar"><img src="./pictures/bear.webp" alt=""></span>
+									<span class="member"><strong translate="no">Bruno Keller</strong><span translate="no">bruno@example.com</span></span>
+									<select class="x-select" aria-label="Role"><option value="edit" selected>Can edit</option><option value="read">Can read</option></select>
+									<button class="x-button" data-variant="ghost" data-icon type="button" data-remove aria-label="Remove" data-tip="Remove"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+								</li>
+								<li>
+									<span class="x-avatar"><img src="./pictures/owl.webp" alt=""></span>
+									<span class="member"><strong translate="no">Chloé Marchand</strong><span translate="no">chloe@example.com</span></span>
+									<select class="x-select" aria-label="Role"><option value="edit" selected>Can edit</option><option value="read">Can read</option></select>
+									<button class="x-button" data-variant="ghost" data-icon type="button" data-remove aria-label="Remove" data-tip="Remove"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+								</li>
+								<li>
+									<span class="x-avatar"><img src="./pictures/cat.webp" alt=""></span>
+									<span class="member"><strong translate="no">Driss Amrani</strong><span translate="no">driss@example.com</span></span>
+									<select class="x-select" aria-label="Role"><option value="edit">Can edit</option><option value="read" selected>Can read</option></select>
+									<button class="x-button" data-variant="ghost" data-icon type="button" data-remove aria-label="Remove" data-tip="Remove"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+								</li>
+								<li>
+									<span class="x-avatar"><img src="./pictures/robot.webp" alt=""></span>
+									<span class="member"><strong translate="no">Emi Sato</strong><span translate="no">emi@example.com</span></span>
+									<select class="x-select" aria-label="Role"><option value="edit">Can edit</option><option value="read" selected>Can read</option></select>
+									<button class="x-button" data-variant="ghost" data-icon type="button" data-remove aria-label="Remove" data-tip="Remove"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+								</li>
 					</ul>
-				</section>
+					<section aria-labelledby="waiting">
+						<h2 id="waiting">Waiting for an answer</h2>
+						<ul class="people">
+							<li>
+								<span class="x-avatar" translate="no" aria-hidden="true">F</span>
+								<span class="member"><strong translate="no">farid@example.com</strong><span>Invited 2 days ago</span></span>
+								<button class="x-button" type="button" id="again">Send again</button>
+							</li>
+						</ul>
+					</section>
+					<dialog class="x-dialog" id="invite" aria-labelledby="invite-title" closedby="any">
+						<form method="dialog" id="invite-form">
+							<div class="x-dialog-head"><h2 id="invite-title">Invite someone</h2></div>
+							<div class="x-dialog-body x-stack">
+								<div class="x-field"><label class="x-label" for="to">Email</label><input class="x-input" id="to" type="email" required autocomplete="off" spellcheck="false" autocapitalize="none"></div>
+								<fieldset class="x-radios"><legend>What they can do</legend>
+									<label><input type="radio" class="x-radio" name="may" checked><span>Read</span><small>See the hikes and their photos.</small></label>
+									<label><input type="radio" class="x-radio" name="may"><span>Edit</span><small>Add hikes and change them too.</small></label>
+								</fieldset>
+							</div>
+							<div class="x-dialog-actions"><button class="x-button" type="button" command="close" commandfor="invite">Cancel</button><button class="x-button" data-variant="primary" type="submit">Send the invitation</button></div>
+						</form>
+					</dialog>
+				</main>
 			</div>
-			<dialog class="x-dialog" id="invite" aria-labelledby="invite-title" closedby="any">
-				<form method="dialog" id="invite-form">
-					<div class="x-dialog-head"><h2 id="invite-title">Invite someone</h2></div>
-					<div class="x-dialog-body x-stack">
-						<div class="x-field"><label class="x-label" for="to">Email</label><input class="x-input" id="to" type="email" required autocomplete="off" spellcheck="false" autocapitalize="none"></div>
-						<fieldset class="x-radios"><legend>What they can do</legend>
-							<label><input type="radio" class="x-radio" name="may" checked><span>Read</span><small>See the hikes and their photos.</small></label>
-							<label><input type="radio" class="x-radio" name="may"><span>Edit</span><small>Add hikes and change them too.</small></label>
-						</fieldset>
-					</div>
-					<div class="x-dialog-actions"><button class="x-button" type="button" command="close" commandfor="invite">Cancel</button><button class="x-button" data-variant="primary" type="submit">Send the invitation</button></div>
-				</form>
-			</dialog>
-		</main>
+		</div>
 		<script type="module" src="./pages.js"></script>
 		<script type="module">
 			import { toast } from '../dist/xantoom.js';

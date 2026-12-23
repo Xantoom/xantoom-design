@@ -14,7 +14,7 @@
 		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
 		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
-		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/components/app.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
 		<style>
 			@layer x, demo;
@@ -24,10 +24,42 @@
 					display: grid;
 					grid-template-columns: minmax(0, 1fr);
 					gap: var(--x-space-10);
-					padding-block: var(--x-space-6) var(--x-space-16);
+					max-inline-size: 68rem;
+					margin-inline: auto;
+					padding: var(--x-space-6) clamp(var(--x-space-4), 2.5vw, var(--x-space-10)) var(--x-space-16);
+
+					& > h1 {
+						font-size: var(--x-text-3xl);
+					}
 
 					& #name {
 						inline-size: min(16rem, 100%);
+					}
+				}
+
+				/* The names of the groups read down one side, their rows stand on a card beside them. */
+				.setting-group {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					gap: var(--x-space-3) var(--x-space-10);
+
+					@media (width >= 72rem) {
+						grid-template-columns: 17rem minmax(0, 1fr);
+					}
+
+					& > header > p {
+						color: var(--x-fg-muted);
+					}
+
+					& h2 {
+						font-size: var(--x-text-lg);
+					}
+
+					& > .x-settings {
+						padding: var(--x-space-1) var(--x-space-4);
+						border: 1px solid var(--x-line);
+						border-radius: var(--x-radius-md);
+						background-color: var(--x-raised);
 					}
 				}
 			}
@@ -44,14 +76,37 @@
 			<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
 			<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></symbol>
 			<symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+			<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+			<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1v19"/></symbol>
 			<symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="i-updown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
 		</svg>
-		<header class="x-site-header">
-			<div class="x-container">
-				<a class="x-site-name" id="home" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+		<div class="x-app">
+			<aside class="x-app-side" id="side" popover aria-label="Menu">
+				<a class="x-site-name" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+				<nav aria-label="Main">
+					<a class="x-navlink" href="./gallery.html"><svg aria-hidden="true"><use href="#i-hike"/></svg><span>Hikes</span></a>
+					<a class="x-navlink" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
+					<a class="x-navlink" href="./dashboard.html"><svg aria-hidden="true"><use href="#i-gauge"/></svg><span>Your year</span></a>
+					<a class="x-navlink" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
+				</nav>
 				<div data-end>
+					<a class="x-navlink" href="./settings.html" aria-current="page"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
+					<button class="x-app-account" type="button" popovertarget="account" aria-haspopup="menu"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span><span translate="no">Ana Ferreira</span><svg aria-hidden="true"><use href="#i-updown"/></svg></button>
+					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
+						<a class="x-menu-item" role="menuitem" href="./pricing.html"><svg aria-hidden="true"><use href="#i-flag"/></svg><span>Plans</span></a>
+						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
+					</div>
+				</div>
+			</aside>
+			<div class="x-app-panel">
+				<div class="x-app-bar" data-x-pinned>
+					<button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="side" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+					<nav aria-label="You are here"><ol><li aria-current="page">Settings</li></ol></nav>
+					<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
 					<div class="x-menu" id="ui-lang" popover>
 						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
@@ -63,67 +118,58 @@
 						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
 						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
 					</button>
-					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="account" aria-haspopup="menu" aria-label="Account"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span></button>
-					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
-						<a class="x-menu-item" role="menuitem" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
-						<a class="x-menu-item" role="menuitem" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
-						<a class="x-menu-item" role="menuitem" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
-						<hr class="x-menu-separator">
-						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
 					</div>
 				</div>
+				<main class="settings" id="main">
+					<h1>Settings</h1>
+						<section class="setting-group" aria-labelledby="g-you">
+							<header><h2 id="g-you">You</h2><p>Your club sees your photo and your name.</p></header>
+							<div class="x-settings"><ul>
+								<li><span class="x-setting-text"><span>Photo</span></span><span class="x-cluster" data-gap="3"><span class="x-avatar"><img src="./pictures/fox.webp" alt=""></span><button class="x-button" type="button">Change…</button></span></li>
+								<li><span class="x-setting-text"><label for="name">Name</label></span><input class="x-input" id="name" autocomplete="name" value="Ana Ferreira"></li>
+								<li><span class="x-setting-text"><span>Email</span><small translate="no">ana@example.com</small></span><button class="x-button" type="button">Change…</button></li>
+							</ul></div>
+						</section>
+						<section class="setting-group" aria-labelledby="g-hikes">
+							<header><h2 id="g-hikes">Hikes</h2><p>For the ones you add from now on.</p></header>
+							<div class="x-settings"><ul>
+								<li><span class="x-setting-text"><label for="units">Units</label></span><select class="x-select" id="units"><option selected>Kilometres</option><option>Miles</option></select></li>
+								<li><span class="x-setting-text"><label for="see">Who sees a new hike</label></span><select class="x-select" id="see"><option selected>Only you</option><option>Your club</option></select></li>
+								<li><span class="x-setting-text"><label for="offline">Keep maps offline</label><small id="offline-d">Those of your last 10 hikes, about 300 MB.</small></span><input type="checkbox" class="x-switch" switch role="switch" id="offline" aria-describedby="offline-d" checked></li>
+							</ul></div>
+						</section>
+						<section class="setting-group" aria-labelledby="g-mail">
+							<header><h2 id="g-mail">Emails</h2><p>Nothing else is ever sent.</p></header>
+							<div class="x-settings"><ul>
+								<li><span class="x-setting-text"><label for="closed">A trail closes</label><small id="closed-d">Only for the hikes of your journal.</small></span><input type="checkbox" class="x-switch" switch role="switch" id="closed" aria-describedby="closed-d" checked></li>
+								<li><span class="x-setting-text"><label for="month">Your month</label><small id="month-d">What you walked, on the first of the next one.</small></span><input type="checkbox" class="x-switch" switch role="switch" id="month" aria-describedby="month-d"></li>
+							</ul></div>
+						</section>
+						<section class="setting-group" aria-labelledby="g-on">
+							<header><h2 id="g-on">Signed in on</h2></header>
+							<div class="x-settings"><ul>
+								<li><span class="x-setting-text"><span>Firefox on Linux</span><small>This device</small></span></li>
+								<li><span class="x-setting-text"><span>Android phone</span><small>Used 3 hours ago</small></span><button class="x-button" type="button" id="out">Sign out</button></li>
+							</ul></div>
+						</section>
+						<section class="setting-group" aria-labelledby="g-end">
+							<header><h2 id="g-end">Leave Sentier</h2></header>
+							<div class="x-settings"><ul>
+								<li><span class="x-setting-text"><span>Export everything</span><small>Routes, notes and photos in one file.</small></span><button class="x-button" type="button">Export</button></li>
+								<li><span class="x-setting-text"><span>Delete the account</span><small>Your hikes and photos go with it.</small></span><button class="x-button" data-variant="danger" type="button" command="show-modal" commandfor="delete">Delete…</button></li>
+							</ul></div>
+						</section>
+					<dialog class="x-dialog" id="delete" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-text" closedby="any">
+						<div class="x-dialog-head"><h2 id="delete-title">Delete the account?</h2></div>
+						<div class="x-dialog-body"><p id="delete-text">Your 10 hikes and their photos are deleted for good. Export them first if you want to keep them.</p></div>
+						<div class="x-dialog-actions">
+							<button class="x-button" type="button" command="close" commandfor="delete">Cancel</button>
+							<button class="x-button" data-variant="danger" type="button" command="close" commandfor="delete">Delete the account</button>
+						</div>
+					</dialog>
+				</main>
 			</div>
-		</header>
-		<main class="x-container" data-width="narrow" id="main">
-			<div class="settings">
-				<h1>Settings</h1>
-				<section class="x-settings" aria-labelledby="g-you">
-					<h2 id="g-you">You</h2>
-					<ul>
-						<li><span class="x-setting-text"><span>Photo</span></span><span class="x-cluster" data-gap="3"><span class="x-avatar"><img src="./pictures/fox.webp" alt=""></span><button class="x-button" type="button">Change…</button></span></li>
-						<li><span class="x-setting-text"><label for="name">Name</label></span><input class="x-input" id="name" autocomplete="name" value="Ana Ferreira"></li>
-						<li><span class="x-setting-text"><span>Email</span><small translate="no">ana@example.com</small></span><button class="x-button" type="button">Change…</button></li>
-					</ul>
-				</section>
-				<section class="x-settings" aria-labelledby="g-hikes">
-					<h2 id="g-hikes">Hikes</h2>
-					<ul>
-						<li><span class="x-setting-text"><label for="units">Units</label></span><select class="x-select" id="units"><option selected>Kilometres</option><option>Miles</option></select></li>
-						<li><span class="x-setting-text"><label for="see">Who sees a new hike</label></span><select class="x-select" id="see"><option selected>Only you</option><option>Your club</option></select></li>
-						<li><span class="x-setting-text"><label for="offline">Keep maps offline</label><small id="offline-d">Those of your last 10 hikes, about 300 MB.</small></span><input type="checkbox" class="x-switch" switch role="switch" id="offline" aria-describedby="offline-d" checked></li>
-					</ul>
-				</section>
-				<section class="x-settings" aria-labelledby="g-mail">
-					<h2 id="g-mail">Emails</h2>
-					<ul>
-						<li><span class="x-setting-text"><label for="closed">A trail closes</label><small id="closed-d">Only for the hikes of your journal.</small></span><input type="checkbox" class="x-switch" switch role="switch" id="closed" aria-describedby="closed-d" checked></li>
-						<li><span class="x-setting-text"><label for="month">Your month</label><small id="month-d">What you walked, on the first of the next one.</small></span><input type="checkbox" class="x-switch" switch role="switch" id="month" aria-describedby="month-d"></li>
-					</ul>
-				</section>
-				<section class="x-settings" aria-labelledby="g-on">
-					<h2 id="g-on">Signed in on</h2>
-					<ul>
-						<li><span class="x-setting-text"><span>Firefox on Linux</span><small>This device</small></span></li>
-						<li><span class="x-setting-text"><span>Android phone</span><small>Used 3 hours ago</small></span><button class="x-button" type="button" id="out">Sign out</button></li>
-					</ul>
-				</section>
-				<section class="x-settings" aria-labelledby="g-end">
-					<h2 id="g-end">Leave Sentier</h2>
-					<ul>
-						<li><span class="x-setting-text"><span>Export everything</span><small>Routes, notes and photos in one file.</small></span><button class="x-button" type="button">Export</button></li>
-						<li><span class="x-setting-text"><span>Delete the account</span><small>Your hikes and photos go with it.</small></span><button class="x-button" data-variant="danger" type="button" command="show-modal" commandfor="delete">Delete…</button></li>
-					</ul>
-				</section>
-			</div>
-			<dialog class="x-dialog" id="delete" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-text" closedby="any">
-				<div class="x-dialog-head"><h2 id="delete-title">Delete the account?</h2></div>
-				<div class="x-dialog-body"><p id="delete-text">Your 10 hikes and their photos are deleted for good. Export them first if you want to keep them.</p></div>
-				<div class="x-dialog-actions">
-					<button class="x-button" type="button" command="close" commandfor="delete">Cancel</button>
-					<button class="x-button" data-variant="danger" type="button" command="close" commandfor="delete">Delete the account</button>
-				</div>
-			</dialog>
-		</main>
+		</div>
 		<script type="module" src="./pages.js"></script>
 		<script type="module">
 			import { toast } from '../dist/xantoom.js';

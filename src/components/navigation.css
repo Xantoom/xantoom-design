@@ -1,4 +1,41 @@
-/* Navigation: nav links and tabs (the skip link is in the foundation: every page has one). */
+/* Navigation: the app's name, nav links and tabs (the skip link is in the foundation: every page has one). */
+
+/* The logo and the app's name. A long name gives way before the buttons do. */
+.x-site-name {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--x-space-2);
+	min-inline-size: 0;
+	min-block-size: var(--x-control);
+	border-radius: var(--x-radius-sm);
+	color: var(--x-fg);
+	font-size: var(--x-text-lg);
+	font-weight: var(--x-weight-bold);
+	letter-spacing: -0.022em;
+	text-decoration: none;
+
+	/* The logo, alone or in the <span> of React's <Brand>. */
+	& > svg,
+	& > :has(> svg) {
+		flex: none;
+	}
+
+	& > svg,
+	& > :has(> svg) > svg {
+		inline-size: 1.875rem;
+		block-size: 1.875rem;
+	}
+
+	& > .x-tile {
+		--_size: 1.875rem;
+	}
+
+	& > span:not(.x-tile, :has(> svg)) {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
 
 /* A navigation link; the current page has aria-current="page". */
 .x-navlink {

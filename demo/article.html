@@ -17,6 +17,7 @@
 		<link rel="stylesheet" href="../dist/components/site.css">
 		<link rel="stylesheet" href="../dist/components/prose.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
+		<link rel="stylesheet" href="./hike.css">
 		<style>
 			@layer x, demo;
 
@@ -25,10 +26,42 @@
 					display: grid;
 					grid-template-columns: minmax(0, 1fr);
 					gap: var(--x-space-10) var(--x-space-16);
-					padding-block: var(--x-space-10) var(--x-space-16);
+					padding-block: clamp(var(--x-space-10), 5vw, 5rem) var(--x-space-16);
 
 					@media (width >= 64rem) {
 						grid-template-columns: 13rem minmax(0, 1fr);
+					}
+
+					& > header {
+						grid-column: 1 / -1;
+						display: grid;
+						justify-items: center;
+						gap: var(--x-space-3);
+						text-align: center;
+
+						& > h1 {
+							max-inline-size: 18ch;
+							font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem);
+							line-height: var(--x-leading-tight);
+							letter-spacing: -0.035em;
+							text-wrap: balance;
+						}
+
+						& > p {
+							color: var(--x-fg-muted);
+						}
+					}
+				}
+
+				/* The picture takes the page's width, the text its own. */
+				.reading-picture {
+					grid-column: 1 / -1;
+
+					& > img {
+						inline-size: 100%;
+						block-size: clamp(14rem, 36vw, 29rem);
+						object-fit: cover;
+						object-position: 50% 70%;
 					}
 				}
 
@@ -55,6 +88,59 @@
 						&:hover {
 							color: var(--x-accent);
 						}
+					}
+				}
+
+				/* What the text speaks of, at work inside it. */
+				.reading-hike {
+					overflow: clip;
+					border: 1px solid var(--x-line);
+					border-radius: var(--x-radius-lg);
+					background-color: var(--x-raised);
+					font-size: var(--x-text-md);
+
+					& > header {
+						display: flex;
+						flex-wrap: wrap;
+						align-items: baseline;
+						justify-content: space-between;
+						gap: var(--x-space-1) var(--x-space-6);
+						padding: var(--x-space-4) var(--x-space-6);
+						border-block-end: 1px solid var(--x-line);
+					}
+
+					& h3 {
+						margin: 0;
+						font-size: var(--x-text-lg);
+					}
+
+					& dl {
+						display: flex;
+						gap: var(--x-space-6);
+						margin: 0;
+
+						& > div {
+							display: flex;
+							gap: var(--x-space-2);
+						}
+
+						& dt {
+							color: var(--x-fg-muted);
+							font-weight: var(--x-weight-regular);
+						}
+
+						& dd {
+							margin: 0;
+							font-weight: var(--x-weight-medium);
+						}
+					}
+
+					& .hike {
+						margin: 0;
+					}
+
+					& .hike-map {
+						block-size: clamp(16rem, 30vw, 22rem);
 					}
 				}
 			}
@@ -103,6 +189,11 @@
 			</div>
 		</header>
 		<main class="x-container reading" id="main">
+			<header>
+				<h1>Walking after sunset</h1>
+				<p><time datetime="2026-12-14">14 December 2026</time></p>
+			</header>
+			<figure class="x-figure reading-picture"><img src="./pictures/dusk-large.webp" alt="The sun going down behind three lines of hills"><figcaption>The ridge at twenty past five, in December.</figcaption></figure>
 			<nav class="reading-contents" aria-labelledby="contents">
 				<h2 id="contents">On this page</h2>
 				<a href="#plan">Plan the way back</a>
@@ -110,14 +201,31 @@
 				<a href="#eyes">Let your eyes adjust</a>
 			</nav>
 			<article class="x-prose x-stack" data-gap="6">
-				<header class="x-stack" data-gap="2">
-					<h1>Walking after sunset</h1>
-					<p class="x-muted"><time datetime="2026-12-14">14 December 2026</time></p>
-				</header>
 				<p>The best light of the day comes when most walkers are already back at the car. Staying for it takes little: a route you know, a lamp, and a turnaround time you hold to.</p>
-				<figure class="x-figure"><img src="./pictures/dusk-large.webp" alt="The sun going down behind three lines of hills"><figcaption>The ridge at twenty past five, in December.</figcaption></figure>
 				<h2 id="plan">Plan the way back</h2>
-				<p>Walk the route once by day. In the dark a junction is easy to miss, and a path you have never seen is no place to look for it.</p>
+				<p>Walk the route once by day. In the dark a junction is easy to miss, and a path you have never seen is no place to look for it. On this one, the light goes at kilometre 12 and the forest starts right after.</p>
+				<section class="reading-hike" aria-labelledby="route">
+					<header><h3 id="route"><a href="./detail.html" translate="no">Crêtes au couchant</a></h3><dl><div><dt>Distance</dt><dd>17 km</dd></div><div><dt>Climb</dt><dd>820 m</dd></div></dl></header>
+					<figure class="hike" data-route="ridge">
+						<div class="hike-map">
+							<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+								<use class="hike-woods" href="./pictures/relief.svg#woods"/>
+								<image class="hike-shade" href="./pictures/relief-shade.webp" width="1200" height="800" preserveAspectRatio="none"/>
+								<use class="hike-water" href="./pictures/relief.svg#water"/>
+								<use class="hike-minor" href="./pictures/relief.svg#minor"/>
+								<use class="hike-major" href="./pictures/relief.svg#major"/>
+								<path class="hike-casing"/><path class="hike-route"/><path class="hike-walked"/>
+							</svg>
+							<span class="hike-here"></span>
+							<span class="hike-pin" data-km="12.2" data-on="ridge"><img src="./pictures/dusk.webp" alt=""></span>
+						</div>
+						<div class="hike-profile">
+							<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="hike-ground"/><path class="hike-edge"/></svg>
+							<input type="range" min="0" value="0" aria-label="Place on the route">
+							<output><strong></strong><span></span></output>
+						</div>
+					</figure>
+				</section>
 				<ul>
 					<li>Download the map before you leave: the valley has no signal.</li>
 					<li>Tell someone where you park and when you expect to be back.</li>
@@ -127,7 +235,7 @@
 				<p>A headlamp of 200 lumens is enough for a good path. More light lasts less long, and hides everything outside its beam. Take spare batteries and keep them warm, in an inside pocket.</p>
 				<blockquote><p>The lamp is for the path. For everything else, turn it off and wait.</p></blockquote>
 				<h2 id="eyes">Let your eyes adjust</h2>
-				<p>It takes about twenty minutes to see well in the dark, and one glance at a phone to lose it. Use the red light of your lamp for the map, and <a href="./detail.html">pick a ridge with an open view</a> for your first try.</p>
+				<p>It takes about twenty minutes to see well in the dark, and one glance at a phone to lose it. Use the red light of your lamp for the map.</p>
 			</article>
 		</main>
 		<footer class="x-site-footer">
@@ -139,5 +247,10 @@
 			</div>
 		</footer>
 		<script type="module" src="./pages.js"></script>
+		<script type="module">
+			import { hikeMap } from './hike.js';
+
+			hikeMap(document.querySelector('.hike')).go(12.2);
+		</script>
 	</body>
 </html>

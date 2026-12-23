@@ -1,0 +1,254 @@
+/*
+ * The frame of an app that has several pages: its pages stand on the side, the open one is a sheet laid on the ground.
+ * Outside the full stylesheet; with `navigation` for the links and `overlays` for the account menu.
+ *
+ * <div class="x-app">
+ *   <aside class="x-app-side" id="side" popover aria-label="Menu">
+ *     <a class="x-site-name" href="/"><svg>…</svg><span>Vixion</span></a>
+ *     <nav aria-label="Main"><a class="x-navlink" href="…" aria-current="page"><svg>…</svg>Channels</a>…</nav>
+ *     <div data-end>…settings…<button class="x-app-account" popovertarget="account">…avatar, name…</button></div>
+ *   </aside>
+ *   <div class="x-app-panel">
+ *     <div class="x-app-bar" data-x-pinned>
+ *       <button class="x-button" data-variant="ghost" data-icon data-menu popovertarget="side" aria-label="Menu">…</button>
+ *       <nav aria-label="You are here"><ol><li><a href="…">Channels</a></li><li aria-current="page">Aster</li></ol></nav>
+ *       <div data-end>…language, theme…</div>
+ *     </div>
+ *     <main id="main">…</main>
+ *   </div>
+ * </div>
+ */
+
+.x-app {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-block-size: 100dvh;
+
+	@media (width >= 60rem) {
+		grid-template-columns: 15.5rem minmax(0, 1fr);
+	}
+}
+
+/* One element for both: a column where there is room, else a drawer behind the menu button (a native popover). */
+.x-app-side {
+	display: flex;
+	flex-direction: column;
+	gap: var(--x-space-6);
+	margin: 0;
+	padding: var(--x-space-4) var(--x-space-3);
+	border: 0;
+	color: var(--x-fg);
+
+	& > nav,
+	& > [data-end] {
+		display: grid;
+		gap: var(--x-space-0-5);
+	}
+
+	& > [data-end] {
+		margin-block-start: auto;
+	}
+
+	& > .x-site-name {
+		padding-inline: var(--x-space-2);
+	}
+
+	@media (width >= 60rem) {
+		position: sticky;
+		inset-block: 0 auto;
+		inset-inline: auto;
+		align-self: start;
+		inline-size: auto;
+		block-size: 100dvh;
+		max-block-size: none;
+		overflow: auto;
+		background: none;
+	}
+
+	@media (width < 60rem) {
+		inset-block: 0;
+		inset-inline: 0 auto;
+		inline-size: min(18rem, 85vw);
+		block-size: 100dvh;
+		max-block-size: none;
+		border-inline-end: 1px solid var(--x-line);
+		background-color: var(--x-bg);
+		transition: translate var(--x-duration-base) var(--x-ease-out);
+
+		&:not(:popover-open) {
+			display: none;
+		}
+
+		&::backdrop {
+			background-color: var(--x-overlay);
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			@starting-style {
+				translate: -100% 0;
+			}
+
+			&:dir(rtl) {
+				@starting-style {
+					translate: 100% 0;
+				}
+			}
+		}
+	}
+}
+
+/* Who is signed in, at the foot of the side: it opens the account menu. */
+.x-app-account {
+	display: flex;
+	align-items: center;
+	gap: var(--x-space-2);
+	min-inline-size: 0;
+	min-block-size: 3rem;
+	padding-inline: var(--x-space-2);
+	border: 0;
+	border-radius: var(--x-radius-sm);
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+
+	&:is(:hover, [aria-expanded="true"]) {
+		background-color: var(--x-hover);
+	}
+
+	& > span:not(.x-avatar) {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	& > svg {
+		flex: none;
+		inline-size: 1em;
+		block-size: 1em;
+		margin-inline-start: auto;
+		color: var(--x-fg-faint);
+	}
+}
+
+.x-app-panel {
+	min-inline-size: 0;
+	background-color: var(--x-surface);
+
+	@media (width >= 60rem) {
+		margin-block: var(--x-space-2);
+		margin-inline: 0 var(--x-space-2);
+		border: 1px solid var(--x-line);
+		border-radius: var(--x-radius-lg);
+	}
+}
+
+/*
+ * Where one is, then the language and the theme. A page whose field adds or finds something puts it in the middle:
+ * <div data-middle><div class="x-search">…</div></div>, on a line of its own on a phone.
+ */
+.x-app-bar {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	gap: var(--x-space-2);
+	min-block-size: 3.5rem;
+	padding-inline: var(--x-space-2);
+	border-block-end: 1px solid var(--x-line);
+	border-start-start-radius: inherit;
+	border-start-end-radius: inherit;
+	background-color: var(--x-surface);
+
+	& > nav {
+		min-inline-size: 0;
+	}
+
+	& ol {
+		display: flex;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	& li {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		text-wrap: nowrap;
+
+		& + li::before {
+			content: "/" / "";
+			margin-inline: var(--x-space-2);
+			color: var(--x-fg-faint);
+		}
+	}
+
+	& li > a {
+		color: var(--x-fg-muted);
+		text-decoration: none;
+
+		&:hover {
+			color: var(--x-fg);
+			text-decoration: underline;
+		}
+	}
+
+	& > [data-end] {
+		display: flex;
+		align-items: center;
+		gap: var(--x-space-1);
+		margin-inline-start: auto;
+	}
+
+	& > [data-middle] {
+		flex: 0 1 28rem;
+	}
+
+	/* The field stands in the middle of the bar, whatever the length of its two ends. */
+	@media (width >= 60rem) {
+		padding-inline: var(--x-space-6) var(--x-space-3);
+
+		& > [data-menu] {
+			display: none;
+		}
+
+		&:has(> [data-middle]) {
+			display: grid;
+			grid-template-columns: 1fr minmax(16rem, 28rem) 1fr;
+
+			& > [data-end] {
+				justify-self: end;
+			}
+		}
+	}
+
+	/* A phone keeps the way back: the title right under the bar says the rest. */
+	@media (width < 40rem) {
+		& li + li {
+			display: none;
+		}
+
+		&:has(> [data-middle]) {
+			flex-wrap: wrap;
+			padding-block: var(--x-space-1) var(--x-space-3);
+
+			& > [data-middle] {
+				flex: 1 1 100%;
+				order: 1;
+				padding-inline: var(--x-space-2);
+			}
+		}
+	}
+}
+
+@media print {
+	.x-app {
+		display: block;
+	}
+
+	.x-app-side,
+	.x-app-bar {
+		display: none;
+	}
+}

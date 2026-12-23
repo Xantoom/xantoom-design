@@ -21,6 +21,38 @@ navigation: use links with `aria-current` for that. Write the initial state in t
 `enhance()` adds selection, arrow keys, Home and End, find-in-page, and scrolls the selected tab into view. Put no
 padding on the panel itself: put it on a child.
 
+## The frame of an app
+
+For an app with several pages one goes back and forth between: `xantoom-design/components/app.css`, with `navigation` and
+`overlays`. Its pages stand on the side, the open one is a sheet laid on the ground. An app that is one home and a page
+per thing does not need it: its bar with a field in the middle is enough (below). An app never takes it without being asked.
+
+```html
+<div class="x-app">
+  <aside class="x-app-side" id="side" popover aria-label="Menu">
+    <a class="x-site-name" href="/"><svg aria-hidden>…logo…</svg><span translate="no">Vexode</span></a>
+    <nav aria-label="Main"><a class="x-navlink" href="/" aria-current="page"><svg aria-hidden>…</svg><span>Hikes</span></a>…</nav>
+    <div data-end><a class="x-navlink" href="/settings">…</a>
+      <button class="x-app-account" type="button" popovertarget="account" aria-haspopup="menu"><span class="x-avatar" data-size="sm">…</span><span translate="no">Ana Ferreira</span><svg aria-hidden>…</svg></button>
+      <div class="x-menu" id="account" popover role="menu" aria-label="Account">…</div></div>
+  </aside>
+  <div class="x-app-panel">
+    <div class="x-app-bar" data-x-pinned>
+      <button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="side" aria-label="Menu">…</button>
+      <nav aria-label="You are here"><ol><li><a href="/">Hikes</a></li><li aria-current="page">Col du Loup</li></ol></nav>
+      <div data-end>…language, theme…</div></div>
+    <main id="main">…</main>
+  </div>
+</div>
+```
+
+- Three to six pages on the side, an icon and one word each; settings and the account at its foot. No groups, no counts.
+- Under 60 rem the same element is a drawer: a native popover, opened by the button marked `data-menu`. In an app that
+  changes page without loading, close it (`hidePopover()`) when a link is followed.
+- The bar says where one is and leads back up; a phone keeps the way back alone. A field that adds or finds goes in its
+  middle: `<div data-middle><div class="x-search">…</div></div>`, on a second line on a phone.
+- The title is the page's own `<h1>`, under the bar. What stands on the sheet and is acted on is a card, on the raised ground.
+
 ## Header and footer
 
 The same frame for every site, in its own family: `xantoom-design/components/site.css` (with `navigation`, and `overlays`

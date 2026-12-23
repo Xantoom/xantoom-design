@@ -40,8 +40,8 @@ removed? Is the thing itself on screen? What can go? What looks unfinished at fu
 **How things are laid out**
 
 4. **What one knows by its picture is a card**, clearly delimited: its own ground, an edge, corners, the picture at the
-   top (`x-picture-card`). **Everything else is a row or plain text**: settings, facts, figures and paragraphs get space
-   and a hairline, never a box. A card never holds a card.
+   top (`x-picture-card`). **What one acts on in rows** (members, settings, a table) shares one card for the whole group,
+   never one each. **What one reads** (a text, facts, a figure) gets space, never a box. A card never holds a card.
 5. **The same facts at the same place on every card**: a name, one line under it, no more. A line that means one thing
    here and another there is removed.
 6. **One fact per line.** No dots, bars or dashes stringing facts together: a second line, a column, or nothing.
@@ -60,7 +60,8 @@ removed? Is the thing itself on screen? What can go? What looks unfinished at fu
 
 **How one moves around**
 
-13. **No tabs or sections when the pages are enough.** Everything on the home page, then one page per thing.
+13. **No tabs or sections when the pages are enough.** Everything on the home page, then one page per thing. An app that
+    does have several pages lists them on the side (`x-app`), and nowhere else.
 14. **Tools are quiet and at the end of the title's line** (`x-list-head`): a magnifier, a filter menu, a sort menu. What
     is active becomes a chip one can remove. Never a bar of filters.
 15. **The field in the middle of the bar does one thing** (adding a channel, searching a world), and says which.

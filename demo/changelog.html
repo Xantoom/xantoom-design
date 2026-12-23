@@ -16,7 +16,9 @@
 		<link rel="stylesheet" href="../dist/xantoom.css">
 		<link rel="stylesheet" href="../dist/components/site.css">
 		<link rel="stylesheet" href="../dist/components/prose.css">
+		<link rel="stylesheet" href="../dist/components/library.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
+		<link rel="stylesheet" href="./hike.css">
 		<style>
 			@layer x, demo;
 
@@ -24,30 +26,122 @@
 				.releases {
 					display: grid;
 					grid-template-columns: minmax(0, 1fr);
-					gap: var(--x-space-16);
-					padding-block: var(--x-space-10) var(--x-space-16);
+					gap: clamp(var(--x-space-16), 7vw, 6rem);
+					padding-block: clamp(var(--x-space-10), 5vw, 5rem) var(--x-space-16);
 
-					/* The version stays beside its text while one reads it. */
+					& > h1 {
+						font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem);
+						line-height: var(--x-leading-tight);
+						letter-spacing: -0.035em;
+					}
+
+					/* The date stays beside its text while one reads it. */
 					& > section {
 						display: grid;
-						gap: var(--x-space-4) var(--x-space-16);
+						grid-template-columns: minmax(0, 1fr);
+						gap: var(--x-space-3) var(--x-space-10);
 
-						@media (width >= 48rem) {
-							grid-template-columns: 11rem minmax(0, 1fr);
+						@media (width >= 60rem) {
+							grid-template-columns: minmax(11rem, 1fr) minmax(0, 52rem);
 						}
 					}
 				}
 
 				.release-id {
-					position: sticky;
-					inset-block-start: calc(4rem + var(--x-space-6));
-					align-self: start;
+					display: flex;
+					align-items: baseline;
+					gap: var(--x-space-3);
+					color: var(--x-fg-muted);
 
-					@media (width < 48rem) {
-						position: static;
+					@media (width >= 60rem) {
+						position: sticky;
+						inset-block-start: calc(4rem + var(--x-space-6));
+						display: grid;
+						align-self: start;
+						gap: 0;
+						line-height: 1.6;
+					}
+
+					& > span {
+						color: var(--x-fg);
+						font-weight: var(--x-weight-medium);
+					}
+				}
+
+				.release {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					gap: var(--x-space-6);
+
+					& > h2 {
+						font-size: var(--x-text-3xl);
+						line-height: 1.2;
+					}
+
+					& > .x-prose {
+						margin: 0;
+						padding-inline-start: 1.25em;
+					}
+				}
+
+				/* What changed, itself. */
+				.release-shown {
+					overflow: clip;
+					border: 1px solid var(--x-line);
+					border-radius: var(--x-radius-lg);
+					background-color: var(--x-raised);
+
+					& .hike-map {
+						block-size: clamp(16rem, 30vw, 22rem);
+					}
+				}
+
+				.release-people {
+					display: grid;
+					margin: 0;
+					padding: var(--x-space-2) var(--x-space-6);
+					list-style: none;
+
+					& > li {
 						display: flex;
-						align-items: baseline;
+						align-items: center;
 						gap: var(--x-space-3);
+						min-block-size: 4rem;
+
+						& + li {
+							border-block-start: 1px solid var(--x-line);
+						}
+
+						& > strong {
+							flex: 1;
+							font-weight: var(--x-weight-medium);
+						}
+
+						& > :last-child {
+							color: var(--x-fg-muted);
+						}
+					}
+				}
+
+				/* Three side by side, or one row that a phone cuts at two: never one left alone. */
+				.release-cards {
+					--x-picture-ratio: 1.6;
+
+					display: grid;
+					grid-template-columns: repeat(3, minmax(0, 1fr));
+					gap: var(--x-space-4);
+					margin: 0;
+					padding: var(--x-space-6);
+					background-color: var(--x-surface);
+					list-style: none;
+
+					@media (width < 40rem) {
+						grid-template-columns: repeat(2, minmax(0, 1fr));
+						padding: var(--x-space-4);
+
+						& > :last-child {
+							display: none;
+						}
 					}
 				}
 			}
@@ -97,18 +191,49 @@
 		</header>
 		<main class="x-container releases" id="main">
 			<h1>What is new</h1>
-				<section aria-labelledby="v3-2">
-					<div class="release-id"><h2 id="v3-2">3.2</h2><time class="x-muted" datetime="2026-12-18">2026-12-18</time></div>
-					<div class="x-prose x-stack" data-gap="3"><h3>Maps you can read in the rain</h3><ul><li>Larger contour labels once the screen is wet.</li><li>The route keeps recording when the battery saver turns on.</li><li>A hike can hold up to 200 photos.</li></ul></div>
-				</section>
-				<section aria-labelledby="v3-1">
-					<div class="release-id"><h2 id="v3-1">3.1</h2><time class="x-muted" datetime="2026-11-27">2026-11-27</time></div>
-					<div class="x-prose x-stack" data-gap="3"><h3>Hikes shared with a club</h3><ul><li>Invite people and choose who may edit.</li><li>Every member sees the same closures.</li></ul></div>
-				</section>
-				<section aria-labelledby="v3-0">
-					<div class="release-id"><h2 id="v3-0">3.0</h2><time class="x-muted" datetime="2026-10-30">2026-10-30</time></div>
-					<div class="x-prose x-stack" data-gap="3"><h3>A new journal</h3><ul><li>Every hike on one page, known by its picture.</li><li>Outings sort by date, distance or climb.</li><li>Dark theme, on every screen.</li></ul></div>
-				</section>
+			<section aria-labelledby="v3-2">
+				<div class="release-id"><span translate="no">3.2</span><time datetime="2026-12-18">2026-12-18</time></div>
+				<div class="release">
+					<h2 id="v3-2">Photos on the map</h2>
+					<div class="release-shown"><figure class="hike" data-route="bay">
+						<div class="hike-map">
+							<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+								<use class="hike-woods" href="./pictures/relief.svg#woods"/>
+								<image class="hike-shade" href="./pictures/relief-shade.webp" width="1200" height="800" preserveAspectRatio="none"/>
+								<use class="hike-water" href="./pictures/relief.svg#water"/>
+								<use class="hike-minor" href="./pictures/relief.svg#minor"/>
+								<use class="hike-major" href="./pictures/relief.svg#major"/>
+								<path class="hike-casing"/><path class="hike-route"/><path class="hike-walked"/>
+							</svg>
+							<span class="hike-here"></span>
+							<span class="hike-pin" data-km="3.4" data-on="bay"><img src="./pictures/aurora.webp" alt=""></span>
+							<span class="hike-pin" data-km="8.6" data-on="bay"><img src="./pictures/sea.webp" alt=""></span>
+						</div>
+						<div class="hike-profile">
+							<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="hike-ground"/><path class="hike-edge"/></svg>
+							<input type="range" min="0" value="0" aria-label="Place on the route">
+							<output><strong></strong><span></span></output>
+						</div>
+					</figure></div>
+					<ul class="x-prose"><li>Each photo stands where it was taken, from the time it was taken at.</li><li>Drag along the profile to follow the route.</li><li>A hike can hold up to 200 photos.</li></ul>
+				</div>
+			</section>
+			<section aria-labelledby="v3-1">
+				<div class="release-id"><span translate="no">3.1</span><time datetime="2026-11-27">2026-11-27</time></div>
+				<div class="release">
+					<h2 id="v3-1">Hikes shared with a club</h2>
+					<div class="release-shown"><ul class="release-people"><li><span class="x-avatar"><img src="./pictures/fox.webp" alt=""></span><strong translate="no">Ana Ferreira</strong><span>Owner</span></li><li><span class="x-avatar"><img src="./pictures/bear.webp" alt=""></span><strong translate="no">Bruno Keller</strong><span>Can edit</span></li><li><span class="x-avatar"><img src="./pictures/cat.webp" alt=""></span><strong translate="no">Driss Amrani</strong><span>Can read</span></li></ul></div>
+					<ul class="x-prose"><li>Invite people and choose who may edit.</li><li>Every member sees the same closures.</li></ul>
+				</div>
+			</section>
+			<section aria-labelledby="v3-0">
+				<div class="release-id"><span translate="no">3.0</span><time datetime="2026-10-30">2026-10-30</time></div>
+				<div class="release">
+					<h2 id="v3-0">A new journal</h2>
+					<div class="release-shown"><ul class="release-cards"><li class="x-picture-card"><div class="x-picture"><img src="./pictures/dusk.webp" alt="" loading="lazy" decoding="async"></div><div class="x-picture-words"><h3><a href="./detail.html" translate="no">Crêtes au couchant</a></h3><p>Walked yesterday</p></div></li><li class="x-picture-card"><div class="x-picture"><img src="./pictures/forest.webp" alt="" loading="lazy" decoding="async"></div><div class="x-picture-words"><h3><a href="./detail.html" translate="no">Forêt de Brume</a></h3><p>Walked 4 days ago</p></div></li><li class="x-picture-card"><div class="x-picture"><img src="./pictures/sea.webp" alt="" loading="lazy" decoding="async"></div><div class="x-picture-words"><h3><a href="./detail.html" translate="no">Baie des Phoques</a></h3><p>Walked 9 days ago</p></div></li></ul></div>
+					<ul class="x-prose"><li>Every hike on one page, known by its picture.</li><li>Outings sort by date, distance or climb.</li><li>Dark theme, on every screen.</li></ul>
+				</div>
+			</section>
 		</main>
 		<footer class="x-site-footer">
 			<div class="x-container">
@@ -120,8 +245,10 @@
 		</footer>
 		<script type="module" src="./pages.js"></script>
 		<script type="module">
+			import { hikeMap } from './hike.js';
 			import { currentLang, onLang } from './i18n.js';
 
+			hikeMap(document.querySelector('.hike'));
 			function show() {
 				const date = new Intl.DateTimeFormat(currentLang(), { dateStyle: 'long', timeZone: 'UTC' });
 				for (const time of document.querySelectorAll('time')) time.textContent = date.format(new Date(time.dateTime));

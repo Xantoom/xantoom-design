@@ -1,5 +1,5 @@
 // The map of a hike and its profile, tied together: the same place on both, by pointer, finger or keyboard.
-// Shared by home.html and detail.html, with hike.css.
+// Shared by every page that shows a hike, with hike.css.
 
 import { currentLang, onLang } from './i18n.js';
 import { routes } from './routes.js';

@@ -10,7 +10,7 @@ name and message comes from the app's translations. <https://xantoom-design.xant
 | [components/forms.md](components/forms.md) | Fields, selects, choices, switches, sliders, numbers, search, drop zone, settings rows | `forms` (4.3) |
 | [components/content.md](components/content.md) | Cards, ruled lists, descriptions, badges, avatars, tables, accordions, callouts, empty and error pages, progress, loading, banner | `content` (2.6), `feedback` (0.9), `extras` (1.3) for key figures and error pages |
 | [components/library.md](components/library.md) | Picture cards and their gallery, the head that sorts and filters it, marks, a gauge and its figures | `library`, with `extras.js` for the glide |
-| [components/frame.md](components/frame.md) | Links, tabs, a site's header and footer, the way back to the top | `navigation` (1.2), `site` (0.8) |
+| [components/frame.md](components/frame.md) | Links, tabs, an app's frame, a site's header and footer, the way back to the top | `navigation` (0.7), `app` (0.9), `site` (1.3) |
 | [components/overlays.md](components/overlays.md) | Dialogs, sheets, menus, popovers, tooltips, toasts, language menu, command palette | `overlays` (2.4), `extras` for the palette |
 | [components/data.md](components/data.md) | Toolbar, long rows, legends, code blocks, heading anchors | `data` (1.5), `media` (0.4), `prose` (0.9) |
 | [components/react.md](components/react.md) | Every React component and its props | |

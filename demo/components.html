@@ -20,6 +20,7 @@
 		<link rel="stylesheet" href="../dist/components/extras.css">
 		<link rel="stylesheet" href="../dist/components/data.css">
 		<link rel="stylesheet" href="../dist/components/prose.css">
+		<link rel="stylesheet" href="../dist/components/app.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
 		<style>
 			@layer x, demo;
@@ -73,9 +74,8 @@
 				.part {
 					display: grid;
 					grid-template-columns: minmax(0, 1fr);
-					gap: var(--x-space-6) var(--x-space-10);
-					padding-block: var(--x-space-10);
-					border-block-start: 1px solid var(--x-line);
+					gap: var(--x-space-4) var(--x-space-10);
+					padding-block: var(--x-space-6);
 
 					@media (width >= 48rem) {
 						grid-template-columns: 15rem minmax(0, 1fr);
@@ -102,8 +102,17 @@
 				.part-live {
 					display: grid;
 					grid-template-columns: minmax(0, 1fr);
-					align-content: start;
+					align-content: center;
 					gap: var(--x-space-4);
+					min-block-size: 7rem;
+					padding: var(--x-space-6);
+					border: 1px solid var(--x-line);
+					border-radius: var(--x-radius-lg);
+					background-color: var(--x-surface);
+
+					@media (width < 40rem) {
+						padding: var(--x-space-4);
+					}
 
 					& > :is(.x-field, .x-radios, .x-search, .x-dropzone, [data-react]:not([data-react="rows"], [data-react="language"], [data-react="brands"]), .x-progress) {
 						max-inline-size: 24rem;
@@ -129,6 +138,29 @@
 
 				.demo-rows {
 					block-size: 16rem;
+				}
+
+				.demo-app {
+					overflow: clip;
+					border: 1px solid var(--x-line);
+					border-radius: var(--x-radius-md);
+					background-color: var(--x-bg);
+
+					& > .x-app {
+						min-block-size: 20rem;
+					}
+
+					& .x-app-bar {
+						position: static;
+					}
+
+					@media (width >= 60rem) {
+						& .x-app-side {
+							position: static;
+							align-self: stretch;
+							block-size: auto;
+						}
+					}
 				}
 
 				.demo-site {
@@ -184,17 +216,18 @@
 			<symbol id="i-hike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3Z"/></symbol>
 			<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
 			<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></symbol>
+			<symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
 			<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
 			<symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
 			<symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
 			<symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8M1 3h22v5H1ZM10 12h4"/></symbol>
 			<symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
 			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="i-grip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
 			<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
 			<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3Z"/></symbol>
 			<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
 			<symbol id="i-bold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></symbol>
-			<symbol id="i-grip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
 			<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
@@ -231,7 +264,7 @@
 			<div class="catalogue-body">
 				<header class="x-stack" data-gap="2">
 					<h1>Every component</h1>
-					<p class="x-muted">Each one once, by what it is for. Version <span id="version" translate="no">0.33.0</span></p>
+					<p class="x-muted">Each one once, by what it is for. Version <span id="version" translate="no">0.34.0</span></p>
 				</header>
 				<section aria-labelledby="act">
 					<h2 id="act">Act</h2>
@@ -362,7 +395,7 @@
 					<div class="part">
 						<div><h3>Picture cards</h3><p>Things known by their picture. A mark says only what is out of the ordinary; what is off turns grey.</p><p class="part-names" translate="no"><code>x-gallery</code> <code>x-picture-card</code> <code>&lt;Gallery&gt;</code> <code>&lt;PictureCard&gt;</code></p></div>
 						<div class="part-live">
-							<ul class="x-gallery"><li class="x-picture-card"><div class="x-picture"><img src="./pictures/peaks.webp" alt="" loading="lazy"></div><span class="x-mark" data-tone="live"><b>Under way</b> 2:14</span><div class="x-picture-words"><h4><a href="./detail.html" translate="no">Col du Loup</a></h4><p>Walked today</p></div></li><li class="x-picture-card"><div class="x-picture"><img src="./pictures/volcano.webp" alt="" loading="lazy"></div><span class="x-mark" data-tone="warning"><svg aria-hidden="true"><use href="#i-alert"/></svg>Trail closed</span><div class="x-picture-words"><h4><a href="./detail.html" translate="no">Cratère d’Orn</a></h4><p>Walked last month</p></div></li><li class="x-picture-card"><div class="x-picture"><img src="./pictures/forest.webp" alt="" loading="lazy"><span class="x-mark" data-corner="end">12 km</span></div><div class="x-picture-words"><h4><a href="./detail.html" translate="no">Forêt de Brume</a></h4><p>Walked 4 days ago</p></div></li><li class="x-picture-card" data-off><div class="x-picture"><img src="./pictures/aurora.webp" alt="" loading="lazy"></div><span class="x-mark"><svg aria-hidden="true"><use href="#i-archive"/></svg>Archived</span><div class="x-picture-words"><h4><a href="./detail.html" translate="no">Nuit d’Aurores</a></h4><p>Walked last winter</p></div></li></ul>
+							<ul class="x-gallery"><li class="x-picture-card"><div class="x-picture"><img src="./pictures/peaks.webp" alt="" loading="lazy"></div><span class="x-mark" data-tone="live"><b>Under way</b> 2:14</span><div class="x-picture-words"><h4><a href="./detail.html" translate="no">Col du Loup</a></h4><p>Walked today</p></div></li><li class="x-picture-card"><div class="x-picture"><img src="./pictures/volcano.webp" alt="" loading="lazy"></div><span class="x-mark" data-tone="warning"><svg aria-hidden="true"><use href="#i-alert"/></svg>Trail closed</span><div class="x-picture-words"><h4><a href="./detail.html" translate="no">Cratère d’Orn</a></h4><p>Walked last month</p></div></li><li class="x-picture-card"><div class="x-picture"><img src="./pictures/forest.webp" alt="" loading="lazy"><span class="x-mark" data-corner="end">7 km</span></div><div class="x-picture-words"><h4><a href="./detail.html" translate="no">Forêt de Brume</a></h4><p>Walked 4 days ago</p></div></li><li class="x-picture-card" data-off><div class="x-picture"><img src="./pictures/aurora.webp" alt="" loading="lazy"></div><span class="x-mark"><svg aria-hidden="true"><use href="#i-archive"/></svg>Archived</span><div class="x-picture-words"><h4><a href="./detail.html" translate="no">Nuit d’Aurores</a></h4><p>Walked last winter</p></div></li></ul>
 						</div>
 					</div>
 					<div class="part">
@@ -380,7 +413,7 @@
 					<div class="part">
 						<div><h3>Table</h3><p>Things one compares.</p><p class="part-names" translate="no"><code>x-table</code></p></div>
 						<div class="part-live">
-							<div class="x-table-scroll" role="region" aria-label="Outings" tabindex="0"><table class="x-table"><thead><tr><th scope="col">Hike</th><th scope="col">State</th><th scope="col" data-numeric>Distance</th><th scope="col" data-numeric>Climb</th></tr></thead><tbody><tr><td translate="no">Col du Loup</td><td><span class="x-badge" data-tone="success">Open</span></td><td data-numeric>14 km</td><td data-numeric>960 m</td></tr><tr aria-selected="true"><td translate="no">Forêt de Brume</td><td><span class="x-badge" data-tone="success">Open</span></td><td data-numeric>12 km</td><td data-numeric>310 m</td></tr><tr><td translate="no">Cratère d’Orn</td><td><span class="x-badge" data-tone="danger">Closed</span></td><td data-numeric>11 km</td><td data-numeric>700 m</td></tr></tbody></table></div>
+							<div class="x-table-scroll" role="region" aria-label="Outings" tabindex="0"><table class="x-table"><thead><tr><th scope="col">Hike</th><th scope="col">State</th><th scope="col" data-numeric>Distance</th><th scope="col" data-numeric>Climb</th></tr></thead><tbody><tr><td translate="no">Col du Loup</td><td><span class="x-badge" data-tone="success">Open</span></td><td data-numeric>14 km</td><td data-numeric>960 m</td></tr><tr aria-selected="true"><td translate="no">Forêt de Brume</td><td><span class="x-badge" data-tone="success">Open</span></td><td data-numeric>7 km</td><td data-numeric>310 m</td></tr><tr><td translate="no">Cratère d’Orn</td><td><span class="x-badge" data-tone="danger">Closed</span></td><td data-numeric>11 km</td><td data-numeric>700 m</td></tr></tbody></table></div>
 						</div>
 					</div>
 					<div class="part">
@@ -508,6 +541,12 @@
 				<section aria-labelledby="move">
 					<h2 id="move">Move around</h2>
 					<div class="part">
+						<div><h3>App frame</h3><p>The pages on the side, the open one on its sheet. A drawer on a phone.</p><p class="part-names" translate="no"><code>x-app</code> <code>x-app-side</code> <code>x-app-panel</code> <code>x-app-bar</code> <code>x-app-account</code></p></div>
+						<div class="part-live">
+							<div class="demo-app"><div class="x-app"><aside class="x-app-side" id="side" popover aria-label="Menu"><a class="x-site-name" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a><nav aria-label="Main"><a class="x-navlink" href="./gallery.html" aria-current="page"><svg aria-hidden="true"><use href="#i-hike"/></svg><span>Hikes</span></a><a class="x-navlink" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a></nav><div data-end><button class="x-app-account" type="button"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span><span translate="no">Ana Ferreira</span></button></div></aside><div class="x-app-panel"><div class="x-app-bar"><button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="side" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button><nav aria-label="You are here"><ol><li><a href="./gallery.html">Hikes</a></li><li aria-current="page" translate="no">Col du Loup</li></ol></nav></div></div></div></div>
+						</div>
+					</div>
+					<div class="part">
 						<div><h3>Header and footer</h3><p>The same frame for every site: name, pages, language, theme, one action.</p><p class="part-names" translate="no"><code>x-site-header</code> <code>x-site-footer</code> <code>&lt;AppBar&gt;</code></p></div>
 						<div class="part-live">
 							<div class="demo-site"><header class="x-site-header"><div class="x-container"><a class="x-site-name" href="./home.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a><nav aria-label="Main"><a class="x-navlink" href="./home.html" aria-current="page">What it does</a><a class="x-navlink" href="./pricing.html">Plans</a></nav><div data-end><button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="nav" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button><div class="x-menu" id="nav" popover><a class="x-menu-item" href="./home.html" aria-current="page">What it does</a><a class="x-menu-item" href="./pricing.html">Plans</a></div><a class="x-button" href="./gallery.html">Open Sentier</a></div></div></header><footer class="x-site-footer" data-line><div class="x-container"><p>A journal for the hikes you walk.</p><nav aria-label="Legal"><a href="./article.html">Privacy</a><a href="./article.html">Terms</a></nav></div></footer></div>
@@ -588,7 +627,7 @@
 				<div class="x-command-list" role="listbox" id="palette-list" aria-label="Results">
 					<div role="group" aria-labelledby="g-hikes"><span id="g-hikes">Hikes</span>
 						<div role="option" aria-selected="true"><span translate="no">Col du Loup</span><small>14 km</small></div>
-						<div role="option"><span translate="no">Forêt de Brume</span><small>12 km</small></div>
+						<div role="option"><span translate="no">Forêt de Brume</span><small>7 km</small></div>
 					</div>
 					<div role="group" aria-labelledby="g-actions"><span id="g-actions">Actions</span>
 						<div role="option"><span>New hike</span><kbd class="x-kbd" data-mod>N</kbd></div>

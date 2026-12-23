@@ -7,7 +7,7 @@
 		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
 		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
 		<title>Sign in · Sentier</title>
-		<meta name="description" content="One narrow column: the quick ways in first, then an email and its code.">
+		<meta name="description" content="The quick ways in first, then an email and its code; beside them, what one comes back to.">
 		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
 		<script src="../dist/theme-head.js"></script>
 		<!-- Of the demo alone: the app's theme chosen on its home, and the French fetched with the page. -->
@@ -16,24 +16,53 @@
 		<link rel="stylesheet" href="../dist/xantoom.css">
 		<link rel="stylesheet" href="../dist/components/site.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
+		<link rel="stylesheet" href="./hike.css">
 		<style>
 			@layer x, demo;
 
 			@layer demo {
-				/* One narrow column, a little above the middle of the screen. */
 				.sign-in-page {
 					display: grid;
 					place-items: center;
-					min-block-size: calc(100dvh - 10rem);
+					min-block-size: calc(100dvh - 4rem);
 					padding-block: var(--x-space-10);
+				}
+
+				/* The form, and beside it what one comes back to. A phone keeps the form alone, without the card. */
+				.sign-in-card {
+					display: grid;
+					grid-template-columns: minmax(0, 24rem);
+
+					@media (width >= 60rem) {
+						grid-template-columns: 27rem minmax(0, 33rem);
+						min-block-size: 38rem;
+						overflow: clip;
+						border: 1px solid var(--x-line-strong);
+						border-radius: var(--x-radius-lg);
+						background-color: var(--x-raised);
+						box-shadow: var(--x-shadow-lg);
+					}
 				}
 
 				.sign-in {
 					display: grid;
+					align-content: center;
 					gap: var(--x-space-6);
-					inline-size: min(100%, 24rem);
+
+					@media (width >= 60rem) {
+						padding: var(--x-space-10);
+					}
 
 					&[hidden] {
+						display: none;
+					}
+				}
+
+				.sign-in-beside {
+					display: grid;
+					border-inline-start: 1px solid var(--x-line);
+
+					@media (width < 60rem) {
 						display: none;
 					}
 				}
@@ -73,37 +102,66 @@
 			</div>
 		</header>
 		<main class="x-container sign-in-page" id="main">
-			<div class="sign-in" id="step-email">
-				<h1>Sign in to Sentier</h1>
-				<div class="x-stack" data-gap="2">
-					<button class="x-button" data-block type="button"><svg aria-hidden="true"><use href="#i-key"/></svg>Continue with a passkey</button>
-					<button class="x-button" data-block type="button"><svg aria-hidden="true"><use href="#i-github"/></svg>Continue with GitHub</button>
+			<div class="sign-in-card">
+				<div class="sign-in" id="step-email">
+					<h1>Sign in to Sentier</h1>
+					<div class="x-stack" data-gap="2">
+						<button class="x-button" data-block type="button"><svg aria-hidden="true"><use href="#i-key"/></svg>Continue with a passkey</button>
+						<button class="x-button" data-block type="button"><svg aria-hidden="true"><use href="#i-github"/></svg>Continue with GitHub</button>
+					</div>
+					<form class="x-stack" data-gap="3" id="ask">
+						<div class="x-field">
+							<label class="x-label" for="email">Email</label>
+							<input class="x-input" id="email" name="email" type="email" autocomplete="email webauthn" spellcheck="false" autocapitalize="none" required aria-describedby="email-hint">
+							<p class="x-hint" id="email-hint">We send you a code. No password, and a new account if you have none.</p>
+						</div>
+						<button class="x-button" data-variant="primary" data-block type="submit">Send the code</button>
+					</form>
 				</div>
-				<form class="x-stack" data-gap="3" id="ask">
-					<div class="x-field">
-						<label class="x-label" for="email">Email</label>
-						<input class="x-input" id="email" name="email" type="email" autocomplete="email webauthn" spellcheck="false" autocapitalize="none" required aria-describedby="email-hint">
-						<p class="x-hint" id="email-hint">We send you a code. No password, and a new account if you have none.</p>
-					</div>
-					<button class="x-button" data-variant="primary" data-block type="submit">Send the code</button>
-				</form>
-			</div>
-			<div class="sign-in" id="step-code" hidden>
-				<div class="x-stack" data-gap="2"><h1>Enter the code</h1><p class="x-muted">Sent to <strong id="address" translate="no"></strong>. It works for ten minutes.</p></div>
-				<form class="x-stack" data-gap="3" id="enter">
-					<div class="x-field">
-						<label class="x-label" for="code">Six-digit code</label>
-						<input class="x-input x-tabular" id="code" name="code" data-size="lg" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required aria-describedby="code-hint code-error">
-						<p class="x-hint" id="code-hint">Nothing after a minute? Look in the spam folder.</p>
-						<p class="x-error" id="code-error" hidden>This code needs six digits.</p>
-					</div>
-					<button class="x-button" data-variant="primary" data-block type="submit">Sign in</button>
-				</form>
-				<button class="x-button" data-variant="ghost" type="button" id="back"><svg aria-hidden="true"><use href="#i-back"/></svg>Use another email</button>
+				<div class="sign-in" id="step-code" hidden>
+					<div class="x-stack" data-gap="2"><h1>Enter the code</h1><p class="x-muted">Sent to <strong id="address" translate="no"></strong>. It works for ten minutes.</p></div>
+					<form class="x-stack" data-gap="3" id="enter">
+						<div class="x-field">
+							<label class="x-label" for="code">Six-digit code</label>
+							<input class="x-input x-tabular" id="code" name="code" data-size="lg" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required aria-describedby="code-hint code-error">
+							<p class="x-hint" id="code-hint">Nothing after a minute? Look in the spam folder.</p>
+							<p class="x-error" id="code-error" hidden>This code needs six digits.</p>
+						</div>
+						<button class="x-button" data-variant="primary" data-block type="submit">Sign in</button>
+					</form>
+					<button class="x-button" data-variant="ghost" type="button" id="back"><svg aria-hidden="true"><use href="#i-back"/></svg>Use another email</button>
+				</div>
+				<div class="sign-in-beside" inert aria-hidden="true">
+					<figure class="hike" data-route="ridge">
+						<div class="hike-map">
+							<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+								<use class="hike-woods" href="./pictures/relief.svg#woods"/>
+								<image class="hike-shade" href="./pictures/relief-shade.webp" width="1200" height="800" preserveAspectRatio="none"/>
+								<use class="hike-water" href="./pictures/relief.svg#water"/>
+								<use class="hike-minor" href="./pictures/relief.svg#minor"/>
+								<use class="hike-major" href="./pictures/relief.svg#major"/>
+								<path class="hike-casing"/><path class="hike-route"/><path class="hike-walked"/>
+							</svg>
+							<span class="hike-here"></span>
+							<span class="hike-pin" data-km="4.4" data-on="ridge"><img src="./pictures/peaks.webp" alt=""></span>
+							<span class="hike-pin" data-km="8.3" data-on="ridge"><img src="./pictures/sea.webp" alt=""></span>
+							<span class="hike-pin" data-km="12.2" data-on="ridge"><img src="./pictures/dusk.webp" alt=""></span>
+							<span class="hike-pin" data-km="14.2" data-on="ridge"><img src="./pictures/forest.webp" alt=""></span>
+						</div>
+						<div class="hike-profile">
+							<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="hike-ground"/><path class="hike-edge"/></svg>
+							<input type="range" min="0" value="0" aria-label="Place on the route">
+							<output><strong></strong><span></span></output>
+						</div>
+					</figure>
+				</div>
 			</div>
 		</main>
 		<script type="module" src="./pages.js"></script>
 		<script type="module">
+			import { hikeMap } from './hike.js';
+
+			hikeMap(document.querySelector('.hike'));
 			const $ = (id) => document.getElementById(id);
 			function step(name) {
 				$('step-email').hidden = name !== 'email';

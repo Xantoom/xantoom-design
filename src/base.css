@@ -348,9 +348,11 @@
 		linear-gradient(black, black) no-clip subtract,
 		linear-gradient(to var(--_fade-dir), black, transparent) var(--_fade-start-pos) 0 / var(--x-fade-start) 100% no-repeat no-clip,
 		linear-gradient(to var(--_fade-dir), transparent, black) var(--_fade-end-pos) 0 / var(--x-fade-end) 100% no-repeat no-clip;
+	/* The duration is stretched over the range. It is written out because the build turns a missing one into 0s, which
+	leaves the fade on at rest. */
 	animation:
-		x-fade-start linear both,
-		x-fade-end linear both;
+		x-fade-start 1ms linear both,
+		x-fade-end 1ms linear both;
 	animation-timeline: scroll(self inline);
 	animation-range:
 		0 var(--x-fade-size),

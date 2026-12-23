@@ -26,23 +26,39 @@
 
 					display: grid;
 					grid-template-columns: minmax(0, 1fr);
-					gap: clamp(var(--x-space-16), 7vw, 6rem);
-					padding-block: clamp(var(--x-space-10), 5vw, 5rem) var(--x-space-16);
+					gap: clamp(var(--x-space-10), 5vw, 5rem);
+					max-inline-size: 96rem;
+					padding-block: clamp(var(--x-space-10), 6vw, 6rem) var(--x-space-16);
+				}
+
+				/* The bar and the foot keep the width of the pages between them. */
+				:is(.x-site-header, .x-site-footer) > .x-container {
+					max-inline-size: 96rem;
 				}
 
 				.showcase-head {
 					display: grid;
-					gap: var(--x-space-4);
+					justify-items: center;
+					gap: var(--x-space-6);
+					text-align: center;
 
 					& > h1 {
-						font-size: var(--x-text-display);
-						line-height: var(--x-leading-tight);
+						max-inline-size: 16ch;
+						font-size: clamp(2.375rem, 1.2rem + 4.4vw, 5.25rem);
+						line-height: 1.04;
+						letter-spacing: -0.045em;
+						text-wrap: balance;
 					}
 
 					& > p {
-						max-inline-size: 54ch;
+						max-inline-size: 46ch;
 						color: var(--x-fg-muted);
 						font-size: var(--x-text-lg);
+						text-wrap: balance;
+					}
+
+					& > .x-cluster {
+						justify-content: center;
 					}
 				}
 
@@ -53,6 +69,24 @@
 
 					& > header > p {
 						color: var(--x-fg-muted);
+					}
+				}
+
+				/* A kind fills its row: four, or three larger ones. */
+				.kind-pages {
+					display: grid;
+					grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+					gap: var(--x-space-6);
+					margin: 0;
+					padding: 0;
+					list-style: none;
+
+					@media (40rem <= width < 80rem) {
+						grid-template-columns: 1fr 1fr;
+
+						&[data-count="3"] > :first-child {
+							grid-column: 1 / -1;
+						}
 					}
 				}
 
@@ -108,8 +142,8 @@
 		</header>
 		<main class="x-container showcase" id="main" data-width="wide">
 			<header class="showcase-head">
-				<h1>Pages to start from</h1>
-				<p>The pages every app ends up needing, all for the same made-up hiking journal. Open one, take it, put your own content in it.</p>
+				<h1>The pages every app needs</h1>
+				<p>Fifteen of them, for one made-up hiking journal. Open one, take it, put your own content in it.</p>
 				<div class="x-cluster">
 					<button class="x-button" type="button" popovertarget="apps" aria-haspopup="menu" id="app-button"><span>Theme: <span id="app" translate="no">Xantoom</span></span></button>
 					<div class="x-menu" id="apps" popover role="menu" aria-label="Theme of the pages">
@@ -123,10 +157,10 @@
 			</header>
 			<section class="kind" aria-labelledby="kind-1">
 				<header><h2 id="kind-1">To present</h2><p>What a visitor sees before they have an account.</p></header>
-				<ul class="x-gallery">
+				<ul class="kind-pages" data-count="4">
 					<li class="x-picture-card">
 						<div class="x-picture"><span class="view"><iframe src="./home.html" title="Home" loading="lazy" tabindex="-1" inert></iframe></span></div>
-						<div class="x-picture-words"><h3><a href="./home.html">Home</a></h3><p>One sentence, the product, one action</p></div>
+						<div class="x-picture-words"><h3><a href="./home.html">Home</a></h3><p>What it is, then the product at work</p></div>
 					</li>
 					<li class="x-picture-card">
 						<div class="x-picture"><span class="view"><iframe src="./pricing.html" title="Plans" loading="lazy" tabindex="-1" inert></iframe></span></div>
@@ -143,32 +177,19 @@
 				</ul>
 			</section>
 			<section class="kind" aria-labelledby="kind-2">
-				<header><h2 id="kind-2">To come in</h2><p>The way to the app, and its first day.</p></header>
-				<ul class="x-gallery">
-					<li class="x-picture-card">
-						<div class="x-picture"><span class="view"><iframe src="./sign-in.html" title="Sign in" loading="lazy" tabindex="-1" inert></iframe></span></div>
-						<div class="x-picture-words"><h3><a href="./sign-in.html">Sign in</a></h3><p>The quick ways, then an email and a code</p></div>
-					</li>
-					<li class="x-picture-card">
-						<div class="x-picture"><span class="view"><iframe src="./first-use.html" title="First use" loading="lazy" tabindex="-1" inert></iframe></span></div>
-						<div class="x-picture-words"><h3><a href="./first-use.html">First use</a></h3><p>Nothing yet: the one thing to do</p></div>
-					</li>
-				</ul>
-			</section>
-			<section class="kind" aria-labelledby="kind-3">
-				<header><h2 id="kind-3">To use</h2><p>Where people spend their time.</p></header>
-				<ul class="x-gallery">
+				<header><h2 id="kind-2">To use</h2><p>Where people spend their time.</p></header>
+				<ul class="kind-pages" data-count="4">
 					<li class="x-picture-card">
 						<div class="x-picture"><span class="view"><iframe src="./gallery.html" title="Gallery" loading="lazy" tabindex="-1" inert></iframe></span></div>
 						<div class="x-picture-words"><h3><a href="./gallery.html">Gallery</a></h3><p>Things known by their picture</p></div>
 					</li>
 					<li class="x-picture-card">
-						<div class="x-picture"><span class="view"><iframe src="./table.html" title="Table" loading="lazy" tabindex="-1" inert></iframe></span></div>
-						<div class="x-picture-words"><h3><a href="./table.html">Table</a></h3><p>Things one compares, sorts and selects</p></div>
-					</li>
-					<li class="x-picture-card">
 						<div class="x-picture"><span class="view"><iframe src="./detail.html" title="Detail" loading="lazy" tabindex="-1" inert></iframe></span></div>
 						<div class="x-picture-words"><h3><a href="./detail.html">Detail</a></h3><p>One thing and all it holds</p></div>
+					</li>
+					<li class="x-picture-card">
+						<div class="x-picture"><span class="view"><iframe src="./table.html" title="Table" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./table.html">Table</a></h3><p>Things one compares, sorts and selects</p></div>
 					</li>
 					<li class="x-picture-card">
 						<div class="x-picture"><span class="view"><iframe src="./form.html" title="Form" loading="lazy" tabindex="-1" inert></iframe></span></div>
@@ -176,9 +197,9 @@
 					</li>
 				</ul>
 			</section>
-			<section class="kind" aria-labelledby="kind-4">
-				<header><h2 id="kind-4">To manage</h2><p>Seen less often, understood at once.</p></header>
-				<ul class="x-gallery">
+			<section class="kind" aria-labelledby="kind-3">
+				<header><h2 id="kind-3">To manage</h2><p>Seen less often, understood at once.</p></header>
+				<ul class="kind-pages" data-count="3">
 					<li class="x-picture-card">
 						<div class="x-picture"><span class="view"><iframe src="./dashboard.html" title="Overview" loading="lazy" tabindex="-1" inert></iframe></span></div>
 						<div class="x-picture-words"><h3><a href="./dashboard.html">Overview</a></h3><p>What goes on, in one look</p></div>
@@ -193,9 +214,17 @@
 					</li>
 				</ul>
 			</section>
-			<section class="kind" aria-labelledby="kind-5">
-				<header><h2 id="kind-5">When something is missing</h2><p>Always with a way out.</p></header>
-				<ul class="x-gallery">
+			<section class="kind" aria-labelledby="kind-4">
+				<header><h2 id="kind-4">To come in, or find the way back</h2><p>Signing in, the first day, what is missing.</p></header>
+				<ul class="kind-pages" data-count="4">
+					<li class="x-picture-card">
+						<div class="x-picture"><span class="view"><iframe src="./sign-in.html" title="Sign in" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./sign-in.html">Sign in</a></h3><p>The quick ways, then an email and a code</p></div>
+					</li>
+					<li class="x-picture-card">
+						<div class="x-picture"><span class="view"><iframe src="./first-use.html" title="First use" loading="lazy" tabindex="-1" inert></iframe></span></div>
+						<div class="x-picture-words"><h3><a href="./first-use.html">First use</a></h3><p>Nothing yet: the one thing to do</p></div>
+					</li>
 					<li class="x-picture-card">
 						<div class="x-picture"><span class="view"><iframe src="./404.html" title="Not found" loading="lazy" tabindex="-1" inert></iframe></span></div>
 						<div class="x-picture-words"><h3><a href="./404.html">Not found</a></h3><p>A page that does not exist</p></div>

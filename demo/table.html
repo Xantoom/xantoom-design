@@ -14,7 +14,7 @@
 		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
 		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
-		<link rel="stylesheet" href="../dist/components/site.css">
+		<link rel="stylesheet" href="../dist/components/app.css">
 		<link rel="stylesheet" href="../dist/components/library.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
 		<style>
@@ -26,7 +26,6 @@
 					grid-template-columns: minmax(0, 1fr);
 					align-content: start;
 					gap: var(--x-space-6);
-					min-block-size: calc(100dvh - 4rem);
 					padding-block: var(--x-space-6) var(--x-space-16);
 
 					& [hidden] {
@@ -47,11 +46,56 @@
 						font-weight: var(--x-weight-medium);
 
 						& > a {
+							display: flex;
+							align-items: center;
+							gap: var(--x-space-3);
 							color: inherit;
 							text-decoration: none;
 
 							&:hover {
 								color: var(--x-accent);
+							}
+						}
+					}
+
+					& .thumb {
+						display: grid;
+						place-items: center;
+						flex: none;
+						inline-size: 2.25rem;
+						block-size: 2.25rem;
+						overflow: clip;
+						border-radius: var(--x-radius-sm);
+						background-color: var(--x-hover);
+						color: var(--x-fg-faint);
+
+						& > img {
+							inline-size: 100%;
+							block-size: 100%;
+							object-fit: cover;
+						}
+
+						& > svg {
+							inline-size: 1.125rem;
+							block-size: 1.125rem;
+						}
+					}
+
+					/* As wide as the walk is long, as high as it climbs, at one scale: the walks compare at a glance. */
+					& .shape {
+						display: block;
+						inline-size: 7.4375rem;
+						block-size: 2.125rem;
+						direction: ltr;
+
+						& > path {
+							fill: color-mix(in oklab, var(--x-fill-solid) 16%, transparent);
+
+							& + path {
+								fill: none;
+								stroke: var(--x-fill-solid);
+								stroke-width: 1.5;
+								stroke-linejoin: round;
 							}
 						}
 					}
@@ -100,6 +144,13 @@
 							padding-inline: var(--x-space-2);
 						}
 					}
+
+					/* The smallest phones keep the words and the figures. */
+					@media (width < 22rem) {
+						& .thumb {
+							display: none;
+						}
+					}
 				}
 			}
 		</style>
@@ -119,15 +170,38 @@
 			<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
 			<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></symbol>
 			<symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+			<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+			<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1v19"/></symbol>
 			<symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
 			<symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="i-updown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
 		</svg>
-		<header class="x-site-header">
-			<div class="x-container">
-				<a class="x-site-name" id="home" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+		<div class="x-app">
+			<aside class="x-app-side" id="side" popover aria-label="Menu">
+				<a class="x-site-name" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+				<nav aria-label="Main">
+					<a class="x-navlink" href="./gallery.html"><svg aria-hidden="true"><use href="#i-hike"/></svg><span>Hikes</span></a>
+					<a class="x-navlink" href="./table.html" aria-current="page"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
+					<a class="x-navlink" href="./dashboard.html"><svg aria-hidden="true"><use href="#i-gauge"/></svg><span>Your year</span></a>
+					<a class="x-navlink" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
+				</nav>
 				<div data-end>
+					<a class="x-navlink" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
+					<button class="x-app-account" type="button" popovertarget="account" aria-haspopup="menu"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span><span translate="no">Ana Ferreira</span><svg aria-hidden="true"><use href="#i-updown"/></svg></button>
+					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
+						<a class="x-menu-item" role="menuitem" href="./pricing.html"><svg aria-hidden="true"><use href="#i-flag"/></svg><span>Plans</span></a>
+						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
+					</div>
+				</div>
+			</aside>
+			<div class="x-app-panel">
+				<div class="x-app-bar" data-x-pinned>
+					<button class="x-button" data-variant="ghost" data-icon data-menu type="button" popovertarget="side" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+					<nav aria-label="You are here"><ol><li aria-current="page">Outings</li></ol></nav>
+					<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
 					<div class="x-menu" id="ui-lang" popover>
 						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
@@ -139,139 +213,142 @@
 						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
 						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
 					</button>
-					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="account" aria-haspopup="menu" aria-label="Account"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span></button>
-					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
-						<a class="x-menu-item" role="menuitem" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
-						<a class="x-menu-item" role="menuitem" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
-						<a class="x-menu-item" role="menuitem" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
-						<hr class="x-menu-separator">
-						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
 					</div>
 				</div>
-			</div>
-		</header>
-		<main class="x-container table-page" id="main">
-			<header class="x-list-head">
-				<div class="x-list-row" id="head">
-					<h1 id="count" aria-live="polite">10 outings</h1>
-					<div data-chips id="chips"></div>
-					<div data-end>
-						<div class="x-search" data-fold><svg aria-hidden="true"><use href="#i-search"/></svg><input class="x-input" type="search" id="by-name" placeholder="Name" aria-label="Find by name" autocomplete="off"></div>
-						<button class="x-button" data-variant="ghost" type="button" popovertarget="months" id="month-button" aria-haspopup="menu" aria-label="Month"><svg aria-hidden="true"><use href="#i-filter"/></svg><span>Month</span></button>
-						<div class="x-menu" id="months" popover role="menu" aria-label="Month">
-							<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="true" data-month="">Every month</button>
-							<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false" data-month="2026-12">December</button>
-							<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false" data-month="2026-11">November</button>
-							<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false" data-month="2026-10">October</button>
+				<main class="x-container table-page" id="main">
+					<header class="x-list-head">
+						<div class="x-list-row" id="head">
+							<h1 id="count" aria-live="polite">10 outings</h1>
+							<div data-chips id="chips"></div>
+							<div data-end>
+								<div class="x-search" data-fold><svg aria-hidden="true"><use href="#i-search"/></svg><input class="x-input" type="search" id="by-name" placeholder="Name" aria-label="Find by name" autocomplete="off"></div>
+								<button class="x-button" data-variant="ghost" type="button" popovertarget="months" id="month-button" aria-haspopup="menu" aria-label="Month"><svg aria-hidden="true"><use href="#i-filter"/></svg><span>Month</span></button>
+								<div class="x-menu" id="months" popover role="menu" aria-label="Month">
+									<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="true" data-month="">Every month</button>
+									<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false" data-month="2026-12">December</button>
+									<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false" data-month="2026-11">November</button>
+									<button class="x-menu-item" type="button" role="menuitemradio" aria-checked="false" data-month="2026-10">October</button>
+								</div>
+							</div>
 						</div>
+						<div class="x-list-row" id="selection" hidden>
+							<h2 id="selected" aria-live="polite">1 selected</h2>
+							<div data-chips><button class="x-button" data-variant="ghost" type="button" id="unselect">Select none</button></div>
+							<div data-end>
+								<button class="x-button" type="button" id="export" aria-label="Export"><svg aria-hidden="true"><use href="#i-download"/></svg><span>Export</span></button>
+								<button class="x-button" data-variant="danger" type="button" command="show-modal" commandfor="remove" aria-label="Delete…"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>Delete…</span></button>
+							</div>
+						</div>
+					</header>
+					<div class="x-table-scroll" id="frame" role="region" aria-label="Outings" tabindex="0">
+						<table class="x-table">
+							<thead><tr><th scope="col"><input type="checkbox" class="x-checkbox" id="every" aria-label="Select every outing"></th><th scope="col" data-key="name"><button type="button">Hike</button></th><th scope="col" data-key="date" aria-sort="descending"><button type="button">Date</button></th><th scope="col" data-extra>Profile</th><th scope="col" data-numeric data-key="km"><button type="button">Distance</button></th><th scope="col" data-numeric data-extra data-key="climb"><button type="button">Climb</button></th><th scope="col" data-numeric data-extra data-key="time"><button type="button">Time</button></th></tr></thead>
+							<tbody id="rows">
+									<tr data-name="Crêtes au couchant" data-date="2026-12-21" data-km="17" data-climb="820" data-time="370">
+										<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+										<th scope="row"><a href="./detail.html"><span class="thumb"><img src="./pictures/dusk.webp" alt="" loading="lazy" decoding="async"></span><span translate="no">Crêtes au couchant</span></a></th>
+										<td><time datetime="2026-12-21">2026-12-21</time></td>
+										<td data-extra><svg class="shape" viewBox="0 0 119 34" aria-hidden="true"><path d="M0 31.3L4.2 26.3L8.5 21.5L12.8 14.8L17 13.2L21.2 14.5L25.5 12.7L29.8 9.4L34 5.2L38.2 6.6L42.5 9.6L46.8 12.9L51 15.1L55.2 18.3L59.5 15.7L63.8 15.1L68 15.2L72.2 18L76.5 22L80.8 25.1L85 28.7L89.2 33L93.5 32.3L97.8 32.1L102 32.6L106.2 31.9L110.5 31.2L114.8 30.9L119 31.3V34H0Z"/><path d="M0 31.3L4.2 26.3L8.5 21.5L12.8 14.8L17 13.2L21.2 14.5L25.5 12.7L29.8 9.4L34 5.2L38.2 6.6L42.5 9.6L46.8 12.9L51 15.1L55.2 18.3L59.5 15.7L63.8 15.1L68 15.2L72.2 18L76.5 22L80.8 25.1L85 28.7L89.2 33L93.5 32.3L97.8 32.1L102 32.6L106.2 31.9L110.5 31.2L114.8 30.9L119 31.3"/></svg></td>
+										<td data-numeric>17 km</td>
+										<td data-numeric data-extra>820 m</td>
+										<td data-numeric data-extra>6:10</td>
+									</tr>
+									<tr data-name="Remparts de Vale" data-date="2026-12-19" data-km="4" data-climb="60" data-time="80">
+										<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+										<th scope="row"><a href="./detail.html"><span class="thumb"><img src="./pictures/city.webp" alt="" loading="lazy" decoding="async"></span><span translate="no">Remparts de Vale</span></a></th>
+										<td><time datetime="2026-12-19">2026-12-19</time></td>
+										<td data-extra><svg class="shape" viewBox="0 0 119 34" aria-hidden="true"><path d="M0 31.7L1 31.8L2 32.2L3 32.5L4 33L5 32.6L6 30.9L7 30.2L8 29.9L9 29.5L10 29L11 28.2L12 28.2L13 28.5L14 28.7L15 28.8L16 28.8L17 28.6L18 28.5L19 29L20 30.8L21 31.4L22 31.6L23 31.6L24 31.8L25 32.2L26 32.1L27 31.8L28 31.7V34H0Z"/><path d="M0 31.7L1 31.8L2 32.2L3 32.5L4 33L5 32.6L6 30.9L7 30.2L8 29.9L9 29.5L10 29L11 28.2L12 28.2L13 28.5L14 28.7L15 28.8L16 28.8L17 28.6L18 28.5L19 29L20 30.8L21 31.4L22 31.6L23 31.6L24 31.8L25 32.2L26 32.1L27 31.8L28 31.7"/></svg></td>
+										<td data-numeric>4 km</td>
+										<td data-numeric data-extra>60 m</td>
+										<td data-numeric data-extra>1:20</td>
+									</tr>
+									<tr data-name="Forêt de Brume" data-date="2026-12-17" data-km="7" data-climb="490" data-time="220">
+										<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+										<th scope="row"><a href="./detail.html"><span class="thumb"><img src="./pictures/forest.webp" alt="" loading="lazy" decoding="async"></span><span translate="no">Forêt de Brume</span></a></th>
+										<td><time datetime="2026-12-17">2026-12-17</time></td>
+										<td data-extra><svg class="shape" viewBox="0 0 119 34" aria-hidden="true"><path d="M0 28.2L1.8 28.3L3.5 29.5L5.2 30.1L7 30.8L8.8 32.1L10.5 32.7L12.2 33L14 32.6L15.8 31.3L17.5 30.4L19.2 29.4L21 27.9L22.8 25.8L24.5 23.9L26.2 22.2L28 20.3L29.7 19L31.5 17.8L33.2 17.1L35 15.6L36.8 15.2L38.5 16.6L40.2 18.3L42 19.9L43.8 22.4L45.5 23.9L47.2 26.1L49 28.2V34H0Z"/><path d="M0 28.2L1.8 28.3L3.5 29.5L5.2 30.1L7 30.8L8.8 32.1L10.5 32.7L12.2 33L14 32.6L15.8 31.3L17.5 30.4L19.2 29.4L21 27.9L22.8 25.8L24.5 23.9L26.2 22.2L28 20.3L29.7 19L31.5 17.8L33.2 17.1L35 15.6L36.8 15.2L38.5 16.6L40.2 18.3L42 19.9L43.8 22.4L45.5 23.9L47.2 26.1L49 28.2"/></svg></td>
+										<td data-numeric>7 km</td>
+										<td data-numeric data-extra>490 m</td>
+										<td data-numeric data-extra>3:40</td>
+									</tr>
+									<tr data-name="Baie des Phoques" data-date="2026-12-12" data-km="11" data-climb="280" data-time="130">
+										<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+										<th scope="row"><a href="./detail.html"><span class="thumb"><img src="./pictures/sea.webp" alt="" loading="lazy" decoding="async"></span><span translate="no">Baie des Phoques</span></a></th>
+										<td><time datetime="2026-12-12">2026-12-12</time></td>
+										<td data-extra><svg class="shape" viewBox="0 0 119 34" aria-hidden="true"><path d="M0 27.5L2.8 27.5L5.5 26L8.2 25.1L11 24.3L13.8 23.6L16.5 23.7L19.2 22.7L22 21.9L24.8 22.2L27.5 21.5L30.2 22.5L33 24.5L35.8 25.6L38.5 26.8L41.2 29.3L44 33L46.7 31.9L49.5 29L52.2 29.6L55 28.8L57.8 28.5L60.5 28.4L63.2 27.7L66 27.7L68.8 27.6L71.5 27.3L74.2 26.8L77 27.5V34H0Z"/><path d="M0 27.5L2.8 27.5L5.5 26L8.2 25.1L11 24.3L13.8 23.6L16.5 23.7L19.2 22.7L22 21.9L24.8 22.2L27.5 21.5L30.2 22.5L33 24.5L35.8 25.6L38.5 26.8L41.2 29.3L44 33L46.7 31.9L49.5 29L52.2 29.6L55 28.8L57.8 28.5L60.5 28.4L63.2 27.7L66 27.7L68.8 27.6L71.5 27.3L74.2 26.8L77 27.5"/></svg></td>
+										<td data-numeric>11 km</td>
+										<td data-numeric data-extra>280 m</td>
+										<td data-numeric data-extra>2:10</td>
+									</tr>
+									<tr data-name="Remparts de Vale" data-date="2026-12-06" data-km="4" data-climb="60" data-time="75">
+										<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+										<th scope="row"><a href="./detail.html"><span class="thumb"><img src="./pictures/city.webp" alt="" loading="lazy" decoding="async"></span><span translate="no">Remparts de Vale</span></a></th>
+										<td><time datetime="2026-12-06">2026-12-06</time></td>
+										<td data-extra><svg class="shape" viewBox="0 0 119 34" aria-hidden="true"><path d="M0 31.7L1 31.8L2 32.2L3 32.5L4 33L5 32.6L6 30.9L7 30.2L8 29.9L9 29.5L10 29L11 28.2L12 28.2L13 28.5L14 28.7L15 28.8L16 28.8L17 28.6L18 28.5L19 29L20 30.8L21 31.4L22 31.6L23 31.6L24 31.8L25 32.2L26 32.1L27 31.8L28 31.7V34H0Z"/><path d="M0 31.7L1 31.8L2 32.2L3 32.5L4 33L5 32.6L6 30.9L7 30.2L8 29.9L9 29.5L10 29L11 28.2L12 28.2L13 28.5L14 28.7L15 28.8L16 28.8L17 28.6L18 28.5L19 29L20 30.8L21 31.4L22 31.6L23 31.6L24 31.8L25 32.2L26 32.1L27 31.8L28 31.7"/></svg></td>
+										<td data-numeric>4 km</td>
+										<td data-numeric data-extra>60 m</td>
+										<td data-numeric data-extra>1:15</td>
+									</tr>
+									<tr data-name="Dunes de l’Est" data-date="2026-11-28" data-km="6" data-climb="140" data-time="140">
+										<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+										<th scope="row"><a href="./detail.html"><span class="thumb"><img src="./pictures/dunes.webp" alt="" loading="lazy" decoding="async"></span><span translate="no">Dunes de l’Est</span></a></th>
+										<td><time datetime="2026-11-28">2026-11-28</time></td>
+										<td data-extra><svg class="shape" viewBox="0 0 119 34" aria-hidden="true"><path d="M0 32.1L1.5 32.7L3 33L4.5 32.4L6 30.7L7.5 30L9 28.5L10.5 27.7L12 27.1L13.5 26.9L15 27L16.5 26.9L18 27L19.5 27.4L21 27.1L22.5 26.5L24 25.8L25.5 26.1L27 26.9L28.5 27.2L30 28.1L31.5 28.8L33 29.5L34.5 30.1L36 30.4L37.5 31.3L39 31.5L40.5 31.7L42 32.1V34H0Z"/><path d="M0 32.1L1.5 32.7L3 33L4.5 32.4L6 30.7L7.5 30L9 28.5L10.5 27.7L12 27.1L13.5 26.9L15 27L16.5 26.9L18 27L19.5 27.4L21 27.1L22.5 26.5L24 25.8L25.5 26.1L27 26.9L28.5 27.2L30 28.1L31.5 28.8L33 29.5L34.5 30.1L36 30.4L37.5 31.3L39 31.5L40.5 31.7L42 32.1"/></svg></td>
+										<td data-numeric>6 km</td>
+										<td data-numeric data-extra>140 m</td>
+										<td data-numeric data-extra>2:20</td>
+									</tr>
+									<tr data-name="Cratère d’Orn" data-date="2026-11-11" data-km="11" data-climb="700" data-time="310">
+										<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+										<th scope="row"><a href="./detail.html"><span class="thumb"><img src="./pictures/volcano.webp" alt="" loading="lazy" decoding="async"></span><span translate="no">Cratère d’Orn</span></a></th>
+										<td><time datetime="2026-11-11">2026-11-11</time></td>
+										<td data-extra><svg class="shape" viewBox="0 0 119 34" aria-hidden="true"><path d="M0 31.5L2.8 29.7L5.5 28.2L8.2 28.1L11 24.8L13.8 21.9L16.5 18.4L19.2 17.4L22 15.7L24.8 10.8L27.5 9.1L30.2 8.9L33 9.3L35.8 11.2L38.5 13L41.2 14.5L44 13.3L46.7 11.4L49.5 10.2L52.2 11L55 11.9L57.8 12.6L60.5 14.6L63.2 22.3L66 25.9L68.8 30.7L71.5 32.3L74.2 33L77 31.5V34H0Z"/><path d="M0 31.5L2.8 29.7L5.5 28.2L8.2 28.1L11 24.8L13.8 21.9L16.5 18.4L19.2 17.4L22 15.7L24.8 10.8L27.5 9.1L30.2 8.9L33 9.3L35.8 11.2L38.5 13L41.2 14.5L44 13.3L46.7 11.4L49.5 10.2L52.2 11L55 11.9L57.8 12.6L60.5 14.6L63.2 22.3L66 25.9L68.8 30.7L71.5 32.3L74.2 33L77 31.5"/></svg></td>
+										<td data-numeric>11 km</td>
+										<td data-numeric data-extra>700 m</td>
+										<td data-numeric data-extra>5:10</td>
+									</tr>
+									<tr data-name="Lac de la Lune" data-date="2026-10-21" data-km="9" data-climb="240" data-time="175">
+										<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+										<th scope="row"><a href="./detail.html"><span class="thumb"><img src="./pictures/moon.webp" alt="" loading="lazy" decoding="async"></span><span translate="no">Lac de la Lune</span></a></th>
+										<td><time datetime="2026-10-21">2026-10-21</time></td>
+										<td data-extra><svg class="shape" viewBox="0 0 119 34" aria-hidden="true"><path d="M0 32.5L2.2 32.5L4.5 32.7L6.8 33L9 32.7L11.2 31.7L13.5 29.6L15.8 29L18 28.5L20.2 26.6L22.5 25.5L24.8 24.1L27 23.6L29.2 22.8L31.5 22.8L33.8 23.4L36 24.7L38.2 25.1L40.5 26.6L42.8 27.8L45 29.8L47.2 29.9L49.5 29.8L51.8 30.2L54 30.5L56.2 30.8L58.5 31L60.8 32.1L63 32.5V34H0Z"/><path d="M0 32.5L2.2 32.5L4.5 32.7L6.8 33L9 32.7L11.2 31.7L13.5 29.6L15.8 29L18 28.5L20.2 26.6L22.5 25.5L24.8 24.1L27 23.6L29.2 22.8L31.5 22.8L33.8 23.4L36 24.7L38.2 25.1L40.5 26.6L42.8 27.8L45 29.8L47.2 29.9L49.5 29.8L51.8 30.2L54 30.5L56.2 30.8L58.5 31L60.8 32.1L63 32.5"/></svg></td>
+										<td data-numeric>9 km</td>
+										<td data-numeric data-extra>240 m</td>
+										<td data-numeric data-extra>2:55</td>
+									</tr>
+									<tr data-name="Col du Loup" data-date="2026-10-03" data-km="14" data-climb="960" data-time="330">
+										<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+										<th scope="row"><a href="./detail.html"><span class="thumb"><img src="./pictures/peaks.webp" alt="" loading="lazy" decoding="async"></span><span translate="no">Col du Loup</span></a></th>
+										<td><time datetime="2026-10-03">2026-10-03</time></td>
+										<td data-extra><svg class="shape" viewBox="0 0 119 34" aria-hidden="true"><path d="M0 32.6L3.5 32.1L7 31.4L10.5 29.6L14 21.9L17.5 18.8L21 17.7L24.5 17.2L28 15.1L31.5 10.1L35 9.6L38.5 10.3L42 9.5L45.5 6.7L49 5.5L52.5 4.2L56 1L59.5 1.2L63 6.9L66.5 9.9L70 12.5L73.5 14.6L77 18.5L80.5 27.4L84 29.6L87.5 30.8L91 31.7L94.5 33L98 32.6V34H0Z"/><path d="M0 32.6L3.5 32.1L7 31.4L10.5 29.6L14 21.9L17.5 18.8L21 17.7L24.5 17.2L28 15.1L31.5 10.1L35 9.6L38.5 10.3L42 9.5L45.5 6.7L49 5.5L52.5 4.2L56 1L59.5 1.2L63 6.9L66.5 9.9L70 12.5L73.5 14.6L77 18.5L80.5 27.4L84 29.6L87.5 30.8L91 31.7L94.5 33L98 32.6"/></svg></td>
+										<td data-numeric>14 km</td>
+										<td data-numeric data-extra>960 m</td>
+										<td data-numeric data-extra>5:30</td>
+									</tr>
+									<tr data-name="Sous-bois du Grand Chêne" data-date="2026-08-24" data-km="7" data-climb="120" data-time="125">
+										<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
+										<th scope="row"><a href="./detail.html"><span class="thumb"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sous-bois du Grand Chêne</span></a></th>
+										<td><time datetime="2026-08-24">2026-08-24</time></td>
+										<td data-extra><svg class="shape" viewBox="0 0 119 34" aria-hidden="true"><path d="M0 32.9L1.8 32.3L3.5 30.7L5.2 30.5L7 30.8L8.8 30.9L10.5 30.3L12.2 29.9L14 29.3L15.8 28.1L17.5 27.7L19.2 27.6L21 27.4L22.8 26.5L24.5 26.4L26.2 26.7L28 27.8L29.7 27.8L31.5 27.3L33.2 27.3L35 28.2L36.8 28.8L38.5 29.6L40.2 31.4L42 31.9L43.8 32.2L45.5 32.4L47.2 33L49 32.9V34H0Z"/><path d="M0 32.9L1.8 32.3L3.5 30.7L5.2 30.5L7 30.8L8.8 30.9L10.5 30.3L12.2 29.9L14 29.3L15.8 28.1L17.5 27.7L19.2 27.6L21 27.4L22.8 26.5L24.5 26.4L26.2 26.7L28 27.8L29.7 27.8L31.5 27.3L33.2 27.3L35 28.2L36.8 28.8L38.5 29.6L40.2 31.4L42 31.9L43.8 32.2L45.5 32.4L47.2 33L49 32.9"/></svg></td>
+										<td data-numeric>7 km</td>
+										<td data-numeric data-extra>120 m</td>
+										<td data-numeric data-extra>2:05</td>
+									</tr>
+							</tbody>
+						</table>
 					</div>
-				</div>
-				<div class="x-list-row" id="selection" hidden>
-					<h2 id="selected" aria-live="polite">1 selected</h2>
-					<div data-chips><button class="x-button" data-variant="ghost" type="button" id="unselect">Select none</button></div>
-					<div data-end>
-						<button class="x-button" type="button" id="export" aria-label="Export"><svg aria-hidden="true"><use href="#i-download"/></svg><span>Export</span></button>
-						<button class="x-button" data-variant="danger" type="button" command="show-modal" commandfor="remove" aria-label="Delete…"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>Delete…</span></button>
-					</div>
-				</div>
-			</header>
-			<div class="x-table-scroll" id="frame" role="region" aria-label="Outings" tabindex="0">
-				<table class="x-table">
-					<thead><tr><th scope="col"><input type="checkbox" class="x-checkbox" id="every" aria-label="Select every outing"></th><th scope="col" data-key="name"><button type="button">Hike</button></th><th scope="col" data-key="date" aria-sort="descending"><button type="button">Date</button></th><th scope="col" data-numeric data-key="km"><button type="button">Distance</button></th><th scope="col" data-numeric data-extra data-key="climb"><button type="button">Climb</button></th><th scope="col" data-numeric data-extra data-key="time"><button type="button">Time</button></th></tr></thead>
-					<tbody id="rows">
-							<tr data-name="Crêtes au couchant" data-date="2026-12-21" data-km="17" data-climb="820" data-time="370">
-								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
-								<th scope="row"><a href="./detail.html" translate="no">Crêtes au couchant</a></th>
-								<td><time datetime="2026-12-21">2026-12-21</time></td>
-								<td data-numeric>17 km</td>
-								<td data-numeric data-extra>820 m</td>
-								<td data-numeric data-extra>6:10</td>
-							</tr>
-							<tr data-name="Remparts de Vale" data-date="2026-12-19" data-km="4" data-climb="60" data-time="80">
-								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
-								<th scope="row"><a href="./detail.html" translate="no">Remparts de Vale</a></th>
-								<td><time datetime="2026-12-19">2026-12-19</time></td>
-								<td data-numeric>4 km</td>
-								<td data-numeric data-extra>60 m</td>
-								<td data-numeric data-extra>1:20</td>
-							</tr>
-							<tr data-name="Forêt de Brume" data-date="2026-12-17" data-km="7" data-climb="490" data-time="220">
-								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
-								<th scope="row"><a href="./detail.html" translate="no">Forêt de Brume</a></th>
-								<td><time datetime="2026-12-17">2026-12-17</time></td>
-								<td data-numeric>7 km</td>
-								<td data-numeric data-extra>490 m</td>
-								<td data-numeric data-extra>3:40</td>
-							</tr>
-							<tr data-name="Baie des Phoques" data-date="2026-12-12" data-km="11" data-climb="280" data-time="130">
-								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
-								<th scope="row"><a href="./detail.html" translate="no">Baie des Phoques</a></th>
-								<td><time datetime="2026-12-12">2026-12-12</time></td>
-								<td data-numeric>11 km</td>
-								<td data-numeric data-extra>280 m</td>
-								<td data-numeric data-extra>2:10</td>
-							</tr>
-							<tr data-name="Remparts de Vale" data-date="2026-12-06" data-km="4" data-climb="60" data-time="75">
-								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
-								<th scope="row"><a href="./detail.html" translate="no">Remparts de Vale</a></th>
-								<td><time datetime="2026-12-06">2026-12-06</time></td>
-								<td data-numeric>4 km</td>
-								<td data-numeric data-extra>60 m</td>
-								<td data-numeric data-extra>1:15</td>
-							</tr>
-							<tr data-name="Dunes de l’Est" data-date="2026-11-28" data-km="6" data-climb="140" data-time="140">
-								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
-								<th scope="row"><a href="./detail.html" translate="no">Dunes de l’Est</a></th>
-								<td><time datetime="2026-11-28">2026-11-28</time></td>
-								<td data-numeric>6 km</td>
-								<td data-numeric data-extra>140 m</td>
-								<td data-numeric data-extra>2:20</td>
-							</tr>
-							<tr data-name="Cratère d’Orn" data-date="2026-11-11" data-km="11" data-climb="700" data-time="310">
-								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
-								<th scope="row"><a href="./detail.html" translate="no">Cratère d’Orn</a></th>
-								<td><time datetime="2026-11-11">2026-11-11</time></td>
-								<td data-numeric>11 km</td>
-								<td data-numeric data-extra>700 m</td>
-								<td data-numeric data-extra>5:10</td>
-							</tr>
-							<tr data-name="Lac de la Lune" data-date="2026-10-21" data-km="9" data-climb="240" data-time="175">
-								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
-								<th scope="row"><a href="./detail.html" translate="no">Lac de la Lune</a></th>
-								<td><time datetime="2026-10-21">2026-10-21</time></td>
-								<td data-numeric>9 km</td>
-								<td data-numeric data-extra>240 m</td>
-								<td data-numeric data-extra>2:55</td>
-							</tr>
-							<tr data-name="Col du Loup" data-date="2026-10-03" data-km="14" data-climb="960" data-time="330">
-								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
-								<th scope="row"><a href="./detail.html" translate="no">Col du Loup</a></th>
-								<td><time datetime="2026-10-03">2026-10-03</time></td>
-								<td data-numeric>14 km</td>
-								<td data-numeric data-extra>960 m</td>
-								<td data-numeric data-extra>5:30</td>
-							</tr>
-							<tr data-name="Sous-bois du Grand Chêne" data-date="2026-08-24" data-km="7" data-climb="120" data-time="125">
-								<td><input type="checkbox" class="x-checkbox" aria-label="Select this outing"></td>
-								<th scope="row"><a href="./detail.html" translate="no">Sous-bois du Grand Chêne</a></th>
-								<td><time datetime="2026-08-24">2026-08-24</time></td>
-								<td data-numeric>7 km</td>
-								<td data-numeric data-extra>120 m</td>
-								<td data-numeric data-extra>2:05</td>
-							</tr>
-					</tbody>
-				</table>
+					<div class="x-empty" id="none" hidden><h2>No outing matches.</h2><button class="x-button" type="button" id="all">Show them all</button></div>
+					<dialog class="x-dialog" id="remove" role="alertdialog" aria-labelledby="remove-title" aria-describedby="remove-text" closedby="any">
+						<div class="x-dialog-head"><h2 id="remove-title">Delete the selection?</h2></div>
+						<div class="x-dialog-body"><p id="remove-text">The outings go, and your totals change. The hikes themselves stay.</p></div>
+						<div class="x-dialog-actions">
+							<button class="x-button" type="button" command="close" commandfor="remove">Cancel</button>
+							<button class="x-button" data-variant="danger" type="button" command="close" commandfor="remove" id="remove-confirm">Delete</button>
+						</div>
+					</dialog>
+				</main>
 			</div>
-			<div class="x-empty" id="none" hidden><h2>No outing matches.</h2><button class="x-button" type="button" id="all">Show them all</button></div>
-			<dialog class="x-dialog" id="remove" role="alertdialog" aria-labelledby="remove-title" aria-describedby="remove-text" closedby="any">
-				<div class="x-dialog-head"><h2 id="remove-title">Delete the selection?</h2></div>
-				<div class="x-dialog-body"><p id="remove-text">The outings go, and your totals change. The hikes themselves stay.</p></div>
-				<div class="x-dialog-actions">
-					<button class="x-button" type="button" command="close" commandfor="remove">Cancel</button>
-					<button class="x-button" data-variant="danger" type="button" command="close" commandfor="remove" id="remove-confirm">Delete</button>
-				</div>
-			</dialog>
-		</main>
+		</div>
 		<script type="module" src="./pages.js"></script>
 		<script type="module">
 			import { closeTopLayer, toast } from '../dist/xantoom.js';
@@ -322,7 +399,7 @@
 				for (const row of shown()) row.setAttribute('aria-selected', String(box(row).checked));
 				$('head').hidden = count > 0;
 				$('selection').hidden = count === 0;
-				$('selected').textContent = t('{count} selected', { count });
+				$('selected').textContent = t(count === 1 ? '1 selected' : '{count} selected', { count });
 				$('every').checked = count > 0 && count === shown().length;
 				$('every').indeterminate = count > 0 && count < shown().length;
 			}
@@ -356,7 +433,7 @@
 				show();
 			});
 			$('export').addEventListener('click', () => {
-				toast(t('{count} exported.', { count: picked().length }), { tone: 'success', timeout: 4000 });
+				toast(t(picked().length === 1 ? '1 exported.' : '{count} exported.', { count: picked().length }), { tone: 'success', timeout: 4000 });
 				none();
 			});
 			$('remove-confirm').addEventListener('click', () => {
@@ -364,7 +441,7 @@
 				rows = rows.filter((row) => !gone.has(row));
 				none();
 				show();
-				toast(t('{count} deleted.', { count: gone.size }), { timeout: 4000 });
+				toast(t(gone.size === 1 ? '1 deleted.' : '{count} deleted.', { count: gone.size }), { timeout: 4000 });
 			});
 			onLang(show);
 			show();

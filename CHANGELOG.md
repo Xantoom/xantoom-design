@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.34.0
+
+Every page of the showcase, redone: it says what it is, shows the thing itself at work, and stops early.
+
+Added:
+
+- `components/app.css`, the frame of an app with several pages: `x-app`, `x-app-side` (a column, a drawer on a phone),
+  `x-app-panel`, `x-app-bar` (where one is, a field in its middle) and `x-app-account`.
+- What makes one page better than another, in the art direction: five things to do and a question to test each.
+
+Changed:
+
+- Front page, plans, article, news, sign in, first day, table, detail, form, overview, members, settings, not found and
+  offline. The gallery keeps its layout, in the frame.
+- Rows one acts on (members, settings) share one card; what one reads still has none.
+- The catalogue shows each component on its own sheet.
+- `x-site-name` moves from the `site` family to `navigation`, as the app's frame uses it too.
+
+Fixed:
+
+- A wide table or a row of tabs no longer fades its first edge before one has scrolled: its first column looked cut.
+
+**In apps:** An app that imports `components/site.css` or `app.css` without `navigation.css` adds it, or its name loses its
+style. Nothing else to change: the frame is for an app with several pages, and none takes it without being asked.
+
 ## 0.33.0
 
 The showcase is the pages every app ends up needing, not the apps' own.

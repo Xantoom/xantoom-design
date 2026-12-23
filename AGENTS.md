@@ -19,8 +19,8 @@ them too.
 - `demo/` (`bun run demo`): the showcase, and what the skill's `pages.md` sends agents to read. Neutral page types (sign in,
   gallery, table, settings, pricing…), all for one made-up hiking journal, "Sentier": never an app's own page or name.
   `index.html` shows each in miniature (live iframes) and picks the app whose theme they wear (`xantoom-demo-app`). Each
-  page holds its own CSS and script in the one file, and shares `pages.js` (theme, language); `home.html` and
-  `detail.html` share `hike.js` and `hike.css` (the map of a hike and its profile) and `routes.js`, whose heights are
+  page holds its own CSS and script in the one file, and shares `pages.js` (theme, language); those that
+  show a hike share `hike.js` and `hike.css` (the map of a hike and its profile) and `routes.js`, whose heights are
   those of `pictures/relief.svg`. `components.html` is the
   catalogue: each component once, a row each, by what it is for; `react.tsx` draws only what the CSS cannot, in the rows'
   `data-react` slots (bundled by `bundle.ts`). `i18n.js` switches the language, `fr.js` holds the French. A new page type
