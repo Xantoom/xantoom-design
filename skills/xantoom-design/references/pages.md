@@ -10,7 +10,7 @@ the order and the restraint, put the app's content in: what does not suit it goe
 
 | To make | Start from | What to keep |
 | --- | --- | --- |
-| A product's front page | `home.html` | One sentence, the product itself, one action. Then what it does, with the real thing beside the words |
+| A product's front page | `home.html` | What it is, the product at work right under it (one can use it), then the doubts one has before starting. Nothing else |
 | Plans | `pricing.html` | The same facts in the same order for each, one put forward |
 | An article, a guide, a legal page | `article.html` | One column of `x-prose`, the contents beside it only when there is room |
 | News, a changelog | `changelog.html` | The date stays beside its text. No tags, no colours |
@@ -18,9 +18,9 @@ the order and the restraint, put the app's content in: what does not suit it goe
 | The first day | `first-use.html` | No empty list and no tour: the page is the one thing to do |
 | Everything one has, by picture | `gallery.html` | One field in the bar, `x-list-head`, `x-gallery`. No tabs, no filter bar |
 | Things one compares | `table.html` | The same head; heads that sort; what a selection can do takes the head's place |
-| One thing and all it holds | `detail.html` | Its picture, its name, one action, the rest in one menu. Text, facts, then what it holds |
+| One thing and all it holds | `detail.html` | What only this thing has comes first (here its map and its profile, tied together), its facts and notes beside it, then what it holds |
 | Create or edit | `form.html` | Few fields, in the order one thinks of them. The error under its field, the first one focused |
-| An overview, an admin home | `dashboard.html` | The figure that matters in a sentence, what asks for an answer, one history. No tiles of big numbers |
+| An overview, an admin home | `dashboard.html` | The title is the figure that matters, the chart proves it against last year, then two short cards. No tiles of big numbers |
 | Members, users | `members.html` | A row for each, what they may do at its end, those invited apart. Removing can be undone |
 | Settings | `settings.html` | One narrow column of `x-settings`, applied at once, what cannot be undone last |
 | Not found, offline, broken | `404.html`, `offline.html` | What happened, what still works, one way out |

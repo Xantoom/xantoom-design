@@ -7,6 +7,25 @@ What every Xantoom screen has in common, then what each app decides for itself. 
 **An app that exists comes first.** Start from its own page as it is, change what was asked, keep the rest: its layout, its
 grounds, its words. A page of the showcase is for a page the app does not have yet, never a reason to redraw one it has.
 
+## What makes one page better than another
+
+Five models built the front page of the same notes app from the same sentence, most with the same idea (scraps of paper). The
+user's favourite was not the boldest. What it did, and what every page here must do:
+
+1. **It says what it is**, in the words one would use for it: "A second brain for your ideas". The others opened on a line
+   one has to decode.
+2. **The page stays a page everyone can read.** The idea lives in what is shown, never in the interface: the others turned
+   the whole page into an index card, a metro map, a pile of papers.
+3. **It shows the product at work at once**, at a size one reads, with things that agree with each other: the photo in the
+   title is a note in the list. No picture that could go to any product.
+4. **It holds back**: 65 words on the first screen where another had 247, four objects, one colour kept for what matters,
+   then three sections and the end.
+5. **It is finished**: letters, shadows, edges and pictures as careful as the idea, and a phone page composed again, not
+   squeezed.
+
+Test a page with one question for each: can someone say what it is after one look? Would it still work with the idea
+removed? Is the thing itself on screen? What can go? What looks unfinished at full size?
+
 ## The signature
 
 **What one sees first**
@@ -14,7 +33,7 @@ grounds, its words. A page of the showcase is for a page the app does not have y
 1. **The content is the only vivid thing.** Pictures, videos, maps carry the colour. The frame is quiet: soft grounds,
    never pure black or white, hairlines, muted secondary text.
 2. **The first screen is the thing itself**, at work: the channels, the map, the file being edited. No slogan, no
-   welcome, no summary of what is below.
+   welcome, no summary of what is below. What only this subject has comes first: a hike opens on its map, not on a photo.
 3. **One thing to look at, one thing to do.** One primary button per screen, or none when the object is the action. The
    rest waits behind a menu, a hover or its own page. When in doubt, remove.
 

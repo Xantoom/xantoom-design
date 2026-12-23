@@ -78,6 +78,15 @@ const modules: Record<string, () => Promise<string>> = {
 			for (const specifier of shared) js = js.replace(new RegExp(`(["'])${specifier.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\1`, 'g'), `"${await modules[specifier]!()}"`);
 			return js;
 		}),
+	// The map of a hike, shared by two pages.
+	'./routes.js': () => asset(join(DEMO, 'routes.js'), () => minified(join(DEMO, 'routes.js'))),
+	'./hike.js': () =>
+		asset(join(DEMO, 'hike.js'), async () => {
+			const shared = ['./i18n.js', './routes.js'];
+			let js = await minified(join(DEMO, 'hike.js'), shared);
+			for (const specifier of shared) js = js.replace(new RegExp(`(["'])${specifier.replace('.', '\\.').replace('.js', '\\.js')}\\1`, 'g'), `"${await modules[specifier]!()}"`);
+			return js;
+		}),
 	'./react.js': async () => {
 		const shared = { js: await modules['../dist/xantoom.js']!(), theme: await modules['../dist/theme.js']!(), i18n: await modules['./i18n.js']!() };
 		return asset(join(DEMO, 'react.tsx'), async () => pictures(await bundleReact(shared, true)), 'react.js');
@@ -87,7 +96,7 @@ const modules: Record<string, () => Promise<string>> = {
 /** Pictures of the demo (`./pictures/…`) in a page or a module, each pointed at its hashed asset. */
 async function pictures(text: string): Promise<string> {
 	let out = text;
-	for (const [, file] of new Set([...text.matchAll(/\.\/pictures\/([\w-]+\.webp)/g)].map((m) => [m[0], m[1] ?? ''] as const))) {
+	for (const [, file] of new Set([...text.matchAll(/\.\/pictures\/([\w-]+\.(?:webp|svg))/g)].map((m) => [m[0], m[1] ?? ''] as const))) {
 		const path = join(DEMO, 'pictures', file);
 		out = out.replaceAll(`./pictures/${file}`, await asset(path, async () => new Uint8Array(await Bun.file(path).arrayBuffer())));
 	}

@@ -7,87 +7,382 @@
 		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
 		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
 		<title>Your year · Sentier</title>
-		<meta name="description" content="What is going on, in one look: the figure that matters in a sentence, its history, what asks for attention.">
+		<meta name="description" content="What is going on, in one look: the figure that matters in a sentence, the chart that proves it, what asks for attention.">
 		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
 		<script src="../dist/theme-head.js"></script>
 		<!-- Of the demo alone: the app's theme chosen on its home, and the French fetched with the page. -->
 		<script>{let l,a;try{l=localStorage.getItem('xantoom-demo-lang');a=localStorage.getItem('xantoom-demo-app')}catch{}if(a)document.documentElement.dataset.xTheme=a;if((l||(navigator.languages.some(x=>/^fr/i.test(x))?'fr':'en'))==='fr'){const p=document.createElement('link');p.rel='modulepreload';p.href='./fr.js';document.head.append(p)}}</script>
 		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
-		<link rel="stylesheet" href="../dist/components/site.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
 		<style>
 			@layer x, demo;
 
 			@layer demo {
-				.dashboard {
+				/* The frame of an app that has several pages: they stand on the side, the open one is a sheet laid on the ground. */
+				.app {
 					display: grid;
-					grid-template-columns: minmax(0, 1fr);
-					gap: var(--x-space-16);
-					padding-block: var(--x-space-6) var(--x-space-16);
+					grid-template-columns: 15.5rem minmax(0, 1fr);
+					min-block-size: 100dvh;
 
-					& > .x-callout {
-						margin-block-start: calc(-1 * var(--x-space-6));
+					@media (width < 60rem) {
+						grid-template-columns: minmax(0, 1fr);
 					}
 				}
 
-				.dashboard-sum {
-					max-inline-size: 32ch;
-					font-size: var(--x-text-xl);
+				.app-side {
+					display: flex;
+					flex-direction: column;
+					gap: var(--x-space-6);
+					padding: var(--x-space-4) var(--x-space-3);
+
+					@media (width >= 60rem) {
+						position: sticky;
+						inset: 0 auto auto;
+						inline-size: auto;
+						block-size: 100dvh;
+						margin: 0;
+						overflow: visible;
+						border: 0;
+						background: none;
+						color: inherit;
+					}
+
+					/* On a small screen the same links wait behind the menu button. */
+					@media (width < 60rem) {
+						inset: 0 auto 0 0;
+						inline-size: min(18rem, 85vw);
+						block-size: 100dvh;
+						max-block-size: none;
+						margin: 0;
+						border: 0;
+						border-inline-end: 1px solid var(--x-line);
+						background-color: var(--x-bg);
+						color: var(--x-fg);
+
+						&:not(:popover-open) {
+							display: none;
+						}
+
+						&::backdrop {
+							background-color: var(--x-overlay);
+						}
+					}
+
+					& > .x-site-name {
+						display: flex;
+						align-items: center;
+						gap: var(--x-space-2);
+						min-block-size: 2.5rem;
+						padding-inline: var(--x-space-2);
+						color: var(--x-fg);
+						font-size: var(--x-text-lg);
+						font-weight: var(--x-weight-bold);
+						text-decoration: none;
+
+						& > .x-tile {
+							inline-size: 1.875rem;
+							block-size: 1.875rem;
+						}
+					}
+
+					& > nav,
+					& > .app-side-end {
+						display: grid;
+						gap: var(--x-space-0-5);
+					}
+				}
+
+				.app-side-end {
+					margin-block-start: auto;
+				}
+
+				.app-account {
+					display: flex;
+					align-items: center;
+					gap: var(--x-space-2);
+					min-block-size: 3rem;
+					padding-inline: var(--x-space-2);
+					border: 0;
+					border-radius: var(--x-radius-sm);
+					background: none;
+					color: inherit;
+					font: inherit;
+					cursor: pointer;
+
+					&:is(:hover, [aria-expanded="true"]) {
+						background-color: var(--x-hover);
+					}
+
+					&:focus-visible {
+						outline: var(--x-ring);
+					}
+
+					& > svg {
+						inline-size: 1em;
+						block-size: 1em;
+						margin-inline-start: auto;
+						color: var(--x-fg-faint);
+					}
+				}
+
+				.app-panel {
+					min-inline-size: 0;
+					background-color: var(--x-surface);
+
+					@media (width >= 60rem) {
+						margin: var(--x-space-2) var(--x-space-2) var(--x-space-2) 0;
+						border: 1px solid var(--x-line);
+						border-radius: var(--x-radius-lg);
+					}
+				}
+
+				.app-bar {
+					position: sticky;
+					inset-block-start: 0;
+					z-index: 10;
+					display: flex;
+					align-items: center;
+					gap: var(--x-space-2);
+					min-block-size: 3.5rem;
+					padding-inline: var(--x-space-6) var(--x-space-3);
+					border-block-end: 1px solid var(--x-line);
+					border-start-start-radius: inherit;
+					border-start-end-radius: inherit;
+					background-color: var(--x-surface);
+
+					@media (width >= 60rem) {
+						& > [popovertarget="side"] {
+							display: none;
+						}
+					}
+
+					@media (width < 60rem) {
+						padding-inline: var(--x-space-2);
+					}
+
+					& > nav {
+						min-inline-size: 0;
+					}
+
+					& ol {
+						display: flex;
+						margin: 0;
+						padding: 0;
+						list-style: none;
+						white-space: nowrap;
+					}
+
+					& li {
+						overflow: hidden;
+						text-overflow: ellipsis;
+						white-space: nowrap;
+						text-wrap: nowrap;
+					}
+
+					/* A phone keeps the way back, the title under the bar says the rest. */
+					@media (width < 40rem) {
+						& li + li {
+							display: none;
+						}
+					}
+
+					& li + li::before {
+						content: "/" / "";
+						margin-inline: var(--x-space-2);
+						color: var(--x-fg-faint);
+					}
+
+					& a {
+						color: var(--x-fg-muted);
+						text-decoration: none;
+
+						&:hover {
+							color: var(--x-fg);
+							text-decoration: underline;
+						}
+					}
+
+					& > [data-end] {
+						display: flex;
+						margin-inline-start: auto;
+					}
+				}
+
+				.dashboard {
+					/* The app's own hue, deep enough to stand out on the card. */
+					--now: color-mix(in oklab, var(--x-fill-solid) 65%, var(--x-accent));
+
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					gap: var(--x-space-6);
+					max-inline-size: 80rem;
+					margin-inline: auto;
+					padding: var(--x-space-10) clamp(var(--x-space-4), 2.5vw, var(--x-space-10)) var(--x-space-16);
+
+					& > header {
+						margin-block-end: var(--x-space-4);
+
+						& > h1 {
+							font-size: var(--x-text-display);
+							letter-spacing: -0.03em;
+						}
+
+						& > p {
+							margin-block-start: var(--x-space-2);
+							color: var(--x-fg-muted);
+							font-size: var(--x-text-lg);
+						}
+					}
+				}
+
+				.dashboard-head {
+					display: flex;
+					flex-wrap: wrap;
+					align-items: baseline;
+					justify-content: space-between;
+					gap: var(--x-space-1) var(--x-space-6);
+
+					& > h2 {
+						font-size: var(--x-text-lg);
+					}
+
+				}
+
+				.dashboard-key {
+					display: flex;
+					gap: var(--x-space-4);
+					margin: 0;
+					padding: 0;
+					color: var(--x-fg-muted);
+					font-size: var(--x-text-sm);
+					list-style: none;
+
+					& > li::before {
+						content: "";
+						display: inline-block;
+						inline-size: 0.625rem;
+						block-size: 0.625rem;
+						margin-inline-end: var(--x-space-1-5);
+						border-radius: 2px;
+						background-color: var(--x-line-strong);
+					}
+
+					& > [data-now]::before {
+						background-color: var(--now);
+					}
 				}
 
 				.dashboard-two {
 					display: grid;
 					grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
-					gap: var(--x-space-16);
+					gap: var(--x-space-6);
 				}
 
-				/* One bar a month, its exact figure under the pointer or the focus. */
+				/* A month: this year in front, last year behind it, the exact figures under the pointer or the focus. */
 				.bars {
 					display: grid;
 					grid-template-columns: repeat(12, minmax(0, 1fr));
-					gap: clamp(2px, 1vw, var(--x-space-4));
 					margin: 0;
 					padding: 0;
 					list-style: none;
 
 					& > li {
+						position: relative;
 						display: grid;
-						grid-template-rows: 13rem auto;
+						grid-template-rows: clamp(11rem, 20vw, 17rem) auto;
 						gap: var(--x-space-2);
 						justify-items: center;
+						padding: var(--x-space-2) 0;
+						border-radius: var(--x-radius-sm);
 						color: var(--x-fg-muted);
 						font-size: var(--x-text-sm);
 
-						&::before {
+						&::before,
+						&::after {
 							content: "";
+							grid-area: 1 / 1;
 							align-self: end;
-							inline-size: min(100%, 2.5rem);
+							inline-size: min(46%, 2.25rem);
+							border-radius: var(--x-radius-xs) var(--x-radius-xs) 0 0;
+						}
+
+						&::before {
+							block-size: calc(var(--old) / var(--max) * 100%);
+							background-color: var(--x-line-strong);
+							translate: 28% 0;
+						}
+
+						&::after {
 							block-size: calc(var(--km) / var(--max) * 100%);
-							border-radius: var(--x-radius-sm) var(--x-radius-sm) 0 0;
-							background-color: var(--x-series-1);
-							opacity: 0.75;
-							transition: opacity var(--x-duration-fast);
+							background-color: var(--now);
+							box-shadow: 0 0 0 2px var(--x-raised);
+							clip-path: inset(-2px -2px 0);
+							translate: -18% 0;
+						}
+
+						& > span {
+							grid-row: 2;
 						}
 
 						&:is(:hover, :focus-visible) {
+							background-color: var(--x-hover);
 							color: var(--x-fg);
-
-							&::before {
-								opacity: 1;
-							}
 						}
 					}
 				}
 
-				.ranks a {
-					display: flex;
-					align-items: center;
-					gap: var(--x-space-3);
+				.ranks {
+					display: grid;
+					margin: 0 calc(-1 * var(--x-space-2)) calc(-1 * var(--x-space-2));
+					padding: 0;
+					list-style: none;
 
-					& > strong {
-						flex: 1;
+					& a {
+						display: flex;
+						align-items: center;
+						gap: var(--x-space-3);
+						padding: var(--x-space-2);
+						border-radius: var(--x-radius-sm);
+						color: inherit;
+						text-decoration: none;
+
+						&:hover {
+							background-color: var(--x-hover);
+						}
+
+						& > strong {
+							flex: 1;
+							font-weight: var(--x-weight-medium);
+						}
+					}
+				}
+
+				/* One record a line, as tall as the hikes beside them. */
+				.records {
+					display: grid;
+					margin: 0;
+
+					& > div {
+						display: flex;
+						align-items: center;
+						justify-content: space-between;
+						gap: var(--x-space-4);
+						min-block-size: 3.5rem;
+
+						& + div {
+							border-block-start: 1px solid var(--x-line);
+						}
+					}
+
+					& dt {
+						color: var(--x-fg-muted);
+					}
+
+					& dd {
+						margin: 0;
 						font-weight: var(--x-weight-medium);
+						font-variant-numeric: tabular-nums;
 					}
 				}
 			}
@@ -105,14 +400,37 @@
 			<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
 			<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></symbol>
 			<symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+			<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+			<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1v19"/></symbol>
 			<symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+			<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+			<symbol id="i-updown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
 			<symbol id="flag-fr" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></symbol>
 			<symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></symbol>
 		</svg>
-		<header class="x-site-header">
-			<div class="x-container">
-				<a class="x-site-name" id="home" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
-				<div data-end>
+		<div class="app">
+			<aside class="app-side" id="side" popover aria-label="Menu">
+				<a class="x-site-name" href="./gallery.html"><span class="x-tile" aria-hidden="true"><svg aria-hidden="true"><use href="#i-hike"/></svg></span><span translate="no">Sentier</span></a>
+				<nav aria-label="Main">
+					<a class="x-navlink" href="./gallery.html"><svg aria-hidden="true"><use href="#i-hike"/></svg><span>Hikes</span></a>
+					<a class="x-navlink" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
+					<a class="x-navlink" href="./dashboard.html" aria-current="page"><svg aria-hidden="true"><use href="#i-gauge"/></svg><span>Your year</span></a>
+					<a class="x-navlink" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
+				</nav>
+				<div class="app-side-end">
+					<a class="x-navlink" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
+					<button class="app-account" type="button" popovertarget="account" aria-haspopup="menu"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span><span translate="no">Ana Ferreira</span><svg aria-hidden="true"><use href="#i-updown"/></svg></button>
+					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
+						<a class="x-menu-item" role="menuitem" href="./pricing.html"><svg aria-hidden="true"><use href="#i-flag"/></svg><span>Plans</span></a>
+						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
+					</div>
+				</div>
+			</aside>
+			<div class="app-panel">
+				<div class="app-bar" data-x-pinned>
+					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="side" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+					<nav aria-label="You are here"><ol><li aria-current="page">Your year</li></ol></nav>
+					<div data-end>
 					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="ui-lang" id="ui-lang-button" aria-label="Language" data-tip="Language" data-tip-sub="English"><svg aria-hidden="true"><use href="#i-languages"/></svg></button>
 					<div class="x-menu" id="ui-lang" popover>
 						<button class="x-menu-item" type="button" data-lang="en" lang="en"><svg class="x-flag" aria-hidden="true"><use href="#flag-gb"/></svg>English</button>
@@ -124,30 +442,36 @@
 						<svg data-v="light" aria-hidden="true"><use href="#i-sun"/></svg>
 						<svg data-v="dark" aria-hidden="true"><use href="#i-moon"/></svg>
 					</button>
-					<button class="x-button" data-variant="ghost" data-icon type="button" popovertarget="account" aria-haspopup="menu" aria-label="Account"><span class="x-avatar" data-size="sm"><img src="./pictures/fox.webp" alt=""></span></button>
-					<div class="x-menu" id="account" popover role="menu" aria-label="Account">
-						<a class="x-menu-item" role="menuitem" href="./table.html"><svg aria-hidden="true"><use href="#i-rows"/></svg><span>Outings</span></a>
-						<a class="x-menu-item" role="menuitem" href="./members.html"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Members</span></a>
-						<a class="x-menu-item" role="menuitem" href="./settings.html"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
-						<hr class="x-menu-separator">
-						<a class="x-menu-item" role="menuitem" href="./sign-in.html"><svg aria-hidden="true"><use href="#i-out"/></svg><span>Sign out</span></a>
 					</div>
 				</div>
+				<main class="dashboard" id="main">
+					<header>
+						<h1>You walked 367 km this year</h1>
+						<p>41 km more than last year, over 38 outings.</p>
+					</header>
+					<div class="x-callout" data-tone="warning" role="status"><svg aria-hidden="true"><use href="#i-alert"/></svg><p><strong translate="no">Cratère d’Orn</strong> <span>is closed until 15 March: falling rocks.</span></p></div>
+					<section class="x-card" aria-labelledby="months">
+						<header class="dashboard-head"><h2 id="months">Kilometres each month</h2><ul class="dashboard-key" aria-label="Years"><li data-now translate="no">2026</li><li translate="no">2025</li></ul></header>
+						<ol class="bars" style="--max: 47"><li data-km="14" data-old="9" data-of="1" style="--km: 14; --old: 9" tabindex="0"><span></span></li><li data-km="22" data-old="12" data-of="2" style="--km: 22; --old: 12" tabindex="0"><span></span></li><li data-km="19" data-old="25" data-of="3" style="--km: 19; --old: 25" tabindex="0"><span></span></li><li data-km="31" data-old="27" data-of="4" style="--km: 31; --old: 27" tabindex="0"><span></span></li><li data-km="38" data-old="30" data-of="5" style="--km: 38; --old: 30" tabindex="0"><span></span></li><li data-km="42" data-old="36" data-of="6" style="--km: 42; --old: 36" tabindex="0"><span></span></li><li data-km="29" data-old="38" data-of="7" style="--km: 29; --old: 38" tabindex="0"><span></span></li><li data-km="35" data-old="41" data-of="8" style="--km: 35; --old: 41" tabindex="0"><span></span></li><li data-km="40" data-old="33" data-of="9" style="--km: 40; --old: 33" tabindex="0"><span></span></li><li data-km="33" data-old="28" data-of="10" style="--km: 33; --old: 28" tabindex="0"><span></span></li><li data-km="17" data-old="21" data-of="11" style="--km: 17; --old: 21" tabindex="0"><span></span></li><li data-km="47" data-old="26" data-of="12" style="--km: 47; --old: 26" tabindex="0"><span></span></li></ol>
+					</section>
+					<div class="dashboard-two">
+						<section class="x-card" aria-labelledby="most">
+							<header class="dashboard-head"><h2 id="most">Walked most often</h2><a href="./gallery.html">See all</a></header>
+							<ul class="ranks">
+									<li><a href="./detail.html"><span class="x-avatar" data-shape="tile"><img src="./pictures/peaks.webp" alt=""></span><strong translate="no">Col du Loup</strong><span class="x-muted x-tabular" data-times="9">9 times</span></a></li>
+									<li><a href="./detail.html"><span class="x-avatar" data-shape="tile"><img src="./pictures/forest.webp" alt=""></span><strong translate="no">Forêt de Brume</strong><span class="x-muted x-tabular" data-times="7">7 times</span></a></li>
+									<li><a href="./detail.html"><span class="x-avatar" data-shape="tile"><img src="./pictures/city.webp" alt=""></span><strong translate="no">Remparts de Vale</strong><span class="x-muted x-tabular" data-times="6">6 times</span></a></li>
+									<li><a href="./detail.html"><span class="x-avatar" data-shape="tile"><img src="./pictures/sea.webp" alt=""></span><strong translate="no">Baie des Phoques</strong><span class="x-muted x-tabular" data-times="4">4 times</span></a></li>
+							</ul>
+						</section>
+						<section class="x-card" aria-labelledby="records">
+							<header class="dashboard-head"><h2 id="records">Records of the year</h2></header>
+							<dl class="records"><div><dt>Longest hike</dt><dd>17 km</dd></div><div><dt>Highest climb</dt><dd>960 m</dd></div><div><dt>Longest day</dt><dd>6 h 10</dd></div><div><dt>Most in a week</dt><dd>4 outings</dd></div></dl>
+						</section>
+					</div>
+				</main>
 			</div>
-		</header>
-		<main class="x-container dashboard" id="main">
-			<header class="x-stack" data-gap="4">
-				<h1>Your year</h1>
-				<p class="dashboard-sum">You walked <strong>367 km</strong> over 38 outings, 41 km more than last year.</p>
-			</header>
-			<div class="x-callout" data-tone="warning" role="status"><svg aria-hidden="true"><use href="#i-alert"/></svg><p><strong translate="no">Cratère d’Orn</strong> <span>is closed until 15 March: falling rocks.</span></p></div>
-			<section class="x-stack" aria-labelledby="months"><h2 id="months">Kilometres each month</h2><ol class="bars" style="--max: 47"><li data-km="14" data-of="1" style="--km: 14" tabindex="0"><span></span></li><li data-km="22" data-of="2" style="--km: 22" tabindex="0"><span></span></li><li data-km="19" data-of="3" style="--km: 19" tabindex="0"><span></span></li><li data-km="31" data-of="4" style="--km: 31" tabindex="0"><span></span></li><li data-km="38" data-of="5" style="--km: 38" tabindex="0"><span></span></li><li data-km="42" data-of="6" style="--km: 42" tabindex="0"><span></span></li><li data-km="29" data-of="7" style="--km: 29" tabindex="0"><span></span></li><li data-km="35" data-of="8" style="--km: 35" tabindex="0"><span></span></li><li data-km="40" data-of="9" style="--km: 40" tabindex="0"><span></span></li><li data-km="33" data-of="10" style="--km: 33" tabindex="0"><span></span></li><li data-km="17" data-of="11" style="--km: 17" tabindex="0"><span></span></li><li data-km="47" data-of="12" style="--km: 47" tabindex="0"><span></span></li></ol></section>
-			<div class="dashboard-two">
-				<section class="x-stack" data-gap="3" aria-labelledby="most"><h2 id="most">Walked most often</h2><ul class="x-list ranks"><li style="--share: 100%"><a href="./detail.html"><span class="x-avatar" data-shape="tile"><img src="./pictures/peaks.webp" alt=""></span><strong translate="no">Col du Loup</strong><span class="x-muted x-tabular" data-times="9">9 times</span></a></li><li style="--share: 78%"><a href="./detail.html"><span class="x-avatar" data-shape="tile"><img src="./pictures/forest.webp" alt=""></span><strong translate="no">Forêt de Brume</strong><span class="x-muted x-tabular" data-times="7">7 times</span></a></li><li style="--share: 67%"><a href="./detail.html"><span class="x-avatar" data-shape="tile"><img src="./pictures/city.webp" alt=""></span><strong translate="no">Remparts de Vale</strong><span class="x-muted x-tabular" data-times="6">6 times</span></a></li><li style="--share: 44%"><a href="./detail.html"><span class="x-avatar" data-shape="tile"><img src="./pictures/sea.webp" alt=""></span><strong translate="no">Baie des Phoques</strong><span class="x-muted x-tabular" data-times="4">4 times</span></a></li></ul></section>
-				<section class="x-stack" data-gap="3" aria-labelledby="records"><h2 id="records">Records of the year</h2>
-					<dl class="x-dl" data-layout="row"><div><dt>Longest</dt><dd>17 km, in December</dd></div><div><dt>Highest climb</dt><dd>960 m, in October</dd></div><div><dt>Longest day</dt><dd>6 hours 10</dd></div><div><dt>Most in a week</dt><dd>4 outings</dd></div></dl></section>
-			</div>
-		</main>
+		</div>
 		<script type="module" src="./pages.js"></script>
 		<script type="module">
 			import { currentLang, onLang, t } from './i18n.js';
@@ -157,9 +481,11 @@
 				const short = new Intl.DateTimeFormat(currentLang(), { month: 'narrow' });
 				for (const bar of document.querySelectorAll('.bars > li')) {
 					const month = new Date(2026, bar.dataset.of - 1);
-					const text = `${long.format(month)}, ${bar.dataset.km} km`;
-					bar.dataset.tip = text;
-					bar.setAttribute('aria-label', text);
+					const now = `${long.format(month)}, ${bar.dataset.km} km`;
+					const then = t('{km} km last year', { km: bar.dataset.old });
+					bar.dataset.tip = now;
+					bar.dataset.tipSub = then;
+					bar.setAttribute('aria-label', `${now}, ${then}`);
 					bar.firstElementChild.textContent = short.format(month);
 				}
 				for (const times of document.querySelectorAll('[data-times]')) times.textContent = t('{count} times', { count: times.dataset.times });

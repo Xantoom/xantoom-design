@@ -6,8 +6,8 @@
 		<meta name="color-scheme" content="light dark">
 		<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
 		<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)">
-		<title>A journal for the hikes you walk · Sentier</title>
-		<meta name="description" content="The front page of a product: what it is in one sentence, the product itself, one action.">
+		<title>A journal for your hikes · Sentier</title>
+		<meta name="description" content="The front page of a product: what it is in one sentence, the product itself at work, the doubts one has before starting.">
 		<link rel="icon" href="favicon.svg?v=a4c4d5c2" type="image/svg+xml">
 		<script src="../dist/theme-head.js"></script>
 		<!-- Of the demo alone: the app's theme chosen on its home, and the French fetched with the page. -->
@@ -15,8 +15,8 @@
 		<link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/wght.css">
 		<link rel="stylesheet" href="../dist/xantoom.css">
 		<link rel="stylesheet" href="../dist/components/site.css">
-		<link rel="stylesheet" href="../dist/components/library.css">
 		<link rel="stylesheet" href="../dist/themes/all.css">
+		<link rel="stylesheet" href="./hike.css">
 		<style>
 			@layer x, demo;
 
@@ -24,63 +24,195 @@
 				.home {
 					display: grid;
 					grid-template-columns: minmax(0, 1fr);
-					gap: clamp(var(--x-space-16), 9vw, 8rem);
-					padding-block: clamp(var(--x-space-10), 6vw, 6rem) var(--x-space-16);
+					gap: var(--x-space-16);
+					padding-block-end: clamp(var(--x-space-16), 9vw, 8rem);
 				}
 
+				/* What it is, then the thing itself right under it. */
 				.home-head {
-					display: grid;
-					gap: var(--x-space-6);
+					position: relative;
+					isolation: isolate;
+					padding-block: clamp(var(--x-space-10), 7vw, 6.5rem) 0;
+					text-align: center;
 
-					& > h1 {
-						max-inline-size: 20ch;
-						font-size: var(--x-text-display);
-						line-height: var(--x-leading-tight);
+					& > .x-container {
+						display: grid;
+						justify-items: center;
+						gap: var(--x-space-6);
 					}
 
-					& > p {
-						max-inline-size: 48ch;
+					& h1 {
+						max-inline-size: 14ch;
+						font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.25rem);
+						letter-spacing: -0.045em;
+						line-height: 1.02;
+						text-wrap: balance;
+					}
+
+					& p {
+						max-inline-size: 44ch;
 						color: var(--x-fg-muted);
-						font-size: var(--x-text-lg);
+						font-size: clamp(var(--x-text-lg), 1rem + 0.4vw, var(--x-text-xl));
+						text-wrap: balance;
+					}
+
+					& .x-cluster {
+						justify-content: center;
 					}
 				}
 
-				/* The picture belongs to the sentence above it. */
-				.home-picture {
-					margin-block-start: calc(var(--x-space-10) - clamp(var(--x-space-16), 9vw, 8rem));
-
-					& > img {
-						display: block;
-						inline-size: 100%;
-						block-size: clamp(14rem, 38vw, 32rem);
-						border-radius: var(--x-radius-lg);
-						object-fit: cover;
-						object-position: 50% 80%;
-					}
+				/* The relief of the map runs behind the title and fades before the words. */
+				.home-relief {
+					position: absolute;
+					inset: 0 0 -22rem;
+					z-index: -1;
+					inline-size: 100%;
+					block-size: calc(100% + 22rem);
+					color: var(--x-fg-faint);
+					opacity: 0.4;
+					mask-image: radial-gradient(ellipse 60% 62% at 50% 42%, transparent 45%, #000 100%), linear-gradient(#000 55%, transparent);
+					mask-composite: intersect;
 				}
 
-				/* The words, then what they speak of beside them. */
-				.home-part {
+				.home-product {
+					position: relative;
+				}
+
+				.home-window {
 					display: grid;
-					gap: var(--x-space-10) var(--x-space-16);
-					align-items: center;
+					overflow: clip;
+					border: 1px solid var(--x-line-strong);
+					border-radius: var(--x-radius-lg);
+					background-color: var(--x-raised);
+					box-shadow: var(--x-shadow-lg);
 
 					@media (width >= 60rem) {
-						grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+						grid-template-columns: 17.5rem minmax(0, 1fr);
 					}
 
-					& h2 {
-						font-size: var(--x-text-3xl);
-						line-height: var(--x-leading-tight);
+					& > aside {
+						padding: var(--x-space-4) var(--x-space-3);
+						border-inline-end: 1px solid var(--x-line);
+						background-color: var(--x-surface);
+
+						@media (width < 60rem) {
+							display: none;
+						}
+
+						& > h2 {
+							padding: var(--x-space-2) var(--x-space-2) var(--x-space-3);
+							font-size: var(--x-text-md);
+						}
+
+						& > ul {
+							display: grid;
+							gap: var(--x-space-1);
+							margin: 0;
+							padding: 0;
+							list-style: none;
+						}
+					}
+
+					& button[data-open] {
+						display: flex;
+						align-items: center;
+						gap: var(--x-space-3);
+						inline-size: 100%;
+						padding: var(--x-space-2);
+						border: 0;
+						border-radius: var(--x-radius-sm);
+						background: none;
+						color: inherit;
+						font: inherit;
+						text-align: start;
+						cursor: pointer;
+
+						&:hover {
+							background-color: var(--x-hover);
+						}
+
+						&[aria-pressed="true"] {
+							background-color: var(--x-chosen);
+						}
+
+						&:focus-visible {
+							outline: var(--x-ring);
+						}
+
+						& > span:last-child {
+							display: grid;
+							line-height: 1.35;
+
+							& > strong {
+								font-weight: var(--x-weight-medium);
+							}
+
+							& > span {
+								color: var(--x-fg-muted);
+								font-size: var(--x-text-sm);
+							}
+						}
 					}
 				}
 
-				/* Always the three side by side, or one under the other: never one left alone. */
-				.home-cards {
-					grid-template-columns: minmax(0, 1fr);
+				.home-open {
+					display: grid;
+					grid-template-rows: auto minmax(0, 1fr);
+					min-inline-size: 0;
 
-					@media (width >= 40rem) {
-						grid-template-columns: repeat(3, minmax(0, 1fr));
+					& > header {
+						display: flex;
+						flex-wrap: wrap;
+						align-items: baseline;
+						justify-content: space-between;
+						gap: var(--x-space-1) var(--x-space-6);
+						padding: var(--x-space-4) var(--x-space-6);
+						border-block-end: 1px solid var(--x-line);
+
+						& > h2 {
+							font-size: var(--x-text-xl);
+						}
+
+						& > dl {
+							display: flex;
+							gap: var(--x-space-6);
+							margin: 0;
+
+							& > div {
+								display: flex;
+								gap: var(--x-space-2);
+							}
+
+							& dt {
+								color: var(--x-fg-muted);
+							}
+
+							& dd {
+								margin: 0;
+								font-weight: var(--x-weight-medium);
+								font-variant-numeric: tabular-nums;
+							}
+						}
+					}
+
+					& .hike-map {
+						min-block-size: clamp(17rem, 34vw, 27rem);
+					}
+				}
+
+				.home-asked {
+					padding-block-start: clamp(0px, 4vw, var(--x-space-16));
+
+					& > h2 {
+						margin-block-end: var(--x-space-6);
+						font-size: clamp(var(--x-text-3xl), 1.4rem + 1.4vw, 2.75rem);
+						letter-spacing: -0.03em;
+						text-align: center;
+					}
+
+					& > div {
+						max-inline-size: 42rem;
+						margin-inline: auto;
 					}
 				}
 			}
@@ -129,33 +261,61 @@
 			</div>
 		</header>
 		<main class="home" id="main">
-			<section class="x-container home-head">
-				<h1>Every hike you walk, in one place</h1>
-				<p>Keep the route, the photos and the notes of each outing. Find the right one again when the weather is good.</p>
-				<div class="x-cluster"><a class="x-button" data-variant="primary" data-size="lg" href="./first-use.html">Start a journal</a><a class="x-button" data-size="lg" href="./gallery.html">See an example</a></div>
-			</section>
-			<div class="x-container home-picture"><img src="./pictures/peaks-large.webp" alt="Snowy peaks above a line of fir trees"></div>
-			<section class="x-container home-part" aria-labelledby="keep">
-				<div class="x-stack">
-					<h2 id="keep">Add a hike once, walk it for years</h2>
-					<p class="x-muted">Drop the file of your watch or type a name. Sentier fills in the distance, the climb and the time, and adds up every outing.</p>
+			<section class="home-head">
+				<svg class="home-relief" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="./pictures/relief.svg#minor"/><use href="./pictures/relief.svg#major"/></svg>
+				<div class="x-container">
+					<h1>The journal of your hikes</h1>
+					<p>Drop the file of your watch: the route, the climb and your photos find their place on the map.</p>
+					<div class="x-cluster"><a class="x-button" data-variant="primary" data-size="lg" href="./first-use.html">Start a journal</a><a class="x-button" data-size="lg" href="./pricing.html">See the plans</a></div>
 				</div>
-				<ul class="x-gallery home-cards">
-					<li class="x-picture-card"><div class="x-picture"><img src="./pictures/sea.webp" alt="" loading="lazy" decoding="async"><span class="x-mark" data-corner="end">8 km</span></div><div class="x-picture-words"><h3><a href="./detail.html" translate="no">Baie des Phoques</a></h3><p>Walked 9 days ago</p></div></li>
-					<li class="x-picture-card"><div class="x-picture"><img src="./pictures/dusk.webp" alt="" loading="lazy" decoding="async"><span class="x-mark" data-corner="end">17 km</span></div><div class="x-picture-words"><h3><a href="./detail.html" translate="no">Crêtes au couchant</a></h3><p>Walked yesterday</p></div></li>
-					<li class="x-picture-card"><div class="x-picture"><img src="./pictures/forest.webp" alt="" loading="lazy" decoding="async"><span class="x-mark" data-corner="end">12 km</span></div><div class="x-picture-words"><h3><a href="./detail.html" translate="no">Forêt de Brume</a></h3><p>Walked 4 days ago</p></div></li>
-				</ul>
 			</section>
-			<section class="x-container home-part" aria-labelledby="yours">
-				<div class="x-stack">
-					<h2 id="yours">Yours, and only yours</h2>
-					<p class="x-muted">Nobody sees a hike until you share it.</p>
+			<section class="x-container home-product" aria-label="A journal">
+				<div class="home-window">
+					<aside aria-label="Hikes">
+						<h2>Hikes</h2>
+						<ul>
+							<li><button type="button" data-open="ridge" aria-pressed="true"><span class="x-avatar" data-shape="tile"><img src="./pictures/dusk.webp" alt=""></span><span><strong translate="no">Crêtes au couchant</strong><span>Walked yesterday</span></span></button></li>
+							<li><button type="button" data-open="forest" aria-pressed="false"><span class="x-avatar" data-shape="tile"><img src="./pictures/forest.webp" alt=""></span><span><strong translate="no">Forêt de Brume</strong><span>Walked 4 days ago</span></span></button></li>
+							<li><button type="button" data-open="bay" aria-pressed="false"><span class="x-avatar" data-shape="tile"><img src="./pictures/sea.webp" alt=""></span><span><strong translate="no">Baie des Phoques</strong><span>Walked 9 days ago</span></span></button></li>
+						</ul>
+					</aside>
+					<div class="home-open">
+						<header><h2 translate="no" id="name">Crêtes au couchant</h2><dl><div><dt>Distance</dt><dd id="km">17 km</dd></div><div><dt>Climb</dt><dd id="climb">820 m</dd></div></dl></header>
+						<figure class="hike" data-route="ridge">
+						<div class="hike-map">
+							<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+								<use class="hike-woods" href="./pictures/relief.svg#woods"/>
+								<image class="hike-shade" href="./pictures/relief-shade.webp" width="1200" height="800" preserveAspectRatio="none"/>
+								<use class="hike-water" href="./pictures/relief.svg#water"/>
+								<use class="hike-minor" href="./pictures/relief.svg#minor"/>
+								<use class="hike-major" href="./pictures/relief.svg#major"/>
+								<path class="hike-casing"/><path class="hike-route"/><path class="hike-walked"/>
+							</svg>
+							<span class="hike-here"></span>
+							<a class="hike-pin" data-on="ridge" data-km="4.4" href="./detail.html" aria-label="The pass at eight"><img src="./pictures/peaks.webp" alt=""></a>
+							<a class="hike-pin" data-on="ridge" data-km="8.3" href="./detail.html" aria-label="The lake from above"><img src="./pictures/sea.webp" alt=""></a>
+							<a class="hike-pin" data-on="ridge" data-km="14.2" href="./detail.html" aria-label="Below the clouds"><img src="./pictures/forest.webp" alt=""></a>
+							<a class="hike-pin" data-on="forest" data-km="4.6" href="./detail.html" aria-label="Waiting for the night"><img src="./pictures/moon.webp" alt=""></a>
+							<a class="hike-pin" data-on="bay" data-km="3" href="./detail.html" aria-label="The surprise of the evening"><img src="./pictures/aurora.webp" alt=""></a>
+							<a class="hike-pin" data-on="bay" data-km="7.6" href="./detail.html" aria-label="The lake from above"><img src="./pictures/sea.webp" alt=""></a>
+						</div>
+						<div class="hike-profile">
+							<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="hike-ground"/><path class="hike-edge"/></svg>
+							<input type="range" min="0" value="0" aria-label="Place on the route">
+							<output><strong></strong><span></span></output>
+						</div>
+					</figure>
+					</div>
 				</div>
-				<dl class="x-list">
-					<div><dt>Private</dt><dd>Every hike, until you say otherwise</dd></div>
-					<div><dt>Offline</dt><dd>Maps and routes stay on your phone</dd></div>
-					<div><dt>Export</dt><dd>GPX and photos, at any time</dd></div>
-				</dl>
+			</section>
+			<section class="x-container home-asked" aria-labelledby="asked">
+				<h2 id="asked">Before you start</h2>
+				<div>
+					<details class="x-accordion" name="asked"><summary>Does it work with my watch?</summary><div><p>If it exports GPX or FIT, yes. Nearly all of them do, and so do the hiking apps of a phone.</p></div></details>
+					<details class="x-accordion" name="asked"><summary>Who sees my hikes?</summary><div><p>You alone, until you share one. A shared hike never shows where it starts.</p></div></details>
+					<details class="x-accordion" name="asked"><summary>And without a network?</summary><div><p>Your last ten hikes and their maps stay on the phone.</p></div></details>
+					<details class="x-accordion" name="asked"><summary>Can I leave with everything?</summary><div><p>Yes, at any time: the routes in GPX, your photos as you added them, your notes as text.</p></div></details>
+				</div>
 			</section>
 		</main>
 		<footer class="x-site-footer">
@@ -167,5 +327,29 @@
 			</div>
 		</footer>
 		<script type="module" src="./pages.js"></script>
+		<script type="module">
+			import { hikeMap } from './hike.js';
+			import { currentLang, onLang } from './i18n.js';
+			import { routes } from './routes.js';
+
+			const figure = document.querySelector('.hike');
+			const map = hikeMap(figure);
+			const buttons = document.querySelectorAll('[data-open]');
+			function facts() {
+				const { name, km, climb } = routes[figure.dataset.route];
+				const number = (value) => new Intl.NumberFormat(currentLang(), { maximumFractionDigits: 0 }).format(value);
+				document.getElementById('name').textContent = name;
+				document.getElementById('km').textContent = `${number(km)} km`;
+				document.getElementById('climb').textContent = `${number(climb)} m`;
+			}
+			for (const button of buttons)
+				button.addEventListener('click', () => {
+					map.open(button.dataset.open);
+					for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+					facts();
+				});
+			onLang(facts);
+			facts();
+		</script>
 	</body>
 </html>

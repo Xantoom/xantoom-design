@@ -1,0 +1,214 @@
+/* The map of a hike and its profile (hike.js). The relief is one drawing, coloured by the theme. */
+@layer x, demo;
+
+@layer demo {
+	.hike {
+		display: grid;
+		grid-template-rows: minmax(0, 1fr) auto;
+		min-inline-size: 0;
+		margin: 0;
+	}
+
+	/* A map reads the same way in every language. */
+	.hike-map {
+		position: relative;
+		container-type: inline-size;
+		min-block-size: 18rem;
+		overflow: clip;
+		background-color: var(--x-raised);
+		direction: ltr;
+
+		& > svg {
+			position: absolute;
+			inset: 0;
+			inline-size: 100%;
+			block-size: 100%;
+			color: var(--x-fg-faint);
+		}
+	}
+
+	.hike-woods {
+		fill: var(--x-success);
+		opacity: 0.16;
+	}
+
+	.hike-water {
+		fill: var(--x-info);
+		opacity: 0.28;
+	}
+
+	.hike-minor {
+		opacity: 0.32;
+	}
+
+	.hike-major {
+		opacity: 0.55;
+	}
+
+	.hike-shade {
+		opacity: 0.45;
+	}
+
+	.hike-casing,
+	.hike-route,
+	.hike-walked,
+	.hike-edge {
+		fill: none;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		vector-effect: non-scaling-stroke;
+	}
+
+	/* The whole route is drawn; the part up to the point one looks at is in full colour. */
+	.hike-casing {
+		stroke: var(--x-raised);
+		stroke-width: 8;
+	}
+
+	.hike-route {
+		stroke: color-mix(in oklab, var(--x-fill-solid) 45%, var(--x-raised));
+		stroke-width: 4;
+	}
+
+	.hike-walked {
+		stroke: var(--x-fill-solid);
+		stroke-width: 4;
+	}
+
+	.hike-here {
+		position: absolute;
+		inline-size: 1.125rem;
+		block-size: 1.125rem;
+		border: 3px solid var(--x-raised);
+		border-radius: 50%;
+		background-color: var(--x-fill-solid);
+		box-shadow: var(--x-shadow-md);
+		translate: -50% -50%;
+	}
+
+	/* A photo stands where it was taken. */
+	.hike-pin {
+		position: absolute;
+		display: block;
+		inline-size: 3.25rem;
+		block-size: 3.25rem;
+		border: 3px solid var(--x-raised);
+		border-radius: var(--x-radius-sm);
+		background-color: var(--x-raised);
+		box-shadow: var(--x-shadow-md);
+		translate: -50% calc(-100% - 0.625rem);
+
+		&[hidden] {
+			display: none;
+		}
+
+		/* A small map keeps its route in sight. */
+		@container (width < 30rem) {
+			inline-size: 2.5rem;
+			block-size: 2.5rem;
+			border-width: 2px;
+		}
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: auto auto -0.5rem 50%;
+			inline-size: 0.625rem;
+			block-size: 0.625rem;
+			background-color: var(--x-raised);
+			translate: -50% -0.125rem;
+			rotate: 45deg;
+			z-index: -1;
+		}
+
+		& > img {
+			display: block;
+			inline-size: 100%;
+			block-size: 100%;
+			border-radius: calc(var(--x-radius-sm) - 3px);
+			object-fit: cover;
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			transition: scale var(--x-duration-fast) var(--x-ease-out);
+			transform-origin: 50% calc(100% + 0.625rem);
+		}
+
+		&:is(:hover, :focus-visible, [data-on-it]) {
+			z-index: 1;
+			scale: 1.15;
+		}
+	}
+
+	.hike-profile {
+		position: relative;
+		block-size: 9rem;
+		padding-block-start: 3.25rem;
+		border-block-start: 1px solid var(--x-line);
+		background-color: var(--x-raised);
+		direction: ltr;
+
+		& > svg {
+			display: block;
+			inline-size: 100%;
+			block-size: 100%;
+			overflow: visible;
+		}
+
+		/* The field one drags is the whole profile. */
+		& > input {
+			position: absolute;
+			inset: 0;
+			inline-size: 100%;
+			block-size: 100%;
+			margin: 0;
+			opacity: 0;
+			cursor: ew-resize;
+			touch-action: pan-y;
+		}
+
+		&:has(> input:focus-visible) {
+			outline: var(--x-ring);
+			outline-offset: -2px;
+		}
+
+		/* The place one looks at: a hairline from its height down to the ground, its figures over it. */
+		&::before {
+			content: "";
+			position: absolute;
+			inset-block: calc(3.25rem + (1 - var(--high, 1)) * (100% - 3.25rem)) 0;
+			inset-inline-start: calc(var(--at, 0) * 100%);
+			border-inline-start: 1px solid var(--x-fg-muted);
+			pointer-events: none;
+		}
+
+		& > output {
+			position: absolute;
+			inset-block-start: var(--x-space-2);
+			inset-inline-start: clamp(3rem, calc(var(--at, 0) * 100%), calc(100% - 3rem));
+			display: grid;
+			justify-items: center;
+			color: var(--x-fg-muted);
+			font-size: var(--x-text-sm);
+			font-variant-numeric: tabular-nums;
+			line-height: 1.25;
+			white-space: nowrap;
+			translate: -50% 0;
+			pointer-events: none;
+
+			& > strong {
+				color: var(--x-fg);
+				font-weight: var(--x-weight-bold);
+			}
+		}
+	}
+
+	.hike-ground {
+		fill: color-mix(in oklab, var(--x-fill-solid) 16%, transparent);
+	}
+
+	.hike-edge {
+		stroke: var(--x-fill-solid);
+		stroke-width: 2;
+	}
+}

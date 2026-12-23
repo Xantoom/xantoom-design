@@ -35,7 +35,6 @@ for (const item of menu?.querySelectorAll('[data-lang]') ?? [])
 addEventListener('storage', (event) => {
 	if (event.key === 'xantoom-demo-lang') void show(initialLang());
 	if (event.key === 'xantoom-demo-app') document.documentElement.dataset.xTheme = event.newValue ?? 'xantoom';
-	if (event.key === 'xantoom-demo-app') document.documentElement.dataset.xTheme = event.newValue ?? 'xantoom';
 });
 if (window.top !== window) document.documentElement.style.scrollbarWidth = 'none';
 await show(initialLang());
