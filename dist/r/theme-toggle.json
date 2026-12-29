@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle",
+  "type": "registry:component",
+  "title": "Theme Toggle",
+  "description": "Three-state system/light/dark colour scheme toggle backed by xantoom-design/theme.js.",
+  "dependencies": [
+    "xantoom-design",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/theme-toggle.tsx",
+      "type": "registry:component",
+      "content": "import { Monitor, Moon, Sun } from 'lucide-react';\nimport { useEffect, useState } from 'react';\nimport { cycleTheme, storedTheme, subscribeTheme, type ThemeChoice } from 'xantoom-design/theme.js';\n\nexport interface ThemeToggleProps {\n\tlabels: Record<ThemeChoice, string>;\n\tclassName?: string;\n}\n\nconst ICONS = {\n\tsystem: Monitor,\n\tlight: Sun,\n\tdark: Moon,\n} as const;\n\n/** Three-state theme button (system -> light -> dark) synced across tabs via xantoom-design/theme.js. */\nexport function ThemeToggle({ labels, className }: ThemeToggleProps) {\n\tconst [choice, setChoice] = useState<ThemeChoice>(() => storedTheme());\n\n\tuseEffect(() => subscribeTheme(setChoice), []);\n\n\tconst Icon = ICONS[choice];\n\tconst label = labels[choice];\n\n\treturn (\n\t\t<button\n\t\t\ttype=\"button\"\n\t\t\taria-label={label}\n\t\t\ttitle={label}\n\t\t\tonClick={() => {\n\t\t\t\tsetChoice(cycleTheme());\n\t\t\t}}\n\t\t\tclassName={\n\t\t\t\tclassName ??\n\t\t\t\t'inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'\n\t\t\t}\n\t\t>\n\t\t\t<Icon className=\"size-4\" aria-hidden=\"true\" />\n\t\t</button>\n\t);\n}\n"
+    }
+  ]
+}

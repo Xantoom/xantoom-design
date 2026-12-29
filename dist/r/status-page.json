@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-page",
+  "type": "registry:component",
+  "title": "Status & Error Page",
+  "description": "Minimal 404, offline, and error fallback views with calm typography.",
+  "files": [
+    {
+      "path": "registry/status-page.tsx",
+      "type": "registry:component",
+      "content": "import type { ReactNode } from 'react';\n\nexport interface StatusPageProps {\n\tcode?: string;\n\ttitle: string;\n\tdescription?: string;\n\tchildren?: ReactNode;\n}\n\n/** Calm centered status view (404, offline, access denied). */\nexport function StatusPage({ code, title, description, children }: StatusPageProps) {\n\treturn (\n\t\t<div className=\"flex min-h-[60vh] flex-col items-center justify-center gap-3 px-6 py-16 text-center\">\n\t\t\t{code ? <p className=\"font-mono text-sm font-medium text-muted-foreground\">{code}</p> : null}\n\t\t\t<h1 className=\"text-2xl font-semibold tracking-tight text-foreground\">{title}</h1>\n\t\t\t{description ? <p className=\"max-w-md text-sm text-muted-foreground\">{description}</p> : null}\n\t\t\t{children ? <div className=\"mt-3 flex flex-wrap items-center justify-center gap-2\">{children}</div> : null}\n\t\t</div>\n\t);\n}\n\nexport interface ErrorPageProps {\n\ttitle: string;\n\tdescription: string;\n\tretryLabel: string;\n\tonRetry: () => void;\n}\n\n/** Error boundary fallback view with a single retry action. */\nexport function ErrorPage({ title, description, retryLabel, onRetry }: ErrorPageProps) {\n\treturn (\n\t\t<StatusPage title={title} description={description}>\n\t\t\t<button\n\t\t\t\ttype=\"button\"\n\t\t\t\tonClick={onRetry}\n\t\t\t\tclassName=\"inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n\t\t\t>\n\t\t\t\t{retryLabel}\n\t\t\t</button>\n\t\t</StatusPage>\n\t);\n}\n"
+    }
+  ]
+}

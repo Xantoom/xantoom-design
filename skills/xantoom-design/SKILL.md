@@ -1,92 +1,62 @@
 ---
 name: xantoom-design
-description: The Xantoom design system and art direction, shared by every Xantoom app and site (Vixion, Vixely, Vexode, xantoom.dev and later ones). Use it for any UI work in such a project (pages, components, styles, themes, motion, icons, logos, interface wording, accessibility, responsive layout, translations), when a new app or site needs its own variant, and when asked to update, audit or align a project with the latest design system.
+description: The Xantoom design system and art direction, shared by every Xantoom app and site (Vixion, Vixely, Vexode, xantoom-admin, xantoom.dev). Use for any UI work: shadcn/ui (Base UI + Tailwind v4) setup, per-app themes, tokens, logos, accessibility, responsive layout, and i18n.
 license: MIT
 metadata:
   author: Xantoom
-  version: 0.34.0
+  version: 1.0.0
 ---
 
-# Xantoom design system
+# Xantoom Design System
 
-Every Xantoom interface shares one signature and is its own app. The package `xantoom-design`
-(github.com/Xantoom/xantoom-design) is CSS over native HTML, an optional script, React components and a Tailwind bridge.
-Its pages, live: <https://xantoom-design.xantoom.workers.dev>.
+One family signature, one distinct identity per app.
 
-## Building or changing a page
+- **React apps** (`Vexode`, `Vixely`, `Vixion`, `xantoom-admin`): **shadcn/ui** on **Base UI** (`@base-ui/react`) + **Tailwind CSS v4** + `xantoom-design` tokens, themes, logos, and shared registry.
+- **Static / Astro sites** (`xantoom.dev`): `xantoom-design` tokens, themes, `theme-head.js`/`theme.js`, and `brand/` SVGs only — zero React runtime overhead.
 
-1. **Look at what is there.** An app's existing page is the start: change what was asked, never redraw the rest unasked.
-   For a page it does not have, [pages.md](references/pages.md) says which whole page to start from: read its source.
-2. **Read [art-direction.md](references/art-direction.md)**: twenty short rules. They hold every choice
-   below; the user approved a page made of them.
-3. **Say three lines before a new page**, or a new layout: its *object* (the one thing on screen no other app has), its
-   *action* (the only primary button), and *what its content asks for that the model does not give*. When a real choice of
-   layout remains, it is the user's: ask, with one reference rather than a list of styles. A fix inside a page needs none.
-4. **Build with what exists** ([components.md](references/components.md)): a component before any new CSS, native HTML
-   before any script. Tokens only ([tokens.md](references/tokens.md)). What is missing goes in the app's own layer.
-5. **Remove.** Each badge, icon, subtitle, line and box has to be missed once gone.
-6. **`bunx xantoom-design lint`**, no error left: each message says what to write instead. An exception carries its reason,
-   `x-lint-ignore <rule>: <reason>`, on the line or the one above.
-7. **Look at it** with [review.md](references/review.md), beside what it was or its model, before saying it is done.
-
-## Always
-
-- **Everything that can be pressed shows a pointer** and answers under it; everything else stays still.
-- **An icon has a name** (`aria-label`) and a tooltip (`data-tip`); Lucide only.
-- **Every state is drawn**: empty, loading, failing, too long, too many. A destructive choice asks (`useConfirm()`, an alert
-  dialog).
-- **When room runs out, reorganise**: secondary actions fold into one menu, buttons keep their icon. Keyed to the container,
-  from 320 px to 8K ([responsive.md](references/responsive.md)).
-- **French and English**, through the app's translations, dates and numbers through `Intl`, right-to-left safe
-  ([i18n.md](references/i18n.md)), in plain words ([voice.md](references/voice.md)).
-- **WCAG 2.2 AA** ([accessibility.md](references/accessibility.md)): visible focus, 24 px targets (44 on touch), never colour
-  alone.
-- **Light**: only the families a page uses, no other interface library, `x-lazy` or `VirtualRows` for long lists. Motion as
-  in [motion.md](references/motion.md); a newer browser feature needs a fallback ([browsers.md](references/browsers.md)).
-
-## Other requests
-
-| Asked to | Read |
-| --- | --- |
-| Update a project to the latest version, or audit it | [updating.md](references/updating.md): an audit first, changes after a yes |
-| Start an app or a site | [new-app.md](references/new-app.md) |
-| Move an app that has its own components | [migrating.md](references/migrating.md) |
-
-## Adding it to a project
+## Setup in a React + Vite app
 
 ```sh
-bun add github:Xantoom/xantoom-design#v0.34.0
+bun add github:Xantoom/xantoom-design#v1.0.0 @base-ui/react lucide-react class-variance-authority clsx tailwind-merge @fontsource-variable/geist @fontsource-variable/geist-mono
+bun add -d tailwindcss @tailwindcss/vite tw-animate-css
 ```
 
 ```css
-/* Without Tailwind. The app's layer always wins, without !important. */
-@layer x, app;
-@import "xantoom-design/css";                        /* or /foundation and only the families used */
-@import "xantoom-design/themes/vexode.css";
+/* src/styles.css */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "xantoom-design/base.css";
+@import "xantoom-design/themes/xantoom.css"; /* or vixion.css, vixely.css, vexode.css */
+@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource-variable/geist-mono/wght.css";
 ```
 
-```css
-/* With Tailwind: its preflight under the design system, its utilities over it. */
-@layer theme, base, x, components, utilities;
-@import 'tailwindcss';
-@import 'xantoom-design/foundation';
-@import 'xantoom-design/components/overlays.css';    /* and the other families the app uses */
-@import 'xantoom-design/themes/vexode.css';
-@import 'xantoom-design/tailwind.css';               /* bg-surface, text-fg-muted, rounded-md, duration-fast… */
-```
+Inline `xantoom-design/theme-head.js` in `<head>` (after `<meta name="theme-color">`) to prevent light/dark flash.
 
-```html
-<meta name="color-scheme" content="light dark">
-<script type="module">import { enhance } from 'xantoom-design/js'; enhance();</script>
-```
+Use standard shadcn/ui + Base UI components in `src/components/ui/`, and pull shared Xantoom pieces from the registry (`https://xantoom-design.xantoom.workers.dev/r/{name}.json`): `brand-mark`, `theme-toggle`, `status-page`, `confirm-dialog`, `toaster`.
 
-React: `import { Button, Dialog, Menu, TextField } from 'xantoom-design/react'`. Fonts, self-hosted:
-`@fontsource-variable/geist/wght.css` and `@fontsource-variable/geist-mono/wght.css` (OFL: free to use in what is
-sold). Add `xantoom-design lint` to the
-project's checks, so the rules hold without anyone remembering them. The skill stays on the machine
-(`bunx github:Xantoom/xantoom-design skill` installs or updates it): a project never holds a copy.
+## App identities (themes)
 
-## Growing it
+Every app shares the same **Catppuccin Latte (light) / Macchiato (dark)** grounds and **Geist** typography, and differentiates itself with its accent hue, corners, and picture ratio. See [references/themes.md](references/themes.md) for adding a new app.
 
-When a project makes something a second one could use (a component, a token, a rule, a browser fix), propose moving it
-here, and do it only once the user agrees. What belongs to one subject stays in its app.
+| Theme | Hue | Radius | Pictures |
+| --- | --- | --- | --- |
+| `xantoom` | Peach | 1.0 (`0.625rem`) | 16:10 |
+| `vixion` | Peach | Soft (`1.15`) | 3:1 |
+| `vixely` | Blue | Sharp (`0.85`) | 16:9 |
+| `vexode` | Teal | Sharp (`0.85`) | 4:5 |
+
+## Core UI rules
+
+Read [references/guidelines.md](references/guidelines.md) for full details. In short:
+
+1. **Use shadcn/ui + Tailwind v4 tokens directly** (`bg-background`, `bg-card`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`, `bg-sidebar`, `text-success`, `text-warning`, `text-destructive`). Never hardcode hex colors or duplicate shadcn layouts in big custom CSS files.
+2. **Pages breathe**: one primary focal point, one primary button per screen, few facts at once. When in doubt, remove.
+3. **Every state is handled**: empty, loading, error, long text (truncate + tooltip), destructive confirmation (`useConfirm()`).
+4. **Accessible (WCAG 2.2 AA)** & **CSP-safe**: visible focus rings, `aria-label` on icon buttons, Lucide icons only, never color alone, prefer `@base-ui/react/toast` over runtime-injected `<style>` toasters.
+5. **Responsive & i18n**: phone (360px) to wide desktop, light & dark, `Intl` for dates/numbers, plain words in French and English.
+6. **Verify contrast** when adding custom theme tokens: `bunx xantoom-design contrast`.
+
+## Growing the system
+
+When a component or token is needed by two or more Xantoom apps, propose adding it to `xantoom-design` (tokens or `registry/`), and do it only once the user agrees.

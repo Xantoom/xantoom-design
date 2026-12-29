@@ -1,162 +1,118 @@
-// `bun run site`: the demo as a static site in site/, served by Cloudflare Workers (wrangler.jsonc).
-// Every page gets one stylesheet, its theme script inline and module preloads; every asset a content hash in its
-// name, so _headers can cache it for a year. React is fetched only when its section nears the screen.
-import { mkdirSync, readdirSync, rmSync } from 'node:fs';
-import { basename, dirname, extname, join } from 'node:path';
-import { transform } from 'lightningcss';
-import { bundleReact } from '../demo/bundle.ts';
+// `bun run site`: builds site/ for Cloudflare Workers (shadcn registry JSON at /r/*.json + lightweight theme showcase).
+import { cpSync, mkdirSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { THEMES } from './build.ts';
 
 const ROOT = join(import.meta.dir, '..');
-const DEMO = join(ROOT, 'demo');
-const OUT = join(ROOT, 'site');
+const at = (...parts: string[]): string => join(ROOT, ...parts);
 
-rmSync(OUT, { recursive: true, force: true });
-mkdirSync(join(OUT, 'files'), { recursive: true });
-
-const hash = (content: string | Uint8Array): string => new Bun.CryptoHasher('sha256').update(content).digest('hex').slice(0, 10);
-
-/** Writes `content` to /files/<name>-<hash><ext> and returns its URL. */
-async function emit(name: string, content: string | Uint8Array): Promise<string> {
-	const ext = extname(name);
-	const file = `${basename(name, ext)}-${hash(content)}${ext}`;
-	await Bun.write(join(OUT, 'files', file), content);
-	return `/files/${file}`;
-}
-
-const emitted = new Map<string, Promise<string>>();
-/** One emitted copy per source file. */
-const asset = (path: string, content: () => Promise<string | Uint8Array>, name = basename(path)): Promise<string> => {
-	let url = emitted.get(path);
-	if (!url) emitted.set(path, (url = content().then((c) => emit(name, c))));
-	return url;
-};
-
-/** A stylesheet of the page, its font files emitted and pointed at. */
-async function stylesheet(path: string): Promise<string> {
-	const css = await Bun.file(path).text();
-	const fonts = [...css.matchAll(/url\((\.\/files\/[^)]+\.woff2)\)/g)];
-	let out = css;
-	for (const [match, file] of fonts) {
-		const source = join(dirname(path), file ?? '');
-		out = out.replace(match, `url(${await asset(source, async () => new Uint8Array(await Bun.file(source).arrayBuffer()))})`);
-	}
-	return out;
-}
-
-/** A module, minified, with its own imports already resolved by the caller. */
-const minified = async (path: string, external: string[] = []): Promise<string> => {
-	// `external` skips relative paths: a plugin keeps those imports as written (the caller points them at their asset).
-	const keep: Bun.BunPlugin = {
-		name: 'keep',
-		setup: (build) => build.onResolve({ filter: /.*/ }, ({ path: p }) => (external.includes(p) ? { path: p, external: true } : undefined)),
-	};
-	const out = await Bun.build({ entrypoints: [path], minify: true, format: 'esm', target: 'browser', plugins: [keep] });
-	const [js] = out.outputs;
-	if (!out.success || js === undefined) throw new AggregateError(out.logs, `${path} failed`);
-	return js.text();
-};
-
-// The modules a page imports, by the specifier it uses in demo/.
-const modules: Record<string, () => Promise<string>> = {
-	'../dist/xantoom.js': () => asset(join(ROOT, 'dist/xantoom.js'), () => Bun.file(join(ROOT, 'dist/xantoom.js')).text()),
-	'../dist/extras.js': () => asset(join(ROOT, 'dist/extras.js'), () => Bun.file(join(ROOT, 'dist/extras.js')).text()),
-	'../dist/theme.js': () => asset(join(ROOT, 'dist/theme.js'), () => Bun.file(join(ROOT, 'dist/theme.js')).text()),
-	'../dist/brand.js': () => asset(join(ROOT, 'dist/brand.js'), () => Bun.file(join(ROOT, 'dist/brand.js')).text()),
-	// The French, fetched by i18n.js only for a French page (and early by the page's head for a French visitor).
-	'./fr.js': () => asset(join(DEMO, 'fr.js'), () => minified(join(DEMO, 'fr.js'))),
-	'./i18n.js': () =>
-		asset(join(DEMO, 'i18n.js'), async () => {
-			const fr = await modules['./fr.js']!();
-			return (await minified(join(DEMO, 'i18n.js'), ['./fr.js'])).replace(/(["'])\.\/fr\.js\1/g, `"${fr}"`);
-		}),
-	// What every page type shares (the theme switch, the language menu), its imports pointed
-	// at their files.
-	'./pages.js': () =>
-		asset(join(DEMO, 'pages.js'), async () => {
-			const shared = ['../dist/xantoom.js', '../dist/theme.js', './i18n.js'];
-			let js = await minified(join(DEMO, 'pages.js'), shared);
-			for (const specifier of shared) js = js.replace(new RegExp(`(["'])${specifier.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\1`, 'g'), `"${await modules[specifier]!()}"`);
-			return js;
-		}),
-	// The map of a hike, shared by two pages.
-	'./routes.js': () => asset(join(DEMO, 'routes.js'), () => minified(join(DEMO, 'routes.js'))),
-	'./hike.js': () =>
-		asset(join(DEMO, 'hike.js'), async () => {
-			const shared = ['./i18n.js', './routes.js'];
-			let js = await minified(join(DEMO, 'hike.js'), shared);
-			for (const specifier of shared) js = js.replace(new RegExp(`(["'])${specifier.replace('.', '\\.').replace('.js', '\\.js')}\\1`, 'g'), `"${await modules[specifier]!()}"`);
-			return js;
-		}),
-	'./react.js': async () => {
-		const shared = { js: await modules['../dist/xantoom.js']!(), theme: await modules['../dist/theme.js']!(), i18n: await modules['./i18n.js']!() };
-		return asset(join(DEMO, 'react.tsx'), async () => pictures(await bundleReact(shared, true)), 'react.js');
-	},
-};
-
-/** Pictures of the demo (`./pictures/…`) in a page or a module, each pointed at its hashed asset. */
-async function pictures(text: string): Promise<string> {
-	let out = text;
-	for (const [, file] of new Set([...text.matchAll(/\.\/pictures\/([\w-]+\.(?:webp|svg))/g)].map((m) => [m[0], m[1] ?? ''] as const))) {
-		const path = join(DEMO, 'pictures', file);
-		out = out.replaceAll(`./pictures/${file}`, await asset(path, async () => new Uint8Array(await Bun.file(path).arrayBuffer())));
-	}
-	return out;
-}
-
-async function page(name: string): Promise<void> {
-	let html = await Bun.file(join(DEMO, name)).text();
-
-	// The theme script runs before the first paint: inline, as the design system asks of apps.
-	html = html.replace(/<script src="\.\.\/dist\/theme-head\.js"><\/script>/, `<script>${(await Bun.file(join(ROOT, 'dist/theme-head.js')).text()).trim()}</script>`);
-
-	// One stylesheet for the page, in the order of its links.
-	const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">\n?/g)];
-	const css = (await Promise.all(links.map(([, href]) => stylesheet(join(DEMO, href ?? ''))))).join('\n');
-	const cssUrl = await emit('site.css', css);
-	const font = css.match(/url\((\/files\/geist-latin-wght-normal-[^)]+)\)/)?.[1];
-	const fontLink = font ? `<link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin>` : '';
-	const head = [`<link rel="stylesheet" href="${cssUrl}">`, fontLink];
-	links.forEach(([tag], i) => {
-		html = html.replace(tag, i === 0 ? `${head.join('\n')}\n` : '');
-	});
-
-	// Modules by their hashed URLs; the ones the page imports at once are preloaded.
-	const preload: string[] = [];
-	for (const [specifier, url] of Object.entries(modules)) {
-		const quoted = new RegExp(`(['"])${specifier.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\1`, 'g');
-		if (!quoted.test(html)) continue;
-		const target = await url();
-		html = html.replace(quoted, `$1${target}$1`);
-		// React and the French load on demand: never preloaded for every visitor.
-		if (specifier !== './react.js' && specifier !== './fr.js') preload.push(`<link rel="modulepreload" href="${target}">`);
-	}
-	html = html.replace('</head>', `${preload.join('\n')}\n</head>`);
-
-	html = await pictures(html);
-
-	// The page's own styles, minified.
-	html = html.replace(/<style>([\s\S]*?)<\/style>/g, (_, code: string) => `<style>${transform({ filename: 'page.css', code: Buffer.from(code), minify: true }).code.toString()}</style>`);
-
-	// Root-relative links, so the 404 page works at any path; comments and indentation go.
-	html = html.replaceAll('href="favicon.svg', 'href="/favicon.svg');
-	html = html.replace(/href="\.\/([\w-]*\.html)?"/g, (_, file: string | undefined) => `href="/${file ?? ''}"`);
-	html = html.replace(/<!--[\s\S]*?-->/g, '').replace(/^\s+/gm, '').replace(/\n{2,}/g, '\n');
-	await Bun.write(join(OUT, name), html);
-}
-
-for (const name of readdirSync(DEMO).filter((f) => f.endsWith('.html'))) await page(name);
-await Bun.write(join(OUT, 'favicon.svg'), Bun.file(join(DEMO, 'favicon.svg')));
-// Never `immutable`: the header goes on 404s too, and while a deployment spreads a new file answers 404 for some seconds. A
-// browser would keep that answer for a year. This way it shows what it has at once, and checks behind.
-await Bun.write(
-	join(OUT, '_headers'),
-	`/files/*
-  Cache-Control: public, max-age=0, stale-while-revalidate=31536000
-/*
+const HEADERS = `/*
   X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
-`,
-);
-const files = [...new Bun.Glob('**/*').scanSync(OUT)];
-console.log(`site/: ${files.length} files`);
+  Referrer-Policy: no-referrer
+
+/r/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+`;
+
+async function main(): Promise<void> {
+	rmSync(at('site'), { recursive: true, force: true });
+	mkdirSync(at('site/r'), { recursive: true });
+	mkdirSync(at('site/themes'), { recursive: true });
+
+	cpSync(at('dist/r'), at('site/r'), { recursive: true });
+	cpSync(at('dist/base.css'), at('site/base.css'));
+	cpSync(at('dist/themes'), at('site/themes'), { recursive: true });
+	cpSync(at('dist/theme-head.js'), at('site/theme-head.js'));
+	cpSync(at('dist/theme.js'), at('site/theme.js'));
+
+	const pkg = (await Bun.file(at('package.json')).json()) as { version: string };
+	const themeButtons = THEMES.map(
+		(name) => `<button type="button" data-pick="${name}">${name}</button>`,
+	).join('\n\t\t\t');
+
+	const html = `<!doctype html>
+<html lang="en" data-x-theme="xantoom">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="color-scheme" content="light dark" />
+	<meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)" />
+	<meta name="theme-color" content="#181926" media="(prefers-color-scheme: dark)" />
+	<script src="/theme-head.js"></script>
+	<title>Xantoom Design System v${pkg.version}</title>
+	<link rel="stylesheet" href="/base.css" />
+	<link rel="stylesheet" href="/themes/all.css" />
+	<style>
+		body { margin: 0; padding: 3rem 1.5rem; max-width: 56rem; margin-inline: auto; line-height: 1.5; }
+		header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2.5rem; }
+		h1 { font-size: 1.75rem; font-weight: 600; margin: 0; letter-spacing: -0.02em; }
+		.muted { color: var(--muted-foreground); font-size: 0.9375rem; margin: 0.35rem 0 0; }
+		.bar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+		button { font: inherit; font-size: 0.875rem; padding: 0.45rem 0.8rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+		button[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); border-color: transparent; font-weight: 500; }
+		.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 2rem 0; }
+		.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+		.card h2 { font-size: 1rem; font-weight: 600; margin: 0 0 0.35rem; }
+		.swatch { height: 2.25rem; border-radius: calc(var(--radius) - 2px); margin-bottom: 0.75rem; }
+		pre { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; overflow-x: auto; font-family: var(--font-mono); font-size: 0.8125rem; }
+	</style>
+</head>
+<body>
+	<header>
+		<div>
+			<h1>Xantoom Design System <span class="muted">v${pkg.version}</span></h1>
+			<p class="muted">Catppuccin + Geist tokens for shadcn/ui (Base UI + Tailwind v4), per-app themes, brand SVGs, and registry.</p>
+		</div>
+		<div class="bar">
+			${themeButtons}
+			<button type="button" id="mode">Theme</button>
+		</div>
+	</header>
+
+	<div class="grid">
+		<section class="card">
+			<div class="swatch" style="background: var(--primary)"></div>
+			<h2>Primary &amp; accent</h2>
+			<p class="muted">Each app keeps shared Catppuccin surfaces and changes its accent, corners, and ratio.</p>
+		</section>
+		<section class="card">
+			<div class="swatch" style="background: var(--brand-gradient)"></div>
+			<h2>Brand gradient</h2>
+			<p class="muted">Reserved for logos and primary focus points, never backgrounds or body text.</p>
+		</section>
+		<section class="card">
+			<div class="swatch" style="background: var(--secondary); border: 1px solid var(--border)"></div>
+			<h2>Shadcn Registry</h2>
+			<p class="muted">Hosted at <code>/r/registry.json</code> with Base UI components ready for <code>shadcn add</code>.</p>
+		</section>
+	</div>
+
+	<pre>bun add github:Xantoom/xantoom-design#v${pkg.version}
+bunx shadcn add https://xantoom-design.xantoom.workers.dev/r/theme-toggle.json</pre>
+
+	<script type="module">
+		import { cycleTheme, storedTheme } from '/theme.js';
+		const root = document.documentElement;
+		const picks = [...document.querySelectorAll('[data-pick]')];
+		const sync = (name) => {
+			root.setAttribute('data-x-theme', name);
+			for (const b of picks) b.setAttribute('aria-pressed', String(b.dataset.pick === name));
+		};
+		for (const b of picks) b.addEventListener('click', () => sync(b.dataset.pick));
+		sync('xantoom');
+		const mode = document.getElementById('mode');
+		const label = (c) => (mode.textContent = 'Mode: ' + c);
+		label(storedTheme());
+		mode.addEventListener('click', () => label(cycleTheme()));
+	</script>
+</body>
+</html>
+`;
+
+	await Bun.write(at('site/index.html'), html);
+	await Bun.write(at('site/_headers'), HEADERS);
+	console.log('site/ built with registry at /r/*.json');
+}
+
+if (import.meta.main) await main();

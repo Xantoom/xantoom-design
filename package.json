@@ -1,7 +1,7 @@
 {
 	"name": "xantoom-design",
-	"version": "0.34.0",
-	"description": "The Xantoom design system: tokens, pure-CSS components, motion and an agent skill, one theme per app.",
+	"version": "1.0.0",
+	"description": "Xantoom design tokens, per-app shadcn/ui Tailwind v4 themes, brand assets, Base UI registry, and agent skill.",
 	"license": "MIT",
 	"author": "Xantoom",
 	"repository": {
@@ -18,38 +18,25 @@
 		"src",
 		"tokens",
 		"brand",
+		"registry",
+		"registry.json",
 		"skills",
 		"CHANGELOG.md",
 		"scripts/cli.ts",
 		"scripts/tokens.ts",
 		"scripts/contrast.ts",
-		"scripts/migrate.ts",
-		"scripts/lint.ts",
-		"scripts/audit.ts",
 		"scripts/visual.ts"
 	],
 	"exports": {
-		".": "./dist/xantoom.css",
-		"./css": "./dist/xantoom.css",
-		"./foundation": "./dist/foundation.css",
-		"./components/*": "./dist/components/*",
+		".": "./dist/base.css",
+		"./base.css": "./dist/base.css",
+		"./css": "./dist/base.css",
 		"./themes/*": "./dist/themes/*",
-		"./js": {
-			"types": "./src/xantoom.d.ts",
-			"default": "./dist/xantoom.js"
-		},
-		"./extras.js": {
-			"types": "./src/extras.d.ts",
-			"default": "./dist/extras.js"
-		},
 		"./theme.js": {
 			"types": "./src/theme.d.ts",
 			"default": "./dist/theme.js"
 		},
-		"./react": {
-			"types": "./dist/react/index.d.ts",
-			"default": "./dist/react.js"
-		},
+		"./theme-head.js": "./dist/theme-head.js",
 		"./brand": {
 			"types": "./src/brand.d.ts",
 			"default": "./dist/brand.js"
@@ -58,11 +45,9 @@
 			"types": "./src/flags.d.ts",
 			"default": "./dist/flags.js"
 		},
-		"./theme-head.js": "./dist/theme-head.js",
-		"./tailwind.css": "./src/tailwind.css",
 		"./tokens/*": "./tokens/*",
-		"./src/*": "./src/*",
-		"./brand/*": "./brand/*"
+		"./brand/*": "./brand/*",
+		"./registry/*": "./dist/r/*"
 	},
 	"bin": {
 		"xantoom-design": "./scripts/cli.ts"
@@ -70,39 +55,14 @@
 	"scripts": {
 		"build": "bun scripts/build.ts",
 		"test": "bun test",
-		"lint": "bun lint --no-script scripts src test demo && bun check --no-script -p tsconfig.json && bun check --no-script -p demo/tsconfig.json && bun scripts/cli.ts lint",
-		"check": "bun run build && bun run lint && bun test && git diff --exit-code -- dist src/tokens.css src/brand-data.js",
-		"demo": "bun demo/serve.ts",
+		"lint": "bun lint --no-script scripts src test && bun check --no-script -p tsconfig.json",
+		"check": "bun run build && bun run lint && bun test && git diff --exit-code -- dist src/brand-data.js",
 		"site": "bun scripts/site.ts",
 		"deploy": "bun run site && wrangler deploy"
 	},
-	"xantoom-design": {
-		"ignore": [
-			"src/tokens.css",
-			"src/tailwind.css"
-		]
-	},
 	"devDependencies": {
-		"@fontsource-variable/geist": "5.3.1",
-		"@fontsource-variable/geist-mono": "5.3.1",
-		"@testing-library/dom": "10.4.2",
-		"@testing-library/user-event": "14.6.15",
 		"@types/bun": "1.5.0",
 		"@types/node": "26.6.12",
-		"@types/react": "19.3.4",
-		"@types/react-dom": "19.3.0",
-		"happy-dom": "21.0.4",
-		"lightningcss": "1.33.0",
-		"react": "19.3.1",
-		"react-dom": "19.3.1",
 		"wrangler": "4.176.0"
-	},
-	"peerDependencies": {
-		"react": ">=19.2"
-	},
-	"peerDependenciesMeta": {
-		"react": {
-			"optional": true
-		}
 	}
 }

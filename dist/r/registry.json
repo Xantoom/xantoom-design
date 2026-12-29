@@ -1,0 +1,81 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "xantoom",
+  "homepage": "https://xantoom-design.xantoom.workers.dev",
+  "items": [
+    {
+      "name": "brand-mark",
+      "type": "registry:component",
+      "title": "Brand Mark",
+      "description": "Renders any Xantoom app logo from xantoom-design/brand with unique SVG gradient IDs.",
+      "dependencies": [
+        "xantoom-design"
+      ],
+      "files": [
+        {
+          "path": "registry/brand-mark.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:component",
+      "title": "Theme Toggle",
+      "description": "Three-state system/light/dark colour scheme toggle backed by xantoom-design/theme.js.",
+      "dependencies": [
+        "xantoom-design",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/theme-toggle.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "status-page",
+      "type": "registry:component",
+      "title": "Status & Error Page",
+      "description": "Minimal 404, offline, and error fallback views with calm typography.",
+      "files": [
+        {
+          "path": "registry/status-page.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "registry:component",
+      "title": "Confirm Dialog",
+      "description": "Promise-based confirmation hook (useConfirm) built on Base UI AlertDialog.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/confirm-dialog.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toaster",
+      "type": "registry:component",
+      "title": "Toaster",
+      "description": "CSP-safe notification toasts with undo actions built on Base UI Toast.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/toaster.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

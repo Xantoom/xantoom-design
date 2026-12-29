@@ -1,17 +1,11 @@
-// Xantoom design system: the colour scheme choice (system, light, dark), applied before the first paint and kept.
+// Xantoom design system: colour scheme choice (system, light, dark), applied before first paint and synced across tabs.
 //
-// In <head>, after the theme-color metas and before the stylesheets, inline dist/theme-head.js (a classic script, about
-// 300 bytes: a module would run after the first paint). Then wire the button once the page is parsed:
-// `themeCycle(button)`. Before that, the button already shows the right icon (the CSS reads data-theme).
-//
-// <button class="x-cycle" type="button" data-label-system="…" data-label-light="…" data-label-dark="…">
-//   <svg data-v="system">…</svg><svg data-v="light">…</svg><svg data-v="dark">…</svg>
-// </button>
-// Each data-label-* is the button's accessible name in that state ("Theme: system. Switch to light"): the design
-// system holds no text of its own. The order of the icons is the order of the cycle.
+// In <head>, inline dist/theme-head.js (classic script, ~350 bytes) after the theme-color metas and before stylesheets.
+// In React, use storedTheme(), setTheme(), cycleTheme(), subscribeTheme(). In Astro/HTML, use themeCycle(button).
 
 const KEY = 'x-theme';
 const STATES = ['system', 'light', 'dark'];
+const listeners = new Set();
 
 /** The stored choice; "system" when none, or when storage is blocked. */
 export function storedTheme() {
@@ -24,9 +18,9 @@ export function storedTheme() {
 }
 
 /**
- * Applies a choice to the page: `data-theme` on <html> for light or dark, nothing for system. The browser's bar
- * follows: each `<meta name="theme-color" media="(prefers-color-scheme: …)">` keeps its colour on system, and a forced
- * scheme gives them all the colour of that scheme's meta. Keep src/theme-head.js in step.
+ * Applies a choice to the page: `data-theme` on <html> for light or dark, nothing for system.
+ * Updates `<meta name="theme-color" media="(prefers-color-scheme: …)">` to match.
+ * Keep src/theme-head.js in step.
  */
 export function applyTheme(choice = storedTheme()) {
 	if (choice === 'system') document.documentElement.removeAttribute('data-theme');
@@ -37,13 +31,12 @@ export function applyTheme(choice = storedTheme()) {
 	for (const meta of metas) meta.content = forced ?? meta.dataset.xColor;
 }
 
-/**
- * Applies a choice with a cross-fade from the old colours to the new ones, where the browser has view transitions
- * (elsewhere at once, as applyTheme). For an app's own theme control; themeCycle() uses it.
- */
+/** Applies a choice with a cross-fade where View Transitions are supported, at once elsewhere. */
 export function switchTheme(choice) {
 	const root = document.documentElement;
-	if (!document.startViewTransition) return applyTheme(choice);
+	if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		return applyTheme(choice);
+	}
 	root.setAttribute('data-x-theming', '');
 	document
 		.startViewTransition(() => applyTheme(choice))
@@ -59,8 +52,44 @@ function store(choice) {
 	}
 }
 
+function notify(choice) {
+	for (const listener of listeners) listener(choice);
+}
+
+/** Persists and applies a theme choice, notifying subscribers in this tab. */
+export function setTheme(choice) {
+	const next = STATES.includes(choice) ? choice : 'system';
+	store(next);
+	switchTheme(next);
+	notify(next);
+	return next;
+}
+
+/** Cycles system -> light -> dark -> system. */
+export function cycleTheme() {
+	const current = storedTheme();
+	const next = STATES[(STATES.indexOf(current) + 1) % STATES.length] ?? 'system';
+	return setTheme(next);
+}
+
+/** Subscribes to theme changes in this tab and other tabs. Returns an unsubscribe function. */
+export function subscribeTheme(listener) {
+	listeners.add(listener);
+	const onStorage = (event) => {
+		if (event.key !== KEY) return;
+		const next = storedTheme();
+		applyTheme(next);
+		listener(next);
+	};
+	addEventListener('storage', onStorage);
+	return () => {
+		listeners.delete(listener);
+		removeEventListener('storage', onStorage);
+	};
+}
+
 /**
- * Turns an `.x-cycle` button into the theme switch: it shows the current choice and a press moves to the next.
+ * Turns a button with `<svg data-v="system|light|dark">` children into a theme switch (for Astro/HTML).
  * Returns a function that removes the wiring.
  */
 export function themeCycle(button, { onChange } = {}) {
@@ -74,22 +103,18 @@ export function themeCycle(button, { onChange } = {}) {
 	const press = () => {
 		const current = storedTheme();
 		const next = order[(order.indexOf(current) + 1) % order.length] ?? 'system';
-		store(next);
-		switchTheme(next);
+		setTheme(next);
 		show(next);
 		onChange?.(next);
 	};
-	// Another tab changed it.
-	const sync = (event) => {
-		if (event.key !== KEY) return;
-		applyTheme();
-		show(storedTheme());
-	};
+	const stop = subscribeTheme((next) => {
+		show(next);
+		onChange?.(next);
+	});
 	show(storedTheme());
 	button.addEventListener('click', press);
-	addEventListener('storage', sync);
 	return () => {
 		button.removeEventListener('click', press);
-		removeEventListener('storage', sync);
+		stop();
 	};
 }

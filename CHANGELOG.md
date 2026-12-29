@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.0
+
+Refocused `xantoom-design` as a lightweight, performance-first design layer on top of **shadcn/ui (Base UI + Tailwind CSS v4)** for React apps, and pure CSS tokens + logos for static/Astro sites.
+
+Added:
+
+- `dist/base.css`: Catppuccin Latte/Macchiato + Geist mapped directly onto standard shadcn/ui CSS variables (`--background`, `--card`, `--primary`, `--sidebar`, `--border`, `--radius`, etc.) with `@theme inline` and `@custom-variant dark`.
+- `dist/themes/{xantoom,vixion,vixely,vexode,all}.css`: compact per-app shadcn/ui theme overrides (hue, radius scale, picture ratio, brand gradients).
+- `registry.json` and `registry/` (`brand-mark`, `theme-toggle`, `status-page`, `confirm-dialog`, `toaster`) built on `@base-ui/react` + Tailwind v4, published at `/r/{name}.json`.
+- `setTheme()`, `cycleTheme()`, and `subscribeTheme()` in `xantoom-design/theme.js`.
+
+Removed:
+
+- Custom CSS component library (`src/components/*`), custom React wrappers (`src/react/*`), `xantoom.js`/`extras.js`, `lint`/`audit`/`migrate` CLI subcommands, and the Sentier demo site. Existing apps pinned to `v0.30.x`–`v0.34.0` remain unaffected via git tags.
+
 ## 0.34.0
 
 Every page of the showcase, redone: it says what it is, shows the thing itself at work, and stops early.

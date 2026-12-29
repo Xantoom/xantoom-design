@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-mark",
+  "type": "registry:component",
+  "title": "Brand Mark",
+  "description": "Renders any Xantoom app logo from xantoom-design/brand with unique SVG gradient IDs.",
+  "dependencies": [
+    "xantoom-design"
+  ],
+  "files": [
+    {
+      "path": "registry/brand-mark.tsx",
+      "type": "registry:component",
+      "content": "import { useId } from 'react';\nimport { type BrandName, brand } from 'xantoom-design/brand';\n\nexport interface BrandMarkProps {\n\tname: BrandName;\n\tsize?: number;\n\tlabel?: string;\n\tclassName?: string;\n}\n\n/** Renders a Xantoom app logo from xantoom-design/brand with unique SVG gradient IDs. */\nexport function BrandMark({ name, size = 24, label, className }: BrandMarkProps) {\n\tconst id = useId().replaceAll(':', '');\n\tconst svg = brand(name, label === undefined ? { size, id } : { size, label, id });\n\treturn (\n\t\t<span\n\t\t\tclassName={className ? `inline-flex shrink-0 items-center justify-center ${className}` : 'inline-flex shrink-0 items-center justify-center'}\n\t\t\t// oxlint-disable-next-line react/no-danger -- trusted SVG bundled from xantoom-design/brand\n\t\t\tdangerouslySetInnerHTML={{ __html: svg }}\n\t\t/>\n\t);\n}\n"
+    }
+  ]
+}
