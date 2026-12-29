@@ -4,7 +4,7 @@ description: The Xantoom design system and art direction, shared by every Xantoo
 license: MIT
 metadata:
   author: Xantoom
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Xantoom Design System

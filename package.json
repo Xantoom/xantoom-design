@@ -1,6 +1,6 @@
 {
 	"name": "xantoom-design",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Xantoom design tokens, per-app shadcn/ui Tailwind v4 themes, brand assets, Base UI registry, and agent skill.",
 	"license": "MIT",
 	"author": "Xantoom",
@@ -30,6 +30,7 @@
 	"exports": {
 		".": "./dist/base.css",
 		"./base.css": "./dist/base.css",
+		"./tokens.css": "./dist/tokens.css",
 		"./css": "./dist/base.css",
 		"./themes/*": "./dist/themes/*",
 		"./theme.js": {

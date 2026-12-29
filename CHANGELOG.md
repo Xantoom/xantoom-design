@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+Added:
+
+- `dist/tokens.css` (`xantoom-design/tokens.css`): pure standard CSS tokens without Tailwind v4 at-rules, for Astro and non-Tailwind static sites.
+
 ## 1.0.0
 
 Refocused `xantoom-design` as a lightweight, performance-first design layer on top of **shadcn/ui (Base UI + Tailwind CSS v4)** for React apps, and pure CSS tokens + logos for static/Astro sites.

@@ -129,11 +129,9 @@ function baseModeDecls(baseMap: Map<string, Token>, mode: 'light' | 'dark'): str
 	--shadow-lg: ${v('--x-shadow-lg')};`;
 }
 
-/** Builds dist/base.css: Catppuccin Latte/Macchiato + Geist mapped onto shadcn/ui + Tailwind v4. */
-function buildBaseCss(baseMap: Map<string, Token>, defaultThemeMap: Map<string, Token>): string {
-	return `${HEADER}@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
-
-:root {
+/** Builds dist/tokens.css: pure standard CSS tokens (for Astro / non-Tailwind sites). */
+function buildTokensCss(baseMap: Map<string, Token>, defaultThemeMap: Map<string, Token>): string {
+	return `${HEADER}:root {
 	color-scheme: light dark;
 ${baseModeDecls(baseMap, 'light')}
 	--font-sans: ${modeValue(baseMap, '--x-font-sans', 'light')};
@@ -157,7 +155,14 @@ ${baseModeDecls(baseMap, 'dark')}
 ${baseModeDecls(baseMap, 'dark')}
 }
 
-${appThemeCss(defaultThemeMap, ':root')}
+${appThemeCss(defaultThemeMap, ':root')}`;
+}
+
+/** Builds dist/base.css: Catppuccin Latte/Macchiato + Geist mapped onto shadcn/ui + Tailwind v4. */
+function buildBaseCss(baseMap: Map<string, Token>, defaultThemeMap: Map<string, Token>): string {
+	return `${HEADER}@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+${buildTokensCss(baseMap, defaultThemeMap).slice(HEADER.length)}
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -290,11 +295,12 @@ async function build(): Promise<void> {
 	rmSync(at('dist'), { recursive: true, force: true });
 	mkdirSync(at('dist/themes'), { recursive: true });
 
-	// 1. Base stylesheet (Catppuccin + Geist -> shadcn/ui + Tailwind v4)
+	// 1. Base stylesheet (Tailwind v4) & pure-CSS tokens.css (Astro / non-Tailwind sites)
 	const baseMap = new Map(flatten(await readJson(at('tokens/xantoom.tokens.json'))).map((t) => [t.name, t]));
 	const defaultThemeMap = new Map(
 		flatten(await readJson(at('tokens/themes/xantoom.tokens.json'))).map((t) => [t.name, t]),
 	);
+	await Bun.write(at('dist/tokens.css'), buildTokensCss(baseMap, defaultThemeMap));
 	await Bun.write(at('dist/base.css'), buildBaseCss(baseMap, defaultThemeMap));
 
 	// 2. Per-app themes + combined [data-x-theme="..."] sheet
